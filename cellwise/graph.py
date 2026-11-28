@@ -1,16 +1,24 @@
 """The only module that talks to Relate: load a workbook graph, ask what a cell feeds."""
 from __future__ import annotations
 
+import hashlib
 import json
-from dataclasses import dataclass
+import os
+from collections import defaultdict
+from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 
 import relate
 
-from cellwise.ingest import WorkbookDoc
+from cellwise.ingest import WorkbookDoc, load_any
+from cellwise.recalc import EvalError, Unsupported, evaluate
+from cellwise.refs import parse_formula
 
 BATCH = 2000
+# Bounded downstream reach. Relate refuses bounds at or above its 1,000-hop safety limit
+# (TraversalDepthExceeded); the deepest chain seen in Enron workbooks is 36.
+MAX_DEPTH = 500
 
 # Shortest route from a cell to every final total it feeds. A path selector is required:
 # enumerating every path explodes on dense workbooks (302 s vs 2 ms in the spike).
@@ -37,6 +45,37 @@ class Total:
     path: list[str]
 
 
+@dataclass
+class Move:
+    key: str
+    label: str
+    before: float | None
+    after: float | None  # None: not recomputed (unsupported function upstream)
+    path: list[str] = field(default_factory=list)
+
+
+@dataclass
+class SimResult:
+    cell: str
+    totals: list[Move]
+    affected: int
+    not_recomputed: list[str]
+    new_inputs: list[str]
+    new_input_totals: dict[str, list[str]] = field(default_factory=dict)  # what each new input now feeds
+
+
+class Stale(Exception):
+    """The workbook behind the graph changed or vanished and the graph can't be refreshed."""
+
+
+def _sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _label(row_label, col_label, key) -> str:
+    return " · ".join(p for p in (row_label, col_label) if p) or key.split("!")[-1]
+
+
 class Store:
     def __init__(self, path: str | Path, read_only: bool = False):
         self.path = Path(path)
@@ -51,6 +90,9 @@ class Store:
         return self
 
     def __exit__(self, *exc) -> None:
+        self.close()
+
+    def close(self) -> None:
         if self.conn is not None:
             self.conn.close()
             self.conn = None
@@ -58,8 +100,8 @@ class Store:
     def _rows(self, query: str, params: dict | None = None) -> list[dict]:
         return [dict(r) for r in self.conn.execute(query, params or {})]
 
-    def load(self, doc: WorkbookDoc) -> None:
-        """Replace the store's contents with this workbook."""
+    def load(self, doc: WorkbookDoc, source: str | Path | None = None) -> None:
+        """Replace the store's contents with this workbook. `source` enables the freshness check."""
         self.conn.execute("MATCH (n) DETACH DELETE n")
         self.conn.execute("CREATE INDEX cell_key IF NOT EXISTS FOR (c:Cell) ON (c.key)")
         cells = [
@@ -83,15 +125,21 @@ class Store:
                 "UNWIND $rows AS r MATCH (a:Cell {key: r.src}), (b:Cell {key: r.dst}) CREATE (a)-[:FEEDS]->(b)",
                 {"rows": edges[i:i + BATCH]},
             )
+        src_rel, src_sha = None, None
+        if source is not None:
+            src = Path(source).resolve()
+            src_rel, src_sha = os.path.relpath(src, self.path.resolve()), _sha256(src)
         self.conn.execute(
-            "CREATE (:Workbook {name: $name, source_sha256: $sha, sheets: $sheets, built_at: $at})",
+            "CREATE (:Workbook {name: $name, source_sha256: $sha, sheets: $sheets, built_at: $at, "
+            "input_path: $ipath, input_sha256: $isha})",
             {"name": doc.name, "sha": doc.source_sha256, "sheets": doc.sheets,
-             "at": datetime.now(timezone.utc).isoformat(timespec="seconds")},
+             "at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "ipath": src_rel, "isha": src_sha},
         )
 
     def workbook(self) -> dict:
         rows = self._rows("MATCH (w:Workbook) RETURN w.name AS name, w.source_sha256 AS source_sha256, "
-                          "w.sheets AS sheets, w.built_at AS built_at")
+                          "w.sheets AS sheets, w.built_at AS built_at, w.input_path AS input_path, "
+                          "w.input_sha256 AS input_sha256")
         return rows[0] if rows else {}
 
     def counts(self) -> dict:
@@ -110,3 +158,121 @@ class Store:
             label = " · ".join(p for p in (r["row_label"], r["col_label"]) if p) or r["key"].split("!")[-1]
             out.append(Total(r["key"], r["value"], label, r["path"]))
         return out
+
+    def cell(self, key: str) -> dict:
+        rows = self._rows(
+            "MATCH (c:Cell {key: $key}) RETURN c.key AS key, c.sheet AS sheet, c.formula AS formula, "
+            "c.num AS value, c.lits AS typed_numbers, c.row_label AS row_label, c.col_label AS col_label",
+            {"key": key},
+        )
+        if not rows:
+            raise KeyError(key)
+        return rows[0]
+
+    # -- freshness --------------------------------------------------------------------------
+    def ensure_fresh(self) -> str:
+        """'fresh', 'reloaded' or 'untracked'; raises Stale when the source can't be checked."""
+        wb = self.workbook()
+        if not wb.get("input_path"):
+            return "untracked"
+        src = (self.path / wb["input_path"]).resolve()
+        if not src.exists():
+            raise Stale(f"the workbook behind this graph is missing: {src}")
+        if _sha256(src) == wb["input_sha256"]:
+            return "fresh"
+        try:
+            doc = load_any(src)
+        except Exception as e:  # can't re-read it: refuse rather than answer from an old graph
+            raise Stale(f"the workbook changed and couldn't be re-read: {e}") from e
+        self.load(doc, source=src)
+        return "reloaded"
+
+    # -- what-if ----------------------------------------------------------------------------
+    def simulate(self, key: str, *, value=None, formula: str | None = None) -> SimResult:
+        """Apply an edit inside a Relate transaction, recompute what it feeds, then roll back."""
+        if (value is None) == (formula is None):
+            raise ValueError("give exactly one of value= or formula=")
+        target = self.cell(key)
+        sheets = set(self.workbook().get("sheets") or [])
+        before_totals = {t.key: t for t in self.impact(key)}
+        old_inputs = {r["k"] for r in self._rows(
+            "MATCH (a:Cell)-[:FEEDS]->(:Cell {key: $key}) RETURN a.key AS k", {"key": key})}
+
+        self.conn.autocommit = False
+        try:
+            # 1. rewire the graph for the edit (inside the transaction)
+            self.conn.execute("MATCH (:Cell)-[r:FEEDS]->(:Cell {key: $key}) DELETE r", {"key": key})
+            new_refs: list[str] = []
+            added: list[str] = []
+            new_input_totals: dict[str, list[str]] = {}
+            if formula is not None:
+                for s, a in parse_formula(formula, target["sheet"], sheets).refs:
+                    ref = f"{s}!{a}"
+                    if ref not in new_refs:
+                        new_refs.append(ref)
+                self.conn.execute(
+                    "UNWIND $refs AS ref MERGE (a:Cell {key: ref.key}) ON CREATE SET a.sheet = ref.sheet, "
+                    "a.addr = ref.addr, a.formula = '' WITH a MATCH (c:Cell {key: $key}) CREATE (a)-[:FEEDS]->(c)",
+                    {"key": key, "refs": [{"key": r, "sheet": r.split("!")[0], "addr": r.split("!")[1]}
+                                          for r in new_refs]},
+                )
+                self.conn.execute("MATCH (c:Cell {key: $key}) SET c.formula = $f", {"key": key, "f": formula})
+            else:
+                self.conn.execute("MATCH (c:Cell {key: $key}) SET c.formula = '', c.num = $v",
+                                  {"key": key, "v": float(value)})
+
+            # 2. what the edited cell, and any newly wired input, now feeds: read from the uncommitted graph
+            after_totals = {t.key: t for t in self.impact(key)}
+            added = [r for r in new_refs if r not in old_inputs]
+            new_input_totals = {r: [t.key for t in self.impact(r)] for r in added}
+            down = [r["k"] for r in self._rows(
+                f"MATCH (:Cell {{key: $key}})-[:FEEDS]->{{1,{MAX_DEPTH}}}(d:Cell) RETURN DISTINCT d.key AS k", {"key": key})]
+            scope = [key, *down]
+            edges = self._rows("MATCH (a:Cell)-[:FEEDS]->(b:Cell) WHERE b.key IN $keys RETURN a.key AS a, b.key AS b",
+                               {"keys": scope})
+            cells = {r["key"]: r for r in self._rows(
+                "MATCH (c:Cell) RETURN c.key AS key, c.sheet AS sheet, c.formula AS formula, c.num AS num")}
+        finally:
+            self.conn.rollback()
+            self.conn.autocommit = True
+
+        # 3. recompute in dependency order
+        values = {k: c["num"] for k, c in cells.items()}
+        inbound, outbound = defaultdict(set), defaultdict(set)
+        for e in edges:
+            inbound[e["b"]].add(e["a"])
+            outbound[e["a"]].add(e["b"])
+        in_scope = set(scope)
+        ready = [k for k in scope if not (inbound[k] & in_scope)]
+        order, seen = [], set()
+        while ready:
+            k = ready.pop()
+            if k in seen:
+                continue
+            seen.add(k)
+            order.append(k)
+            for nxt in outbound[k]:
+                if nxt in in_scope and inbound[nxt] & in_scope <= seen:
+                    ready.append(nxt)
+        tainted: set[str] = set()
+        for k in order:
+            c = cells[k]
+            if k == key and value is not None:
+                values[k] = float(value)
+                continue
+            if not c["formula"]:
+                continue
+            if inbound[k] & tainted:
+                tainted.add(k)
+                continue
+            try:
+                v = evaluate(c["formula"], c["sheet"], lambda s, a: values.get(f"{s}!{a}"), sheets)
+                values[k] = v if isinstance(v, (int, float)) and not isinstance(v, bool) else values.get(k)
+            except (Unsupported, EvalError):
+                tainted.add(k)
+
+        moves = []
+        for k in sorted(set(before_totals) | set(after_totals)):
+            t = after_totals.get(k) or before_totals[k]
+            moves.append(Move(k, t.label, cells[k]["num"], None if k in tainted else values.get(k), t.path))
+        return SimResult(key, moves, len(down), sorted(tainted), added, new_input_totals)

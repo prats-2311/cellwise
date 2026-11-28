@@ -1,6 +1,7 @@
 """cellwise: see every total a spreadsheet cell feeds, before anyone (or any agent) edits it.
 
 Exit codes: 0 ok · 1 runtime error · 2 usage error (bad arguments, unknown cell)
+            3 refused: the workbook behind the graph changed or is missing and couldn't be re-read
 """
 from __future__ import annotations
 
@@ -11,10 +12,10 @@ import tempfile
 from importlib.resources import files
 from pathlib import Path
 
-from cellwise.graph import Store
+from cellwise.graph import Stale, Store
 from cellwise.ingest import load_any
 
-EXIT_OK, EXIT_RUNTIME, EXIT_USAGE = 0, 1, 2
+EXIT_OK, EXIT_RUNTIME, EXIT_USAGE, EXIT_STALE = 0, 1, 2, 3
 EXAMPLE = "el-paso.cells.json"
 
 
@@ -87,21 +88,78 @@ def cmd_load(args) -> int:
     except (ValueError, FileNotFoundError) as e:
         return _fail(args.json, "unsupported_input", str(e), EXIT_USAGE)
     with Store(args.store) as s:
-        s.load(doc)
+        s.load(doc, source=args.workbook)
         counts, wb = s.counts(), s.workbook()
     payload = {"workbook": wb, **counts, "store": str(args.store), "capped_ranges": doc.capped_ranges}
     _emit(args.json, payload, f"loaded {wb['name']}: {counts['cells']} cells, {counts['feeds']} links → {args.store}")
     return EXIT_OK
 
 
+def _freshness_note(status: str) -> str:
+    return "note: the workbook changed since the graph was built; graph rebuilt first\n" if status == "reloaded" else ""
+
+
 def cmd_impact(args) -> int:
     with Store(args.store) as s:
         try:
+            status = s.ensure_fresh()
+        except Stale as e:
+            return _fail(args.json, "stale_graph", f"{e}; refusing to answer from an old graph", EXIT_STALE)
+        try:
             key = _resolve_cell(s, args.cell)
-            payload = _impact_payload(s, key)
+            payload = {**_impact_payload(s, key), "freshness": status}
         except KeyError:
             return _fail(args.json, "unknown_cell", f"no cell {args.cell!r} in this workbook", EXIT_USAGE)
-    _emit(args.json, payload, _impact_human(payload))
+    _emit(args.json, payload, _freshness_note(status) + _impact_human(payload))
+    return EXIT_OK
+
+
+def _simulate_human(p: dict) -> str:
+    c = p["cell"]
+    edit = f"={p['edit']['formula']}" if p["edit"]["formula"] is not None else str(p["edit"]["value"])
+    lines = [f"Preview: {c['key']} ({c['label']})  {('=' + c['formula']) if c['formula'] else c['value']}  →  {edit}",
+             "  (applied inside a Relate transaction, then rolled back: nothing was written)"]
+    if not p["totals"]:
+        lines.append("  no final total reads this cell: changing it moves nothing")
+    for t in p["totals"]:
+        if t["after"] is None:
+            lines.append(f"  • {t['label']}  {_money(t['before'])} → not recomputed (unsupported function upstream)")
+        else:
+            sign = "+" if t["delta"] >= 0 else "−"
+            lines.append(f"  • {t['label']}  {_money(t['before'])} → {_money(t['after'])}  ({sign}{_money(abs(t['delta']))})")
+    for inp, reach in p["new_input_totals"].items():
+        names = ", ".join(r.split("!")[-1] for r in reach) or "nothing"
+        lines.append(f"  new input {inp.split('!')[-1]} would now feed: {names}")
+    return "\n".join(lines)
+
+
+def cmd_simulate(args) -> int:
+    if (args.value is None) == (args.formula is None):
+        return _fail(args.json, "usage", "give exactly one of --value or --formula", EXIT_USAGE)
+    with Store(args.store) as s:
+        try:
+            status = s.ensure_fresh()
+        except Stale as e:
+            return _fail(args.json, "stale_graph", f"{e}; refusing to answer from an old graph", EXIT_STALE)
+        try:
+            key = _resolve_cell(s, args.cell)
+            info = _cell_info(s, key)
+            value = float(args.value) if args.value is not None else None
+            r = s.simulate(key, value=value, formula=args.formula.lstrip("=") if args.formula else None)
+        except KeyError:
+            return _fail(args.json, "unknown_cell", f"no cell {args.cell!r} in this workbook", EXIT_USAGE)
+        except ValueError as e:
+            return _fail(args.json, "usage", str(e), EXIT_USAGE)
+    payload = {
+        "cell": info, "edit": {"value": value, "formula": args.formula.lstrip("=") if args.formula else None},
+        "totals": [{"key": t.key, "label": t.label, "before": t.before, "after": t.after,
+                    "delta": None if t.after is None or t.before is None else t.after - t.before, "path": t.path}
+                   for t in r.totals],
+        "cells_affected": r.affected, "not_recomputed": r.not_recomputed,
+        "new_inputs": r.new_inputs, "new_input_totals": r.new_input_totals,
+        "written": False, "freshness": status,
+    }
+    _emit(args.json, payload, _freshness_note(status) + _simulate_human(payload))
     return EXIT_OK
 
 
@@ -134,6 +192,15 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--store", required=True)
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_impact)
+
+    p = sub.add_parser("simulate", help="preview an edit: which totals move and by how much (nothing is written)")
+    p.add_argument("cell")
+    g = p.add_mutually_exclusive_group()
+    g.add_argument("--value", help="new constant value")
+    g.add_argument("--formula", help="new formula, with or without the leading =")
+    p.add_argument("--store", required=True)
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(fn=cmd_simulate)
 
     p = sub.add_parser("demo", help="run the built-in example (no setup, no key)")
     p.add_argument("--json", action="store_true")

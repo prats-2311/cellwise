@@ -81,3 +81,46 @@ def test_impact_stays_fast_on_a_dense_workbook(tmp_path):
         elapsed = time.perf_counter() - t
     assert len(totals) > 0
     assert elapsed < 1.0, f"impact took {elapsed:.2f}s"
+
+
+def _store_with_tracked_source(tmp_path):
+    import shutil
+    src = tmp_path / "el-paso.cells.json"
+    shutil.copy(CELLS, src)
+    store = tmp_path / "store"
+    assert cw("load", str(src), "--store", str(store))[0] == 0
+    return src, store
+
+
+def test_simulate_json_shows_before_after_and_writes_nothing(tmp_path):
+    _, store = _store_with_tracked_source(tmp_path)
+    code, out, _ = cw("simulate", "L14", "--formula", "I14*28000*1.15*G14", "--store", str(store), "--json")
+    assert code == 0
+    res = json.loads(out)
+    top = {t["key"].split("!")[1]: t for t in res["totals"]}["N32"]
+    assert top["after"] > top["before"] and round(top["delta"]) == round(top["after"] - top["before"])
+    assert res["written"] is False and res["freshness"] == "fresh"
+
+
+def test_simulate_on_the_ignored_input_says_nothing_moves(tmp_path):
+    _, store = _store_with_tracked_source(tmp_path)
+    code, out, _ = cw("simulate", "I29", "--value", "0.2", "--store", str(store))
+    assert code == 0
+    assert "no final total reads this cell" in out
+
+
+def test_missing_source_is_refused_with_exit_3(tmp_path):
+    src, store = _store_with_tracked_source(tmp_path)
+    src.unlink()
+    code, out, _ = cw("impact", "L14", "--store", str(store), "--json")
+    assert code == 3
+    assert json.loads(out)["error"]["kind"] == "stale_graph"
+
+
+def test_changed_source_is_reloaded_and_reported(tmp_path):
+    src, store = _store_with_tracked_source(tmp_path)
+    src.write_text(src.read_text().replace('"I14*28000*1.1*G14"', '"I14*28000*1.2*G14"'))
+    code, out, _ = cw("impact", "L14", "--store", str(store), "--json")
+    assert code == 0
+    res = json.loads(out)
+    assert res["freshness"] == "reloaded" and res["cell"]["formula"] == "I14*28000*1.2*G14"
