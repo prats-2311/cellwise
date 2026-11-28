@@ -1,0 +1,7 @@
+{
+  "name": "cellwise-tools",
+  "private": true,
+  "type": "module",
+  "description": "Optional helper to convert legacy .xls workbooks to cells.json",
+  "dependencies": { "xlsx": "0.18.5" }
+}

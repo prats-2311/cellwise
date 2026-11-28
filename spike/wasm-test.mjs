@@ -1,0 +1,15 @@
+import fs from 'fs';
+import { initSync, RelateDb } from '@relate/relate-wasm';
+import XLSX from 'xlsx';
+initSync({ module: fs.readFileSync('node_modules/@relate/relate-wasm/relate_bg.wasm') });
+const db = new RelateDb();
+const csv = f => XLSX.utils.sheet_to_json(XLSX.read(fs.readFileSync(f), { type: 'buffer', raw: true }).Sheets.Sheet1, { defval: '' });
+const nodes = csv('csv26/nodes.csv'), edges = csv('csv26/edges.csv');
+const run = (q, p) => { const r = JSON.parse(db.execute(q, p ? JSON.stringify(p) : null)); if (r.error) throw new Error(r.error); return r; };
+let t = performance.now();
+run("UNWIND $rows AS r CREATE (:Cell {key: r.key, addr: r.addr, formula: r.formula, lits: r.lits, num: r.num})", { rows: nodes.map(n => ({ ...n, num: n.num === '' ? null : +n.num, lits: String(n.lits) })) });
+run("UNWIND $rows AS r MATCH (a:Cell {key: r.src}), (b:Cell {key: r.dst}) CREATE (a)-[:FEEDS]->(b)", { rows: edges });
+const load = performance.now() - t; t = performance.now();
+const r = run("MATCH p = ANY SHORTEST (h:Cell {addr:'L14'})-[:FEEDS]->+(t:Cell) WHERE NOT (t)-[:FEEDS]->() RETURN t.addr AS total, t.num AS value, [n IN nodes(p) | n.addr] AS path");
+console.log('load ms', load.toFixed(1), 'query ms', (performance.now() - t).toFixed(2));
+console.log(JSON.stringify(r.rows));
