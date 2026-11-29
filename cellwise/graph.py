@@ -31,6 +31,13 @@ ORDER BY size(path) DESC, key
 LIMIT $limit
 """
 
+# The same route, batched: every final total each of many cells feeds, in one query.
+TOTALS_FOR = """
+MATCH p = SHORTEST 1 (f:Cell)-[:FEEDS]->+(t:Cell)
+WHERE f.key IN $keys AND NOT (t)-[:FEEDS]->()
+RETURN f.key AS key, collect(DISTINCT t.key) AS totals
+"""
+
 # Directory store with the JSON codec: graph.json is readable and diffable, and read-only
 # opens work beside the writer (a single .rl file refuses them).
 _JSON_MANIFEST = {"codec": "json", "checkpoint_lsn": 0, "commit_ts": 0,
@@ -168,6 +175,40 @@ class Store:
         if not rows:
             raise KeyError(key)
         return rows[0]
+
+    def cell_info(self, key: str) -> dict:
+        rows = self._rows(
+            "MATCH (c:Cell {key: $key}) RETURN c.key AS key, c.formula AS formula, c.num AS value, "
+            "c.lits AS typed_numbers, c.row_label AS row_label, c.col_label AS col_label",
+            {"key": key},
+        )
+        if not rows:
+            raise KeyError(key)
+        info = rows[0]
+        info["label"] = _label(info.pop("row_label"), info.pop("col_label"), key)
+        return info
+
+    def cells_overview(self) -> list[dict]:
+        return self._rows(
+            "MATCH (c:Cell) OPTIONAL MATCH (c)-[r:FEEDS]->() "
+            "RETURN c.key AS key, c.sheet AS sheet, c.addr AS addr, c.formula AS formula, "
+            "c.num AS num, c.lits AS lits, c.row_label AS row_label, c.col_label AS col_label, "
+            "count(r) > 0 AS feeds_out"
+        )
+
+    def labels(self, keys: list[str]) -> dict[str, str]:
+        rows = self._rows("MATCH (c:Cell) WHERE c.key IN $keys RETURN c.key AS k, c.row_label AS r, c.col_label AS c",
+                          {"keys": list(keys)})
+        return {x["k"]: _label(x["r"], x["c"], x["k"]) for x in rows}
+
+    def totals_for(self, keys: list[str]) -> dict[str, list[str]]:
+        """Sorted final totals each cell feeds; a cell that is itself a total maps to [itself]."""
+        out = {k: [] for k in keys}
+        for r in self._rows(TOTALS_FOR, {"keys": list(keys)}):
+            out[r["key"]] = sorted(r["totals"])
+        sinks = {r["k"] for r in self._rows(
+            "MATCH (c:Cell) WHERE c.key IN $keys AND NOT (c)-[:FEEDS]->() RETURN c.key AS k", {"keys": list(keys)})}
+        return {k: [k] if k in sinks else v for k, v in out.items()}
 
     # -- freshness --------------------------------------------------------------------------
     def ensure_fresh(self) -> str:

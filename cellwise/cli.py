@@ -12,10 +12,12 @@ import tempfile
 from importlib.resources import files
 from pathlib import Path
 
-from cellwise.graph import Stale, Store
+from cellwise import api
+from cellwise.api import ApiError
+from cellwise.graph import Store
 from cellwise.ingest import load_any
 
-EXIT_OK, EXIT_RUNTIME, EXIT_USAGE, EXIT_STALE = 0, 1, 2, 3
+EXIT_OK, EXIT_RUNTIME, EXIT_USAGE = 0, 1, 2
 EXAMPLE = "el-paso.cells.json"
 
 
@@ -31,40 +33,12 @@ def _fail(as_json: bool, kind: str, message: str, code: int) -> int:
     return code
 
 
-def _resolve_cell(store: Store, ref: str) -> str:
-    """Accept 'Sheet!A1', or 'A1' when the workbook has one sheet."""
-    if "!" in ref:
-        return ref
-    sheets = store.workbook().get("sheets") or []
-    if len(sheets) == 1:
-        return f"{sheets[0]}!{ref.upper()}"
-    raise KeyError(ref)
-
-
-def _cell_info(store: Store, key: str) -> dict:
-    rows = store._rows(
-        "MATCH (c:Cell {key: $key}) RETURN c.key AS key, c.formula AS formula, c.num AS value, "
-        "c.lits AS typed_numbers, c.row_label AS row_label, c.col_label AS col_label",
-        {"key": key},
-    )
-    info = rows[0]
-    info["label"] = " · ".join(p for p in (info.pop("row_label"), info.pop("col_label")) if p) or key.split("!")[-1]
-    return info
-
-
-def _impact_payload(store: Store, key: str) -> dict:
-    totals = store.impact(key)
-    return {
-        "cell": _cell_info(store, key),
-        "totals": [
-            {"key": t.key, "label": t.label, "value": t.value, "hops": len(t.path) - 1, "path": t.path}
-            for t in totals
-        ],
-    }
-
-
 def _money(v) -> str:
     return f"{v:,.0f}" if isinstance(v, (int, float)) else "n/a"
+
+
+def _fmt_num(n: float) -> str:
+    return str(int(n)) if isinstance(n, (int, float)) and float(n).is_integer() else repr(float(n))
 
 
 def _impact_human(payload: dict) -> str:
@@ -100,17 +74,9 @@ def _freshness_note(status: str) -> str:
 
 
 def cmd_impact(args) -> int:
-    with Store(args.store) as s:
-        try:
-            status = s.ensure_fresh()
-        except Stale as e:
-            return _fail(args.json, "stale_graph", f"{e}; refusing to answer from an old graph", EXIT_STALE)
-        try:
-            key = _resolve_cell(s, args.cell)
-            payload = {**_impact_payload(s, key), "freshness": status}
-        except KeyError:
-            return _fail(args.json, "unknown_cell", f"no cell {args.cell!r} in this workbook", EXIT_USAGE)
-    _emit(args.json, payload, _freshness_note(status) + _impact_human(payload))
+    with api.open_store(args.store) as s:
+        payload = api.impact(s, args.cell)
+    _emit(args.json, payload, _freshness_note(payload["freshness"]) + _impact_human(payload))
     return EXIT_OK
 
 
@@ -134,32 +100,44 @@ def _simulate_human(p: dict) -> str:
 
 
 def cmd_simulate(args) -> int:
-    if (args.value is None) == (args.formula is None):
-        return _fail(args.json, "usage", "give exactly one of --value or --formula", EXIT_USAGE)
-    with Store(args.store) as s:
-        try:
-            status = s.ensure_fresh()
-        except Stale as e:
-            return _fail(args.json, "stale_graph", f"{e}; refusing to answer from an old graph", EXIT_STALE)
-        try:
-            key = _resolve_cell(s, args.cell)
-            info = _cell_info(s, key)
-            value = float(args.value) if args.value is not None else None
-            r = s.simulate(key, value=value, formula=args.formula.lstrip("=") if args.formula else None)
-        except KeyError:
-            return _fail(args.json, "unknown_cell", f"no cell {args.cell!r} in this workbook", EXIT_USAGE)
-        except ValueError as e:
-            return _fail(args.json, "usage", str(e), EXIT_USAGE)
-    payload = {
-        "cell": info, "edit": {"value": value, "formula": args.formula.lstrip("=") if args.formula else None},
-        "totals": [{"key": t.key, "label": t.label, "before": t.before, "after": t.after,
-                    "delta": None if t.after is None or t.before is None else t.after - t.before, "path": t.path}
-                   for t in r.totals],
-        "cells_affected": r.affected, "not_recomputed": r.not_recomputed,
-        "new_inputs": r.new_inputs, "new_input_totals": r.new_input_totals,
-        "written": False, "freshness": status,
-    }
-    _emit(args.json, payload, _freshness_note(status) + _simulate_human(payload))
+    with api.open_store(args.store) as s:
+        payload = api.simulate(s, args.cell, value=args.value, formula=args.formula)
+    _emit(args.json, payload, _freshness_note(payload["freshness"]) + _simulate_human(payload))
+    return EXIT_OK
+
+
+def _risks_human(p: dict) -> str:
+    ign = [r for r in p["risks"] if r["kind"] == "input_ignored"]
+    hard = [r for r in p["risks"] if r["kind"] == "hardcoded_on_path"]
+    lines = [f"{len(ign)} input{'s' if len(ign) != 1 else ''} the sheet ignores"]
+    for r in ign:
+        ev = r["evidence"]
+        addr = r["cell"].split("!")[-1]
+        used = ev["used_instead_in"].split("!")[-1]
+        feeds = ", ".join(p["labels"].get(t, t.split("!")[-1]) for t in r["totals"]) or "nothing"
+        lines.append(
+            f"  • {addr} ({r['label']}) holds {_fmt_num(ev['value'])}, "
+            f"but {used} uses a typed-in {_fmt_num(ev['typed_number'])} ({ev['relation']}) instead → feeds {feeds}"
+        )
+    lines.append(f"{len(hard)} typed-in number{'s' if len(hard) != 1 else ''} on the way to a total")
+    for r in hard:
+        ev = r["evidence"]
+        addr = r["cell"].split("!")[-1]
+        nums = ", ".join(_fmt_num(n) for n in ev["typed_numbers"])
+        feeds = ", ".join(p["labels"].get(t, t.split("!")[-1]) for t in r["totals"])
+        also = "; ".join(
+            f"{k} also typed into {', '.join(c.split('!')[-1] for c in cs)}"
+            for k, cs in ev["also_in"].items()
+        )
+        extra = f" ({also})" if also else ""
+        lines.append(f"  • {addr} ({r['label']}) {nums} → feeds {feeds}{extra}")
+    return "\n".join(lines)
+
+
+def cmd_risks(args) -> int:
+    with api.open_store(args.store) as s:
+        payload = api.risks(s)
+    _emit(args.json, payload, _freshness_note(payload["freshness"]) + _risks_human(payload))
     return EXIT_OK
 
 
@@ -168,7 +146,7 @@ def cmd_demo(args) -> int:
     with tempfile.TemporaryDirectory() as tmp, Store(Path(tmp) / "el-paso") as s:
         s.load(doc)
         wb = s.workbook()
-        payload = {"workbook": wb, "impact": _impact_payload(s, f"{doc.sheets[0]}!L14")}
+        payload = {"workbook": wb, "impact": api.impact_payload(s, f"{doc.sheets[0]}!L14")}
     human = (
         "Example: a real Enron workbook, 'El Paso Window Rock: Estimated Costs of Facilities' (2001)\n"
         "Question: what does the pipeline cost cell L14 feed?\n\n" + _impact_human(payload["impact"])
@@ -202,6 +180,11 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_simulate)
 
+    p = sub.add_parser("risks", help="find ignored inputs and typed-in numbers on the way to totals")
+    p.add_argument("--store", required=True)
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(fn=cmd_risks)
+
     p = sub.add_parser("demo", help="run the built-in example (no setup, no key)")
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_demo)
@@ -209,6 +192,8 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     try:
         return args.fn(args)
+    except ApiError as e:
+        return _fail(getattr(args, "json", False), e.kind, e.message, e.exit_code)
     except Exception as e:  # last resort: still answer in the requested format
         return _fail(getattr(args, "json", False), "runtime_error", f"{type(e).__name__}: {e}", EXIT_RUNTIME)
 
