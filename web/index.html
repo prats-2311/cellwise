@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cellwise — Click a cell to see every total it feeds</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-top">
+      <h1>Cellwise</h1>
+      <p id="status" class="status" aria-live="polite">Loading the graph engine (2.4 MB)…</p>
+    </div>
+    <div id="example-banner" class="example-banner" hidden>
+      <strong id="example-title"></strong>
+      <span id="example-note"></span>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div id="error-box" class="error-box" role="alert" hidden>
+      <h2 id="error-title"></h2>
+      <p id="error-reason"></p>
+    </div>
+
+    <div id="loading-box" class="loading-box">
+      <p>Loading the graph engine (2.4 MB) and building the workbook graph inside your browser tab…</p>
+    </div>
+
+    <div id="app-shell" class="app-shell" hidden>
+      <div id="sheet-tabs" class="sheet-tabs" role="tablist" aria-label="Sheets" hidden></div>
+
+      <div class="workspace">
+        <section class="grid-section" aria-label="Spreadsheet">
+          <div class="grid-bar">
+            <div id="legend" class="legend" aria-label="Problem legend"></div>
+          </div>
+          <div id="grid-wrap" class="grid-wrap" tabindex="0"></div>
+        </section>
+
+        <aside id="panel" class="panel" aria-label="Selected cell details">
+          <p class="panel-hint">Click a cell to see every total it feeds. Try <button type="button" class="link-btn" data-jump="L14">L14</button>.</p>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <section class="how-it-works">
+      <h2>How it works</h2>
+      <ol>
+        <li>The workbook becomes a graph of cells and <code>FEEDS</code> links inside your browser tab.</li>
+        <li>Relate runs shortest-path Cypher queries in WebAssembly to trace every path from a cell to the final totals.</li>
+        <li>Problem checks are named Cypher queries loaded directly from <code>vault/Smell</code>.</li>
+      </ol>
+      <p class="footer-links">
+        Powered by <a href="https://relatedb.ai" target="_blank" rel="noopener noreferrer">Relate by Neo4j</a>
+        · <a href="https://github.com/prateek-srivastava/cellwise" target="_blank" rel="noopener noreferrer">Cellwise repository</a>
+      </p>
+    </section>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

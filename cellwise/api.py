@@ -1,13 +1,18 @@
 """Shared application layer for CLI and MCP: returns plain dicts and raises ApiError."""
 from __future__ import annotations
 
+import hashlib
+import importlib.metadata
+import json
 from dataclasses import asdict
 from datetime import datetime
+from importlib.resources import as_file, files
 from pathlib import Path
 
 from cellwise.audit import audit_corpus
 from cellwise.checks import DEFAULT_VAULT, risks as find_risks, suggest_fix
-from cellwise.graph import Blocked, SmellError, Stale, Store, load_smells
+from cellwise.graph import Blocked, SmellError, Stale, Store, _cell_sig, _mask_numbers, _pos, load_smells
+from cellwise.ingest import load_any
 
 
 class ApiError(Exception):
@@ -374,3 +379,88 @@ def drivers(store: Store, total: str, step: float = 0.1, limit: int = 200) -> di
     except ValueError as e:
         raise Usage(str(e)) from e
     return {**res, "graph": _graph_stamp(store), "freshness": status}
+
+
+def export_web(
+    workbook: str | Path | None = None,
+    out: str | Path | None = None,
+    vault: str | Path | None = None,
+) -> dict:
+    """Export a workbook graph and vault smell queries as deterministic JSON for the static web page."""
+    el_paso_res = files("cellwise.examples").joinpath("el-paso.cells.json")
+    el_paso_sha = hashlib.sha256(el_paso_res.read_bytes()).hexdigest()
+
+    if workbook is None:
+        is_example = True
+        with as_file(el_paso_res) as example_path:
+            doc = load_any(example_path)
+    else:
+        wb_path = Path(workbook)
+        try:
+            raw_sha = hashlib.sha256(wb_path.read_bytes()).hexdigest()
+            doc = load_any(wb_path)
+        except (OSError, ValueError) as e:
+            raise Usage(str(e)) from e
+        is_example = raw_sha == el_paso_sha
+
+    cells = []
+    for c in doc.cells.values():
+        num = float(c.value) if isinstance(c.value, (int, float)) and not isinstance(c.value, bool) else None
+        row, col = _pos(c.addr)
+        sig = _cell_sig(c.formula, c.addr, num)
+        cells.append({
+            "key": c.key,
+            "sheet": c.sheet,
+            "addr": c.addr,
+            "row": row,
+            "col": col,
+            "formula": c.formula or "",
+            "num": num,
+            "text": c.value if isinstance(c.value, str) else None,
+            "lits": [float(x) for x in c.literals],
+            "sig": sig,
+            "msig": _mask_numbers(sig) if c.formula else "",
+            "row_label": c.row_label,
+            "col_label": c.col_label,
+        })
+    cells.sort(key=lambda item: item["key"])
+    edges = sorted(({"src": s, "dst": d} for s, d in doc.edges), key=lambda e: (e["src"], e["dst"]))
+    smells_list = [asdict(s) for s in _load_smells(vault)]
+
+    try:
+        ver = importlib.metadata.version("cellwise")
+    except importlib.metadata.PackageNotFoundError:
+        ver = "0.1.0"
+
+    example = (
+        {
+            "title": "El Paso Window Rock: Estimated Costs of Facilities",
+            "note": "A real Enron workbook (2001), from the public Enron spreadsheet corpus.",
+        }
+        if is_example
+        else None
+    )
+    payload = {
+        "workbook": {
+            "name": doc.name,
+            "sheets": doc.sheets,
+            "source_sha256": doc.source_sha256,
+            "exported_by": f"cellwise {ver}",
+        },
+        "example": example,
+        "cells": cells,
+        "edges": edges,
+        "smells": smells_list,
+    }
+    encoded = json.dumps(payload, sort_keys=True, separators=(",", ":"))
+    out_path = Path(out) if out is not None else None
+    if out_path is not None:
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(encoded, encoding="utf-8")
+    return {
+        "out": str(out_path) if out_path is not None else None,
+        "workbook": payload["workbook"],
+        "cells": len(cells),
+        "edges": len(edges),
+        "smells": len(smells_list),
+    }

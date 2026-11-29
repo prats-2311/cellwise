@@ -6,7 +6,9 @@ Exit codes: 0 ok · 1 runtime error · 2 usage error (bad arguments, unknown cel
 from __future__ import annotations
 
 import argparse
+import functools
 import hashlib
+import http.server
 import importlib.metadata
 import json
 import os
@@ -585,6 +587,35 @@ def cmd_drivers(args) -> int:
     return EXIT_OK
 
 
+def cmd_export_web(args) -> int:
+    default_out = Path(__file__).resolve().parents[1] / "web" / "data" / "el-paso.json"
+    out_path = Path(args.out) if args.out is not None else default_out
+    payload = api.export_web(args.workbook, out=out_path)
+    _emit(
+        args.json,
+        payload,
+        f"exported {payload['workbook']['name']}: {payload['cells']} cells, {payload['edges']} links → {payload['out']}",
+    )
+    return EXIT_OK
+
+
+def cmd_web(args) -> int:
+    web_dir = Path(__file__).resolve().parents[1] / "web"
+    if not web_dir.exists():
+        raise Usage(f"no web directory at {web_dir}")
+    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(web_dir))
+    httpd = http.server.ThreadingHTTPServer(("127.0.0.1", args.port), handler)
+    url = f"http://127.0.0.1:{httpd.server_address[1]}/?cell=L14"
+    print(url, flush=True)
+    try:
+        httpd.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        httpd.server_close()
+    return EXIT_OK
+
+
 def cmd_mcp(args) -> int:
     from cellwise.mcp_server import serve
 
@@ -884,6 +915,16 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--store", required=True)
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_drivers)
+
+    p = sub.add_parser("export-web", help="export a workbook and vault smell queries as JSON for the browser page")
+    p.add_argument("workbook", nargs="?", default=None, help="workbook (.xlsx or cells.json; default: El Paso example)")
+    p.add_argument("--out", default=None, help="output JSON path (default: web/data/el-paso.json)")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(fn=cmd_export_web)
+
+    p = sub.add_parser("web", help="serve the static Cellwise browser page on 127.0.0.1")
+    p.add_argument("--port", type=int, default=8000)
+    p.set_defaults(fn=cmd_web)
 
     p = sub.add_parser("mcp", help="run the Cellwise MCP server on stdio")
     p.add_argument("--store", required=True)
