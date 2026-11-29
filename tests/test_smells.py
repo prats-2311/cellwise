@@ -205,3 +205,11 @@ def test_near_miss_number_flags_a_slipped_constant_and_nothing_else(tmp_path, op
 def test_near_miss_number_on_the_fixture(open_wb):
     (r,) = [r for r in risks(open_wb(FIXTURE)) if r.kind == "near_miss_number"]
     assert r.cell == "S!J10" and r.evidence["direction"] == "row"
+
+
+def test_whole_number_inputs_stored_as_integers_still_match(open_wb):
+    """A browser (JavaScript) loads 12 as an integer; Cypher's 12 / 100 is then 0 unless the query forces decimals."""
+    s = open_wb(FIXTURE)
+    s.conn.execute("MATCH (c:Cell {key: 'S!B5'}) SET c.num = toInteger(c.num)")
+    ignored = [r.cell for r in risks(s) if r.kind == "input_ignored"]
+    assert "S!B5" in ignored

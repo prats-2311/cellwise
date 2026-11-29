@@ -15,8 +15,8 @@ query: |
       WHEN abs(item.n - c.num) <= 1e-9 THEN 'x'
       WHEN abs(item.n - (1 + c.num)) <= 1e-9 THEN '1+x'
       WHEN abs(item.n - (1 - c.num)) <= 1e-9 THEN '1-x'
-      WHEN abs(item.n - c.num * 100) <= 1e-9 THEN 'x*100'
-      WHEN abs(item.n - c.num / 100) <= 1e-9 THEN 'x/100'
+      WHEN abs(item.n - c.num * 100.0) <= 1e-9 THEN 'x*100'
+      WHEN abs(item.n - c.num / 100.0) <= 1e-9 THEN 'x/100'
       ELSE null
     END AS rel
   WHERE rel IS NOT NULL
