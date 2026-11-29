@@ -222,6 +222,32 @@ def cmd_smells(args) -> int:
     return EXIT_OK
 
 
+def _audit_human(p: dict, out: str | None) -> str:
+    f = p["files"]
+    lines = [
+        f"audited {f['total']} workbooks (ok {f['ok']}, load_error {f['load_error']}, "
+        f"risks_error {f['risks_error']}, timeout {f['timeout']})"
+    ]
+    for kind, count in p["counts"].items():
+        lines.append(f"  {kind}: {count} in {p['files_with'][kind]} workbooks")
+    if out is not None:
+        lines.append(f"wrote {out}")
+    return "\n".join(lines)
+
+
+def cmd_audit(args) -> int:
+    payload = api.audit(
+        args.dir,
+        out=args.out,
+        write_vault=args.write_vault,
+        timeout=args.timeout,
+        jobs=args.jobs,
+        source_note=args.source_note,
+    )
+    _emit(args.json, payload, _audit_human(payload, args.out))
+    return EXIT_OK
+
+
 def _decisions_human(rows: list[dict], labels: dict[str, str]) -> str:
     if not rows:
         return "no decisions recorded"
@@ -570,6 +596,16 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("doctor", help="check Python, Relate, MCP, and demo store health")
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_doctor)
+
+    p = sub.add_parser("audit", help="run checks across all workbooks in a directory")
+    p.add_argument("dir")
+    p.add_argument("--out", default=None)
+    p.add_argument("--write-vault", default=None)
+    p.add_argument("--timeout", type=float, default=120.0)
+    p.add_argument("--jobs", type=int, default=None)
+    p.add_argument("--source-note", default=None)
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(fn=cmd_audit)
 
     args = ap.parse_args(argv)
     try:

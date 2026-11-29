@@ -8,6 +8,7 @@ __pycache__/
 .cypherlite.lock
 .cypherlite.writer
 data/el-paso/edits/
+data/cache/
 # ...except the demo store's markers: Relate can't open a cloned store without them
 !data/el-paso/.cypherlite.lock
 !data/el-paso/.cypherlite.writer

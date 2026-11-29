@@ -4,6 +4,7 @@ from __future__ import annotations
 from dataclasses import asdict
 from pathlib import Path
 
+from cellwise.audit import audit_corpus
 from cellwise.checks import DEFAULT_VAULT, risks as find_risks
 from cellwise.graph import Blocked, SmellError, Stale, Store, load_smells
 
@@ -203,6 +204,28 @@ def risks(store: Store, vault: str | Path | None = None) -> dict:
 
 def smells(vault: str | Path | None = None) -> dict:
     return {"smells": [asdict(s) for s in _load_smells(vault)]}
+
+
+def audit(
+    directory: str | Path,
+    *,
+    out: str | Path | None = None,
+    write_vault: str | Path | None = None,
+    timeout: float = 120.0,
+    jobs: int | None = None,
+    source_note: str | None = None,
+) -> dict:
+    try:
+        return audit_corpus(
+            directory,
+            out=out,
+            write_vault=write_vault,
+            timeout=timeout,
+            jobs=jobs,
+            source_note=source_note,
+        )
+    except ValueError as e:
+        raise Usage(str(e)) from e
 
 
 def decide(store: Store, cell: str, verdict: str, note: str = "", by: str = "human") -> dict:

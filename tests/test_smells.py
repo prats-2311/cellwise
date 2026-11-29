@@ -90,7 +90,7 @@ def test_inconsistent_formula_in_a_row_and_in_a_column(open_wb):
 
 
 def test_the_real_example_has_no_inconsistent_formula(open_wb):
-    assert api.risks(open_wb(EXAMPLE))["counts"] == {"input_ignored": 2, "hardcoded_on_path": 8, "inconsistent_formula": 0}
+    assert api.risks(open_wb(EXAMPLE))["counts"] == {"input_ignored": 2, "hardcoded_on_path": 8, "inconsistent_formula": 0, "near_miss_number": 0}
 
 
 def test_a_cell_breaking_its_row_and_column_is_reported_once(tmp_path, open_wb):
@@ -177,3 +177,31 @@ def test_zero_and_one_are_never_typed_in_numbers_even_beside_others(tmp_path, op
     src.write_text(json.dumps({"workbook": {"name": "t.xlsx", "source_sha256": "t", "sheets": ["S"]}, "cells": cells}))
     (r,) = [r for r in risks(open_wb(src)) if r.kind == "hardcoded_on_path"]
     assert r.evidence["typed_numbers"] == [1.5]
+
+
+def test_near_miss_number_flags_a_slipped_constant_and_nothing_else(tmp_path, open_wb):
+    rows = {  # each row: five formulas over the inputs above them; only the last row has a real slip
+        2: ["0.059", "0.0591", "0.059", "0.0591", "0.059"],     # alternating values: a pattern, not a slip
+        4: ["/31", "/31", "/28", "/31", "/31"],                 # days in a month differ by design
+        6: ["*365", "*365", "*366", "*365", "*365"],            # leap year
+        8: ["*0.6", "*0.6", "*0.25", "*0.6", "*0.6"],           # far off: a different number, not a near miss
+        12: ["*0.5995", "*0.5995", "*0.5895", "*0.5995", "*0.5995"],
+    }
+    cells = []
+    for r, ops in rows.items():
+        for col, op in zip("ABCDE", ops):
+            cells.append({"sheet": "N", "addr": f"{col}{r - 1}", "formula": None, "value": 100})
+            f = f"{col}{r - 1}*{op}" if op[0].isdigit() else f"{col}{r - 1}{op}"
+            cells.append({"sheet": "N", "addr": f"{col}{r}", "formula": f, "value": None})
+    for col in "ABCDE":  # typed-in values written as formulas: nothing to compare against
+        cells.append({"sheet": "N", "addr": f"{col}10", "formula": "7.379*2" if col == "C" else "7.18*2", "value": None})
+    src = tmp_path / "n.cells.json"
+    src.write_text(json.dumps({"workbook": {"name": "n.xlsx", "source_sha256": "n", "sheets": ["N"]}, "cells": cells}))
+    found = [r for r in risks(open_wb(src)) if r.kind == "near_miss_number"]
+    assert [(r.cell, r.evidence["used"], r.evidence["expected"]) for r in found] == [("N!C12", 0.5895, 0.5995)]
+    assert found[0].detail.startswith("C12 uses 0.5895 where B12 and D12 on either side both use 0.5995")
+
+
+def test_near_miss_number_on_the_fixture(open_wb):
+    (r,) = [r for r in risks(open_wb(FIXTURE)) if r.kind == "near_miss_number"]
+    assert r.cell == "S!J10" and r.evidence["direction"] == "row"

@@ -9,6 +9,7 @@ import shutil
 import tempfile
 import uuid
 from collections import defaultdict
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
@@ -119,29 +120,52 @@ _VAULT_MANIFEST = json.dumps({
 })
 
 
+@contextmanager
+def _vault_conn(vault: str | Path, subdirs: tuple[str, ...] | None = None):
+    vault_path = Path(vault)
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_path = Path(tmp)
+        if subdirs is None:
+            for md in vault_path.rglob("*.md"):
+                dst = tmp_path / md.relative_to(vault_path)
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(md, dst)
+        else:
+            for sub in subdirs:
+                sub_dir = vault_path / sub
+                if not sub_dir.exists():
+                    continue
+                for md in sub_dir.rglob("*.md"):
+                    dst = tmp_path / md.relative_to(vault_path)
+                    dst.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(md, dst)
+        (tmp_path / ".relate").mkdir(parents=True, exist_ok=True)
+        (tmp_path / ".relate" / "manifest.json").write_text(_VAULT_MANIFEST)
+        conn = relate.connect(str(tmp_path))
+        try:
+            yield conn
+        finally:
+            conn.close()
+
+
+def query_vault(vault: str | Path, query: str, params: dict | None = None) -> list[dict]:
+    """Run one read query against a Relate markdown vault via a temporary copy."""
+    with _vault_conn(vault) as conn:
+        return [dict(r) for r in conn.execute(query, params or {})]
+
+
 def load_smells(vault: str | Path) -> list[Smell]:
     """Read smell queries and citations from a Relate markdown vault via a temporary copy."""
     vault_path = Path(vault)
     if not any((vault_path / "Smell").glob("*.md")):
         raise FileNotFoundError(f"no smell vault at {vault_path} (expected Smell/*.md files there)")
-    with tempfile.TemporaryDirectory() as tmp:
-        tmp_path = Path(tmp)
-        for md in vault_path.rglob("*.md"):
-            dst = tmp_path / md.relative_to(vault_path)
-            dst.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(md, dst)
-        (tmp_path / ".relate").mkdir(parents=True, exist_ok=True)
-        (tmp_path / ".relate" / "manifest.json").write_text(_VAULT_MANIFEST)
-        conn = relate.connect(str(tmp_path))
-        try:
-            rows = [dict(r) for r in conn.execute(
-                "MATCH (s:Smell) OPTIONAL MATCH (s)-[:CITES]->(r:Research) "
-                "RETURN s.name AS name, s.title AS title, s.order AS order, s.query AS query, s.text AS text, "
-                "r.name AS r_name, r.title AS r_title, r.authors AS r_authors, r.venue AS r_venue, "
-                "r.year AS r_year, r.url AS r_url"
-            )]
-        finally:
-            conn.close()
+    with _vault_conn(vault_path, subdirs=("Smell", "Research")) as conn:
+        rows = [dict(r) for r in conn.execute(
+            "MATCH (s:Smell) OPTIONAL MATCH (s)-[:CITES]->(r:Research) "
+            "RETURN s.name AS name, s.title AS title, s.order AS order, s.query AS query, s.text AS text, "
+            "r.name AS r_name, r.title AS r_title, r.authors AS r_authors, r.venue AS r_venue, "
+            "r.year AS r_year, r.url AS r_url"
+        )]
 
     by_name: dict[str, Smell] = {}
     for row in rows:
@@ -186,6 +210,14 @@ def _row_num(addr_or_key: str) -> int:
 def _pos(addr: str) -> tuple[int, int]:
     m = re.match(r"^([A-Z]+)(\d+)$", addr)
     return (int(m.group(2)), col_to_num(m.group(1))) if m else (0, 0)
+
+
+_NUM_IN_SIG = re.compile(r"(?<![A-Za-z\]\[])\d+(?:\.\d+)?")
+
+
+def _mask_numbers(sig: str) -> str:
+    """The R1C1 signature with typed-in numbers replaced by '#': same shape, any constants."""
+    return _NUM_IN_SIG.sub("#", sig)
 
 
 def _cell_sig(formula: str | None, addr: str, num: float | None) -> str:
@@ -235,11 +267,12 @@ class Store:
                 "lits": c.literals, "row_label": c.row_label, "col_label": c.col_label,
                 "sig": _cell_sig(c.formula, c.addr, num),
             })
+            cells[-1]["msig"] = _mask_numbers(cells[-1]["sig"]) if c.formula else ""
         for i in range(0, len(cells), BATCH):
             self.conn.execute(
                 "UNWIND $rows AS r CREATE (:Cell {key: r.key, sheet: r.sheet, addr: r.addr, row: r.row, col: r.col, "
                 "formula: r.formula, num: r.num, text: r.text, lits: r.lits, row_label: r.row_label, "
-                "col_label: r.col_label, sig: r.sig})",
+                "col_label: r.col_label, sig: r.sig, msig: r.msig})",
                 {"rows": cells[i:i + BATCH]},
             )
         edges = [{"src": s, "dst": d} for s, d in doc.edges]

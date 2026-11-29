@@ -139,6 +139,32 @@ def _format_inconsistent(rows: list[dict], meta: dict[str, dict], totals: dict[s
     return out
 
 
+def _format_near_miss(rows: list[dict], meta: dict[str, dict], totals: dict[str, list[str]]) -> list[Risk]:
+    by_cell: dict[str, list[dict]] = defaultdict(list)
+    for r in rows:
+        by_cell[r["cell"]].append(r)
+    out = []
+    for cell_key, candidates in by_cell.items():
+        ev = dict(min(candidates, key=lambda r: _DIR_ORDER.get(r["evidence"].get("direction", ""), 99))["evidence"])
+        a_addr, b_addr = (k.split("!")[-1] for k in ev["neighbours"])
+        where = "on either side" if ev["direction"] == "row" else "above and below"
+        fa, fb = ev["neighbour_formulas"]
+        out.append(
+            Risk(
+                kind="near_miss_number",
+                cell=cell_key,
+                label=meta[cell_key]["label"],
+                detail=(
+                    f"{meta[cell_key]['addr']} uses {_num_key(ev['used'])} where {a_addr} and {b_addr} {where} "
+                    f"both use {_num_key(ev['expected'])} ({fa} / {fb})"
+                ),
+                evidence=ev,
+                totals=totals.get(cell_key, []),
+            )
+        )
+    return out
+
+
 def _format_generic(smell: Smell, rows: list[dict], meta: dict[str, dict], totals: dict[str, list[str]]) -> list[Risk]:
     seen: set[str] = set()
     out = []
@@ -186,6 +212,8 @@ def risks(store: Store, vault: str | Path | None = None, *, smells: list[Smell] 
             formatted = _format_hardcoded(rows, meta, totals)
         elif smell.kind == "inconsistent_formula":
             formatted = _format_inconsistent(rows, meta, totals)
+        elif smell.kind == "near_miss_number":
+            formatted = _format_near_miss(rows, meta, totals)
         else:
             formatted = _format_generic(smell, rows, meta, totals)
         formatted.sort(key=lambda r: (meta[r.cell]["sheet"], meta[r.cell]["row"], meta[r.cell]["col"]))
