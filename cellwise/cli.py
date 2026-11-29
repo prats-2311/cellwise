@@ -13,7 +13,7 @@ from importlib.resources import files
 from pathlib import Path
 
 from cellwise import api
-from cellwise.api import ApiError
+from cellwise.api import ApiError, BlockedByDecision
 from cellwise.graph import Store
 from cellwise.ingest import load_any
 
@@ -25,9 +25,10 @@ def _emit(as_json: bool, payload: dict, human: str) -> None:
     print(json.dumps(payload, indent=None if not sys.stdout.isatty() else 2) if as_json else human)
 
 
-def _fail(as_json: bool, kind: str, message: str, code: int) -> int:
+def _fail(as_json: bool, kind: str, message: str, code: int, extra: dict | None = None) -> int:
     if as_json:
-        print(json.dumps({"error": {"kind": kind, "message": message, "exit_code": code}}))
+        err = {"kind": kind, "message": message, "exit_code": code, **(extra or {})}
+        print(json.dumps({"error": err}))
     else:
         print(f"error: {message}", file=sys.stderr)
     return code
@@ -80,11 +81,12 @@ def cmd_impact(args) -> int:
     return EXIT_OK
 
 
-def _simulate_human(p: dict) -> str:
+def _simulate_human(p: dict, header: str = "Preview:", note_line: str | None = "  (applied inside a Relate transaction, then rolled back: nothing was written)") -> str:
     c = p["cell"]
     edit = f"={p['edit']['formula']}" if p["edit"]["formula"] is not None else str(p["edit"]["value"])
-    lines = [f"Preview: {c['key']} ({c['label']})  {('=' + c['formula']) if c['formula'] else c['value']}  →  {edit}",
-             "  (applied inside a Relate transaction, then rolled back: nothing was written)"]
+    lines = [f"{header} {c['key']} ({c['label']})  {('=' + c['formula']) if c['formula'] else c['value']}  →  {edit}"]
+    if note_line:
+        lines.append(note_line)
     if not p["totals"]:
         lines.append("  no final total reads this cell: changing it moves nothing")
     for t in p["totals"]:
@@ -95,7 +97,7 @@ def _simulate_human(p: dict) -> str:
             lines.append(f"  • {t['label']}  {_money(t['before'])} → {_money(t['after'])}  ({sign}{_money(abs(t['delta']))})")
     for inp, reach in p["new_input_totals"].items():
         names = ", ".join(r.split("!")[-1] for r in reach) or "nothing"
-        lines.append(f"  new input {inp.split('!')[-1]} would now feed: {names}")
+        lines.append(f"  new input {inp.split('!')[-1]} {'now feeds' if p.get('written') else 'would now feed'}: {names}")
     return "\n".join(lines)
 
 
@@ -103,6 +105,21 @@ def cmd_simulate(args) -> int:
     with api.open_store(args.store) as s:
         payload = api.simulate(s, args.cell, value=args.value, formula=args.formula)
     _emit(args.json, payload, _freshness_note(payload["freshness"]) + _simulate_human(payload))
+    return EXIT_OK
+
+
+def cmd_apply(args) -> int:
+    with api.open_store(args.store) as s:
+        payload = api.apply(
+            s,
+            args.cell,
+            value=args.value,
+            formula=args.formula,
+            override_reason=args.override_reason,
+            by=args.by,
+        )
+    human = _freshness_note(payload["freshness"]) + _simulate_human(payload, header="Applied:", note_line=None) + f"\n  backup: {payload['backup']}"
+    _emit(args.json, payload, human)
     return EXIT_OK
 
 
@@ -174,6 +191,25 @@ def cmd_decisions(args) -> int:
     return EXIT_OK
 
 
+def _history_human(edits: list[dict]) -> str:
+    if not edits:
+        return "no edits recorded"
+    lines = []
+    for e in edits:
+        before = f"={e['before_formula']}" if e["before_formula"] else str(e["before_value"])
+        after = f"={e['after_formula']}" if e["after_formula"] else str(e["after_value"])
+        ov = f"  override={e['override_reason']!r}" if e.get("override_reason") else ""
+        lines.append(f"{e['id']}  {e['at']}  {e['cell'].split('!')[-1]}  by={e['by']}  {before} → {after}{ov}")
+    return "\n".join(lines)
+
+
+def cmd_history(args) -> int:
+    with api.open_store(args.store) as s:
+        payload = api.history(s)
+    _emit(args.json, payload, _freshness_note(payload["freshness"]) + _history_human(payload["edits"]))
+    return EXIT_OK
+
+
 def cmd_demo(args) -> int:
     doc = load_any(Path(str(files("cellwise.examples").joinpath(EXAMPLE))))
     with tempfile.TemporaryDirectory() as tmp, Store(Path(tmp) / "el-paso") as s:
@@ -213,6 +249,17 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_simulate)
 
+    p = sub.add_parser("apply", help="write an edit to the workbook, back up the original, and rebuild the graph")
+    p.add_argument("cell")
+    g = p.add_mutually_exclusive_group()
+    g.add_argument("--value", help="new constant value")
+    g.add_argument("--formula", help="new formula, with or without the leading =")
+    p.add_argument("--override-reason", default=None)
+    p.add_argument("--by", default="human")
+    p.add_argument("--store", required=True)
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(fn=cmd_apply)
+
     p = sub.add_parser("risks", help="find ignored inputs and typed-in numbers on the way to totals")
     p.add_argument("--store", required=True)
     p.add_argument("--json", action="store_true")
@@ -232,6 +279,11 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_decisions)
 
+    p = sub.add_parser("history", help="list applied edits recorded in the graph")
+    p.add_argument("--store", required=True)
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(fn=cmd_history)
+
     p = sub.add_parser("demo", help="run the built-in example (no setup, no key)")
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_demo)
@@ -240,7 +292,8 @@ def main(argv: list[str] | None = None) -> int:
     try:
         return args.fn(args)
     except ApiError as e:
-        return _fail(getattr(args, "json", False), e.kind, e.message, e.exit_code)
+        extra = {"decision": e.decision} if isinstance(e, BlockedByDecision) else None
+        return _fail(getattr(args, "json", False), e.kind, e.message, e.exit_code, extra=extra)
     except Exception as e:  # last resort: still answer in the requested format
         return _fail(getattr(args, "json", False), "runtime_error", f"{type(e).__name__}: {e}", EXIT_RUNTIME)
 

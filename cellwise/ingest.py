@@ -4,9 +4,11 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from collections import defaultdict, deque
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from cellwise.recalc import EvalError, Unsupported, evaluate
 from cellwise.refs import col_to_num, parse_formula
 
 _ADDR = re.compile(r"([A-Z]+)(\d+)$")
@@ -37,6 +39,7 @@ class WorkbookDoc:
     cells: dict[str, Cell]
     edges: list[tuple[str, str]]
     capped_ranges: list[str] = field(default_factory=list)
+    computed: list[str] = field(default_factory=list)
 
 
 def _is_label(value) -> bool:
@@ -121,7 +124,40 @@ def load_xlsx(path: str | Path) -> WorkbookDoc:
                     "formula": c.value[1:] if is_formula else None,
                     "value": cached if isinstance(cached, (int, float, str, bool)) else None,
                 })
-    return build(path.name, hashlib.sha256(data).hexdigest(), formulas.sheetnames, raw)
+    doc = build(path.name, hashlib.sha256(data).hexdigest(), formulas.sheetnames, raw)
+    _fill_computed(doc)
+    return doc
+
+
+def _fill_computed(doc: WorkbookDoc) -> None:
+    inbound: dict[str, set[str]] = defaultdict(set)
+    outbound: dict[str, set[str]] = defaultdict(set)
+    for src, dst in doc.edges:
+        inbound[dst].add(src)
+        outbound[src].add(dst)
+    in_deg = {k: len(inbound[k]) for k in doc.cells}
+    q = deque(k for k, d in in_deg.items() if d == 0)
+    values = {k: c.value for k, c in doc.cells.items()}
+    sheets = set(doc.sheets)
+    tainted: set[str] = set()
+    while q:
+        k = q.popleft()
+        c = doc.cells[k]
+        if c.formula:
+            if inbound[k] & tainted:
+                tainted.add(k)
+            elif c.value is None:
+                try:
+                    v = evaluate(c.formula, c.sheet, lambda s, a: values.get(f"{s}!{a}"), sheets)
+                    c.value = v
+                    values[k] = v
+                    doc.computed.append(k)
+                except (Unsupported, EvalError):
+                    tainted.add(k)
+        for nxt in outbound[k]:
+            in_deg[nxt] -= 1
+            if in_deg[nxt] == 0:
+                q.append(nxt)
 
 
 def load_any(path: str | Path) -> WorkbookDoc:

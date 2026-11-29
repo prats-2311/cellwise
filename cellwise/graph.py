@@ -71,10 +71,24 @@ class SimResult:
     not_recomputed: list[str]
     new_inputs: list[str]
     new_input_totals: dict[str, list[str]] = field(default_factory=dict)  # what each new input now feeds
+    values: dict[str, float] = field(default_factory=dict)
+
+
+@dataclass
+class ApplyResult:
+    sim: SimResult
+    edit_id: str          # "e-" + 8 hex
+    backup: str           # path of the saved original, relative to the store directory
 
 
 class Stale(Exception):
     """The workbook behind the graph changed or vanished and the graph can't be refreshed."""
+
+
+class Blocked(Exception):
+    def __init__(self, decision: dict):
+        super().__init__(decision.get("note", ""))
+        self.decision = decision
 
 
 def _sha256(path: Path) -> str:
@@ -345,6 +359,8 @@ class Store:
                     self._attach_decision(d["id"], "needs_re_review", m[0]["key"])
                     continue
             self._attach_decision(d["id"], "orphaned", None)
+        self.conn.execute("MATCH (:Edit)-[r:ON]->(:Cell) DELETE r")
+        self.conn.execute("MATCH (e:Edit), (c:Cell) WHERE e.cell = c.key CREATE (e)-[:ON]->(c)")
 
     # -- freshness --------------------------------------------------------------------------
     def ensure_fresh(self) -> str:
@@ -452,4 +468,114 @@ class Store:
         for k in sorted(set(before_totals) | set(after_totals)):
             t = after_totals.get(k) or before_totals[k]
             moves.append(Move(k, t.label, cells[k]["num"], None if k in tainted else values.get(k), t.path))
-        return SimResult(key, moves, len(down), sorted(tainted), added, new_input_totals)
+        recomputed = {
+            k: values[k]
+            for k in order
+            if k not in tainted and isinstance(values.get(k), (int, float))
+        }
+        return SimResult(key, moves, len(down), sorted(tainted), added, new_input_totals, recomputed)
+
+    # -- apply & audit trail ----------------------------------------------------------------
+    def apply(
+        self,
+        key: str,
+        *,
+        value=None,
+        formula: str | None = None,
+        override_reason: str | None = None,
+        by: str = "human",
+    ) -> ApplyResult:
+        """Gate on freshness & decisions, back up, write workbook, rebuild graph, record Edit."""
+        self.ensure_fresh()
+        decision = self.decision_for(key)
+        if decision and decision["verdict"] == "intentional" and decision["status"] == "current":
+            if not (override_reason or "").strip():
+                raise Blocked(decision)
+
+        clean_formula = formula.lstrip("=") if formula else None
+        before_cell = self.cell(key)
+        sim = self.simulate(key, value=value, formula=clean_formula)
+
+        wb = self.workbook()
+        if not wb.get("input_path"):
+            raise ValueError("this graph has no source workbook to write")
+        src = (self.path / wb["input_path"]).resolve()
+        suffix = src.suffix.lower()
+        if suffix == ".xls":
+            raise ValueError("legacy .xls files can't be written directly; convert to .xlsx or .cells.json first")
+        if suffix not in (".json", ".xlsx", ".xlsm"):
+            raise ValueError(f"unsupported workbook format for writing: {src.suffix}")
+
+        edit_id = f"e-{uuid.uuid4().hex[:8]}"
+        backup_rel = Path("edits") / edit_id / src.name
+        backup_abs = self.path / backup_rel
+        backup_abs.parent.mkdir(parents=True, exist_ok=True)
+        backup_abs.write_bytes(src.read_bytes())
+
+        sheet, addr = key.split("!", 1)
+        if suffix == ".json":
+            data = json.loads(src.read_text())
+            by_key = {(c["sheet"], c["addr"]): c for c in data["cells"]}
+            new_val = sim.values.get(key)
+            if (sheet, addr) in by_key:
+                entry = by_key[(sheet, addr)]
+                entry["formula"] = clean_formula
+                entry["value"] = new_val
+            else:
+                entry = {"sheet": sheet, "addr": addr, "formula": clean_formula, "value": new_val}
+                data["cells"].append(entry)
+                by_key[(sheet, addr)] = entry
+            for k, v in sim.values.items():
+                sk, ak = k.split("!", 1)
+                if (sk, ak) in by_key:
+                    by_key[(sk, ak)]["value"] = v
+            src.write_text(json.dumps(data, indent=2))
+        else:
+            import openpyxl
+
+            wb_xl = openpyxl.load_workbook(src, keep_vba=(suffix == ".xlsm"))
+            wb_xl[sheet][addr].value = f"={clean_formula}" if clean_formula is not None else float(value)
+            wb_xl.save(src)
+
+        self.load(load_any(src), source=src)
+
+        seq = (self._rows("MATCH (e:Edit) RETURN max(e.seq) AS m")[0]["m"] or 0) + 1
+        at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        totals_json = json.dumps([{"key": t.key, "before": t.before, "after": t.after} for t in sim.totals])
+        self.conn.execute(
+            "CREATE (e:Edit {id: $id, seq: $seq, cell: $cell, by: $by, at: $at, "
+            "override_reason: $override_reason, before_formula: $before_formula, "
+            "before_value: $before_value, after_formula: $after_formula, "
+            "after_value: $after_value, totals_json: $totals_json}) "
+            "WITH e OPTIONAL MATCH (c:Cell {key: $cell}) FOREACH (_ IN CASE WHEN c IS NULL THEN [] ELSE [1] END | "
+            "CREATE (e)-[:ON]->(c))",
+            {
+                "id": edit_id,
+                "seq": seq,
+                "cell": key,
+                "by": by,
+                "at": at,
+                "override_reason": override_reason or None,
+                "before_formula": before_cell["formula"] or None,
+                "before_value": before_cell["value"],
+                "after_formula": clean_formula,
+                "after_value": sim.values.get(key),
+                "totals_json": totals_json,
+            },
+        )
+        return ApplyResult(sim=sim, edit_id=edit_id, backup=backup_rel.as_posix())
+
+    def edits(self) -> list[dict]:
+        rows = self._rows(
+            "MATCH (e:Edit) OPTIONAL MATCH (e)-[:ON]->(c:Cell) "
+            "RETURN e.id AS id, e.seq AS seq, e.cell AS cell, c.key AS linked_cell, e.by AS by, e.at AS at, "
+            "e.override_reason AS override_reason, e.before_formula AS before_formula, "
+            "e.before_value AS before_value, e.after_formula AS after_formula, "
+            "e.after_value AS after_value, e.totals_json AS totals_json ORDER BY e.seq"
+        )
+        out = []
+        for r in rows:
+            totals_raw = r.pop("totals_json") or "[]"
+            r["totals"] = json.loads(totals_raw)
+            out.append(r)
+        return out

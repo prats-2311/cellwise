@@ -5,7 +5,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from cellwise.checks import risks as find_risks
-from cellwise.graph import Stale, Store
+from cellwise.graph import Blocked, Stale, Store
 
 
 class ApiError(Exception):
@@ -34,6 +34,17 @@ class StaleGraph(ApiError):
 class NoGraph(ApiError):
     def __init__(self, path):
         super().__init__("no_graph", f"no graph at {path}; run `cellwise load <workbook> --store {path}` first", 2)
+
+
+class BlockedByDecision(ApiError):
+    def __init__(self, cell: str, decision: dict):
+        addr = cell.split("!")[-1]
+        msg = (
+            f"a person marked {addr} as {decision['verdict']} "
+            f'("{decision["note"]}"); pass an override reason to change it anyway'
+        )
+        super().__init__("blocked_by_decision", msg, 4)
+        self.decision = decision
 
 
 def open_store(path) -> Store:
@@ -80,20 +91,7 @@ def impact(store: Store, cell: str) -> dict:
         raise UnknownCell(cell) from None
 
 
-def simulate(store: Store, cell: str, value=None, formula: str | None = None) -> dict:
-    if (value is None) == (formula is None):
-        raise Usage("give exactly one of --value or --formula")
-    status = _fresh(store)
-    try:
-        key = _resolve_cell(store, cell)
-        info = store.cell_info(key)
-        val = float(value) if value is not None else None
-        clean_formula = formula.lstrip("=") if formula else None
-        r = store.simulate(key, value=val, formula=clean_formula)
-    except KeyError:
-        raise UnknownCell(cell) from None
-    except ValueError as e:
-        raise Usage(str(e)) from e
+def _sim_payload(info: dict, val, clean_formula: str | None, r, status: str) -> dict:
     return {
         "cell": info,
         "edit": {"value": val, "formula": clean_formula},
@@ -115,6 +113,59 @@ def simulate(store: Store, cell: str, value=None, formula: str | None = None) ->
         "written": False,
         "freshness": status,
     }
+
+
+def simulate(store: Store, cell: str, value=None, formula: str | None = None) -> dict:
+    if (value is None) == (formula is None):
+        raise Usage("give exactly one of --value or --formula")
+    status = _fresh(store)
+    try:
+        key = _resolve_cell(store, cell)
+        info = store.cell_info(key)
+        val = float(value) if value is not None else None
+        clean_formula = formula.lstrip("=") if formula else None
+        r = store.simulate(key, value=val, formula=clean_formula)
+    except KeyError:
+        raise UnknownCell(cell) from None
+    except ValueError as e:
+        raise Usage(str(e)) from e
+    return _sim_payload(info, val, clean_formula, r, status)
+
+
+def apply(
+    store: Store,
+    cell: str,
+    value=None,
+    formula: str | None = None,
+    override_reason: str | None = None,
+    by: str = "human",
+) -> dict:
+    if (value is None) == (formula is None):
+        raise Usage("give exactly one of --value or --formula")
+    status = _fresh(store)
+    try:
+        key = _resolve_cell(store, cell)
+        info = store.cell_info(key)
+        val = float(value) if value is not None else None
+        clean_formula = formula.lstrip("=") if formula else None
+        res = store.apply(key, value=val, formula=clean_formula, override_reason=override_reason, by=by)
+    except Blocked as e:
+        raise BlockedByDecision(cell, e.decision) from e
+    except KeyError:
+        raise UnknownCell(cell) from None
+    except ValueError as e:
+        raise Usage(str(e)) from e
+    return {
+        **_sim_payload(info, val, clean_formula, res.sim, status),
+        "written": True,
+        "edit_id": res.edit_id,
+        "backup": res.backup,
+    }
+
+
+def history(store: Store) -> dict:
+    status = _fresh(store)
+    return {"edits": store.edits(), "freshness": status}
 
 
 def risks(store: Store) -> dict:
