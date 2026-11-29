@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import asdict
+from datetime import datetime
 from pathlib import Path
 
 from cellwise.audit import audit_corpus
@@ -295,3 +296,64 @@ def decide(store: Store, cell: str, verdict: str, note: str = "", by: str = "hum
 def decisions(store: Store) -> dict:
     status = _fresh(store)
     return {"decisions": store.decisions(), "graph": _graph_stamp(store), "freshness": status}
+
+
+def report(
+    store: Store,
+    total: str | None = None,
+    sheet: str | None = None,
+    since: str | None = None,
+) -> dict:
+    if total is not None and sheet is not None:
+        raise Usage("give at most one of --total or --sheet")
+    if since is not None:
+        try:
+            datetime.fromisoformat(since)
+        except ValueError as e:
+            raise Usage(f"invalid --since date {since!r}: {e}") from e
+
+    status = _fresh(store)
+    if total is not None:
+        keys = [_resolve_cell(store, total)]
+    elif sheet is not None:
+        sheets = store.workbook().get("sheets") or []
+        if sheet not in sheets:
+            raise Usage(f"unknown sheet {sheet!r}")
+        keys = store.final_totals(sheet=sheet)
+    else:
+        keys = store.final_totals()
+
+    smells_list = _load_smells(None)
+    try:
+        found = find_risks(store, vault=None, smells=smells_list)
+    except SmellError as e:
+        raise BadSmell(e.smell, e.message) from e
+    decs = store.decisions_for(sorted({r.cell for r in found}))
+    risks_list = [
+        {
+            "kind": r.kind,
+            "cell": r.cell,
+            "detail": r.detail,
+            "evidence": r.evidence,
+            "status": (
+                "acknowledged"
+                if (d := decs.get(r.cell)) and d["verdict"] == "intentional" and d["status"] == "current"
+                else "open"
+            ),
+        }
+        for r in found
+    ]
+
+    try:
+        totals = store.report(keys, since=since, risks_list=risks_list)
+    except KeyError:
+        raise UnknownCell(total or "") from None
+    except ValueError as e:
+        raise Usage(str(e)) from e
+
+    return {
+        "totals": totals,
+        "since": since,
+        "graph": _graph_stamp(store),
+        "freshness": status,
+    }

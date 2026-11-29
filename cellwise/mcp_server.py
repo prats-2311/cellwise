@@ -1,4 +1,4 @@
-"""MCP stdio server exposing Cellwise's five graph-backed operations via cellwise.api."""
+"""MCP stdio server exposing Cellwise's six graph-backed operations via cellwise.api."""
 from __future__ import annotations
 
 import json
@@ -13,6 +13,7 @@ from cellwise.api import ApiError, BlockedByDecision
 
 IMPACT_LIMIT = 50
 RISKS_LIMIT = 25
+REPORT_LIMIT = 10
 
 
 def _call(store_path: Path, fn: Callable[[], dict]) -> CallToolResult:
@@ -94,6 +95,24 @@ def build_server(store_path: str | Path) -> MCPServer:
     )
     def decide(cell: str, verdict: str, note: str) -> CallToolResult:
         return _call(path, lambda s: api.decide(s, cell, verdict, note, by="agent (relayed)"))
+
+    @mcp.tool(
+        description=(
+            "Explain where a total comes from before you change or present it: its inputs, "
+            "typed-in numbers, the decisions on it and every cell feeding it, open problems, "
+            "and what changed when. Read-only."
+        ),
+        structured_output=False,
+    )
+    def report(total: str | None = None, since: str | None = None) -> CallToolResult:
+        def _run(s):
+            res = api.report(s, total=total, since=since)
+            truncated = len(res["totals"]) > REPORT_LIMIT
+            res["totals"] = res["totals"][:REPORT_LIMIT]
+            res["truncated"] = truncated
+            return res
+
+        return _call(path, _run)
 
     return mcp
 

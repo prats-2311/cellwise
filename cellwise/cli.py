@@ -249,6 +249,19 @@ def cmd_audit(args) -> int:
     return EXIT_OK
 
 
+def _decision_status_str(d: dict) -> str:
+    status = d["status"]
+    reason = d.get("reason")
+    if not reason:
+        return status
+    if reason == "upstream_changed":
+        addrs = ", ".join(k.split("!")[-1] for k in (d.get("changed_upstream") or []))
+        detail = f"upstream changed: {addrs}" if addrs else "upstream changed"
+    else:
+        detail = reason.replace("_", " ")
+    return f"{status} ({detail})"
+
+
 def _decisions_human(rows: list[dict], labels: dict[str, str]) -> str:
     if not rows:
         return "no decisions recorded"
@@ -260,7 +273,7 @@ def _decisions_human(rows: list[dict], labels: dict[str, str]) -> str:
             where = f"{addr} ({lbl})"
         else:
             where = f"{d['anchor_key'].split('!')[-1]} (orphaned)"
-        lines.append(f"{d['id']}  {where}  {d['verdict']}  {d['status']}  \"{d['note']}\"")
+        lines.append(f"{d['id']}  {where}  {d['verdict']}  {_decision_status_str(d)}  \"{d['note']}\"")
     return "\n".join(lines)
 
 
@@ -322,6 +335,158 @@ def cmd_history(args) -> int:
     with api.open_store(args.store) as s:
         payload = api.history(s)
     _emit(args.json, payload, _freshness_note(payload["freshness"]) + _history_human(payload))
+    return EXIT_OK
+
+
+def _fmt_report_num(v) -> str:
+    if isinstance(v, (int, float)) and not isinstance(v, bool):
+        f = float(v)
+        if abs(f) >= 100 or f.is_integer():
+            return f"{f:,.0f}"
+        return repr(f)
+    return "n/a" if v is None else str(v)
+
+
+def _report_problems_str(items: list[dict]) -> str:
+    if not items:
+        return "none"
+    grouped: dict[str, list[dict]] = {}
+    for it in items:
+        grouped.setdefault(it["kind"], []).append(it)
+    parts = []
+    for kind, grp in grouped.items():
+        n = len(grp)
+        addrs = ", ".join(g["cell"].split("!")[-1] for g in grp)
+        if kind == "input_ignored":
+            parts.append(f"{n} input{'s' if n != 1 else ''} the sheet ignores ({addrs})")
+        elif kind == "hardcoded_on_path":
+            parts.append(f"{n} typed-in number{'s' if n != 1 else ''} on the way")
+        elif kind == "inconsistent_formula":
+            parts.append(f"{n} formula{' that breaks its' if n == 1 else 's that break their'} neighbours' pattern ({addrs})")
+        elif kind == "near_miss_number":
+            parts.append(f"{n} near-miss number{'s' if n != 1 else ''} ({addrs})")
+        else:
+            parts.append(f"{n} {kind.replace('_', ' ')} ({addrs})")
+    return " · ".join(parts)
+
+
+def _report_human(p: dict, details_by_tseq: dict[int, dict] | None = None) -> str:
+    totals = p.get("totals") or []
+    if not totals:
+        return "no final totals found"
+    since = p.get("since")
+    blocks = []
+    for t in totals:
+        addr = t["key"].split("!")[-1]
+        title = f"{t['label']} ({addr})" if t["label"] != addr else addr
+        lines = [f"## {title} = {_fmt_report_num(t['value'])}"]
+        if since:
+            lines.append(f"(timeline since {since})")
+        lines.append("")
+
+        bf = t["built_from"]
+        lines.append(
+            f"- **Built from:** {bf['cells']} cell{'s' if bf['cells'] != 1 else ''}, "
+            f"at most {bf['max_hops']} step{'s' if bf['max_hops'] != 1 else ''} deep"
+        )
+        if t["inputs"]:
+            inp_parts = []
+            for i in t["inputs"]:
+                i_addr = i["cell"].split("!")[-1]
+                lbl = f" ({i['label']})" if i["label"] and i["label"] != i_addr else ""
+                inp_parts.append(f"{i_addr} {_fmt_report_num(i['value'])}{lbl}")
+            lines.append(f"- **Inputs:** {', '.join(inp_parts)}")
+        else:
+            lines.append("- **Inputs:** none")
+
+        empty_s = ", ".join(k.split("!")[-1] for k in t["empty_inputs"]) or "none"
+        lines.append(f"- **Empty cells read:** {empty_s}")
+
+        if t["typed_numbers"]:
+            typed_s = " · ".join(
+                f"{x['cell'].split('!')[-1]} {', '.join(_fmt_num(n) for n in x['numbers'])}"
+                for x in t["typed_numbers"]
+            )
+        else:
+            typed_s = "none"
+        lines.append(f"- **Typed-in numbers (not visible as inputs):** {typed_s}")
+
+        if t["decisions"]:
+            dec_parts = []
+            for d in t["decisions"]:
+                d_addr = d["cell"].split("!")[-1]
+                if d["status"] == "needs_re_review":
+                    if d.get("reason") == "upstream_changed":
+                        addrs = ", ".join(k.split("!")[-1] for k in (d.get("changed_upstream") or []))
+                        st_s = f"needs re-review: upstream changed ({addrs})" if addrs else "needs re-review: upstream changed"
+                    elif d.get("reason"):
+                        st_s = f"needs re-review: {d['reason'].replace('_', ' ')}"
+                    else:
+                        st_s = "needs re-review"
+                else:
+                    st_s = d["status"]
+                dec_parts.append(f"{d_addr} {d['verdict']}, {st_s} · \"{d['note']}\" ({d['by']})")
+            dec_s = "; ".join(dec_parts)
+        else:
+            dec_s = "none"
+        lines.append(f"- **Decisions:** {dec_s}")
+
+        lines.append(f"- **Open problems:** {_report_problems_str(t['problems']['open'])}")
+        lines.append(f"- **Acknowledged:** {_report_problems_str(t['problems']['acknowledged'])}")
+
+        if t["timeline"]:
+            lines.append("- **Timeline:**")
+            for entry in t["timeline"]:
+                at_s = entry["at"][:16].replace("T", " ")
+                info = (details_by_tseq or {}).get(entry["tseq"])
+                if info and entry["kind"] == "edit":
+                    e = info["item"]
+                    before = _fmt_cell_val(e["before_formula"], e["before_value"])
+                    after = _fmt_cell_val(e["after_formula"], e["after_value"])
+                    what = f"{e['cell'].split('!')[-1]} {before} → {after}"
+                elif info and entry["kind"] == "outside":
+                    ch_map = {ch["cell"]: ch for ch in info["item"]["cells"]}
+                    parts = []
+                    for ck in entry["cells"][:3]:
+                        ch = ch_map.get(ck)
+                        if ch is not None:
+                            before = _fmt_cell_val(ch["before_formula"], ch["before_value"])
+                            after = _fmt_cell_val(ch["after_formula"], ch["after_value"])
+                            parts.append(f"{ck.split('!')[-1]} {before} → {after}")
+                        else:
+                            parts.append(ck.split("!")[-1])
+                    if len(entry["cells"]) > 3:
+                        parts.append(f"+{len(entry['cells']) - 3} more")
+                    what = ", ".join(parts)
+                else:
+                    what = ", ".join(k.split("!")[-1] for k in entry["cells"])
+                ov = f" (override: {entry['override_reason']})" if entry.get("override_reason") else ""
+                if entry["delta"] is not None:
+                    sign = "+" if entry["delta"] >= 0 else "−"
+                    delta_part = f" · {t['label']} {sign}{_fmt_report_num(abs(entry['delta']))}"
+                else:
+                    delta_part = ""
+                lines.append(f"  - {at_s} · {entry['by']} · {what}{ov}{delta_part}")
+        else:
+            lines.append("- **Timeline:** none")
+
+        lc = t["last_changed"]
+        lc_s = f"{lc['at'][:16].replace('T', ' ')} ({lc['by']})" if lc else "none"
+        lines.append(f"- **Last changed:** {lc_s}")
+        blocks.append("\n".join(lines))
+    return "\n\n".join(blocks)
+
+
+def cmd_report(args) -> int:
+    with api.open_store(args.store) as s:
+        payload = api.report(s, total=args.total, sheet=args.sheet, since=args.since)
+        details: dict[int, dict] = {}
+        if not args.json and any(t["timeline"] for t in payload["totals"]):
+            for e in s.edits():
+                details[e["tseq"]] = {"kind": "edit", "item": e}
+            for c in s.changes():
+                details[c["tseq"]] = {"kind": "outside", "item": c}
+    _emit(args.json, payload, _freshness_note(payload["freshness"]) + _report_human(payload, details))
     return EXIT_OK
 
 
@@ -608,6 +773,14 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--store", required=True)
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_history)
+
+    p = sub.add_parser("report", help="explain where each total comes from: inputs, assumptions, decisions, problems, and changes")
+    p.add_argument("--total", default=None, help="cell key or shorthand address (default: every final total)")
+    p.add_argument("--sheet", default=None, help="report every final total on this sheet")
+    p.add_argument("--since", default=None, help="only include timeline entries at or after this ISO date/datetime")
+    p.add_argument("--store", required=True)
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(fn=cmd_report)
 
     p = sub.add_parser("mcp", help="run the Cellwise MCP server on stdio")
     p.add_argument("--store", required=True)

@@ -212,6 +212,13 @@ def _pos(addr: str) -> tuple[int, int]:
     return (int(m.group(2)), col_to_num(m.group(1))) if m else (0, 0)
 
 
+def _parse_iso(value: str) -> datetime:
+    dt = datetime.fromisoformat(value)
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt
+
+
 _NUM_IN_SIG = re.compile(r"(?<![A-Za-z\]\[])\d+(?:\.\d+)?")
 
 
@@ -388,6 +395,21 @@ class Store:
             "MATCH (c:Cell) WHERE c.key IN $keys AND NOT (c)-[:FEEDS]->() RETURN c.key AS k", {"keys": list(keys)})}
         return {k: [k] if k in sinks else v for k, v in out.items()}
 
+    def final_totals(self, sheet: str | None = None) -> list[str]:
+        """Sorted keys of formula cells that feed nothing (optionally on one sheet)."""
+        if sheet is not None:
+            rows = self._rows(
+                "MATCH (c:Cell {sheet: $sheet}) WHERE c.formula IS NOT NULL AND c.formula <> '' "
+                "AND NOT (c)-[:FEEDS]->() RETURN c.key AS key ORDER BY c.key",
+                {"sheet": sheet},
+            )
+        else:
+            rows = self._rows(
+                "MATCH (c:Cell) WHERE c.formula IS NOT NULL AND c.formula <> '' "
+                "AND NOT (c)-[:FEEDS]->() RETURN c.key AS key ORDER BY c.key"
+            )
+        return [r["key"] for r in rows]
+
     # -- decisions --------------------------------------------------------------------------
     def _upstream_for(self, keys: list[str]) -> dict[str, list[dict]]:
         if not keys:
@@ -468,8 +490,8 @@ class Store:
             return {}
         rows = self._rows(
             "MATCH (d:Decision)-[:ABOUT]->(c:Cell) WHERE c.key IN $keys "
-            "RETURN c.key AS cell, d.id AS id, d.verdict AS verdict, d.note AS note, d.status AS status, "
-            "d.reason AS reason, d.changed_upstream_json AS changed_upstream_json "
+            "RETURN c.key AS cell, d.id AS id, d.verdict AS verdict, d.note AS note, d.by AS by, "
+            "d.status AS status, d.reason AS reason, d.changed_upstream_json AS changed_upstream_json "
             "ORDER BY d.seq DESC",
             {"keys": list(keys)},
         )
@@ -933,4 +955,212 @@ class Store:
             s["cells"] = by_cs.get(s["id"], [])
             s["totals"] = json.loads(totals_raw)
             out.append(s)
+        return out
+
+    # -- report -----------------------------------------------------------------------------
+    def report(
+        self,
+        keys: list[str],
+        since: str | None = None,
+        *,
+        risks_list: list[dict] | None = None,
+    ) -> list[dict]:
+        """Build read-only provenance, assumptions, decisions, problems, and timeline per total."""
+        req_keys = sorted(set(keys))
+        if not req_keys:
+            return []
+        since_dt = _parse_iso(since) if since is not None else None
+
+        target_rows = self._rows(
+            "MATCH (t:Cell) WHERE t.key IN $keys "
+            "RETURN t.key AS key, t.formula AS formula, t.num AS num, t.text AS text, "
+            "t.lits AS lits, t.row_label AS row_label, t.col_label AS col_label",
+            {"keys": req_keys},
+        )
+        targets = {r["key"]: r for r in target_rows}
+        for k in req_keys:
+            if k not in targets:
+                raise KeyError(k)
+
+        up_rows = self._rows(
+            "MATCH p = SHORTEST 1 (u:Cell)-[:FEEDS]->+(t:Cell) "
+            "WHERE t.key IN $keys "
+            "RETURN t.key AS key, "
+            "collect(DISTINCT {key: u.key, formula: u.formula, num: u.num, text: u.text, "
+            "lits: u.lits, row_label: u.row_label, col_label: u.col_label, hops: size(nodes(p)) - 1}) AS up",
+            {"keys": req_keys},
+        )
+        up_by_target: dict[str, list[dict]] = {k: [] for k in req_keys}
+        for r in up_rows:
+            by_u: dict[str, dict] = {}
+            for u in r["up"]:
+                uk = u["key"]
+                if uk not in by_u or u["hops"] < by_u[uk]["hops"]:
+                    by_u[uk] = u
+            up_by_target[r["key"]] = sorted(by_u.values(), key=lambda x: x["key"])
+
+        scope_by_target = {k: {k, *(u["key"] for u in up_by_target[k])} for k in req_keys}
+        all_scope_keys = sorted({ck for sc in scope_by_target.values() for ck in sc})
+
+        decs_map = self.decisions_for(all_scope_keys)
+        risks_list = risks_list or []  # api.report passes the classified risks; graph.py never imports checks
+
+        edit_rows = self._rows(
+            "MATCH (e:Edit)-[:ON]->(c:Cell) WHERE c.key IN $keys "
+            "OPTIONAL MATCH (e)-[:OVERRODE]->(d:Decision) "
+            "RETURN DISTINCT e.id AS id, coalesce(e.tseq, e.seq) AS tseq, e.at AS at, e.by AS by, "
+            "e.cell AS cell, e.override_reason AS override_reason, d.id AS overrode, "
+            "e.totals_json AS totals_json "
+            "ORDER BY tseq",
+            {"keys": all_scope_keys},
+        )
+        cs_rows = self._rows(
+            "MATCH (cs:ChangeSet)<-[:PART_OF]-(ch:Change)-[:ON]->(c:Cell) WHERE c.key IN $keys "
+            "RETURN cs.id AS id, cs.tseq AS tseq, cs.at AS at, cs.by AS by, "
+            "cs.totals_json AS totals_json, collect(DISTINCT ch.cell) AS cells "
+            "ORDER BY tseq",
+            {"keys": all_scope_keys},
+        )
+
+        parsed_edits = [
+            {
+                **r,
+                "totals_map": {x["key"]: x for x in json.loads(r["totals_json"] or "[]")},
+                "at_dt": _parse_iso(r["at"]),
+            }
+            for r in edit_rows
+        ]
+        parsed_cs = [
+            {
+                **r,
+                "totals_map": {x["key"]: x for x in json.loads(r["totals_json"] or "[]")},
+                "at_dt": _parse_iso(r["at"]),
+            }
+            for r in cs_rows
+        ]
+
+        out = []
+        for k in req_keys:
+            t = targets[k]
+            up = up_by_target[k]
+            scope = scope_by_target[k]
+
+            inputs = [
+                {
+                    "cell": u["key"],
+                    "label": _label(u["row_label"], u["col_label"], u["key"]),
+                    "value": u["num"],
+                }
+                for u in up
+                if not u["formula"] and u["num"] is not None
+            ]
+            empty_inputs = [
+                u["key"]
+                for u in up
+                if not u["formula"] and u["num"] is None and not u.get("text")
+            ]
+
+            typed_numbers = []
+            for c in sorted([*up, t], key=lambda x: x["key"]):
+                if not c["formula"]:
+                    continue
+                nums = [float(n) for n in (c["lits"] or []) if n not in (0, 1)]
+                if nums:
+                    typed_numbers.append({
+                        "cell": c["key"],
+                        "label": _label(c["row_label"], c["col_label"], c["key"]),
+                        "numbers": nums,
+                    })
+
+            decisions = []
+            for ck in sorted(scope):
+                if ck in decs_map:
+                    d = decs_map[ck]
+                    decisions.append({
+                        "id": d["id"],
+                        "cell": ck,
+                        "verdict": d["verdict"],
+                        "note": d["note"],
+                        "by": d["by"],
+                        "status": d["status"],
+                        "reason": d["reason"],
+                        "changed_upstream": d["changed_upstream"],
+                    })
+
+            open_probs = []
+            ack_probs = []
+            for r in risks_list:
+                in_scope = r["cell"] in scope or (
+                    r["kind"] == "input_ignored" and r["evidence"].get("used_instead_in") in scope
+                )
+                if not in_scope:
+                    continue
+                item = {"kind": r["kind"], "cell": r["cell"], "detail": r["detail"]}
+                if r["status"] == "acknowledged":
+                    ack_probs.append(item)
+                else:
+                    open_probs.append(item)
+
+            timeline = []
+            for e in parsed_edits:
+                if e["cell"] not in scope:
+                    continue
+                if since_dt is not None and e["at_dt"] < since_dt:
+                    continue
+                mv = e["totals_map"].get(k)
+                delta = (
+                    mv["after"] - mv["before"]
+                    if mv is not None and mv.get("before") is not None and mv.get("after") is not None
+                    else None
+                )
+                timeline.append({
+                    "tseq": e["tseq"],
+                    "at": e["at"],
+                    "kind": "edit",
+                    "by": e["by"],
+                    "cells": [e["cell"]],
+                    "override_reason": e["override_reason"],
+                    "overrode": e["overrode"],
+                    "delta": delta,
+                })
+            for cs in parsed_cs:
+                touched = sorted(ck for ck in cs["cells"] if ck in scope)
+                if not touched:
+                    continue
+                if since_dt is not None and cs["at_dt"] < since_dt:
+                    continue
+                mv = cs["totals_map"].get(k)
+                delta = (
+                    mv["after"] - mv["before"]
+                    if mv is not None and mv.get("before") is not None and mv.get("after") is not None
+                    else None
+                )
+                timeline.append({
+                    "tseq": cs["tseq"],
+                    "at": cs["at"],
+                    "kind": "outside",
+                    "by": cs["by"],
+                    "cells": touched,
+                    "override_reason": None,
+                    "overrode": None,
+                    "delta": delta,
+                })
+            timeline.sort(key=lambda item: (item["tseq"], 0 if item["kind"] == "edit" else 1))
+
+            out.append({
+                "key": k,
+                "label": _label(t["row_label"], t["col_label"], k),
+                "value": t["num"] if t["num"] is not None else t["text"],
+                "built_from": {
+                    "cells": len(up),
+                    "max_hops": max((u["hops"] for u in up), default=0),
+                },
+                "inputs": inputs,
+                "empty_inputs": empty_inputs,
+                "typed_numbers": typed_numbers,
+                "decisions": decisions,
+                "problems": {"open": open_probs, "acknowledged": ack_probs},
+                "timeline": timeline,
+                "last_changed": timeline[-1] if timeline else None,
+            })
         return out
