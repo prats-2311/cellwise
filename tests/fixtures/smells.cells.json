@@ -1,0 +1,359 @@
+{
+  "workbook": {
+    "name": "smells.xlsx",
+    "source_sha256": "fixture",
+    "sheets": [
+      "S"
+    ]
+  },
+  "cells": [
+    {
+      "sheet": "S",
+      "addr": "A1",
+      "formula": null,
+      "value": "Item"
+    },
+    {
+      "sheet": "S",
+      "addr": "B1",
+      "formula": null,
+      "value": "Rate"
+    },
+    {
+      "sheet": "S",
+      "addr": "C1",
+      "formula": null,
+      "value": "Cost"
+    },
+    {
+      "sheet": "S",
+      "addr": "E1",
+      "formula": null,
+      "value": "Base"
+    },
+    {
+      "sheet": "S",
+      "addr": "A2",
+      "formula": null,
+      "value": "Markup"
+    },
+    {
+      "sheet": "S",
+      "addr": "B2",
+      "formula": null,
+      "value": 0.25
+    },
+    {
+      "sheet": "S",
+      "addr": "E2",
+      "formula": null,
+      "value": 100
+    },
+    {
+      "sheet": "S",
+      "addr": "C2",
+      "formula": "E2*1.25",
+      "value": null
+    },
+    {
+      "sheet": "S",
+      "addr": "A3",
+      "formula": null,
+      "value": "Discount"
+    },
+    {
+      "sheet": "S",
+      "addr": "B3",
+      "formula": null,
+      "value": 0.4
+    },
+    {
+      "sheet": "S",
+      "addr": "E3",
+      "formula": null,
+      "value": 100
+    },
+    {
+      "sheet": "S",
+      "addr": "C3",
+      "formula": "E3*0.6",
+      "value": null
+    },
+    {
+      "sheet": "S",
+      "addr": "A4",
+      "formula": null,
+      "value": "Fee pct"
+    },
+    {
+      "sheet": "S",
+      "addr": "B4",
+      "formula": null,
+      "value": 0.05
+    },
+    {
+      "sheet": "S",
+      "addr": "E4",
+      "formula": null,
+      "value": 100
+    },
+    {
+      "sheet": "S",
+      "addr": "C4",
+      "formula": "E4*5",
+      "value": null
+    },
+    {
+      "sheet": "S",
+      "addr": "A5",
+      "formula": null,
+      "value": "Tax"
+    },
+    {
+      "sheet": "S",
+      "addr": "B5",
+      "formula": null,
+      "value": 12
+    },
+    {
+      "sheet": "S",
+      "addr": "E5",
+      "formula": null,
+      "value": 100
+    },
+    {
+      "sheet": "S",
+      "addr": "C5",
+      "formula": "E5*0.12",
+      "value": null
+    },
+    {
+      "sheet": "S",
+      "addr": "A6",
+      "formula": null,
+      "value": "Units"
+    },
+    {
+      "sheet": "S",
+      "addr": "B6",
+      "formula": null,
+      "value": 3
+    },
+    {
+      "sheet": "S",
+      "addr": "E6",
+      "formula": null,
+      "value": 100
+    },
+    {
+      "sheet": "S",
+      "addr": "C6",
+      "formula": "E6*3",
+      "value": null
+    },
+    {
+      "sheet": "S",
+      "addr": "A8",
+      "formula": null,
+      "value": "Total"
+    },
+    {
+      "sheet": "S",
+      "addr": "C8",
+      "formula": "SUM(C2:C6)",
+      "value": null
+    },
+    {
+      "sheet": "S",
+      "addr": "G9",
+      "formula": null,
+      "value": "Volume"
+    },
+    {
+      "sheet": "S",
+      "addr": "G10",
+      "formula": null,
+      "value": "Price"
+    },
+    {
+      "sheet": "S",
+      "addr": "H9",
+      "formula": null,
+      "value": 1000
+    },
+    {
+      "sheet": "S",
+      "addr": "H10",
+      "formula": "H9*0.5995",
+      "value": null
+    },
+    {
+      "sheet": "S",
+      "addr": "I9",
+      "formula": null,
+      "value": 1000
+    },
+    {
+      "sheet": "S",
+      "addr": "I10",
+      "formula": "I9*0.5995",
+      "value": null
+    },
+    {
+      "sheet": "S",
+      "addr": "J9",
+      "formula": null,
+      "value": 1000
+    },
+    {
+      "sheet": "S",
+      "addr": "J10",
+      "formula": "J9*0.5895",
+      "value": null
+    },
+    {
+      "sheet": "S",
+      "addr": "K9",
+      "formula": null,
+      "value": 1000
+    },
+    {
+      "sheet": "S",
+      "addr": "K10",
+      "formula": "K9*0.5995",
+      "value": null
+    },
+    {
+      "sheet": "S",
+      "addr": "L9",
+      "formula": null,
+      "value": 1000
+    },
+    {
+      "sheet": "S",
+      "addr": "L10",
+      "formula": "L9*0.5995",
+      "value": null
+    },
+    {
+      "sheet": "S",
+      "addr": "M11",
+      "formula": null,
+      "value": "Qty"
+    },
+    {
+      "sheet": "S",
+      "addr": "N11",
+      "formula": null,
+      "value": "Double"
+    },
+    {
+      "sheet": "S",
+      "addr": "M12",
+      "formula": null,
+      "value": 12
+    },
+    {
+      "sheet": "S",
+      "addr": "N12",
+      "formula": "M12*2",
+      "value": null
+    },
+    {
+      "sheet": "S",
+      "addr": "M13",
+      "formula": null,
+      "value": 13
+    },
+    {
+      "sheet": "S",
+      "addr": "N13",
+      "formula": "M13*2",
+      "value": null
+    },
+    {
+      "sheet": "S",
+      "addr": "M14",
+      "formula": null,
+      "value": 14
+    },
+    {
+      "sheet": "S",
+      "addr": "N14",
+      "formula": "M14+M14",
+      "value": null
+    },
+    {
+      "sheet": "S",
+      "addr": "M15",
+      "formula": null,
+      "value": 15
+    },
+    {
+      "sheet": "S",
+      "addr": "N15",
+      "formula": "M15*2",
+      "value": null
+    },
+    {
+      "sheet": "S",
+      "addr": "M16",
+      "formula": null,
+      "value": 16
+    },
+    {
+      "sheet": "S",
+      "addr": "N16",
+      "formula": "M16*2",
+      "value": null
+    },
+    {
+      "sheet": "S",
+      "addr": "P19",
+      "formula": null,
+      "value": 5
+    },
+    {
+      "sheet": "S",
+      "addr": "P20",
+      "formula": "P19+1",
+      "value": null
+    },
+    {
+      "sheet": "S",
+      "addr": "Q19",
+      "formula": null,
+      "value": 5
+    },
+    {
+      "sheet": "S",
+      "addr": "Q20",
+      "formula": "Q19+1",
+      "value": null
+    },
+    {
+      "sheet": "S",
+      "addr": "R19",
+      "formula": null,
+      "value": 5
+    },
+    {
+      "sheet": "S",
+      "addr": "R20",
+      "formula": "R19+1",
+      "value": null
+    },
+    {
+      "sheet": "S",
+      "addr": "T22",
+      "formula": "S22+1",
+      "value": null
+    },
+    {
+      "sheet": "S",
+      "addr": "U22",
+      "formula": "T22*9",
+      "value": null
+    }
+  ]
+}

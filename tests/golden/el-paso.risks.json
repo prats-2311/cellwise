@@ -1,0 +1,191 @@
+[
+  {
+    "kind": "input_ignored",
+    "cell": "El Paso Window Rock Study!I29",
+    "label": "Size (\")",
+    "detail": "I29 holds 0.3, but L29 uses a typed-in 1.3 (1+x) instead, so changing I29 moves nothing",
+    "evidence": {
+      "value": 0.3,
+      "typed_number": 1.3,
+      "relation": "1+x",
+      "used_instead_in": "El Paso Window Rock Study!L29"
+    },
+    "totals": [
+      "El Paso Window Rock Study!N32"
+    ]
+  },
+  {
+    "kind": "input_ignored",
+    "cell": "El Paso Window Rock Study!I30",
+    "label": "Size (\")",
+    "detail": "I30 holds 0.3, but L30 uses a typed-in 0.7 (1-x) instead, so changing I30 moves nothing",
+    "evidence": {
+      "value": 0.3,
+      "typed_number": 0.7,
+      "relation": "1-x",
+      "used_instead_in": "El Paso Window Rock Study!L30"
+    },
+    "totals": [
+      "El Paso Window Rock Study!L32"
+    ]
+  },
+  {
+    "kind": "hardcoded_on_path",
+    "cell": "El Paso Window Rock Study!L14",
+    "label": "Sta. #4 \u00b7 Est. Costs",
+    "detail": "L14 has typed-in 28000, 1.1 on the way to L32, N32",
+    "evidence": {
+      "typed_numbers": [
+        28000.0,
+        1.1
+      ],
+      "also_in": {
+        "28000": [
+          "El Paso Window Rock Study!P14"
+        ]
+      }
+    },
+    "totals": [
+      "El Paso Window Rock Study!L32",
+      "El Paso Window Rock Study!N32"
+    ]
+  },
+  {
+    "kind": "hardcoded_on_path",
+    "cell": "El Paso Window Rock Study!P14",
+    "label": "Sta. #4 \u00b7 Not Included",
+    "detail": "P14 has typed-in 28000, 0.2 on the way to L32, N32",
+    "evidence": {
+      "typed_numbers": [
+        28000.0,
+        0.2
+      ],
+      "also_in": {
+        "28000": [
+          "El Paso Window Rock Study!L14"
+        ],
+        "0.2": [
+          "El Paso Window Rock Study!P15",
+          "El Paso Window Rock Study!P16",
+          "El Paso Window Rock Study!P17"
+        ]
+      }
+    },
+    "totals": [
+      "El Paso Window Rock Study!L32",
+      "El Paso Window Rock Study!N32"
+    ]
+  },
+  {
+    "kind": "hardcoded_on_path",
+    "cell": "El Paso Window Rock Study!P15",
+    "label": "TW connect (M/L Only) CS4 \u00b7 Not Included",
+    "detail": "P15 has typed-in 0.2 on the way to L32, N32",
+    "evidence": {
+      "typed_numbers": [
+        0.2
+      ],
+      "also_in": {
+        "0.2": [
+          "El Paso Window Rock Study!P14",
+          "El Paso Window Rock Study!P16",
+          "El Paso Window Rock Study!P17"
+        ]
+      }
+    },
+    "totals": [
+      "El Paso Window Rock Study!L32",
+      "El Paso Window Rock Study!N32"
+    ]
+  },
+  {
+    "kind": "hardcoded_on_path",
+    "cell": "El Paso Window Rock Study!P16",
+    "label": "Valve @ Window Rock \u00b7 Not Included",
+    "detail": "P16 has typed-in 0.2 on the way to L32, N32",
+    "evidence": {
+      "typed_numbers": [
+        0.2
+      ],
+      "also_in": {
+        "0.2": [
+          "El Paso Window Rock Study!P14",
+          "El Paso Window Rock Study!P15",
+          "El Paso Window Rock Study!P17"
+        ]
+      }
+    },
+    "totals": [
+      "El Paso Window Rock Study!L32",
+      "El Paso Window Rock Study!N32"
+    ]
+  },
+  {
+    "kind": "hardcoded_on_path",
+    "cell": "El Paso Window Rock Study!P17",
+    "label": "Measurement Facility \u00b7 Not Included",
+    "detail": "P17 has typed-in 0.2 on the way to L32, N32",
+    "evidence": {
+      "typed_numbers": [
+        0.2
+      ],
+      "also_in": {
+        "0.2": [
+          "El Paso Window Rock Study!P14",
+          "El Paso Window Rock Study!P15",
+          "El Paso Window Rock Study!P16"
+        ]
+      }
+    },
+    "totals": [
+      "El Paso Window Rock Study!L32",
+      "El Paso Window Rock Study!N32"
+    ]
+  },
+  {
+    "kind": "hardcoded_on_path",
+    "cell": "El Paso Window Rock Study!L25",
+    "label": "Tax Gross Up \u00b7 Est. Costs",
+    "detail": "L25 has typed-in 0.3016 on the way to L32, N32",
+    "evidence": {
+      "typed_numbers": [
+        0.3016
+      ],
+      "also_in": {}
+    },
+    "totals": [
+      "El Paso Window Rock Study!L32",
+      "El Paso Window Rock Study!N32"
+    ]
+  },
+  {
+    "kind": "hardcoded_on_path",
+    "cell": "El Paso Window Rock Study!L29",
+    "label": "Est. Costs",
+    "detail": "L29 has typed-in 1.3 on the way to N32",
+    "evidence": {
+      "typed_numbers": [
+        1.3
+      ],
+      "also_in": {}
+    },
+    "totals": [
+      "El Paso Window Rock Study!N32"
+    ]
+  },
+  {
+    "kind": "hardcoded_on_path",
+    "cell": "El Paso Window Rock Study!L30",
+    "label": "Est. Costs",
+    "detail": "L30 has typed-in 0.7 on the way to L32",
+    "evidence": {
+      "typed_numbers": [
+        0.7
+      ],
+      "also_in": {}
+    },
+    "totals": [
+      "El Paso Window Rock Study!L32"
+    ]
+  }
+]

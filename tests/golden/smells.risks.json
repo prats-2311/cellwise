@@ -1,0 +1,350 @@
+[
+  {
+    "kind": "input_ignored",
+    "cell": "S!B2",
+    "label": "Markup \u00b7 Rate",
+    "detail": "B2 holds 0.25, but C2 uses a typed-in 1.25 (1+x) instead, so changing B2 moves nothing",
+    "evidence": {
+      "value": 0.25,
+      "typed_number": 1.25,
+      "relation": "1+x",
+      "used_instead_in": "S!C2"
+    },
+    "totals": [
+      "S!C8"
+    ]
+  },
+  {
+    "kind": "input_ignored",
+    "cell": "S!B3",
+    "label": "Discount \u00b7 Rate",
+    "detail": "B3 holds 0.4, but C3 uses a typed-in 0.6 (1-x) instead, so changing B3 moves nothing",
+    "evidence": {
+      "value": 0.4,
+      "typed_number": 0.6,
+      "relation": "1-x",
+      "used_instead_in": "S!C3"
+    },
+    "totals": [
+      "S!C8"
+    ]
+  },
+  {
+    "kind": "input_ignored",
+    "cell": "S!B4",
+    "label": "Fee pct \u00b7 Rate",
+    "detail": "B4 holds 0.05, but C4 uses a typed-in 5 (x*100) instead, so changing B4 moves nothing",
+    "evidence": {
+      "value": 0.05,
+      "typed_number": 5.0,
+      "relation": "x*100",
+      "used_instead_in": "S!C4"
+    },
+    "totals": [
+      "S!C8"
+    ]
+  },
+  {
+    "kind": "input_ignored",
+    "cell": "S!B5",
+    "label": "Tax \u00b7 Rate",
+    "detail": "B5 holds 12, but C5 uses a typed-in 0.12 (x/100) instead, so changing B5 moves nothing",
+    "evidence": {
+      "value": 12.0,
+      "typed_number": 0.12,
+      "relation": "x/100",
+      "used_instead_in": "S!C5"
+    },
+    "totals": [
+      "S!C8"
+    ]
+  },
+  {
+    "kind": "input_ignored",
+    "cell": "S!B6",
+    "label": "Units \u00b7 Rate",
+    "detail": "B6 holds 3, but C6 uses a typed-in 3 (x) instead, so changing B6 moves nothing",
+    "evidence": {
+      "value": 3.0,
+      "typed_number": 3.0,
+      "relation": "x",
+      "used_instead_in": "S!C6"
+    },
+    "totals": [
+      "S!C8"
+    ]
+  },
+  {
+    "kind": "hardcoded_on_path",
+    "cell": "S!C2",
+    "label": "Markup \u00b7 Cost",
+    "detail": "C2 has typed-in 1.25 on the way to C8",
+    "evidence": {
+      "typed_numbers": [
+        1.25
+      ],
+      "also_in": {}
+    },
+    "totals": [
+      "S!C8"
+    ]
+  },
+  {
+    "kind": "hardcoded_on_path",
+    "cell": "S!C3",
+    "label": "Discount \u00b7 Cost",
+    "detail": "C3 has typed-in 0.6 on the way to C8",
+    "evidence": {
+      "typed_numbers": [
+        0.6
+      ],
+      "also_in": {}
+    },
+    "totals": [
+      "S!C8"
+    ]
+  },
+  {
+    "kind": "hardcoded_on_path",
+    "cell": "S!C4",
+    "label": "Fee pct \u00b7 Cost",
+    "detail": "C4 has typed-in 5 on the way to C8",
+    "evidence": {
+      "typed_numbers": [
+        5.0
+      ],
+      "also_in": {}
+    },
+    "totals": [
+      "S!C8"
+    ]
+  },
+  {
+    "kind": "hardcoded_on_path",
+    "cell": "S!C5",
+    "label": "Tax \u00b7 Cost",
+    "detail": "C5 has typed-in 0.12 on the way to C8",
+    "evidence": {
+      "typed_numbers": [
+        0.12
+      ],
+      "also_in": {}
+    },
+    "totals": [
+      "S!C8"
+    ]
+  },
+  {
+    "kind": "hardcoded_on_path",
+    "cell": "S!C6",
+    "label": "Units \u00b7 Cost",
+    "detail": "C6 has typed-in 3 on the way to C8",
+    "evidence": {
+      "typed_numbers": [
+        3.0
+      ],
+      "also_in": {}
+    },
+    "totals": [
+      "S!C8"
+    ]
+  },
+  {
+    "kind": "hardcoded_on_path",
+    "cell": "S!H10",
+    "label": "Price",
+    "detail": "H10 is a total with typed-in 0.5995",
+    "evidence": {
+      "typed_numbers": [
+        0.5995
+      ],
+      "also_in": {
+        "0.5995": [
+          "S!I10",
+          "S!K10",
+          "S!L10"
+        ]
+      }
+    },
+    "totals": [
+      "S!H10"
+    ]
+  },
+  {
+    "kind": "hardcoded_on_path",
+    "cell": "S!I10",
+    "label": "Price",
+    "detail": "I10 is a total with typed-in 0.5995",
+    "evidence": {
+      "typed_numbers": [
+        0.5995
+      ],
+      "also_in": {
+        "0.5995": [
+          "S!H10",
+          "S!K10",
+          "S!L10"
+        ]
+      }
+    },
+    "totals": [
+      "S!I10"
+    ]
+  },
+  {
+    "kind": "hardcoded_on_path",
+    "cell": "S!J10",
+    "label": "Price",
+    "detail": "J10 is a total with typed-in 0.5895",
+    "evidence": {
+      "typed_numbers": [
+        0.5895
+      ],
+      "also_in": {}
+    },
+    "totals": [
+      "S!J10"
+    ]
+  },
+  {
+    "kind": "hardcoded_on_path",
+    "cell": "S!K10",
+    "label": "Price",
+    "detail": "K10 is a total with typed-in 0.5995",
+    "evidence": {
+      "typed_numbers": [
+        0.5995
+      ],
+      "also_in": {
+        "0.5995": [
+          "S!H10",
+          "S!I10",
+          "S!L10"
+        ]
+      }
+    },
+    "totals": [
+      "S!K10"
+    ]
+  },
+  {
+    "kind": "hardcoded_on_path",
+    "cell": "S!L10",
+    "label": "Price",
+    "detail": "L10 is a total with typed-in 0.5995",
+    "evidence": {
+      "typed_numbers": [
+        0.5995
+      ],
+      "also_in": {
+        "0.5995": [
+          "S!H10",
+          "S!I10",
+          "S!K10"
+        ]
+      }
+    },
+    "totals": [
+      "S!L10"
+    ]
+  },
+  {
+    "kind": "hardcoded_on_path",
+    "cell": "S!N12",
+    "label": "Double",
+    "detail": "N12 is a total with typed-in 2",
+    "evidence": {
+      "typed_numbers": [
+        2.0
+      ],
+      "also_in": {
+        "2": [
+          "S!N13",
+          "S!N15",
+          "S!N16"
+        ]
+      }
+    },
+    "totals": [
+      "S!N12"
+    ]
+  },
+  {
+    "kind": "hardcoded_on_path",
+    "cell": "S!N13",
+    "label": "Double",
+    "detail": "N13 is a total with typed-in 2",
+    "evidence": {
+      "typed_numbers": [
+        2.0
+      ],
+      "also_in": {
+        "2": [
+          "S!N12",
+          "S!N15",
+          "S!N16"
+        ]
+      }
+    },
+    "totals": [
+      "S!N13"
+    ]
+  },
+  {
+    "kind": "hardcoded_on_path",
+    "cell": "S!N15",
+    "label": "Double",
+    "detail": "N15 is a total with typed-in 2",
+    "evidence": {
+      "typed_numbers": [
+        2.0
+      ],
+      "also_in": {
+        "2": [
+          "S!N12",
+          "S!N13",
+          "S!N16"
+        ]
+      }
+    },
+    "totals": [
+      "S!N15"
+    ]
+  },
+  {
+    "kind": "hardcoded_on_path",
+    "cell": "S!N16",
+    "label": "Double",
+    "detail": "N16 is a total with typed-in 2",
+    "evidence": {
+      "typed_numbers": [
+        2.0
+      ],
+      "also_in": {
+        "2": [
+          "S!N12",
+          "S!N13",
+          "S!N15"
+        ]
+      }
+    },
+    "totals": [
+      "S!N16"
+    ]
+  },
+  {
+    "kind": "hardcoded_on_path",
+    "cell": "S!U22",
+    "label": "U22",
+    "detail": "U22 is a total with typed-in 9",
+    "evidence": {
+      "typed_numbers": [
+        9.0
+      ],
+      "also_in": {}
+    },
+    "totals": [
+      "S!U22"
+    ]
+  }
+]
