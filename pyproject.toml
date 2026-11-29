@@ -12,6 +12,7 @@ requires-python = ">=3.10"
 dependencies = [
   "relate-db==1.4.0",
   "openpyxl>=3.1",
+  "mcp>=2.3,<3",
 ]
 
 [project.optional-dependencies]

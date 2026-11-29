@@ -1,0 +1,96 @@
+"""MCP stdio server exposing Cellwise's five graph-backed operations via cellwise.api."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Callable
+
+from mcp.server.mcpserver import MCPServer
+from mcp.types import CallToolResult, TextContent
+
+from cellwise import api
+from cellwise.api import ApiError, BlockedByDecision
+
+
+def _call(store_path: Path, fn: Callable[[], dict]) -> CallToolResult:
+    try:
+        with api.open_store(store_path) as s:
+            payload = fn(s)
+        return CallToolResult(content=[TextContent(type="text", text=json.dumps(payload))])
+    except ApiError as e:
+        err = {"kind": e.kind, "message": e.message, "exit_code": e.exit_code}
+        if isinstance(e, BlockedByDecision):
+            err["decision"] = e.decision
+        return CallToolResult(content=[TextContent(type="text", text=json.dumps({"error": err}))], is_error=True)
+    except Exception as e:
+        err = {"kind": "runtime_error", "message": f"{type(e).__name__}: {e}", "exit_code": 1}
+        return CallToolResult(content=[TextContent(type="text", text=json.dumps({"error": err}))], is_error=True)
+
+
+def build_server(store_path: str | Path) -> MCPServer:
+    path = Path(store_path)
+    mcp = MCPServer("cellwise")
+
+    @mcp.tool(
+        description=(
+            "Before editing any spreadsheet cell, call this: every final total the cell feeds, "
+            "with the route. Cells are 'Sheet!A1', or 'A1' for a one-sheet workbook."
+        ),
+        structured_output=False,
+    )
+    def impact(cell: str) -> CallToolResult:
+        return _call(path, lambda s: api.impact(s, cell))
+
+    @mcp.tool(
+        description=(
+            "Preview an edit without writing it: the edit is applied inside a Relate transaction, "
+            "totals are recomputed, then it is rolled back. Shows each total before and after."
+        ),
+        structured_output=False,
+    )
+    def simulate_edit(cell: str, value: float | None = None, formula: str | None = None) -> CallToolResult:
+        return _call(path, lambda s: api.simulate(s, cell, value=value, formula=formula))
+
+    @mcp.tool(
+        description=(
+            "List problems already in the workbook: inputs the sheet ignores, and typed-in numbers "
+            "on the way to a total, each with any decision a person recorded."
+        ),
+        structured_output=False,
+    )
+    def risks() -> CallToolResult:
+        return _call(path, lambda s: api.risks(s))
+
+    @mcp.tool(
+        description=(
+            "Write an edit to the workbook. Blocked when a person marked the cell intentional: "
+            "then ask the person, and only pass override_reason if they agree."
+        ),
+        structured_output=False,
+    )
+    def apply_edit(
+        cell: str,
+        value: float | None = None,
+        formula: str | None = None,
+        override_reason: str | None = None,
+    ) -> CallToolResult:
+        return _call(
+            path,
+            lambda s: api.apply(s, cell, value=value, formula=formula, override_reason=override_reason, by="agent"),
+        )
+
+    @mcp.tool(
+        description=(
+            "Record a person's verdict on a cell (intentional or accidental), with their reason. "
+            "Only call this with the person's words, never your own judgement."
+        ),
+        structured_output=False,
+    )
+    def decide(cell: str, verdict: str, note: str) -> CallToolResult:
+        return _call(path, lambda s: api.decide(s, cell, verdict, note, by="agent (relayed)"))
+
+    return mcp
+
+
+def serve(store_path: str | Path) -> None:
+    build_server(store_path).run(transport="stdio")

@@ -210,6 +210,13 @@ def cmd_history(args) -> int:
     return EXIT_OK
 
 
+def cmd_mcp(args) -> int:
+    from cellwise.mcp_server import serve
+
+    serve(args.store)
+    return EXIT_OK
+
+
 def cmd_demo(args) -> int:
     doc = load_any(Path(str(files("cellwise.examples").joinpath(EXAMPLE))))
     with tempfile.TemporaryDirectory() as tmp, Store(Path(tmp) / "el-paso") as s:
@@ -283,6 +290,10 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--store", required=True)
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_history)
+
+    p = sub.add_parser("mcp", help="run the Cellwise MCP server on stdio")
+    p.add_argument("--store", required=True)
+    p.set_defaults(fn=cmd_mcp)
 
     p = sub.add_parser("demo", help="run the built-in example (no setup, no key)")
     p.add_argument("--json", action="store_true")

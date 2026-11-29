@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "cellwise": {"command": ".venv/bin/python", "args": ["-m", "cellwise", "mcp", "--store", "data/el-paso"]}
+  }
+}
