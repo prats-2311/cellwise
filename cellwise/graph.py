@@ -4,6 +4,8 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
+import uuid
 from collections import defaultdict
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
@@ -13,7 +15,7 @@ import relate
 
 from cellwise.ingest import WorkbookDoc, load_any
 from cellwise.recalc import EvalError, Unsupported, evaluate
-from cellwise.refs import parse_formula
+from cellwise.refs import parse_formula, to_r1c1
 
 BATCH = 2000
 # Bounded downstream reach. Relate refuses bounds at or above its 1,000-hop safety limit
@@ -83,6 +85,19 @@ def _label(row_label, col_label, key) -> str:
     return " · ".join(p for p in (row_label, col_label) if p) or key.split("!")[-1]
 
 
+def _row_num(addr_or_key: str) -> int:
+    m = re.search(r"(\d+)$", addr_or_key)
+    return int(m.group(1)) if m else 0
+
+
+def _cell_sig(formula: str | None, addr: str, num: float | None) -> str:
+    if formula:
+        return to_r1c1(formula, addr)
+    if num is not None:
+        return "=" + repr(float(num))
+    return ""
+
+
 class Store:
     def __init__(self, path: str | Path, read_only: bool = False):
         self.path = Path(path)
@@ -109,21 +124,22 @@ class Store:
 
     def load(self, doc: WorkbookDoc, source: str | Path | None = None) -> None:
         """Replace the store's contents with this workbook. `source` enables the freshness check."""
-        self.conn.execute("MATCH (n) DETACH DELETE n")
+        self.conn.execute("MATCH (n:Cell) DETACH DELETE n")
+        self.conn.execute("MATCH (n:Workbook) DETACH DELETE n")
         self.conn.execute("CREATE INDEX cell_key IF NOT EXISTS FOR (c:Cell) ON (c.key)")
-        cells = [
-            {
+        cells = []
+        for c in doc.cells.values():
+            num = float(c.value) if isinstance(c.value, (int, float)) and not isinstance(c.value, bool) else None
+            cells.append({
                 "key": c.key, "sheet": c.sheet, "addr": c.addr, "formula": c.formula or "",
-                "num": float(c.value) if isinstance(c.value, (int, float)) and not isinstance(c.value, bool) else None,
-                "text": c.value if isinstance(c.value, str) else None,
+                "num": num, "text": c.value if isinstance(c.value, str) else None,
                 "lits": c.literals, "row_label": c.row_label, "col_label": c.col_label,
-            }
-            for c in doc.cells.values()
-        ]
+                "sig": _cell_sig(c.formula, c.addr, num),
+            })
         for i in range(0, len(cells), BATCH):
             self.conn.execute(
                 "UNWIND $rows AS r CREATE (:Cell {key: r.key, sheet: r.sheet, addr: r.addr, formula: r.formula, "
-                "num: r.num, text: r.text, lits: r.lits, row_label: r.row_label, col_label: r.col_label})",
+                "num: r.num, text: r.text, lits: r.lits, row_label: r.row_label, col_label: r.col_label, sig: r.sig})",
                 {"rows": cells[i:i + BATCH]},
             )
         edges = [{"src": s, "dst": d} for s, d in doc.edges]
@@ -142,6 +158,7 @@ class Store:
             {"name": doc.name, "sha": doc.source_sha256, "sheets": doc.sheets,
              "at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "ipath": src_rel, "isha": src_sha},
         )
+        self._reanchor()
 
     def workbook(self) -> dict:
         rows = self._rows("MATCH (w:Workbook) RETURN w.name AS name, w.source_sha256 AS source_sha256, "
@@ -209,6 +226,125 @@ class Store:
         sinks = {r["k"] for r in self._rows(
             "MATCH (c:Cell) WHERE c.key IN $keys AND NOT (c)-[:FEEDS]->() RETURN c.key AS k", {"keys": list(keys)})}
         return {k: [k] if k in sinks else v for k, v in out.items()}
+
+    # -- decisions --------------------------------------------------------------------------
+    def decide(self, key: str, verdict: str, note: str, by: str = "human") -> dict:
+        if verdict not in ("intentional", "accidental"):
+            raise ValueError(f"verdict must be 'intentional' or 'accidental', got {verdict!r}")
+        rows = self._rows(
+            "MATCH (c:Cell {key: $key}) RETURN c.key AS key, c.sheet AS sheet, "
+            "c.row_label AS row_label, c.col_label AS col_label, c.sig AS sig",
+            {"key": key},
+        )
+        if not rows:
+            raise KeyError(key)
+        c = rows[0]
+        seq = (self._rows("MATCH (d:Decision) RETURN max(d.seq) AS m")[0]["m"] or 0) + 1
+        did = f"d-{uuid.uuid4().hex[:8]}"
+        at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        params = {
+            "id": did, "seq": seq, "verdict": verdict, "note": note, "by": by, "at": at,
+            "anchor_key": c["key"], "anchor_sheet": c["sheet"],
+            "anchor_row_label": c["row_label"], "anchor_col_label": c["col_label"],
+            "anchor_sig": c["sig"], "status": "current",
+        }
+        self.conn.execute(
+            "MATCH (c:Cell {key: $anchor_key}) "
+            "CREATE (d:Decision {id: $id, seq: $seq, verdict: $verdict, note: $note, by: $by, at: $at, "
+            "anchor_key: $anchor_key, anchor_sheet: $anchor_sheet, anchor_row_label: $anchor_row_label, "
+            "anchor_col_label: $anchor_col_label, anchor_sig: $anchor_sig, status: $status})-[:ABOUT]->(c)",
+            params,
+        )
+        return {
+            "id": did, "seq": seq, "cell": c["key"], "anchor_key": c["key"],
+            "verdict": verdict, "note": note, "by": by, "at": at, "status": "current",
+        }
+
+    def decisions(self) -> list[dict]:
+        return self._rows(
+            "MATCH (d:Decision) OPTIONAL MATCH (d)-[:ABOUT]->(c:Cell) "
+            "RETURN d.id AS id, d.seq AS seq, c.key AS cell, d.anchor_key AS anchor_key, "
+            "d.verdict AS verdict, d.note AS note, d.by AS by, d.at AS at, d.status AS status "
+            "ORDER BY d.seq"
+        )
+
+    def decision_for(self, key: str) -> dict | None:
+        rows = self._rows(
+            "MATCH (d:Decision)-[:ABOUT]->(c:Cell {key: $key}) "
+            "RETURN d.id AS id, d.seq AS seq, c.key AS cell, d.anchor_key AS anchor_key, "
+            "d.verdict AS verdict, d.note AS note, d.by AS by, d.at AS at, d.status AS status "
+            "ORDER BY d.seq DESC LIMIT 1",
+            {"key": key},
+        )
+        return rows[0] if rows else None
+
+    def decisions_for(self, keys: list[str]) -> dict[str, dict]:
+        if not keys:
+            return {}
+        rows = self._rows(
+            "MATCH (d:Decision)-[:ABOUT]->(c:Cell) WHERE c.key IN $keys "
+            "RETURN c.key AS cell, d.id AS id, d.verdict AS verdict, d.note AS note, d.status AS status "
+            "ORDER BY d.seq DESC",
+            {"keys": list(keys)},
+        )
+        out: dict[str, dict] = {}
+        for r in rows:
+            cell_key = r.pop("cell")
+            out.setdefault(cell_key, r)
+        return out
+
+    def _attach_decision(self, did: str, status: str, cell_key: str | None) -> None:
+        if cell_key is not None:
+            self.conn.execute(
+                "MATCH (d:Decision {id: $id}), (c:Cell {key: $key}) "
+                "SET d.status = $status CREATE (d)-[:ABOUT]->(c)",
+                {"id": did, "key": cell_key, "status": status},
+            )
+        else:
+            self.conn.execute("MATCH (d:Decision {id: $id}) SET d.status = $status", {"id": did, "status": status})
+
+    def _reanchor(self) -> None:
+        self.conn.execute("MATCH (:Decision)-[r:ABOUT]->(:Cell) DELETE r")
+        decisions = self._rows(
+            "MATCH (d:Decision) RETURN d.id AS id, d.seq AS seq, d.anchor_key AS anchor_key, "
+            "d.anchor_sheet AS anchor_sheet, d.anchor_row_label AS anchor_row_label, "
+            "d.anchor_col_label AS anchor_col_label, d.anchor_sig AS anchor_sig ORDER BY d.seq"
+        )
+        for d in decisions:
+            has_labels = d["anchor_row_label"] is not None and d["anchor_col_label"] is not None
+            anchor_row = _row_num(d["anchor_key"])
+            if has_labels:
+                m = self._rows(
+                    "MATCH (c:Cell {sheet: $sheet, row_label: $rl, col_label: $cl, sig: $sig}) "
+                    "RETURN c.key AS key, c.addr AS addr",
+                    {"sheet": d["anchor_sheet"], "rl": d["anchor_row_label"],
+                     "cl": d["anchor_col_label"], "sig": d["anchor_sig"]},
+                )
+                if m:
+                    best = min(m, key=lambda r: (abs(_row_num(r["addr"]) - anchor_row), _row_num(r["addr"]), r["key"]))
+                    self._attach_decision(d["id"], "current", best["key"])
+                    continue
+            m = self._rows(
+                "MATCH (c:Cell {key: $key, sig: $sig}) RETURN c.key AS key",
+                {"key": d["anchor_key"], "sig": d["anchor_sig"]},
+            )
+            if m:
+                self._attach_decision(d["id"], "current", m[0]["key"])
+                continue
+            if has_labels:
+                m = self._rows(
+                    "MATCH (c:Cell {sheet: $sheet, row_label: $rl, col_label: $cl}) RETURN c.key AS key",
+                    {"sheet": d["anchor_sheet"], "rl": d["anchor_row_label"], "cl": d["anchor_col_label"]},
+                )
+                if len(m) == 1:
+                    self._attach_decision(d["id"], "needs_re_review", m[0]["key"])
+                    continue
+            else:
+                m = self._rows("MATCH (c:Cell {key: $key}) RETURN c.key AS key", {"key": d["anchor_key"]})
+                if m:
+                    self._attach_decision(d["id"], "needs_re_review", m[0]["key"])
+                    continue
+            self._attach_decision(d["id"], "orphaned", None)
 
     # -- freshness --------------------------------------------------------------------------
     def ensure_fresh(self) -> str:

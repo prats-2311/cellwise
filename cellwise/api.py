@@ -123,9 +123,28 @@ def risks(store: Store) -> dict:
     counts = {"input_ignored": 0, "hardcoded_on_path": 0}
     for r in found:
         counts[r.kind] = counts.get(r.kind, 0) + 1
+    decs = store.decisions_for(sorted({r.cell for r in found}))
+    risk_dicts = [{**asdict(r), "decision": decs.get(r.cell)} for r in found]
     return {
-        "risks": [asdict(r) for r in found],
+        "risks": risk_dicts,
         "counts": counts,
         "labels": store.labels(sorted({t for r in found for t in r.totals})),
         "freshness": status,
     }
+
+
+def decide(store: Store, cell: str, verdict: str, note: str = "", by: str = "human") -> dict:
+    status = _fresh(store)
+    try:
+        key = _resolve_cell(store, cell)
+        d = store.decide(key, verdict, note, by=by)
+    except KeyError:
+        raise UnknownCell(cell) from None
+    except ValueError as e:
+        raise Usage(str(e)) from e
+    return {**d, "freshness": status}
+
+
+def decisions(store: Store) -> dict:
+    status = _fresh(store)
+    return {"decisions": store.decisions(), "freshness": status}

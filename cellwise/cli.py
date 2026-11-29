@@ -115,9 +115,10 @@ def _risks_human(p: dict) -> str:
         addr = r["cell"].split("!")[-1]
         used = ev["used_instead_in"].split("!")[-1]
         feeds = ", ".join(p["labels"].get(t, t.split("!")[-1]) for t in r["totals"]) or "nothing"
+        dec = f" [decided: {r['decision']['verdict']}, {r['decision']['status']}]" if r.get("decision") else ""
         lines.append(
             f"  • {addr} ({r['label']}) holds {_fmt_num(ev['value'])}, "
-            f"but {used} uses a typed-in {_fmt_num(ev['typed_number'])} ({ev['relation']}) instead → feeds {feeds}"
+            f"but {used} uses a typed-in {_fmt_num(ev['typed_number'])} ({ev['relation']}) instead → feeds {feeds}{dec}"
         )
     lines.append(f"{len(hard)} typed-in number{'s' if len(hard) != 1 else ''} on the way to a total")
     for r in hard:
@@ -130,7 +131,8 @@ def _risks_human(p: dict) -> str:
             for k, cs in ev["also_in"].items()
         )
         extra = f" ({also})" if also else ""
-        lines.append(f"  • {addr} ({r['label']}) {nums} → feeds {feeds}{extra}")
+        dec = f" [decided: {r['decision']['verdict']}, {r['decision']['status']}]" if r.get("decision") else ""
+        lines.append(f"  • {addr} ({r['label']}) {nums} → feeds {feeds}{extra}{dec}")
     return "\n".join(lines)
 
 
@@ -138,6 +140,37 @@ def cmd_risks(args) -> int:
     with api.open_store(args.store) as s:
         payload = api.risks(s)
     _emit(args.json, payload, _freshness_note(payload["freshness"]) + _risks_human(payload))
+    return EXIT_OK
+
+
+def _decisions_human(rows: list[dict], labels: dict[str, str]) -> str:
+    if not rows:
+        return "no decisions recorded"
+    lines = []
+    for d in rows:
+        if d["cell"]:
+            addr = d["cell"].split("!")[-1]
+            lbl = labels.get(d["cell"], addr)
+            where = f"{addr} ({lbl})"
+        else:
+            where = f"{d['anchor_key'].split('!')[-1]} (orphaned)"
+        lines.append(f"{d['id']}  {where}  {d['verdict']}  {d['status']}  \"{d['note']}\"")
+    return "\n".join(lines)
+
+
+def cmd_decide(args) -> int:
+    with api.open_store(args.store) as s:
+        payload = api.decide(s, args.cell, args.verdict, args.note, by=args.by)
+        labels = s.labels([payload["cell"]]) if payload.get("cell") else {}
+    _emit(args.json, payload, _freshness_note(payload["freshness"]) + _decisions_human([payload], labels))
+    return EXIT_OK
+
+
+def cmd_decisions(args) -> int:
+    with api.open_store(args.store) as s:
+        payload = api.decisions(s)
+        labels = s.labels([d["cell"] for d in payload["decisions"] if d["cell"]])
+    _emit(args.json, payload, _freshness_note(payload["freshness"]) + _decisions_human(payload["decisions"], labels))
     return EXIT_OK
 
 
@@ -184,6 +217,20 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--store", required=True)
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_risks)
+
+    p = sub.add_parser("decide", help="record a decision (intentional or accidental) on a cell")
+    p.add_argument("cell")
+    p.add_argument("--verdict", required=True)
+    p.add_argument("--note", default="")
+    p.add_argument("--by", default="human")
+    p.add_argument("--store", required=True)
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(fn=cmd_decide)
+
+    p = sub.add_parser("decisions", help="list recorded decisions and their current status")
+    p.add_argument("--store", required=True)
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(fn=cmd_decisions)
 
     p = sub.add_parser("demo", help="run the built-in example (no setup, no key)")
     p.add_argument("--json", action="store_true")

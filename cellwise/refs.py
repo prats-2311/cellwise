@@ -8,13 +8,14 @@ RANGE_CAP = 5000  # expanding a bigger range would bloat the graph; flag it inst
 
 _REF = re.compile(
     r"(?:(?:'(?P<qsheet>[^']+)'|(?P<sheet>[A-Za-z0-9_.\[\]]+))!)?"
-    r"\$?(?P<c1>[A-Z]{1,3})\$?(?P<r1>\d+)"
-    r"(?::\$?(?P<c2>[A-Z]{1,3})\$?(?P<r2>\d+))?"
+    r"(?P<ac1>\$?)(?P<c1>[A-Z]{1,3})(?P<ar1>\$?)(?P<r1>\d+)"
+    r"(?::(?P<ac2>\$?)(?P<c2>[A-Z]{1,3})(?P<ar2>\$?)(?P<r2>\d+))?"
     r"(?![A-Za-z0-9_(])"  # not part of a longer name or a function call like LOG10(
 )
 _FUNC = re.compile(r"[A-Z][A-Z0-9.]*\(")
 # A typed number used in arithmetic: an operator on at least one side
 _LITERAL = re.compile(r"(?<=[*/+\-^])\s*(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s*(?=[*/+\-^])")
+_CELL_ADDR = re.compile(r"\$?([A-Z]{1,3})\$?(\d+)$")
 
 
 @dataclass
@@ -68,3 +69,40 @@ def parse_formula(formula: str, sheet: str, sheets: set[str]) -> Parsed:
     for m in _LITERAL.finditer(rest):
         out.literals.append(float(m.group(1) or m.group(2)))
     return out
+
+
+def _rc_part(col_str: str, row_str: str, abs_c: bool, abs_r: bool, base_col: int, base_row: int) -> str:
+    r, c = int(row_str), col_to_num(col_str)
+    r_part = f"R{r}" if abs_r else ("R" if r == base_row else f"R[{r - base_row}]")
+    c_part = f"C{c}" if abs_c else ("C" if c == base_col else f"C[{c - base_col}]")
+    return f"{r_part}{c_part}"
+
+
+def to_r1c1(formula: str, addr: str) -> str:
+    """Rewrite A1 references in `formula` relative to `addr` in R1C1 notation."""
+    m_addr = _CELL_ADDR.match(addr)
+    if not m_addr:
+        raise ValueError(f"invalid cell address: {addr!r}")
+    base_col, base_row = col_to_num(m_addr.group(1)), int(m_addr.group(2))
+    masked = re.sub(r'"[^"]*"', lambda m: '"' + " " * (len(m.group(0)) - 2) + '"', formula)
+    parts: list[str] = []
+    pos = 0
+    for m in _REF.finditer(masked):
+        if m.start() > 0 and (masked[m.start() - 1].isalnum() or masked[m.start() - 1] == "_"):
+            continue
+        parts.append(formula[pos:m.start()])
+        if m.group("qsheet") is not None:
+            prefix = f"'{m.group('qsheet')}'!"
+        elif m.group("sheet") is not None:
+            prefix = f"{m.group('sheet')}!"
+        else:
+            prefix = ""
+        start_rc = _rc_part(m.group("c1"), m.group("r1"), bool(m.group("ac1")), bool(m.group("ar1")), base_col, base_row)
+        if m.group("c2"):
+            end_rc = _rc_part(m.group("c2"), m.group("r2"), bool(m.group("ac2")), bool(m.group("ar2")), base_col, base_row)
+            parts.append(f"{prefix}{start_rc}:{end_rc}")
+        else:
+            parts.append(f"{prefix}{start_rc}")
+        pos = m.end()
+    parts.append(formula[pos:])
+    return "".join(parts)
