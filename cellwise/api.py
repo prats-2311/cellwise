@@ -6,7 +6,7 @@ from datetime import datetime
 from pathlib import Path
 
 from cellwise.audit import audit_corpus
-from cellwise.checks import DEFAULT_VAULT, risks as find_risks
+from cellwise.checks import DEFAULT_VAULT, risks as find_risks, suggest_fix
 from cellwise.graph import Blocked, SmellError, Stale, Store, load_smells
 
 
@@ -214,7 +214,7 @@ def risks(store: Store, vault: str | Path | None = None, limit: int | None = Non
     open_counts = {s.kind: 0 for s in smells_list}
     ack_counts = {s.kind: 0 for s in smells_list}
     decs = store.decisions_for(sorted({r.cell for r in found}))
-    all_risk_dicts = []
+    all_pairs = []
     for r in found:
         d = decs.get(r.cell)
         is_ack = bool(d and d["verdict"] == "intentional" and d["status"] == "current")
@@ -224,23 +224,24 @@ def risks(store: Store, vault: str | Path | None = None, limit: int | None = Non
             ack_counts[r.kind] = ack_counts.get(r.kind, 0) + 1
         else:
             open_counts[r.kind] = open_counts.get(r.kind, 0) + 1
-        all_risk_dicts.append({**asdict(r), "decision": d, "status": r_status})
+        all_pairs.append((r, {**asdict(r), "decision": d, "status": r_status}))
 
     truncated: dict[str, int] = {}
     if limit is not None:
-        kept = []
+        kept_pairs = []
         per_kind: dict[str, int] = {}
-        for r in all_risk_dicts:
-            k = r["kind"]
+        for r, item in all_pairs:
+            k = item["kind"]
             n = per_kind.get(k, 0)
             if n < limit:
-                kept.append(r)
+                kept_pairs.append((r, item))
                 per_kind[k] = n + 1
             else:
                 truncated[k] = truncated.get(k, 0) + 1
-        risk_dicts = kept
     else:
-        risk_dicts = all_risk_dicts
+        kept_pairs = all_pairs
+
+    risk_dicts = [{**item, "fix": suggest_fix(store, r)} for r, item in kept_pairs]
 
     return {
         "risks": risk_dicts,
@@ -357,3 +358,19 @@ def report(
         "graph": _graph_stamp(store),
         "freshness": status,
     }
+
+
+def drivers(store: Store, total: str, step: float = 0.1, limit: int = 200) -> dict:
+    if step <= 0:
+        raise Usage("step must be positive")
+    if limit < 0:
+        raise Usage("limit must be non-negative")
+    status = _fresh(store)
+    try:
+        key = _resolve_cell(store, total)
+        res = store.drivers(key, step=step, limit=limit)
+    except KeyError:
+        raise UnknownCell(total) from None
+    except ValueError as e:
+        raise Usage(str(e)) from e
+    return {**res, "graph": _graph_stamp(store), "freshness": status}

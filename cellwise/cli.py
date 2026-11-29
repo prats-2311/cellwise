@@ -155,6 +155,37 @@ def _risk_line(r: dict, labels: dict[str, str]) -> str:
     return f"  • {addr} ({r['label']}) {r['detail']}{dec}"
 
 
+def _risk_fix_line(r: dict, labels: dict[str, str]) -> str | None:
+    fix = r.get("fix")
+    if not fix:
+        return None
+    prev = fix["preview"]
+    notes = []
+    if prev["totals"]:
+        for t in prev["totals"]:
+            lbl = labels.get(t["key"], t["label"])
+            if t["delta"] is None:
+                notes.append(f"{lbl} not recomputed")
+            else:
+                sign = "+" if t["delta"] >= 0 else "−"
+                notes.append(f"{lbl} {sign}{_fmt_report_num(abs(t['delta']))}")
+    else:
+        vb, va = prev["value"].get("before"), prev["value"].get("after")
+        if isinstance(vb, (int, float)) and isinstance(va, (int, float)):
+            d = va - vb
+            sign = "+" if d >= 0 else "−"
+            notes.append(f"{r['label']} {_fmt_report_num(vb)} → {_fmt_report_num(va)} ({sign}{_fmt_report_num(abs(d))})")
+    if prev["new_inputs"]:
+        new_addrs = ", ".join(k.split("!")[-1] for k in prev["new_inputs"])
+        t_names = ", ".join(labels.get(t["key"], t["label"]) for t in prev["totals"])
+        if t_names:
+            notes.append(f"{new_addrs} would then feed {t_names}")
+        else:
+            notes.append(f"would now read {new_addrs}")
+    suffix = f"  ({'; '.join(notes)})" if notes else ""
+    return f"    fix: {fix['command']}{suffix}"
+
+
 def _risks_human(p: dict) -> str:
     open_risks = [r for r in p["risks"] if r.get("status") != "acknowledged"]
     ack_risks = [r for r in p["risks"] if r.get("status") == "acknowledged"]
@@ -175,11 +206,17 @@ def _risks_human(p: dict) -> str:
         lines.append(hdr)
         for r in items:
             lines.append(_risk_line(r, p["labels"]))
+            fl = _risk_fix_line(r, p["labels"])
+            if fl:
+                lines.append(fl)
 
     if ack_risks:
         lines.append(f"acknowledged by a person ({len(ack_risks)}):")
         for r in ack_risks:
             lines.append(_risk_line(r, p["labels"]))
+            fl = _risk_fix_line(r, p["labels"])
+            if fl:
+                lines.append(fl)
     return "\n".join(lines)
 
 
@@ -490,6 +527,64 @@ def cmd_report(args) -> int:
     return EXIT_OK
 
 
+def _signed_effect(v: float) -> str:
+    return f"+{_fmt_report_num(v)}" if v >= 0 else f"−{_fmt_report_num(abs(v))}"
+
+
+def _drivers_human(p: dict) -> str:
+    addr = p["total"].split("!")[-1]
+    title = f"{p['label']} ({addr})" if p["label"] != addr else addr
+    step_pct = _fmt_num(p["step"] * 100)
+    lines = [f"What decides {title} = {_fmt_report_num(p['value'])} (each assumption moved ±{step_pct}%)"]
+
+    assumptions = p.get("assumptions") or []
+    if not assumptions:
+        lines.append("  no numeric inputs or typed-in numbers found")
+        return "\n".join(lines)
+
+    shown = assumptions[:15]
+    rows = []
+    for i, a in enumerate(shown, 1):
+        a_addr = a["cell"].split("!")[-1]
+        if a["kind"] == "typed":
+            desc = f"{a_addr} typed-in {_fmt_num(a['number'])}"
+            note = "typed into a formula, not visible as an input"
+        else:
+            lbl = f" ({a['label']})" if a["label"] and a["label"] != a_addr else ""
+            desc = f"{a_addr} input {_fmt_num(a['number'])}{lbl}"
+            note = ""
+        if a["not_recomputed"]:
+            eff = "not recomputed"
+        elif abs(a["up"] + a["down"]) > 0.5:
+            eff = f"{_signed_effect(a['up'])} / {_signed_effect(a['down'])}"
+        else:
+            eff = f"±{_fmt_report_num(abs(a['up']))}"
+        rows.append((f"{i:>3}. {desc}", eff, note))
+
+    col_w = max(len(r[0]) for r in rows) + 2
+    eff_w = max(len(r[1]) for r in rows)
+    for left, eff, note in rows:
+        if note:
+            lines.append(f"{left:<{col_w}} {eff:<{eff_w}}   {note}")
+        else:
+            lines.append(f"{left:<{col_w}} {eff}")
+
+    if len(assumptions) > 15:
+        lines.append(f"  … and {len(assumptions) - 15} more")
+
+    top_n = min(5, len(assumptions))
+    typed_top = sum(1 for a in assumptions[:top_n] if a["kind"] == "typed")
+    lines.append(f"{typed_top} of the top {top_n} are typed into formulas.")
+    return "\n".join(lines)
+
+
+def cmd_drivers(args) -> int:
+    with api.open_store(args.store) as s:
+        payload = api.drivers(s, args.cell, step=args.step, limit=args.limit)
+    _emit(args.json, payload, _freshness_note(payload["freshness"]) + _drivers_human(payload))
+    return EXIT_OK
+
+
 def cmd_mcp(args) -> int:
     from cellwise.mcp_server import serve
 
@@ -781,6 +876,14 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--store", required=True)
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_report)
+
+    p = sub.add_parser("drivers", help="rank which inputs and typed-in numbers decide a total")
+    p.add_argument("cell", help="'Sheet!A1', or 'A1' for a one-sheet workbook")
+    p.add_argument("--step", type=float, default=0.1, help="fractional bump (default: 0.1 for ±10%%)")
+    p.add_argument("--limit", type=int, default=200, help="maximum assumptions to preview")
+    p.add_argument("--store", required=True)
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(fn=cmd_drivers)
 
     p = sub.add_parser("mcp", help="run the Cellwise MCP server on stdio")
     p.add_argument("--store", required=True)

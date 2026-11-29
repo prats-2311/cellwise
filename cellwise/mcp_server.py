@@ -1,4 +1,4 @@
-"""MCP stdio server exposing Cellwise's six graph-backed operations via cellwise.api."""
+"""MCP stdio server exposing Cellwise's seven graph-backed operations via cellwise.api."""
 from __future__ import annotations
 
 import json
@@ -14,6 +14,7 @@ from cellwise.api import ApiError, BlockedByDecision
 IMPACT_LIMIT = 50
 RISKS_LIMIT = 25
 REPORT_LIMIT = 10
+DRIVERS_LIMIT = 50
 
 
 def _call(store_path: Path, fn: Callable[[], dict]) -> CallToolResult:
@@ -113,6 +114,16 @@ def build_server(store_path: str | Path) -> MCPServer:
             return res
 
         return _call(path, _run)
+
+    @mcp.tool(
+        description=(
+            "Which assumptions decide a total: every input and every number typed into a formula "
+            "upstream of it, each moved ±10% in a rolled-back Relate transaction, ranked by effect. Read-only."
+        ),
+        structured_output=False,
+    )
+    def drivers(total: str) -> CallToolResult:
+        return _call(path, lambda s: api.drivers(s, total, limit=DRIVERS_LIMIT))
 
     return mcp
 

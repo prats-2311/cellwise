@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from cellwise.graph import Smell, Store, load_smells
+from cellwise.refs import replace_literal
 
 DEFAULT_VAULT = Path(__file__).resolve().parents[1] / "vault"
 _REL_ORDER = {"x": 0, "1+x": 1, "1-x": 2, "x*100": 3, "x/100": 4}
@@ -219,3 +220,59 @@ def risks(store: Store, vault: str | Path | None = None, *, smells: list[Smell] 
         formatted.sort(key=lambda r: (meta[r.cell]["sheet"], meta[r.cell]["row"], meta[r.cell]["col"]))
         out.extend(formatted)
     return out
+
+
+def suggest_fix(store: Store, risk: Risk | dict) -> dict | None:
+    """Suggest an exact formula fix and rolled-back preview for fixable risk kinds."""
+    kind = risk["kind"] if isinstance(risk, dict) else risk.kind
+    cell_key = risk["cell"] if isinstance(risk, dict) else risk.cell
+    ev = risk["evidence"] if isinstance(risk, dict) else risk.evidence
+
+    if kind == "input_ignored":
+        target_key = ev["used_instead_in"]
+        target_cell = store.cell(target_key)
+        formula = target_cell["formula"]
+        wanted = float(ev["typed_number"])
+        idx = next((i for i, lit in enumerate(target_cell["typed_numbers"] or ()) if abs(float(lit) - wanted) <= 1e-9), None)
+        if idx is None or not formula:
+            return None
+        in_sheet, in_addr = cell_key.split("!", 1)
+        ref = in_addr if in_sheet == target_cell["sheet"] else f"'{in_sheet}'!{in_addr}"
+        rel_map = {"x": ref, "1+x": f"(1+{ref})", "1-x": f"(1-{ref})", "x*100": f"({ref}*100)", "x/100": f"({ref}/100)"}
+        rep = rel_map.get(ev.get("relation"))
+        if rep is None:
+            return None
+        new_formula = replace_literal(formula, idx, rep)
+    elif kind == "near_miss_number":
+        target_key = cell_key
+        target_cell = store.cell(target_key)
+        formula = target_cell["formula"]
+        wanted = float(ev["used"])
+        idx = next((i for i, lit in enumerate(target_cell["typed_numbers"] or ()) if abs(float(lit) - wanted) <= 1e-9), None)
+        if idx is None or not formula:
+            return None
+        new_formula = replace_literal(formula, idx, float(ev["expected"]))
+    else:
+        return None
+
+    sheets = store.workbook().get("sheets") or []
+    target_addr = target_key.split("!", 1)[1]
+    cmd_target = target_addr if len(sheets) == 1 else f'"{target_key}"'
+    command = f'cellwise apply {cmd_target} --formula "{new_formula}"'
+
+    sim = store.simulate(target_key, formula=new_formula)
+    preview = {
+        "totals": [
+            {
+                "key": t.key,
+                "label": t.label,
+                "before": t.before,
+                "after": t.after,
+                "delta": None if t.after is None or t.before is None else t.after - t.before,
+            }
+            for t in sim.totals
+        ],
+        "value": {"before": target_cell["value"], "after": sim.values.get(target_key)},
+        "new_inputs": sim.new_inputs,
+    }
+    return {"cell": target_key, "formula": new_formula, "command": command, "preview": preview}

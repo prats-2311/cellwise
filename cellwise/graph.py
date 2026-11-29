@@ -18,7 +18,7 @@ import relate
 
 from cellwise.ingest import WorkbookDoc, load_any
 from cellwise.recalc import EvalError, Unsupported, evaluate
-from cellwise.refs import col_to_num, parse_formula, to_r1c1
+from cellwise.refs import col_to_num, parse_formula, replace_literal, to_r1c1
 
 BATCH = 2000
 # Bounded downstream reach. Relate refuses bounds at or above its 1,000-hop safety limit
@@ -1164,3 +1164,116 @@ class Store:
                 "last_changed": timeline[-1] if timeline else None,
             })
         return out
+
+    # -- drivers ----------------------------------------------------------------------------
+    def drivers(self, key: str, step: float = 0.1, limit: int = 200) -> dict:
+        """Preview every numeric input and typed-in number behind `key` moving ±step."""
+        if step <= 0:
+            raise ValueError("step must be positive")
+        if limit < 0:
+            raise ValueError("limit must be non-negative")
+
+        t_rows = self._rows(
+            "MATCH (t:Cell {key: $key}) "
+            "RETURN t.key AS key, t.formula AS formula, t.num AS num, t.lits AS lits, "
+            "t.row_label AS row_label, t.col_label AS col_label",
+            {"key": key},
+        )
+        if not t_rows:
+            raise KeyError(key)
+        t = t_rows[0]
+
+        up_rows = self._rows(
+            "MATCH p = SHORTEST 1 (u:Cell)-[:FEEDS]->+(t:Cell) "
+            "WHERE t.key IN $keys "
+            "RETURN t.key AS key, "
+            "collect(DISTINCT {key: u.key, formula: u.formula, num: u.num, lits: u.lits, "
+            "row_label: u.row_label, col_label: u.col_label}) AS up",
+            {"keys": [key]},
+        )
+        up = list({u["key"]: u for r in up_rows for u in r["up"]}.values())
+
+        raw_assumptions = []
+        for u in up:
+            if not u["formula"] and u["num"] is not None:
+                raw_assumptions.append({
+                    "kind": "input",
+                    "cell": u["key"],
+                    "label": _label(u["row_label"], u["col_label"], u["key"]),
+                    "index": None,
+                    "number": float(u["num"]),
+                    "_formula": None,
+                })
+
+        for c in {c["key"]: c for c in [*up, t]}.values():
+            if not c["formula"]:
+                continue
+            c_label = _label(c["row_label"], c["col_label"], c["key"])
+            for idx, num in enumerate(c["lits"] or ()):
+                if num not in (0, 1):
+                    raw_assumptions.append({
+                        "kind": "typed",
+                        "cell": c["key"],
+                        "label": c_label,
+                        "index": idx,
+                        "number": float(num),
+                        "_formula": c["formula"],
+                    })
+
+        raw_assumptions.sort(key=lambda a: (a["cell"], -1 if a["index"] is None else a["index"]))
+        count = len(raw_assumptions)
+        truncated = count > limit
+        to_preview = raw_assumptions[:limit]
+
+        def _delta(sim: SimResult) -> tuple[float | None, bool]:
+            if key in sim.not_recomputed or t["num"] is None:
+                return None, True
+            for mv in sim.totals:
+                if mv.key == key:
+                    if mv.after is None or mv.before is None:
+                        return None, True
+                    return mv.after - mv.before, False
+            if key in sim.values:
+                return sim.values[key] - t["num"], False
+            return None, True
+
+        assumptions = []
+        for a in to_preview:
+            if a["kind"] == "input":
+                sim_up = self.simulate(a["cell"], value=a["number"] * (1.0 + step))
+                sim_dn = self.simulate(a["cell"], value=a["number"] * (1.0 - step))
+            else:
+                sim_up = self.simulate(a["cell"], formula=replace_literal(a["_formula"], a["index"], a["number"] * (1.0 + step)))
+                sim_dn = self.simulate(a["cell"], formula=replace_literal(a["_formula"], a["index"], a["number"] * (1.0 - step)))
+            up_d, nr_up = _delta(sim_up)
+            dn_d, nr_dn = _delta(sim_dn)
+            nr = nr_up or nr_dn
+            assumptions.append({
+                "kind": a["kind"],
+                "cell": a["cell"],
+                "label": a["label"],
+                "index": a["index"],
+                "number": a["number"],
+                "up": None if nr else up_d,
+                "down": None if nr else dn_d,
+                "not_recomputed": nr,
+            })
+
+        assumptions.sort(
+            key=lambda a: (
+                1 if a["not_recomputed"] else 0,
+                -round(abs(a["up"]), 6) if not a["not_recomputed"] and a["up"] is not None else 0.0,
+                a["cell"],
+                -1 if a["index"] is None else a["index"],
+            )
+        )
+
+        return {
+            "total": key,
+            "label": _label(t["row_label"], t["col_label"], key),
+            "value": t["num"],
+            "step": step,
+            "count": count,
+            "truncated": truncated,
+            "assumptions": assumptions,
+        }

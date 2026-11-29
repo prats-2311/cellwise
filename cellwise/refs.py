@@ -71,6 +71,30 @@ def parse_formula(formula: str, sheet: str, sheets: set[str]) -> Parsed:
     return out
 
 
+def literal_spans(formula: str) -> list[tuple[int, int]]:
+    """Character (start, end) spans of typed-in numbers in `formula`, matching parse_formula."""
+    text = re.sub(r'"[^"]*"', lambda m: '"' + " " * (len(m.group(0)) - 2) + '"', formula)
+    blanked = list(text)
+    for m in _REF.finditer(text):
+        if m.start() > 0 and (text[m.start() - 1].isalnum() or text[m.start() - 1] == "_"):
+            continue
+        for i in range(m.start(), m.end()):
+            blanked[i] = " "
+    rest = _FUNC.sub(lambda m: " " * len(m.group(0)), "".join(blanked))
+    spans: list[tuple[int, int]] = []
+    for m in _LITERAL.finditer(rest):
+        grp = 1 if m.group(1) is not None else 2
+        spans.append((m.start(grp), m.end(grp)))
+    return spans
+
+
+def replace_literal(formula: str, index: int, new: float | str) -> str:
+    """Replace the `index`-th typed-in number literal in `formula`."""
+    start, end = literal_spans(formula)[index]
+    rep = new if isinstance(new, str) else format(float(new), ".10g")
+    return formula[:start] + rep + formula[end:]
+
+
 def _rc_part(col_str: str, row_str: str, abs_c: bool, abs_r: bool, base_col: int, base_row: int) -> str:
     r, c = int(row_str), col_to_num(col_str)
     r_part = f"R{r}" if abs_r else ("R" if r == base_row else f"R[{r - base_row}]")

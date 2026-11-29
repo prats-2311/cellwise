@@ -155,7 +155,7 @@ def test_agents_get_the_report_tool(tmp_path):
                                  "clientInfo": {"name": "test", "version": "0"}})
         c.send({"jsonrpc": "2.0", "method": "notifications/initialized"})
         names = sorted(t["name"] for t in c.request("tools/list")["result"]["tools"])
-        assert names == ["apply_edit", "decide", "impact", "report", "risks", "simulate_edit"]
+        assert names == ["apply_edit", "decide", "drivers", "impact", "report", "risks", "simulate_edit"]
         err, out = c.tool("report", total="N32")
         assert not err and out["totals"][0]["built_from"]["cells"] == 18
     finally:
