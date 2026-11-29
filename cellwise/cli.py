@@ -6,14 +6,19 @@ Exit codes: 0 ok · 1 runtime error · 2 usage error (bad arguments, unknown cel
 from __future__ import annotations
 
 import argparse
+import hashlib
+import importlib.metadata
 import json
+import os
+import platform
+import shutil
 import sys
 import tempfile
 from importlib.resources import files
 from pathlib import Path
 
 from cellwise import api
-from cellwise.api import ApiError, BlockedByDecision
+from cellwise.api import ApiError, BlockedByDecision, Usage
 from cellwise.graph import Store
 from cellwise.ingest import load_any
 
@@ -48,7 +53,10 @@ def _impact_human(payload: dict) -> str:
     if c.get("typed_numbers"):
         lines.append(f"  typed-in numbers in this formula: {', '.join(str(n) for n in c['typed_numbers'])}")
     if not payload["totals"]:
-        lines.append("  feeds no other cell: this is a final total")
+        if c["formula"]:
+            lines.append("  feeds no other cell: this is a final total")
+        else:
+            lines.append("  no formula reads this cell: changing it moves nothing")
     else:
         lines.append(f"  feeds {len(payload['totals'])} final total(s):")
         for t in payload["totals"]:
@@ -271,17 +279,212 @@ def cmd_mcp(args) -> int:
     return EXIT_OK
 
 
-def cmd_demo(args) -> int:
-    doc = load_any(Path(str(files("cellwise.examples").joinpath(EXAMPLE))))
-    with tempfile.TemporaryDirectory() as tmp, Store(Path(tmp) / "el-paso") as s:
-        s.load(doc)
+def _pkg_version(name: str) -> str | None:
+    try:
+        return importlib.metadata.version(name)
+    except importlib.metadata.PackageNotFoundError:
+        return None
+
+
+def _demo_store_status(path: Path) -> str:
+    if not path.exists():
+        return "missing"
+    if not (path / "manifest.json").exists():
+        return "not_a_demo_store"
+    try:
+        with Store(path, read_only=True) as s:
+            wb = s.workbook()
+    except Exception:
+        return "not_a_demo_store"
+    if wb.get("name") != "el-paso-window-rock-2001.xls" or not wb.get("input_path"):
+        return "not_a_demo_store"
+    src = (path / wb["input_path"]).resolve()
+    if not src.exists():
+        return "stale"
+    return "fresh" if hashlib.sha256(src.read_bytes()).hexdigest() == wb.get("input_sha256") else "stale"
+
+
+def cmd_doctor(args) -> int:
+    py_ver = platform.python_version()
+    py_ok = sys.version_info >= (3, 10)
+    cw_ver = _pkg_version("cellwise")
+    rel_ver = _pkg_version("relate-db")
+    mcp_ver = _pkg_version("mcp")
+    rel_cli = shutil.which("relate")
+    key_set = bool(os.environ.get("ANTHROPIC_API_KEY"))
+    demo_status = _demo_store_status(Path("data/el-paso"))
+    payload = {
+        "python": py_ver,
+        "python_ok": py_ok,
+        "cellwise": cw_ver,
+        "relate_db": rel_ver,
+        "mcp": mcp_ver,
+        "relate_cli": rel_cli,
+        "anthropic_key_set": key_set,
+        "demo_store": demo_status,
+    }
+    lines = [
+        f"{'✓' if py_ok else '✗'} python {py_ver}",
+        f"{'✓' if cw_ver else '✗'} cellwise {cw_ver or 'not installed'}",
+        f"{'✓' if rel_ver else '✗'} relate-db {rel_ver or 'not installed'}",
+        f"{'✓' if mcp_ver else 'optional:'} mcp {mcp_ver or 'not installed'}",
+        f"{'✓' if rel_cli else 'optional:'} relate CLI {rel_cli or 'not found'}",
+        f"{'✓' if key_set else 'optional:'} ANTHROPIC_API_KEY {'set' if key_set else 'not set'}",
+        f"{'✓' if demo_status == 'fresh' else '✗'} demo store data/el-paso: {demo_status}",
+    ]
+    _emit(args.json, payload, "\n".join(lines))
+    return EXIT_OK if (py_ok and rel_ver is not None) else EXIT_RUNTIME
+
+
+def cmd_reset_demo(args) -> int:
+    store_path = Path(args.store)
+    if store_path.exists():
+        if not store_path.is_dir():
+            raise Usage(f"{store_path} is not a directory")
+        if any(store_path.iterdir()):
+            if not (store_path / "manifest.json").exists():
+                raise Usage(f"{store_path} is not a Cellwise store")
+            with Store(store_path, read_only=True) as s:
+                wb = s.workbook()
+            if wb.get("name") != "el-paso-window-rock-2001.xls":
+                raise Usage(f"{store_path} is not the El Paso demo store")
+    raw_bytes = files("cellwise.examples").joinpath(EXAMPLE).read_bytes()
+    target_wb = store_path.resolve().parent / "el-paso.cells.json"
+    target_wb.parent.mkdir(parents=True, exist_ok=True)
+    target_wb.write_bytes(raw_bytes)
+    if store_path.exists():
+        shutil.rmtree(store_path)
+    doc = load_any(target_wb)
+    with Store(store_path) as s:
+        s.load(doc, source=target_wb)
         wb = s.workbook()
-        payload = {"workbook": wb, "impact": api.impact_payload(s, f"{doc.sheets[0]}!L14")}
-    human = (
-        "Example: a real Enron workbook, 'El Paso Window Rock: Estimated Costs of Facilities' (2001)\n"
-        "Question: what does the pipeline cost cell L14 feed?\n\n" + _impact_human(payload["impact"])
+    payload = {"store": str(args.store), "workbook": wb, "decisions": 0, "edits": 0}
+    _emit(
+        args.json,
+        payload,
+        f"demo reset: {args.store} rebuilt from the packaged El Paso example (0 decisions, 0 edits)",
     )
-    _emit(args.json, payload, human)
+    return EXIT_OK
+
+
+def cmd_demo(args) -> int:
+    raw_bytes = files("cellwise.examples").joinpath(EXAMPLE).read_bytes()
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_dir = Path(tmp)
+        src = tmp_dir / "el-paso.cells.json"
+        src.write_bytes(raw_bytes)
+        store_path = tmp_dir / "el-paso"
+        doc = load_any(src)
+        with Store(store_path) as s:
+            s.load(doc, source=src)
+            wb = s.workbook()
+
+            r1 = api.impact(s, "L14")
+            r2 = api.risks(s)
+            r3 = api.simulate(s, "I29", value=0.4)
+            r4 = api.simulate(s, "L29", formula="L27*(1+I29)")
+            r5 = api.decide(s, "L29", "intentional", "30% range agreed with finance", by="finance")
+            try:
+                api.apply(s, "L29", formula="L27*(1+I29)", by="agent")
+                raise RuntimeError("expected BlockedByDecision")
+            except BlockedByDecision as e:
+                r6 = {"kind": e.kind, "message": e.message, "exit_code": e.exit_code, "decision": e.decision}
+            r7 = api.apply(
+                s,
+                "L29",
+                formula="L27*(1+I29)",
+                override_reason="finance asked to wire the input",
+                by="agent",
+            )
+            r8 = api.simulate(s, "I29", value=0.4)
+            r9 = api.history(s)
+
+    n32 = next(t for t in r1["totals"] if t["key"].endswith("!N32"))
+    before_map = {t["key"]: t for t in r3["totals"]}
+    after_map = {t["key"]: t for t in r8["totals"]}
+    before_delta = before_map[n32["key"]]["delta"] if n32["key"] in before_map else 0
+    after_delta = after_map[n32["key"]]["delta"]
+    summary = {
+        "total": n32["key"],
+        "label": n32["label"],
+        "before_fix_delta": before_delta,
+        "after_fix_delta": after_delta,
+    }
+
+    t_after = after_map[n32["key"]]
+    after_sign = "+" if t_after["delta"] >= 0 else "−"
+    new_feed = ", ".join(t.split("!")[-1] for t in r4["new_input_totals"][r4["new_inputs"][0]])
+    steps = [
+        {
+            "n": 1, "key": "impact", "title": "What pipeline cost cell L14 feeds",
+            "command": "cellwise impact L14 --store data/el-paso", "exit_code": 0, "result": r1,
+            "_lines": [f"    {n32['label']}  {_money(n32['value'])}   ({n32['hops']} steps: {' → '.join(k.split('!')[-1] for k in n32['path'])})"],
+        },
+        {
+            "n": 2, "key": "risks", "title": "Problems already in the sheet",
+            "command": "cellwise risks --store data/el-paso", "exit_code": 0, "result": r2,
+            "_lines": [f"    {r2['counts']['input_ignored']} ignored inputs: {r2['risks'][0]['detail']}"],
+        },
+        {
+            "n": 3, "key": "simulate_input", "title": "Preview changing I29 from 0.3 to 0.4",
+            "command": "cellwise simulate I29 --value 0.4 --store data/el-paso", "exit_code": 0, "result": r3,
+            "_lines": ["    no final total reads this cell: changing it moves nothing"] if not r3["totals"] else
+                      [f"    {t['label']}  {'+' if t['delta'] >= 0 else '−'}{_money(abs(t['delta']))}" for t in r3["totals"]],
+        },
+        {
+            "n": 4, "key": "simulate_fix", "title": "Preview wiring L29 to I29",
+            "command": 'cellwise simulate L29 --formula "L27*(1+I29)" --store data/el-paso', "exit_code": 0, "result": r4,
+            "_lines": [f"    new input I29 would now feed: {new_feed}"],
+        },
+        {
+            "n": 5, "key": "decide", "title": "Finance marks L29 intentional",
+            "command": 'cellwise decide L29 --verdict intentional --note "30% range agreed with finance" --by finance --store data/el-paso',
+            "exit_code": 0, "result": r5,
+            "_lines": [f"    {r5['id']}  L29  {r5['verdict']}  {r5['status']}  \"{r5['note']}\""],
+        },
+        {
+            "n": 6, "key": "apply_blocked", "title": "Agent tries to apply the fix without an override",
+            "command": 'cellwise apply L29 --formula "L27*(1+I29)" --by agent --store data/el-paso',
+            "exit_code": 4, "result": r6,
+            "_lines": [f"    blocked (exit 4): {r6['message']}"],
+        },
+        {
+            "n": 7, "key": "apply_override", "title": "Finance agrees; agent applies with an override reason",
+            "command": 'cellwise apply L29 --formula "L27*(1+I29)" --by agent --override-reason "finance asked to wire the input" --store data/el-paso',
+            "exit_code": 0, "result": r7,
+            "_lines": [f"    written=True  backup: {r7['backup']}"],
+        },
+        {
+            "n": 8, "key": "simulate_input_after", "title": "Preview changing I29 from 0.3 to 0.4 again",
+            "command": "cellwise simulate I29 --value 0.4 --store data/el-paso", "exit_code": 0, "result": r8,
+            "_lines": [f"    {t_after['label']}  {_money(t_after['before'])} → {_money(t_after['after'])}  ({after_sign}{_money(abs(t_after['delta']))})"],
+        },
+        {
+            "n": 9, "key": "history", "title": "Inspect the audit trail",
+            "command": "cellwise history --store data/el-paso", "exit_code": 0, "result": r9,
+            "_lines": ["    " + line for line in _history_human(r9["edits"]).splitlines()[:3]],
+        },
+    ]
+
+    before_s = "0" if before_delta == 0 else f"{'+' if before_delta > 0 else '−'}{_money(abs(before_delta))}"
+    after_s = f"{'+' if after_delta >= 0 else '−'}{_money(abs(after_delta))}"
+    human_lines = [
+        "Example: a real Enron workbook, 'El Paso Window Rock: Estimated Costs of Facilities' (2001)",
+        "Range input I29 holds 30%, but L29 computes L27*1.3 with the number typed in, so I29 does nothing.",
+        "",
+    ]
+    for st in steps:
+        human_lines.append(f"[{st['n']}/9] {st['title']}")
+        human_lines.append(f"  $ {st['command']}")
+        human_lines.extend(st.pop("_lines"))
+    human_lines.extend([
+        "",
+        f"Before the fix, moving the range input I29 from 30% to 40% changed {n32['label']} by {before_s}. After the fix: {after_s}.",
+        "Try it on the committed graph: cellwise impact L14 --store data/el-paso  (cellwise reset-demo puts it back)",
+    ])
+
+    payload = {"workbook": wb, "steps": steps, "summary": summary, "impact": r1}
+    _emit(args.json, payload, "\n".join(human_lines))
     return EXIT_OK
 
 
@@ -358,6 +561,15 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("demo", help="run the built-in example (no setup, no key)")
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_demo)
+
+    p = sub.add_parser("reset-demo", help="rebuild the El Paso demo store from the packaged example")
+    p.add_argument("--store", default="data/el-paso")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(fn=cmd_reset_demo)
+
+    p = sub.add_parser("doctor", help="check Python, Relate, MCP, and demo store health")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(fn=cmd_doctor)
 
     args = ap.parse_args(argv)
     try:

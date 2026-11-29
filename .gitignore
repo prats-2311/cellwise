@@ -7,6 +7,12 @@ __pycache__/
 # relate store runtime files
 .cypherlite.lock
 .cypherlite.writer
+data/el-paso/edits/
+# ...except the demo store's markers: Relate can't open a cloned store without them
+!data/el-paso/.cypherlite.lock
+!data/el-paso/.cypherlite.writer
+!data/el-paso/wal/.cypherlite.lock
+!data/el-paso/wal/.cypherlite.writer
 # relate markdown vault runtime files
 vault/.relate/
 vault/log.md
