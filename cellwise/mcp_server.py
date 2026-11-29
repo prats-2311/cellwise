@@ -53,8 +53,9 @@ def build_server(store_path: str | Path) -> MCPServer:
 
     @mcp.tool(
         description=(
-            "List problems already in the workbook: inputs the sheet ignores, and typed-in numbers "
-            "on the way to a total, each with any decision a person recorded."
+            "List problems already in the workbook: inputs the sheet ignores, typed-in numbers "
+            "on the way to a total, and formulas that break their neighbours' pattern, each with any "
+            "decision a person recorded. The checks are named Cypher queries in vault/Smell."
         ),
         structured_output=False,
     )

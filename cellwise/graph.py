@@ -5,6 +5,8 @@ import hashlib
 import json
 import os
 import re
+import shutil
+import tempfile
 import uuid
 from collections import defaultdict
 from dataclasses import dataclass, field
@@ -15,7 +17,7 @@ import relate
 
 from cellwise.ingest import WorkbookDoc, load_any
 from cellwise.recalc import EvalError, Unsupported, evaluate
-from cellwise.refs import parse_formula, to_r1c1
+from cellwise.refs import col_to_num, parse_formula, to_r1c1
 
 BATCH = 2000
 # Bounded downstream reach. Relate refuses bounds at or above its 1,000-hop safety limit
@@ -81,6 +83,17 @@ class ApplyResult:
     backup: str           # path of the saved original, relative to the store directory
 
 
+@dataclass
+class Smell:
+    name: str
+    kind: str          # name with "-" -> "_"
+    title: str
+    order: int
+    query: str
+    text: str
+    cites: list[dict]  # [{"name", "title", "year", "url", ...}] from the CITES links, sorted by name
+
+
 class Stale(Exception):
     """The workbook behind the graph changed or vanished and the graph can't be refreshed."""
 
@@ -89,6 +102,72 @@ class Blocked(Exception):
     def __init__(self, decision: dict):
         super().__init__(decision.get("note", ""))
         self.decision = decision
+
+
+class SmellError(Exception):
+    def __init__(self, smell: str, message: str):
+        super().__init__(message)
+        self.smell = smell
+        self.message = message
+
+
+_VAULT_MANIFEST = json.dumps({
+    "codec": "markdown",
+    "checkpoint_lsn": 0,
+    "commit_ts": 0,
+    "bodies": {"default": ["text"], "per_label": {}},
+})
+
+
+def load_smells(vault: str | Path) -> list[Smell]:
+    """Read smell queries and citations from a Relate markdown vault via a temporary copy."""
+    vault_path = Path(vault)
+    if not any((vault_path / "Smell").glob("*.md")):
+        raise FileNotFoundError(f"no smell vault at {vault_path} (expected Smell/*.md files there)")
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_path = Path(tmp)
+        for md in vault_path.rglob("*.md"):
+            dst = tmp_path / md.relative_to(vault_path)
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(md, dst)
+        (tmp_path / ".relate").mkdir(parents=True, exist_ok=True)
+        (tmp_path / ".relate" / "manifest.json").write_text(_VAULT_MANIFEST)
+        conn = relate.connect(str(tmp_path))
+        try:
+            rows = [dict(r) for r in conn.execute(
+                "MATCH (s:Smell) OPTIONAL MATCH (s)-[:CITES]->(r:Research) "
+                "RETURN s.name AS name, s.title AS title, s.order AS order, s.query AS query, s.text AS text, "
+                "r.name AS r_name, r.title AS r_title, r.authors AS r_authors, r.venue AS r_venue, "
+                "r.year AS r_year, r.url AS r_url"
+            )]
+        finally:
+            conn.close()
+
+    by_name: dict[str, Smell] = {}
+    for row in rows:
+        name = row["name"]
+        if name not in by_name:
+            by_name[name] = Smell(
+                name=name,
+                kind=name.replace("-", "_"),
+                title=row["title"] or "",
+                order=int(row["order"]) if row["order"] is not None else 0,
+                query=row["query"] or "",
+                text=(row["text"] or "").strip(),
+                cites=[],
+            )
+        if row["r_name"] is not None:
+            by_name[name].cites.append({
+                "name": row["r_name"],
+                "title": row["r_title"],
+                "authors": row["r_authors"],
+                "venue": row["r_venue"],
+                "year": row["r_year"],
+                "url": row["r_url"],
+            })
+    for s in by_name.values():
+        s.cites.sort(key=lambda c: c["name"])
+    return sorted(by_name.values(), key=lambda s: (s.order, s.name))
 
 
 def _sha256(path: Path) -> str:
@@ -102,6 +181,11 @@ def _label(row_label, col_label, key) -> str:
 def _row_num(addr_or_key: str) -> int:
     m = re.search(r"(\d+)$", addr_or_key)
     return int(m.group(1)) if m else 0
+
+
+def _pos(addr: str) -> tuple[int, int]:
+    m = re.match(r"^([A-Z]+)(\d+)$", addr)
+    return (int(m.group(2)), col_to_num(m.group(1))) if m else (0, 0)
 
 
 def _cell_sig(formula: str | None, addr: str, num: float | None) -> str:
@@ -144,16 +228,18 @@ class Store:
         cells = []
         for c in doc.cells.values():
             num = float(c.value) if isinstance(c.value, (int, float)) and not isinstance(c.value, bool) else None
+            row, col = _pos(c.addr)
             cells.append({
-                "key": c.key, "sheet": c.sheet, "addr": c.addr, "formula": c.formula or "",
+                "key": c.key, "sheet": c.sheet, "addr": c.addr, "row": row, "col": col, "formula": c.formula or "",
                 "num": num, "text": c.value if isinstance(c.value, str) else None,
                 "lits": c.literals, "row_label": c.row_label, "col_label": c.col_label,
                 "sig": _cell_sig(c.formula, c.addr, num),
             })
         for i in range(0, len(cells), BATCH):
             self.conn.execute(
-                "UNWIND $rows AS r CREATE (:Cell {key: r.key, sheet: r.sheet, addr: r.addr, formula: r.formula, "
-                "num: r.num, text: r.text, lits: r.lits, row_label: r.row_label, col_label: r.col_label, sig: r.sig})",
+                "UNWIND $rows AS r CREATE (:Cell {key: r.key, sheet: r.sheet, addr: r.addr, row: r.row, col: r.col, "
+                "formula: r.formula, num: r.num, text: r.text, lits: r.lits, row_label: r.row_label, "
+                "col_label: r.col_label, sig: r.sig})",
                 {"rows": cells[i:i + BATCH]},
             )
         edges = [{"src": s, "dst": d} for s, d in doc.edges]
@@ -199,8 +285,9 @@ class Store:
 
     def cell(self, key: str) -> dict:
         rows = self._rows(
-            "MATCH (c:Cell {key: $key}) RETURN c.key AS key, c.sheet AS sheet, c.formula AS formula, "
-            "c.num AS value, c.lits AS typed_numbers, c.row_label AS row_label, c.col_label AS col_label",
+            "MATCH (c:Cell {key: $key}) RETURN c.key AS key, c.sheet AS sheet, c.row AS row, c.col AS col, "
+            "c.formula AS formula, c.num AS value, c.lits AS typed_numbers, c.row_label AS row_label, "
+            "c.col_label AS col_label",
             {"key": key},
         )
         if not rows:
@@ -231,6 +318,33 @@ class Store:
         rows = self._rows("MATCH (c:Cell) WHERE c.key IN $keys RETURN c.key AS k, c.row_label AS r, c.col_label AS c",
                           {"keys": list(keys)})
         return {x["k"]: _label(x["r"], x["c"], x["k"]) for x in rows}
+
+    def cell_meta(self, keys: list[str]) -> dict[str, dict]:
+        if not keys:
+            return {}
+        rows = self._rows(
+            "MATCH (c:Cell) WHERE c.key IN $keys OPTIONAL MATCH (c)-[r:FEEDS]->() "
+            "RETURN c.key AS key, c.sheet AS sheet, c.addr AS addr, c.row AS row, c.col AS col, "
+            "c.row_label AS row_label, c.col_label AS col_label, count(r) > 0 AS feeds_out",
+            {"keys": list(keys)},
+        )
+        return {
+            x["key"]: {
+                "sheet": x["sheet"],
+                "addr": x["addr"],
+                "row": x["row"],
+                "col": x["col"],
+                "label": _label(x["row_label"], x["col_label"], x["key"]),
+                "feeds_out": x["feeds_out"],
+            }
+            for x in rows
+        }
+
+    def smell_rows(self, smell: Smell) -> list[dict]:
+        try:
+            return self._rows(smell.query)
+        except Exception as e:
+            raise SmellError(smell.name, str(e)) from e
 
     def totals_for(self, keys: list[str]) -> dict[str, list[str]]:
         """Sorted final totals each cell feeds; a cell that is itself a total maps to [itself]."""

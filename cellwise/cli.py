@@ -150,13 +150,67 @@ def _risks_human(p: dict) -> str:
         extra = f" ({also})" if also else ""
         dec = f" [decided: {r['decision']['verdict']}, {r['decision']['status']}]" if r.get("decision") else ""
         lines.append(f"  • {addr} ({r['label']}) {nums} → feeds {feeds}{extra}{dec}")
+
+    inc = [r for r in p["risks"] if r["kind"] == "inconsistent_formula"]
+    if "inconsistent_formula" in p["counts"]:
+        lines.append(
+            f"{len(inc)} formula{' that breaks its' if len(inc) == 1 else 's that break their'} neighbours' pattern"
+        )
+        for r in inc:
+            addr = r["cell"].split("!")[-1]
+            dec = f" [decided: {r['decision']['verdict']}, {r['decision']['status']}]" if r.get("decision") else ""
+            lines.append(f"  • {addr} ({r['label']}) {r['detail']}{dec}")
+
+    known = {"input_ignored", "hardcoded_on_path", "inconsistent_formula"}
+    for s in p.get("smells", []):
+        if s["kind"] in known:
+            continue
+        items = [r for r in p["risks"] if r["kind"] == s["kind"]]
+        lines.append(f"{len(items)} {s['title']}")
+        for r in items:
+            addr = r["cell"].split("!")[-1]
+            dec = f" [decided: {r['decision']['verdict']}, {r['decision']['status']}]" if r.get("decision") else ""
+            lines.append(f"  • {addr} ({r['label']}) {r['detail']}{dec}")
     return "\n".join(lines)
 
 
 def cmd_risks(args) -> int:
     with api.open_store(args.store) as s:
-        payload = api.risks(s)
+        payload = api.risks(s, vault=args.vault)
     _emit(args.json, payload, _freshness_note(payload["freshness"]) + _risks_human(payload))
+    return EXIT_OK
+
+
+def _cite_short(c: dict) -> str:
+    authors = [a.strip() for a in (c.get("authors") or "").split(",") if a.strip()]
+    if len(authors) >= 3:
+        who = f"{authors[0].split()[-1]} et al."
+    elif len(authors) == 2:
+        who = f"{authors[0].split()[-1]} & {authors[1].split()[-1]}"
+    elif len(authors) == 1:
+        who = authors[0].split()[-1]
+    else:
+        who = c.get("title", "")
+    parts = [f"{who} {c['year']}".strip()]
+    if c.get("venue"):
+        parts.append(c["venue"])
+    return ", ".join(parts)
+
+
+def _smells_human(smells: list[dict]) -> str:
+    if not smells:
+        return "no smells in vault"
+    lines = []
+    for s in smells:
+        cites = "; ".join(_cite_short(c) for c in s.get("cites") or [])
+        suffix = f"  ({cites})" if cites else ""
+        lines.append(f"{s['name']}  {s['title']}{suffix}")
+    return "\n".join(lines)
+
+
+def cmd_smells(args) -> int:
+    payload = api.smells(vault=args.vault)
+    _emit(args.json, payload, _smells_human(payload["smells"]))
     return EXIT_OK
 
 
@@ -269,8 +323,14 @@ def main(argv: list[str] | None = None) -> int:
 
     p = sub.add_parser("risks", help="find ignored inputs and typed-in numbers on the way to totals")
     p.add_argument("--store", required=True)
+    p.add_argument("--vault", default=None, help="directory of the smell pack vault")
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_risks)
+
+    p = sub.add_parser("smells", help="list the named Cypher checks in the smell pack vault")
+    p.add_argument("--vault", default=None, help="directory of the smell pack vault")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(fn=cmd_smells)
 
     p = sub.add_parser("decide", help="record a decision (intentional or accidental) on a cell")
     p.add_argument("cell")

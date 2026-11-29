@@ -7,3 +7,7 @@ __pycache__/
 # relate store runtime files
 .cypherlite.lock
 .cypherlite.writer
+# relate markdown vault runtime files
+vault/.relate/
+vault/log.md
+vault/**/index.md

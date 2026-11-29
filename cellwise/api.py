@@ -4,8 +4,8 @@ from __future__ import annotations
 from dataclasses import asdict
 from pathlib import Path
 
-from cellwise.checks import risks as find_risks
-from cellwise.graph import Blocked, Stale, Store
+from cellwise.checks import DEFAULT_VAULT, risks as find_risks
+from cellwise.graph import Blocked, SmellError, Stale, Store, load_smells
 
 
 class ApiError(Exception):
@@ -45,6 +45,11 @@ class BlockedByDecision(ApiError):
         )
         super().__init__("blocked_by_decision", msg, 4)
         self.decision = decision
+
+
+class BadSmell(ApiError):
+    def __init__(self, smell: str, message: str):
+        super().__init__("bad_smell", f"smell {smell} (vault/Smell/{smell}.md) failed: {message}", 1)
 
 
 def open_store(path) -> Store:
@@ -168,10 +173,21 @@ def history(store: Store) -> dict:
     return {"edits": store.edits(), "freshness": status}
 
 
-def risks(store: Store) -> dict:
+def _load_smells(vault: str | Path | None):
+    try:
+        return load_smells(vault or DEFAULT_VAULT)
+    except FileNotFoundError as e:
+        raise Usage(str(e)) from None
+
+
+def risks(store: Store, vault: str | Path | None = None) -> dict:
     status = _fresh(store)
-    found = find_risks(store)
-    counts = {"input_ignored": 0, "hardcoded_on_path": 0}
+    smells_list = _load_smells(vault)
+    try:
+        found = find_risks(store, vault=vault, smells=smells_list)
+    except SmellError as e:
+        raise BadSmell(e.smell, e.message) from e
+    counts = {s.kind: 0 for s in smells_list}
     for r in found:
         counts[r.kind] = counts.get(r.kind, 0) + 1
     decs = store.decisions_for(sorted({r.cell for r in found}))
@@ -180,8 +196,13 @@ def risks(store: Store) -> dict:
         "risks": risk_dicts,
         "counts": counts,
         "labels": store.labels(sorted({t for r in found for t in r.totals})),
+        "smells": [{"name": s.name, "kind": s.kind, "title": s.title, "cites": s.cites} for s in smells_list],
         "freshness": status,
     }
+
+
+def smells(vault: str | Path | None = None) -> dict:
+    return {"smells": [asdict(s) for s in _load_smells(vault)]}
 
 
 def decide(store: Store, cell: str, verdict: str, note: str = "", by: str = "human") -> dict:
