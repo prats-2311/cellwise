@@ -1,5 +1,6 @@
 {
   "mcpServers": {
-    "cellwise": {"command": ".venv/bin/python", "args": ["-m", "cellwise", "mcp", "--store", "data/el-paso"]}
+    "cellwise": {"command": ".venv/bin/python", "args": ["-m", "cellwise", "mcp", "--store", "data/el-paso"]},
+    "relate": {"command": "relate", "args": ["serve", "--database", "data/el-paso", "--mcp", "stdio", "--read-only=live"]}
   }
 }
