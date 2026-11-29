@@ -77,22 +77,34 @@ def _resolve_cell(store: Store, ref: str) -> str:
     raise UnknownCell(ref)
 
 
-def impact_payload(store: Store, key: str) -> dict:
-    totals = store.impact(key)
+def _graph_stamp(store: Store) -> dict:
+    wb = store.workbook()
+    return {"workbook_sha": wb.get("input_sha256"), "built_at": wb.get("built_at")}
+
+
+def impact_payload(store: Store, key: str, limit: int | None = None) -> dict:
+    all_totals = store.impact(key, limit=10_000)
+    total_count = len(all_totals)
+    truncated = limit is not None and total_count > limit
+    shown = all_totals[:limit] if limit is not None else all_totals
     return {
         "cell": store.cell_info(key),
         "totals": [
             {"key": t.key, "label": t.label, "value": t.value, "hops": len(t.path) - 1, "path": t.path}
-            for t in totals
+            for t in shown
         ],
+        "truncated": truncated,
+        "total_count": total_count,
     }
 
 
-def impact(store: Store, cell: str) -> dict:
+def impact(store: Store, cell: str, limit: int | None = None) -> dict:
+    if limit is not None and limit < 0:
+        raise Usage("limit must be non-negative")
     status = _fresh(store)
     try:
         key = _resolve_cell(store, cell)
-        return {**impact_payload(store, key), "freshness": status}
+        return {**impact_payload(store, key, limit=limit), "graph": _graph_stamp(store), "freshness": status}
     except KeyError:
         raise UnknownCell(cell) from None
 
@@ -135,7 +147,7 @@ def simulate(store: Store, cell: str, value=None, formula: str | None = None) ->
         raise UnknownCell(cell) from None
     except ValueError as e:
         raise Usage(str(e)) from e
-    return _sim_payload(info, val, clean_formula, r, status)
+    return {**_sim_payload(info, val, clean_formula, r, status), "graph": _graph_stamp(store)}
 
 
 def apply(
@@ -166,12 +178,18 @@ def apply(
         "written": True,
         "edit_id": res.edit_id,
         "backup": res.backup,
+        "graph": _graph_stamp(store),
     }
 
 
 def history(store: Store) -> dict:
     status = _fresh(store)
-    return {"edits": store.edits(), "freshness": status}
+    return {
+        "edits": store.edits(),
+        "changes": store.changes(),
+        "graph": _graph_stamp(store),
+        "freshness": status,
+    }
 
 
 def _load_smells(vault: str | Path | None):
@@ -181,23 +199,57 @@ def _load_smells(vault: str | Path | None):
         raise Usage(str(e)) from None
 
 
-def risks(store: Store, vault: str | Path | None = None) -> dict:
+def risks(store: Store, vault: str | Path | None = None, limit: int | None = None) -> dict:
+    if limit is not None and limit < 0:
+        raise Usage("limit must be non-negative")
     status = _fresh(store)
     smells_list = _load_smells(vault)
     try:
         found = find_risks(store, vault=vault, smells=smells_list)
     except SmellError as e:
         raise BadSmell(e.smell, e.message) from e
+
     counts = {s.kind: 0 for s in smells_list}
-    for r in found:
-        counts[r.kind] = counts.get(r.kind, 0) + 1
+    open_counts = {s.kind: 0 for s in smells_list}
+    ack_counts = {s.kind: 0 for s in smells_list}
     decs = store.decisions_for(sorted({r.cell for r in found}))
-    risk_dicts = [{**asdict(r), "decision": decs.get(r.cell)} for r in found]
+    all_risk_dicts = []
+    for r in found:
+        d = decs.get(r.cell)
+        is_ack = bool(d and d["verdict"] == "intentional" and d["status"] == "current")
+        r_status = "acknowledged" if is_ack else "open"
+        counts[r.kind] = counts.get(r.kind, 0) + 1
+        if is_ack:
+            ack_counts[r.kind] = ack_counts.get(r.kind, 0) + 1
+        else:
+            open_counts[r.kind] = open_counts.get(r.kind, 0) + 1
+        all_risk_dicts.append({**asdict(r), "decision": d, "status": r_status})
+
+    truncated: dict[str, int] = {}
+    if limit is not None:
+        kept = []
+        per_kind: dict[str, int] = {}
+        for r in all_risk_dicts:
+            k = r["kind"]
+            n = per_kind.get(k, 0)
+            if n < limit:
+                kept.append(r)
+                per_kind[k] = n + 1
+            else:
+                truncated[k] = truncated.get(k, 0) + 1
+        risk_dicts = kept
+    else:
+        risk_dicts = all_risk_dicts
+
     return {
         "risks": risk_dicts,
         "counts": counts,
-        "labels": store.labels(sorted({t for r in found for t in r.totals})),
+        "open": open_counts,
+        "acknowledged": ack_counts,
+        "truncated": truncated,
+        "labels": store.labels(sorted({t for r in risk_dicts for t in r["totals"]})),
         "smells": [{"name": s.name, "kind": s.kind, "title": s.title, "cites": s.cites} for s in smells_list],
+        "graph": _graph_stamp(store),
         "freshness": status,
     }
 
@@ -237,9 +289,9 @@ def decide(store: Store, cell: str, verdict: str, note: str = "", by: str = "hum
         raise UnknownCell(cell) from None
     except ValueError as e:
         raise Usage(str(e)) from e
-    return {**d, "freshness": status}
+    return {**d, "graph": _graph_stamp(store), "freshness": status}
 
 
 def decisions(store: Store) -> dict:
     status = _fresh(store)
-    return {"decisions": store.decisions(), "freshness": status}
+    return {"decisions": store.decisions(), "graph": _graph_stamp(store), "freshness": status}

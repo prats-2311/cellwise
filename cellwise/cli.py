@@ -84,8 +84,9 @@ def _freshness_note(status: str) -> str:
 
 def cmd_impact(args) -> int:
     with api.open_store(args.store) as s:
-        payload = api.impact(s, args.cell)
-    _emit(args.json, payload, _freshness_note(payload["freshness"]) + _impact_human(payload))
+        payload = api.impact(s, args.cell, limit=args.limit)
+    extra = f"\n  (showing {len(payload['totals'])} of {payload['total_count']} totals)" if payload.get("truncated") else ""
+    _emit(args.json, payload, _freshness_note(payload["freshness"]) + _impact_human(payload) + extra)
     return EXIT_OK
 
 
@@ -131,60 +132,60 @@ def cmd_apply(args) -> int:
     return EXIT_OK
 
 
-def _risks_human(p: dict) -> str:
-    ign = [r for r in p["risks"] if r["kind"] == "input_ignored"]
-    hard = [r for r in p["risks"] if r["kind"] == "hardcoded_on_path"]
-    lines = [f"{len(ign)} input{'s' if len(ign) != 1 else ''} the sheet ignores"]
-    for r in ign:
-        ev = r["evidence"]
-        addr = r["cell"].split("!")[-1]
+def _risk_line(r: dict, labels: dict[str, str]) -> str:
+    ev = r["evidence"]
+    addr = r["cell"].split("!")[-1]
+    dec = f" [decided: {r['decision']['verdict']}, {r['decision']['status']}]" if r.get("decision") else ""
+    if r["kind"] == "input_ignored":
         used = ev["used_instead_in"].split("!")[-1]
-        feeds = ", ".join(p["labels"].get(t, t.split("!")[-1]) for t in r["totals"]) or "nothing"
-        dec = f" [decided: {r['decision']['verdict']}, {r['decision']['status']}]" if r.get("decision") else ""
-        lines.append(
+        feeds = ", ".join(labels.get(t, t.split("!")[-1]) for t in r["totals"]) or "nothing"
+        return (
             f"  • {addr} ({r['label']}) holds {_fmt_num(ev['value'])}, "
             f"but {used} uses a typed-in {_fmt_num(ev['typed_number'])} ({ev['relation']}) instead → feeds {feeds}{dec}"
         )
-    lines.append(f"{len(hard)} typed-in number{'s' if len(hard) != 1 else ''} on the way to a total")
-    for r in hard:
-        ev = r["evidence"]
-        addr = r["cell"].split("!")[-1]
+    if r["kind"] == "hardcoded_on_path":
         nums = ", ".join(_fmt_num(n) for n in ev["typed_numbers"])
-        feeds = ", ".join(p["labels"].get(t, t.split("!")[-1]) for t in r["totals"])
+        feeds = ", ".join(labels.get(t, t.split("!")[-1]) for t in r["totals"])
         also = "; ".join(
             f"{k} also typed into {', '.join(c.split('!')[-1] for c in cs)}"
             for k, cs in ev["also_in"].items()
         )
         extra = f" ({also})" if also else ""
-        dec = f" [decided: {r['decision']['verdict']}, {r['decision']['status']}]" if r.get("decision") else ""
-        lines.append(f"  • {addr} ({r['label']}) {nums} → feeds {feeds}{extra}{dec}")
+        return f"  • {addr} ({r['label']}) {nums} → feeds {feeds}{extra}{dec}"
+    return f"  • {addr} ({r['label']}) {r['detail']}{dec}"
 
-    inc = [r for r in p["risks"] if r["kind"] == "inconsistent_formula"]
-    if "inconsistent_formula" in p["counts"]:
-        lines.append(
-            f"{len(inc)} formula{' that breaks its' if len(inc) == 1 else 's that break their'} neighbours' pattern"
-        )
-        for r in inc:
-            addr = r["cell"].split("!")[-1]
-            dec = f" [decided: {r['decision']['verdict']}, {r['decision']['status']}]" if r.get("decision") else ""
-            lines.append(f"  • {addr} ({r['label']}) {r['detail']}{dec}")
 
-    known = {"input_ignored", "hardcoded_on_path", "inconsistent_formula"}
+def _risks_human(p: dict) -> str:
+    open_risks = [r for r in p["risks"] if r.get("status") != "acknowledged"]
+    ack_risks = [r for r in p["risks"] if r.get("status") == "acknowledged"]
+    total_open = sum(p["open"].values()) if "open" in p else len(open_risks)
+    total_ack = sum(p["acknowledged"].values()) if "acknowledged" in p else len(ack_risks)
+
+    lines = [f"{total_open} open problem{'s' if total_open != 1 else ''} ({total_ack} acknowledged)"]
+    headers = {
+        "input_ignored": lambda n: f"{n} input{'s' if n != 1 else ''} the sheet ignores",
+        "hardcoded_on_path": lambda n: f"{n} typed-in number{'s' if n != 1 else ''} on the way to a total",
+        "inconsistent_formula": lambda n: f"{n} formula{' that breaks its' if n == 1 else 's that break their'} neighbours' pattern",
+    }
     for s in p.get("smells", []):
-        if s["kind"] in known:
-            continue
-        items = [r for r in p["risks"] if r["kind"] == s["kind"]]
-        lines.append(f"{len(items)} {s['title']}")
+        kind = s["kind"]
+        items = [r for r in open_risks if r["kind"] == kind]
+        n = p["open"][kind] if "open" in p and kind in p["open"] else len(items)
+        hdr = headers[kind](n) if kind in headers else f"{n} {s['title']}"
+        lines.append(hdr)
         for r in items:
-            addr = r["cell"].split("!")[-1]
-            dec = f" [decided: {r['decision']['verdict']}, {r['decision']['status']}]" if r.get("decision") else ""
-            lines.append(f"  • {addr} ({r['label']}) {r['detail']}{dec}")
+            lines.append(_risk_line(r, p["labels"]))
+
+    if ack_risks:
+        lines.append(f"acknowledged by a person ({len(ack_risks)}):")
+        for r in ack_risks:
+            lines.append(_risk_line(r, p["labels"]))
     return "\n".join(lines)
 
 
 def cmd_risks(args) -> int:
     with api.open_store(args.store) as s:
-        payload = api.risks(s, vault=args.vault)
+        payload = api.risks(s, vault=args.vault, limit=args.limit)
     _emit(args.json, payload, _freshness_note(payload["freshness"]) + _risks_human(payload))
     return EXIT_OK
 
@@ -279,22 +280,48 @@ def cmd_decisions(args) -> int:
     return EXIT_OK
 
 
-def _history_human(edits: list[dict]) -> str:
-    if not edits:
+def _fmt_cell_val(formula: str | None, value) -> str:
+    if formula:
+        return f"={formula}"
+    if isinstance(value, (int, float)) and not isinstance(value, bool):
+        return _fmt_num(value)
+    return str(value)
+
+
+def _history_human(p: dict) -> str:
+    entries = []
+    for e in p.get("edits", []):
+        entries.append((e.get("tseq") or e.get("seq", 0), 0, e))
+    for c in p.get("changes", []):
+        entries.append((c["tseq"], 1, c))
+    if not entries:
         return "no edits recorded"
+    entries.sort(key=lambda item: (item[0], item[1]))
     lines = []
-    for e in edits:
-        before = f"={e['before_formula']}" if e["before_formula"] else str(e["before_value"])
-        after = f"={e['after_formula']}" if e["after_formula"] else str(e["after_value"])
-        ov = f"  override={e['override_reason']!r}" if e.get("override_reason") else ""
-        lines.append(f"{e['id']}  {e['at']}  {e['cell'].split('!')[-1]}  by={e['by']}  {before} → {after}{ov}")
+    for _, kind_flag, item in entries:
+        if kind_flag == 0:
+            before = _fmt_cell_val(item["before_formula"], item["before_value"])
+            after = _fmt_cell_val(item["after_formula"], item["after_value"])
+            ov = f"  override={item['override_reason']!r}" if item.get("override_reason") else ""
+            lines.append(f"{item['id']}  {item['at']}  {item['cell'].split('!')[-1]}  by={item['by']}  {before} → {after}{ov}")
+        else:
+            if item["cells"]:
+                for ch in item["cells"][:5]:
+                    before = _fmt_cell_val(ch["before_formula"], ch["before_value"])
+                    after = _fmt_cell_val(ch["after_formula"], ch["after_value"])
+                    lines.append(f"{item['at']}  {item['by']}  {ch['cell'].split('!')[-1]} {before} → {after}")
+                extra = item["cells_changed"] - min(5, len(item["cells"]))
+                if extra > 0:
+                    lines.append(f"  … and {extra} more")
+            else:
+                lines.append(f"{item['at']}  {item['by']}  +{item['cells_added']} -{item['cells_removed']} cells")
     return "\n".join(lines)
 
 
 def cmd_history(args) -> int:
     with api.open_store(args.store) as s:
         payload = api.history(s)
-    _emit(args.json, payload, _freshness_note(payload["freshness"]) + _history_human(payload["edits"]))
+    _emit(args.json, payload, _freshness_note(payload["freshness"]) + _history_human(payload))
     return EXIT_OK
 
 
@@ -488,7 +515,7 @@ def cmd_demo(args) -> int:
         {
             "n": 9, "key": "history", "title": "Inspect the audit trail",
             "command": "cellwise history --store data/el-paso", "exit_code": 0, "result": r9,
-            "_lines": ["    " + line for line in _history_human(r9["edits"]).splitlines()[:3]],
+            "_lines": ["    " + line for line in _history_human(r9).splitlines()[:3]],
         },
     ]
 
@@ -527,6 +554,7 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("impact", help="every final total a cell feeds, with the route")
     p.add_argument("cell", help="'Sheet!A1', or 'A1' for a one-sheet workbook")
     p.add_argument("--store", required=True)
+    p.add_argument("--limit", type=int, default=None)
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_impact)
 
@@ -553,6 +581,7 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("risks", help="find ignored inputs and typed-in numbers on the way to totals")
     p.add_argument("--store", required=True)
     p.add_argument("--vault", default=None, help="directory of the smell pack vault")
+    p.add_argument("--limit", type=int, default=None)
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_risks)
 

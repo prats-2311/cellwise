@@ -11,6 +11,9 @@ from mcp.types import CallToolResult, TextContent
 from cellwise import api
 from cellwise.api import ApiError, BlockedByDecision
 
+IMPACT_LIMIT = 50
+RISKS_LIMIT = 25
+
 
 def _call(store_path: Path, fn: Callable[[], dict]) -> CallToolResult:
     try:
@@ -34,12 +37,13 @@ def build_server(store_path: str | Path) -> MCPServer:
     @mcp.tool(
         description=(
             "Before editing any spreadsheet cell, call this: every final total the cell feeds, "
-            "with the route. Cells are 'Sheet!A1', or 'A1' for a one-sheet workbook."
+            "with the route. Cells are 'Sheet!A1', or 'A1' for a one-sheet workbook. "
+            f"Returns at most {IMPACT_LIMIT} totals; `truncated` says if more exist."
         ),
         structured_output=False,
     )
     def impact(cell: str) -> CallToolResult:
-        return _call(path, lambda s: api.impact(s, cell))
+        return _call(path, lambda s: api.impact(s, cell, limit=IMPACT_LIMIT))
 
     @mcp.tool(
         description=(
@@ -55,12 +59,13 @@ def build_server(store_path: str | Path) -> MCPServer:
         description=(
             "List problems already in the workbook: inputs the sheet ignores, typed-in numbers "
             "on the way to a total, and formulas that break their neighbours' pattern, each with any "
-            "decision a person recorded. The checks are named Cypher queries in vault/Smell."
+            "decision a person recorded. The checks are named Cypher queries in vault/Smell. "
+            f"Returns at most {RISKS_LIMIT} risks per kind; `truncated` says if more exist."
         ),
         structured_output=False,
     )
     def risks() -> CallToolResult:
-        return _call(path, lambda s: api.risks(s))
+        return _call(path, lambda s: api.risks(s, limit=RISKS_LIMIT))
 
     @mcp.tool(
         description=(

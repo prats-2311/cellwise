@@ -8,7 +8,7 @@ import re
 import shutil
 import tempfile
 import uuid
-from collections import defaultdict
+from collections import Counter, defaultdict
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
@@ -389,6 +389,17 @@ class Store:
         return {k: [k] if k in sinks else v for k, v in out.items()}
 
     # -- decisions --------------------------------------------------------------------------
+    def _upstream_for(self, keys: list[str]) -> dict[str, list[dict]]:
+        if not keys:
+            return {}
+        rows = self._rows(
+            "MATCH p = SHORTEST 1 (u:Cell)-[:FEEDS]->+(c:Cell) "
+            "WHERE c.key IN $keys "
+            "RETURN c.key AS key, collect(DISTINCT {key: u.key, sig: u.sig}) AS up",
+            {"keys": list(keys)},
+        )
+        return {r["key"]: r["up"] for r in rows}
+
     def decide(self, key: str, verdict: str, note: str, by: str = "human") -> dict:
         if verdict not in ("intentional", "accidental"):
             raise ValueError(f"verdict must be 'intentional' or 'accidental', got {verdict!r}")
@@ -400,6 +411,8 @@ class Store:
         if not rows:
             raise KeyError(key)
         c = rows[0]
+        up = self._upstream_for([key]).get(key, [])
+        anchor_upstream = json.dumps(sorted(x["sig"] for x in up))
         seq = (self._rows("MATCH (d:Decision) RETURN max(d.seq) AS m")[0]["m"] or 0) + 1
         did = f"d-{uuid.uuid4().hex[:8]}"
         at = datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -407,70 +420,105 @@ class Store:
             "id": did, "seq": seq, "verdict": verdict, "note": note, "by": by, "at": at,
             "anchor_key": c["key"], "anchor_sheet": c["sheet"],
             "anchor_row_label": c["row_label"], "anchor_col_label": c["col_label"],
-            "anchor_sig": c["sig"], "status": "current",
+            "anchor_sig": c["sig"], "anchor_upstream": anchor_upstream,
+            "status": "current", "reason": None, "changed_upstream_json": "[]",
         }
         self.conn.execute(
             "MATCH (c:Cell {key: $anchor_key}) "
             "CREATE (d:Decision {id: $id, seq: $seq, verdict: $verdict, note: $note, by: $by, at: $at, "
             "anchor_key: $anchor_key, anchor_sheet: $anchor_sheet, anchor_row_label: $anchor_row_label, "
-            "anchor_col_label: $anchor_col_label, anchor_sig: $anchor_sig, status: $status})-[:ABOUT]->(c)",
+            "anchor_col_label: $anchor_col_label, anchor_sig: $anchor_sig, anchor_upstream: $anchor_upstream, "
+            "status: $status, reason: $reason, changed_upstream_json: $changed_upstream_json})-[:ABOUT]->(c)",
             params,
         )
         return {
             "id": did, "seq": seq, "cell": c["key"], "anchor_key": c["key"],
             "verdict": verdict, "note": note, "by": by, "at": at, "status": "current",
+            "reason": None, "changed_upstream": [],
         }
 
+    @staticmethod
+    def _unpack_decision(row: dict) -> dict:
+        row["changed_upstream"] = json.loads(row.pop("changed_upstream_json") or "[]")
+        return row
+
     def decisions(self) -> list[dict]:
-        return self._rows(
+        rows = self._rows(
             "MATCH (d:Decision) OPTIONAL MATCH (d)-[:ABOUT]->(c:Cell) "
             "RETURN d.id AS id, d.seq AS seq, c.key AS cell, d.anchor_key AS anchor_key, "
-            "d.verdict AS verdict, d.note AS note, d.by AS by, d.at AS at, d.status AS status "
+            "d.verdict AS verdict, d.note AS note, d.by AS by, d.at AS at, d.status AS status, "
+            "d.reason AS reason, d.changed_upstream_json AS changed_upstream_json "
             "ORDER BY d.seq"
         )
+        return [self._unpack_decision(r) for r in rows]
 
     def decision_for(self, key: str) -> dict | None:
         rows = self._rows(
             "MATCH (d:Decision)-[:ABOUT]->(c:Cell {key: $key}) "
             "RETURN d.id AS id, d.seq AS seq, c.key AS cell, d.anchor_key AS anchor_key, "
-            "d.verdict AS verdict, d.note AS note, d.by AS by, d.at AS at, d.status AS status "
+            "d.verdict AS verdict, d.note AS note, d.by AS by, d.at AS at, d.status AS status, "
+            "d.reason AS reason, d.changed_upstream_json AS changed_upstream_json "
             "ORDER BY d.seq DESC LIMIT 1",
             {"key": key},
         )
-        return rows[0] if rows else None
+        return self._unpack_decision(rows[0]) if rows else None
 
     def decisions_for(self, keys: list[str]) -> dict[str, dict]:
         if not keys:
             return {}
         rows = self._rows(
             "MATCH (d:Decision)-[:ABOUT]->(c:Cell) WHERE c.key IN $keys "
-            "RETURN c.key AS cell, d.id AS id, d.verdict AS verdict, d.note AS note, d.status AS status "
+            "RETURN c.key AS cell, d.id AS id, d.verdict AS verdict, d.note AS note, d.status AS status, "
+            "d.reason AS reason, d.changed_upstream_json AS changed_upstream_json "
             "ORDER BY d.seq DESC",
             {"keys": list(keys)},
         )
         out: dict[str, dict] = {}
         for r in rows:
             cell_key = r.pop("cell")
-            out.setdefault(cell_key, r)
+            if cell_key not in out:
+                out[cell_key] = self._unpack_decision(r)
         return out
 
-    def _attach_decision(self, did: str, status: str, cell_key: str | None) -> None:
+    def _attach_decision(
+        self,
+        did: str,
+        status: str,
+        cell_key: str | None,
+        reason: str | None,
+        changed_upstream: list[str],
+    ) -> None:
+        params = {
+            "id": did,
+            "key": cell_key,
+            "status": status,
+            "reason": reason,
+            "changed_upstream_json": json.dumps(changed_upstream),
+        }
         if cell_key is not None:
             self.conn.execute(
                 "MATCH (d:Decision {id: $id}), (c:Cell {key: $key}) "
-                "SET d.status = $status CREATE (d)-[:ABOUT]->(c)",
-                {"id": did, "key": cell_key, "status": status},
+                "SET d.status = $status, d.reason = $reason, d.changed_upstream_json = $changed_upstream_json "
+                "CREATE (d)-[:ABOUT]->(c)",
+                params,
             )
         else:
-            self.conn.execute("MATCH (d:Decision {id: $id}) SET d.status = $status", {"id": did, "status": status})
+            self.conn.execute(
+                "MATCH (d:Decision {id: $id}) "
+                "SET d.status = $status, d.reason = $reason, d.changed_upstream_json = $changed_upstream_json",
+                params,
+            )
 
     def _reanchor(self) -> None:
         self.conn.execute("MATCH (:Decision)-[r:ABOUT]->(:Cell) DELETE r")
         decisions = self._rows(
             "MATCH (d:Decision) RETURN d.id AS id, d.seq AS seq, d.anchor_key AS anchor_key, "
             "d.anchor_sheet AS anchor_sheet, d.anchor_row_label AS anchor_row_label, "
-            "d.anchor_col_label AS anchor_col_label, d.anchor_sig AS anchor_sig ORDER BY d.seq"
+            "d.anchor_col_label AS anchor_col_label, d.anchor_sig AS anchor_sig, "
+            "d.anchor_upstream AS anchor_upstream ORDER BY d.seq"
         )
+        picked: list[tuple[dict, str, str | None, str | None]] = []
+        check_keys: list[str] = []
         for d in decisions:
             has_labels = d["anchor_row_label"] is not None and d["anchor_col_label"] is not None
             anchor_row = _row_num(d["anchor_key"])
@@ -483,14 +531,18 @@ class Store:
                 )
                 if m:
                     best = min(m, key=lambda r: (abs(_row_num(r["addr"]) - anchor_row), _row_num(r["addr"]), r["key"]))
-                    self._attach_decision(d["id"], "current", best["key"])
+                    picked.append((d, "current", best["key"], None))
+                    if d.get("anchor_upstream") is not None:
+                        check_keys.append(best["key"])
                     continue
             m = self._rows(
                 "MATCH (c:Cell {key: $key, sig: $sig}) RETURN c.key AS key",
                 {"key": d["anchor_key"], "sig": d["anchor_sig"]},
             )
             if m:
-                self._attach_decision(d["id"], "current", m[0]["key"])
+                picked.append((d, "current", m[0]["key"], None))
+                if d.get("anchor_upstream") is not None:
+                    check_keys.append(m[0]["key"])
                 continue
             if has_labels:
                 m = self._rows(
@@ -498,18 +550,135 @@ class Store:
                     {"sheet": d["anchor_sheet"], "rl": d["anchor_row_label"], "cl": d["anchor_col_label"]},
                 )
                 if len(m) == 1:
-                    self._attach_decision(d["id"], "needs_re_review", m[0]["key"])
+                    picked.append((d, "needs_re_review", m[0]["key"], "formula_changed"))
                     continue
             else:
                 m = self._rows("MATCH (c:Cell {key: $key}) RETURN c.key AS key", {"key": d["anchor_key"]})
                 if m:
-                    self._attach_decision(d["id"], "needs_re_review", m[0]["key"])
+                    picked.append((d, "needs_re_review", m[0]["key"], "formula_changed"))
                     continue
-            self._attach_decision(d["id"], "orphaned", None)
+            picked.append((d, "orphaned", None, "not_found"))
+
+        up_map = self._upstream_for(sorted(set(check_keys)))
+        for d, status, cell_key, reason in picked:
+            changed_upstream: list[str] = []
+            if status == "current" and cell_key is not None and d.get("anchor_upstream") is not None:
+                expected = json.loads(d["anchor_upstream"])
+                current_up = up_map.get(cell_key, [])
+                if sorted(x["sig"] for x in current_up) != expected:
+                    avail = Counter(expected)
+                    for item in sorted(current_up, key=lambda x: x["key"]):
+                        sig = item["sig"]
+                        if avail[sig] > 0:
+                            avail[sig] -= 1
+                        else:
+                            changed_upstream.append(item["key"])
+                    status = "needs_re_review"
+                    reason = "upstream_changed"
+            self._attach_decision(d["id"], status, cell_key, reason, changed_upstream)
+
         self.conn.execute("MATCH (:Edit)-[r:ON]->(:Cell) DELETE r")
         self.conn.execute("MATCH (e:Edit), (c:Cell) WHERE e.cell = c.key CREATE (e)-[:ON]->(c)")
+        self.conn.execute("MATCH (:Change)-[r:ON]->(:Cell) DELETE r")
+        self.conn.execute("MATCH (ch:Change), (c:Cell) WHERE ch.cell = c.key CREATE (ch)-[:ON]->(c)")
 
-    # -- freshness --------------------------------------------------------------------------
+    # -- freshness & outside changes --------------------------------------------------------
+    def _next_tseq(self) -> int:
+        e_max = self._rows("MATCH (e:Edit) RETURN max(coalesce(e.tseq, e.seq)) AS m")[0]["m"] or 0
+        c_max = self._rows("MATCH (c:ChangeSet) RETURN max(c.tseq) AS m")[0]["m"] or 0
+        return max(e_max, c_max) + 1
+
+    def _snapshot_cells(self) -> list[dict]:
+        return self._rows(
+            "MATCH (c:Cell) OPTIONAL MATCH (c)-[r:FEEDS]->() "
+            "RETURN c.key AS key, c.sheet AS sheet, c.formula AS formula, c.num AS num, c.text AS text, "
+            "c.sig AS sig, c.row_label AS row_label, c.col_label AS col_label, count(r) = 0 AS is_sink"
+        )
+
+    def _record_changeset(self, sha_before: str, sha_after: str, old_cells: list[dict], new_cells: list[dict]) -> None:
+        old_by_lbl: dict[tuple, list[dict]] = defaultdict(list)
+        new_by_lbl: dict[tuple, list[dict]] = defaultdict(list)
+        for o in old_cells:
+            if o["row_label"] is not None and o["col_label"] is not None:
+                old_by_lbl[(o["sheet"], o["row_label"], o["col_label"])].append(o)
+        for n in new_cells:
+            if n["row_label"] is not None and n["col_label"] is not None:
+                new_by_lbl[(n["sheet"], n["row_label"], n["col_label"])].append(n)
+
+        matched: list[tuple[dict, dict]] = []
+        used_old: set[str] = set()
+        used_new: set[str] = set()
+        for triple, olds in old_by_lbl.items():
+            news = new_by_lbl.get(triple)
+            if news and len(olds) == 1 and len(news) == 1:
+                o, n = olds[0], news[0]
+                matched.append((o, n))
+                used_old.add(o["key"])
+                used_new.add(n["key"])
+
+        new_by_key = {n["key"]: n for n in new_cells if n["key"] not in used_new}
+        for o in old_cells:
+            if o["key"] in used_old:
+                continue
+            n = new_by_key.get(o["key"])
+            if n is not None:
+                matched.append((o, n))
+                used_old.add(o["key"])
+                used_new.add(n["key"])
+
+        cells_removed = sum(1 for o in old_cells if o["key"] not in used_old)
+        cells_added = sum(1 for n in new_cells if n["key"] not in used_new)
+
+        changed_rows = []
+        totals_changed = []
+        for o, n in matched:
+            if o["formula"] or n["formula"]:
+                is_changed = (bool(o["formula"]) != bool(n["formula"])) or (o["sig"] != n["sig"])
+            else:
+                is_changed = (o["num"] != n["num"]) or (o["text"] != n["text"])
+            if is_changed:
+                changed_rows.append({
+                    "cell": n["key"],
+                    "before_formula": o["formula"] or None,
+                    "before_value": o["num"] if o["num"] is not None else o["text"],
+                    "after_formula": n["formula"] or None,
+                    "after_value": n["num"] if n["num"] is not None else n["text"],
+                })
+            if n["formula"] and n["is_sink"] and o["num"] != n["num"]:
+                totals_changed.append({"key": n["key"], "before": o["num"], "after": n["num"]})
+
+        changed_rows.sort(key=lambda r: r["cell"])
+        totals_changed.sort(key=lambda r: r["key"])
+        if not changed_rows and cells_added == 0 and cells_removed == 0 and not totals_changed:
+            return
+
+        cs_id = f"c-{uuid.uuid4().hex[:8]}"
+        tseq = self._next_tseq()
+        at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        truncated = len(changed_rows) > 500
+        self.conn.execute(
+            "CREATE (:ChangeSet {id: $id, tseq: $tseq, at: $at, by: $by, sha_before: $sha_before, "
+            "sha_after: $sha_after, cells_changed: $cells_changed, cells_added: $cells_added, "
+            "cells_removed: $cells_removed, totals_json: $totals_json, truncated: $truncated})",
+            {
+                "id": cs_id, "tseq": tseq, "at": at, "by": "outside Cellwise",
+                "sha_before": sha_before, "sha_after": sha_after,
+                "cells_changed": len(changed_rows), "cells_added": cells_added, "cells_removed": cells_removed,
+                "totals_json": json.dumps(totals_changed), "truncated": truncated,
+            },
+        )
+        kept_changes = [{**r, "changeset": cs_id} for r in changed_rows[:500]]
+        for i in range(0, len(kept_changes), BATCH):
+            self.conn.execute(
+                "UNWIND $rows AS r "
+                "MATCH (cs:ChangeSet {id: r.changeset}) "
+                "CREATE (ch:Change {changeset: r.changeset, cell: r.cell, before_formula: r.before_formula, "
+                "before_value: r.before_value, after_formula: r.after_formula, after_value: r.after_value})-[:PART_OF]->(cs) "
+                "WITH ch, r OPTIONAL MATCH (c:Cell {key: r.cell}) "
+                "FOREACH (_ IN CASE WHEN c IS NULL THEN [] ELSE [1] END | CREATE (ch)-[:ON]->(c))",
+                {"rows": kept_changes[i:i + BATCH]},
+            )
+
     def ensure_fresh(self) -> str:
         """'fresh', 'reloaded' or 'untracked'; raises Stale when the source can't be checked."""
         wb = self.workbook()
@@ -524,7 +693,12 @@ class Store:
             doc = load_any(src)
         except Exception as e:  # can't re-read it: refuse rather than answer from an old graph
             raise Stale(f"the workbook changed and couldn't be re-read: {e}") from e
+        sha_before = wb["input_sha256"]
+        old_cells = self._snapshot_cells()
         self.load(doc, source=src)
+        sha_after = self.workbook().get("input_sha256")
+        new_cells = self._snapshot_cells()
+        self._record_changeset(sha_before, sha_after, old_cells, new_cells)
         return "reloaded"
 
     # -- what-if ----------------------------------------------------------------------------
@@ -635,9 +809,11 @@ class Store:
         """Gate on freshness & decisions, back up, write workbook, rebuild graph, record Edit."""
         self.ensure_fresh()
         decision = self.decision_for(key)
+        overrode_id = None
         if decision and decision["verdict"] == "intentional" and decision["status"] == "current":
             if not (override_reason or "").strip():
                 raise Blocked(decision)
+            overrode_id = decision["id"]
 
         clean_formula = formula.lstrip("=") if formula else None
         before_cell = self.cell(key)
@@ -687,22 +863,27 @@ class Store:
         self.load(load_any(src), source=src)
 
         seq = (self._rows("MATCH (e:Edit) RETURN max(e.seq) AS m")[0]["m"] or 0) + 1
+        tseq = self._next_tseq()
         at = datetime.now(timezone.utc).isoformat(timespec="seconds")
         totals_json = json.dumps([{"key": t.key, "before": t.before, "after": t.after} for t in sim.totals])
         self.conn.execute(
-            "CREATE (e:Edit {id: $id, seq: $seq, cell: $cell, by: $by, at: $at, "
+            "CREATE (e:Edit {id: $id, seq: $seq, tseq: $tseq, cell: $cell, by: $by, at: $at, "
             "override_reason: $override_reason, before_formula: $before_formula, "
             "before_value: $before_value, after_formula: $after_formula, "
             "after_value: $after_value, totals_json: $totals_json}) "
             "WITH e OPTIONAL MATCH (c:Cell {key: $cell}) FOREACH (_ IN CASE WHEN c IS NULL THEN [] ELSE [1] END | "
-            "CREATE (e)-[:ON]->(c))",
+            "CREATE (e)-[:ON]->(c)) "
+            "WITH e OPTIONAL MATCH (d:Decision {id: $overrode_id}) FOREACH (_ IN CASE WHEN d IS NULL THEN [] ELSE [1] END | "
+            "CREATE (e)-[:OVERRODE]->(d))",
             {
                 "id": edit_id,
                 "seq": seq,
+                "tseq": tseq,
                 "cell": key,
                 "by": by,
                 "at": at,
                 "override_reason": override_reason or None,
+                "overrode_id": overrode_id,
                 "before_formula": before_cell["formula"] or None,
                 "before_value": before_cell["value"],
                 "after_formula": clean_formula,
@@ -714,15 +895,42 @@ class Store:
 
     def edits(self) -> list[dict]:
         rows = self._rows(
-            "MATCH (e:Edit) OPTIONAL MATCH (e)-[:ON]->(c:Cell) "
-            "RETURN e.id AS id, e.seq AS seq, e.cell AS cell, c.key AS linked_cell, e.by AS by, e.at AS at, "
-            "e.override_reason AS override_reason, e.before_formula AS before_formula, "
-            "e.before_value AS before_value, e.after_formula AS after_formula, "
-            "e.after_value AS after_value, e.totals_json AS totals_json ORDER BY e.seq"
+            "MATCH (e:Edit) OPTIONAL MATCH (e)-[:ON]->(c:Cell) OPTIONAL MATCH (e)-[:OVERRODE]->(d:Decision) "
+            "RETURN e.id AS id, e.seq AS seq, coalesce(e.tseq, e.seq) AS tseq, e.cell AS cell, "
+            "c.key AS linked_cell, e.by AS by, e.at AS at, e.override_reason AS override_reason, "
+            "d.id AS overrode, e.before_formula AS before_formula, e.before_value AS before_value, "
+            "e.after_formula AS after_formula, e.after_value AS after_value, e.totals_json AS totals_json "
+            "ORDER BY coalesce(e.tseq, e.seq), e.seq"
         )
         out = []
         for r in rows:
             totals_raw = r.pop("totals_json") or "[]"
             r["totals"] = json.loads(totals_raw)
             out.append(r)
+        return out
+
+    def changes(self) -> list[dict]:
+        sets = self._rows(
+            "MATCH (cs:ChangeSet) RETURN cs.id AS id, cs.tseq AS tseq, cs.at AS at, cs.by AS by, "
+            "cs.cells_changed AS cells_changed, cs.cells_added AS cells_added, cs.cells_removed AS cells_removed, "
+            "cs.truncated AS truncated, cs.totals_json AS totals_json ORDER BY cs.tseq"
+        )
+        if not sets:
+            return []
+        ch_rows = self._rows(
+            "MATCH (ch:Change)-[:PART_OF]->(cs:ChangeSet) "
+            "RETURN cs.id AS cs_id, ch.cell AS cell, ch.before_formula AS before_formula, "
+            "ch.before_value AS before_value, ch.after_formula AS after_formula, ch.after_value AS after_value "
+            "ORDER BY ch.cell"
+        )
+        by_cs: dict[str, list[dict]] = defaultdict(list)
+        for ch in ch_rows:
+            cs_id = ch.pop("cs_id")
+            by_cs[cs_id].append(ch)
+        out = []
+        for s in sets:
+            totals_raw = s.pop("totals_json") or "[]"
+            s["cells"] = by_cs.get(s["id"], [])
+            s["totals"] = json.loads(totals_raw)
+            out.append(s)
         return out
