@@ -106,3 +106,10 @@ def test_a_broken_data_file_shows_an_error_not_a_blank_page(server, tmp_path):
 def test_the_selected_cell_is_scrolled_into_view(server, tmp_path):
     dom = render(f"{server}/?cell=N32", tmp_path)  # N32 sits far right of the first screen
     assert 'data-ready="true"' in dom and 'data-selected-visible="true"' in dom
+
+
+@needs_browser
+def test_selecting_a_cell_scrolls_the_grid_not_the_page(server, tmp_path):
+    dom = render(f"{server}/?cell=I29", tmp_path)  # I29 sits low in the sheet
+    assert 'data-ready="true"' in dom and 'data-selected-visible="true"' in dom
+    assert 'data-page-scroll-y="0"' in dom  # the header stays on screen

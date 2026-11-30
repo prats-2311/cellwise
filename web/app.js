@@ -1,4 +1,8 @@
+import { buildWorkbook } from './parse.js';
+
 const RELATE_URL = 'https://cdn.jsdelivr.net/npm/@relate/relate-wasm@1.4.0/relate.js';
+const XLSX_URL = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/xlsx.mjs';
+const MAX_BROWSER_EDGES = 50000;
 
 const IMPACT_QUERY = `
 MATCH p = SHORTEST 1 (c:Cell {key: $key})-[:FEEDS]->+(t:Cell)
@@ -27,10 +31,22 @@ CREATE (a)-[:FEEDS]->(b)
 
 const REL_ORDER = { x: 0, '1+x': 1, '1-x': 2, 'x*100': 3, 'x/100': 4 };
 const DIR_ORDER = { row: 0, column: 1 };
+const KNOWN_CLASSES = new Set(['input_ignored', 'hardcoded_on_path', 'inconsistent_formula', 'near_miss_number']);
+
+let xlsxPromise = null;
+function getXlsx() {
+  if (!xlsxPromise) xlsxPromise = import(XLSX_URL);
+  return xlsxPromise;
+}
 
 function addrOf(key) {
   const idx = key.indexOf('!');
   return idx >= 0 ? key.slice(idx + 1) : key;
+}
+
+function sheetOf(key) {
+  const idx = key.indexOf('!');
+  return idx >= 0 ? key.slice(0, idx) : '';
 }
 
 function labelOf(rowLabel, colLabel, key) {
@@ -169,15 +185,21 @@ function runSmells(db, smells, cellMap) {
   return byCell;
 }
 
-function showError(title, reason) {
+function showError(title, reason, { allowBack = false } = {}) {
   document.getElementById('loading-box').hidden = true;
   document.getElementById('app-shell').hidden = true;
   const errBox = document.getElementById('error-box');
   errBox.hidden = false;
   document.getElementById('error-title').textContent = title;
   document.getElementById('error-reason').textContent = reason;
+  document.getElementById('error-back').hidden = !allowBack;
   document.getElementById('status').textContent = title;
-  document.body.dataset.error = `${title}: ${reason}`;
+  document.body.dataset.error = reason ? `${title}: ${reason}` : title;
+}
+
+function clearError() {
+  document.getElementById('error-box').hidden = true;
+  delete document.body.dataset.error;
 }
 
 function el(tag, attrs = {}, children = []) {
@@ -195,10 +217,58 @@ function el(tag, attrs = {}, children = []) {
   return node;
 }
 
+function validateRelativeFileUrl(raw) {
+  if (!raw || raw.includes(':') || raw.startsWith('//')) {
+    throw new Error(`Only relative, same-origin file paths are allowed (${raw})`);
+  }
+  return raw;
+}
+
+async function parseWorkbookBuffer(fileName, buffer) {
+  if (fileName.toLowerCase().endsWith('.json')) {
+    const text = new TextDecoder().decode(buffer);
+    const doc = JSON.parse(text);
+    if (!doc || !Array.isArray(doc.cells)) {
+      throw new Error('Expected a JSON workbook with a cells array');
+    }
+    const sheets = doc.workbook?.sheets?.length
+      ? doc.workbook.sheets
+      : [...new Set(doc.cells.map((c) => c.sheet))];
+    return buildWorkbook({ name: doc.workbook?.name || fileName, sheets, cells: doc.cells });
+  }
+  const XLSX = await getXlsx();
+  const wb = XLSX.read(new Uint8Array(buffer), { type: 'array', cellFormula: true });
+  const cells = [];
+  for (const sheet of wb.SheetNames) {
+    const ws = wb.Sheets[sheet];
+    for (const addr of Object.keys(ws)) {
+      if (addr.startsWith('!')) continue;
+      const c = ws[addr];
+      cells.push({
+        sheet,
+        addr,
+        formula: c.f ?? null,
+        value: typeof c.v === 'number' || typeof c.v === 'string' || typeof c.v === 'boolean' ? c.v : null,
+      });
+    }
+  }
+  return buildWorkbook({ name: fileName, sheets: wb.SheetNames, cells });
+}
+
 async function main() {
   const params = new URLSearchParams(window.location.search);
   const dataUrl = params.get('data') || 'data/el-paso.json';
   const initialCellParam = params.get('cell');
+  const fileParam = params.get('file');
+
+  if (fileParam !== null) {
+    try {
+      validateRelativeFileUrl(fileParam);
+    } catch (err) {
+      showError(`Couldn't read this file: ${err.message}`, '');
+      return;
+    }
+  }
 
   const [dataRes, relateRes] = await Promise.allSettled([
     (async () => {
@@ -228,39 +298,13 @@ async function main() {
     return;
   }
 
-  let db;
-  let data = dataRes.value;
-  try {
-    const relate = relateRes.value;
-    db = new relate.RelateDb();
-    buildGraph(db, data.cells, data.edges);
-  } catch (err) {
-    showError("Couldn't load the graph engine", err?.message || String(err));
-    return;
-  }
-
-  const cellMap = new Map(data.cells.map((c) => [c.key, c]));
-  let problemsByCell;
-  try {
-    problemsByCell = runSmells(db, data.smells || [], cellMap);
-  } catch (err) {
-    showError("Couldn't load the graph engine", err?.message || String(err));
-    return;
-  }
-
-  if (data.example) {
-    document.getElementById('example-title').textContent = data.example.title;
-    document.getElementById('example-note').textContent = data.example.note;
-    document.getElementById('example-banner').hidden = false;
-  }
-
-  document.getElementById('status').textContent =
-    `${data.cells.length} cells · ${data.edges.length} links · graph built by Relate 1.4.0 (WebAssembly) in this tab · nothing uploaded`;
+  const relate = relateRes.value;
+  const exampleData = dataRes.value;
+  const vaultSmells = exampleData.smells || [];
 
   const legendEl = document.getElementById('legend');
-  const knownClasses = new Set(['input_ignored', 'hardcoded_on_path', 'inconsistent_formula', 'near_miss_number']);
-  for (const smell of data.smells || []) {
-    const cls = knownClasses.has(smell.kind) ? `kind-${smell.kind}` : 'kind-generic';
+  for (const smell of vaultSmells) {
+    const cls = KNOWN_CLASSES.has(smell.kind) ? `kind-${smell.kind}` : 'kind-generic';
     legendEl.appendChild(
       el('span', { className: 'legend-item' }, [
         el('span', { className: `legend-swatch ${cls}` }),
@@ -269,29 +313,30 @@ async function main() {
     );
   }
 
-  const sheets = (data.workbook && data.workbook.sheets && data.workbook.sheets.length)
-    ? data.workbook.sheets
-    : [...new Set(data.cells.map((c) => c.sheet))];
+  const tabsEl = document.getElementById('sheet-tabs');
+  const gridWrap = document.getElementById('grid-wrap');
+  const panelEl = document.getElementById('panel');
 
   const state = {
-    activeSheet: sheets[0] || '',
+    db: null,
+    data: null,
+    cellMap: new Map(),
+    problemsByCell: new Map(),
+    sheets: [],
+    activeSheet: '',
     selectedKey: null,
     bounds: { minRow: 1, maxRow: 1, minCol: 1, maxCol: 1 },
     tdByKey: new Map(),
   };
 
-  const tabsEl = document.getElementById('sheet-tabs');
-  const gridWrap = document.getElementById('grid-wrap');
-  const panelEl = document.getElementById('panel');
-
   function renderTabs() {
-    if (sheets.length <= 1) {
+    if (state.sheets.length <= 1) {
       tabsEl.hidden = true;
       return;
     }
     tabsEl.hidden = false;
     tabsEl.replaceChildren(
-      ...sheets.map((s) =>
+      ...state.sheets.map((s) =>
         el('button', {
           type: 'button',
           role: 'tab',
@@ -303,8 +348,8 @@ async function main() {
     );
     tabsEl.querySelectorAll('.sheet-tab').forEach((btn, idx) => {
       btn.addEventListener('click', () => {
-        if (sheets[idx] !== state.activeSheet) {
-          state.activeSheet = sheets[idx];
+        if (state.sheets[idx] !== state.activeSheet) {
+          state.activeSheet = state.sheets[idx];
           renderTabs();
           renderGrid();
           applyHighlight(new Set(), new Set());
@@ -315,7 +360,7 @@ async function main() {
 
   function renderGrid() {
     state.tdByKey.clear();
-    const sheetCells = data.cells.filter((c) => c.sheet === state.activeSheet);
+    const sheetCells = state.data.cells.filter((c) => c.sheet === state.activeSheet);
     if (!sheetCells.length) {
       gridWrap.replaceChildren(el('p', { className: 'panel-hint', textContent: 'Empty sheet' }));
       return;
@@ -344,8 +389,8 @@ async function main() {
         const colLetters = numToCol(c);
         const addr = `${colLetters}${r}`;
         const key = `${state.activeSheet}!${addr}`;
-        const cell = cellMap.get(key);
-        const probs = problemsByCell.get(key) || [];
+        const cell = state.cellMap.get(key);
+        const probs = state.problemsByCell.get(key) || [];
 
         const classes = ['cell'];
         let text = '';
@@ -360,6 +405,10 @@ async function main() {
             text = fmtNumber(cell.num);
           } else if (cell.text !== null && cell.text !== undefined) {
             text = cell.text;
+          } else if (cell.formula) {
+            classes.push('no-cached');
+            text = '–';
+            title = `=${cell.formula} (value not saved in the file)`;
           }
         }
 
@@ -400,24 +449,32 @@ async function main() {
       if (totalKeys.has(key)) td.setAttribute('data-is-total', 'true');
       else td.removeAttribute('data-is-total');
 
+      td.removeAttribute('data-selected-visible');
       td.classList.toggle('is-selected', key === state.selectedKey);
     }
   }
 
   function renderPanelEmpty() {
-    const btn = el('button', { type: 'button', className: 'link-btn', textContent: 'L14' });
-    btn.addEventListener('click', () => jumpToCell('L14'));
-    panelEl.replaceChildren(
-      el('p', { className: 'panel-hint' }, [
-        'Click a cell to see every total it feeds. Try ',
-        btn,
-        '.',
-      ])
-    );
+    const firstInteresting = state.cellMap.has(`${state.activeSheet}!L14`)
+      ? 'L14'
+      : (state.data.cells.find((c) => c.formula)?.addr || null);
+    if (firstInteresting) {
+      const btn = el('button', { type: 'button', className: 'link-btn', textContent: firstInteresting });
+      btn.addEventListener('click', () => jumpToCell(firstInteresting));
+      panelEl.replaceChildren(
+        el('p', { className: 'panel-hint' }, [
+          'Click a cell to see every total it feeds. Try ',
+          btn,
+          '.',
+        ])
+      );
+    } else {
+      panelEl.replaceChildren(el('p', { className: 'panel-hint', textContent: 'Click a cell to see every total it feeds.' }));
+    }
   }
 
   function renderPanel(key, totals) {
-    const cell = cellMap.get(key);
+    const cell = state.cellMap.get(key);
     const addr = addrOf(key);
     const lbl = cell ? labelOf(cell.row_label, cell.col_label, key) : 'Empty cell';
 
@@ -434,6 +491,10 @@ async function main() {
         exprNodes.push(el('div', { textContent: `=${cell.formula}` }));
         if (cell.num !== null && cell.num !== undefined) {
           exprNodes.push(el('div', { className: 'panel-val-line', textContent: `Value: ${fmtNumber(cell.num)}` }));
+        } else if (cell.text !== null && cell.text !== undefined) {
+          exprNodes.push(el('div', { className: 'panel-val-line', textContent: `Value: ${cell.text}` }));
+        } else {
+          exprNodes.push(el('div', { className: 'panel-val-line', textContent: '– (value not saved in the file)' }));
         }
       } else if (cell.num !== null && cell.num !== undefined) {
         exprNodes.push(el('div', { textContent: `Value: ${fmtNumber(cell.num)}` }));
@@ -456,10 +517,11 @@ async function main() {
       for (const t of totals) {
         const tAddr = addrOf(t.key);
         const tLbl = labelOf(t.row_label, t.col_label, t.key);
+        const valText = t.value === null || t.value === undefined ? '–' : fmtNumber(t.value);
         const li = el('li', { className: 'total-item', 'data-total': tAddr }, [
           el('div', { className: 'total-top' }, [
             el('span', { textContent: tLbl !== tAddr ? `${tLbl} (${tAddr})` : tAddr }),
-            el('span', { className: 'total-val', textContent: fmtNumber(t.value) }),
+            el('span', { className: 'total-val', textContent: valText }),
           ]),
           el('div', { className: 'total-path', textContent: t.path.map(addrOf).join(' → ') }),
         ]);
@@ -478,14 +540,14 @@ async function main() {
     }
     children.push(impactSec);
 
-    const probs = problemsByCell.get(key) || [];
+    const probs = state.problemsByCell.get(key) || [];
     if (probs.length > 0) {
       const probSec = el('div', { className: 'panel-section' }, [
         el('h3', { textContent: `Problems (${probs.length})` }),
       ]);
       const pList = el('ul', { className: 'problem-list' });
       for (const p of probs) {
-        const cls = knownClasses.has(p.kind) ? `kind-${p.kind}` : 'kind-generic';
+        const cls = KNOWN_CLASSES.has(p.kind) ? `kind-${p.kind}` : 'kind-generic';
         pList.appendChild(
           el('li', { className: 'problem-item' }, [
             el('div', { className: 'problem-head' }, [
@@ -510,16 +572,16 @@ async function main() {
       renderPanelEmpty();
       return;
     }
-    const targetSheet = key.includes('!') ? key.split('!', 1)[0] : state.activeSheet;
-    if (targetSheet !== state.activeSheet && sheets.includes(targetSheet)) {
+    const targetSheet = sheetOf(key) || state.activeSheet;
+    if (targetSheet !== state.activeSheet && state.sheets.includes(targetSheet)) {
       state.activeSheet = targetSheet;
       renderTabs();
       renderGrid();
     }
     state.selectedKey = key;
     let totals = [];
-    if (cellMap.has(key)) {
-      totals = exec(db, IMPACT_QUERY, { key });
+    if (state.cellMap.has(key)) {
+      totals = exec(state.db, IMPACT_QUERY, { key });
     }
     const onPath = new Set([key]);
     const totalKeys = new Set();
@@ -534,7 +596,16 @@ async function main() {
     const td = state.tdByKey.get(key);
     if (td) {
       td.focus({ preventScroll: true });
-      revealCell(td);
+      revealCell(td);  // scroll the grid only: scrollIntoView also scrolled the page and hid the header
+      const wrapRect = gridWrap.getBoundingClientRect();
+      const tdRect = td.getBoundingClientRect();
+      if (
+        tdRect.width > 0 && tdRect.height > 0 &&
+        tdRect.left >= wrapRect.left - 1 && tdRect.right <= wrapRect.right + 1 &&
+        tdRect.top >= wrapRect.top - 1 && tdRect.bottom <= wrapRect.bottom + 1
+      ) {
+        td.setAttribute('data-selected-visible', 'true');
+      }
     }
   }
 
@@ -560,14 +631,13 @@ async function main() {
       && top - topPad >= wrap.scrollTop - 1 && top + td.offsetHeight <= wrap.scrollTop + wrap.clientHeight + 1;
     document.body.dataset.selectedVisible = String(visible);
   }
-
   function resolveCellParam(raw) {
     if (!raw) return null;
-    if (cellMap.has(raw)) return raw;
+    if (state.cellMap.has(raw)) return raw;
     const upper = raw.toUpperCase();
     const onActive = `${state.activeSheet}!${upper}`;
-    if (cellMap.has(onActive)) return onActive;
-    for (const c of data.cells) {
+    if (state.cellMap.has(onActive)) return onActive;
+    for (const c of state.data.cells) {
       if (c.addr.toUpperCase() === upper) return c.key;
     }
     return null;
@@ -578,7 +648,150 @@ async function main() {
     if (resolved) selectCell(resolved);
   }
 
+  function loadIntoView(wbData, { isExample = false, cellParam = null } = {}) {
+    clearError();
+    if (wbData.edges.length > MAX_BROWSER_EDGES) {
+      const fname = wbData.workbook?.name || 'FILE';
+      showError(
+        `This workbook has ${wbData.edges.length.toLocaleString('en-US')} links, too many for the browser.`,
+        `Use the command line: cellwise load ${fname} --store DIR`,
+        { allowBack: true }
+      );
+      return;
+    }
+
+    if (state.db && typeof state.db.free === 'function') {
+      state.db.free();
+    }
+    const db = new relate.RelateDb();
+    buildGraph(db, wbData.cells, wbData.edges);
+
+    const cellMap = new Map(wbData.cells.map((c) => [c.key, c]));
+    const problemsByCell = runSmells(db, vaultSmells, cellMap);
+
+    state.db = db;
+    state.data = wbData;
+    state.cellMap = cellMap;
+    state.problemsByCell = problemsByCell;
+    state.selectedKey = null;
+    state.sheets = wbData.workbook?.sheets?.length
+      ? wbData.workbook.sheets
+      : [...new Set(wbData.cells.map((c) => c.sheet))];
+    state.activeSheet = state.sheets[0] || '';
+
+    const banner = document.getElementById('example-banner');
+    const backBtn = document.getElementById('back-to-example');
+    if (isExample && wbData.example) {
+      document.getElementById('example-title').textContent = wbData.example.title;
+      document.getElementById('example-note').textContent = wbData.example.note;
+      backBtn.hidden = true;
+      banner.hidden = false;
+      delete document.body.dataset.source;
+    } else {
+      document.getElementById('example-title').textContent = wbData.workbook?.name || 'Local workbook';
+      document.getElementById('example-note').textContent = '';
+      backBtn.hidden = false;
+      banner.hidden = false;
+      document.body.dataset.source = 'file';
+    }
+
+    const cappedEl = document.getElementById('capped-note');
+    const capped = wbData.capped || [];
+    if (capped.length > 0) {
+      cappedEl.textContent = `${capped.length} range${capped.length === 1 ? '' : 's'} over 5,000 cells weren't expanded`;
+      cappedEl.hidden = false;
+    } else {
+      cappedEl.hidden = true;
+    }
+
+    document.getElementById('status').textContent =
+      `${wbData.cells.length} cells · ${wbData.edges.length} links · graph built by Relate 1.4.0 (WebAssembly) in this tab · nothing uploaded`;
+
+    document.getElementById('loading-box').hidden = true;
+    document.getElementById('app-shell').hidden = false;
+
+    const initialKey = resolveCellParam(cellParam);
+    if (initialKey) {
+      const s = sheetOf(initialKey);
+      if (state.sheets.includes(s)) state.activeSheet = s;
+    }
+
+    renderTabs();
+    renderGrid();
+    if (initialKey) {
+      selectCell(initialKey);
+    } else {
+      renderPanelEmpty();
+    }
+    document.body.dataset.pageScrollY = String(Math.round(window.scrollY));  // the page itself must not move
+    document.body.dataset.ready = 'true';
+  }
+
+  async function openWorkbookFromUrl(rawUrl, cellParam = null) {
+    try {
+      const relUrl = validateRelativeFileUrl(rawUrl);
+      const resp = await fetch(relUrl);
+      if (!resp.ok) throw new Error(`HTTP ${resp.status} fetching ${relUrl}`);
+      const buffer = await resp.arrayBuffer();
+      const fileName = relUrl.split('/').pop() || relUrl;
+      const built = await parseWorkbookBuffer(fileName, buffer);
+      loadIntoView(built, { isExample: false, cellParam });
+    } catch (err) {
+      showError(`Couldn't read this file: ${err?.message || String(err)}`, '', { allowBack: true });
+    }
+  }
+
+  async function openDroppedFile(file) {
+    try {
+      const buffer = await file.arrayBuffer();
+      const built = await parseWorkbookBuffer(file.name, buffer);
+      loadIntoView(built, { isExample: false, cellParam: null });
+    } catch (err) {
+      showError(`Couldn't read this file: ${err?.message || String(err)}`, '', { allowBack: true });
+    }
+  }
+
+  const backToExample = () => {
+    try {
+      loadIntoView(exampleData, { isExample: true, cellParam: null });
+    } catch (err) {
+      showError("Couldn't load the graph engine", err?.message || String(err));
+    }
+  };
+  document.getElementById('back-to-example').addEventListener('click', backToExample);
+  document.getElementById('error-back').addEventListener('click', backToExample);
+
+  const dropZone = document.getElementById('drop-zone');
+  const fileInput = document.getElementById('file-input');
+
+  fileInput.addEventListener('change', () => {
+    const file = fileInput.files && fileInput.files[0];
+    if (file) openDroppedFile(file);
+    fileInput.value = '';
+  });
+
+  dropZone.addEventListener('dragenter', (e) => {
+    e.preventDefault();
+    dropZone.classList.add('is-dragover');
+  });
+  dropZone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    dropZone.classList.add('is-dragover');
+  });
+  dropZone.addEventListener('dragleave', (e) => {
+    if (!dropZone.contains(e.relatedTarget)) {
+      dropZone.classList.remove('is-dragover');
+    }
+  });
+  dropZone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dropZone.classList.remove('is-dragover');
+    const file = e.dataTransfer?.files && e.dataTransfer.files[0];
+    if (file) openDroppedFile(file);
+  });
+
   document.addEventListener('keydown', (e) => {
+    if (!state.data) return;
     if (e.key === 'Escape') {
       selectCell(null);
       return;
@@ -603,28 +816,18 @@ async function main() {
       if (e.key === 'ArrowLeft') col = Math.max(minCol, col - 1);
       if (e.key === 'ArrowRight') col = Math.min(maxCol, col + 1);
     }
-    const nextKey = `${state.activeSheet}!${numToCol(col)}${row}`;
-    selectCell(nextKey);
+    selectCell(`${state.activeSheet}!${numToCol(col)}${row}`);
   });
 
-  document.getElementById('loading-box').hidden = true;
-  document.getElementById('app-shell').hidden = false;
-
-  const initialKey = resolveCellParam(initialCellParam);
-  if (initialKey) {
-    const s = initialKey.split('!', 1)[0];
-    if (sheets.includes(s)) state.activeSheet = s;
+  try {
+    if (fileParam !== null) {
+      await openWorkbookFromUrl(fileParam, initialCellParam);
+    } else {
+      loadIntoView(exampleData, { isExample: true, cellParam: initialCellParam });
+    }
+  } catch (err) {
+    showError("Couldn't load the graph engine", err?.message || String(err));
   }
-
-  renderTabs();
-  renderGrid();
-  if (initialKey) {
-    selectCell(initialKey);
-  } else {
-    renderPanelEmpty();
-  }
-
-  document.body.dataset.ready = 'true';
 }
 
 main();

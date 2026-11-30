@@ -15,6 +15,7 @@
     <div id="example-banner" class="example-banner" hidden>
       <strong id="example-title"></strong>
       <span id="example-note"></span>
+      <button id="back-to-example" class="back-btn" type="button" hidden>Back to the El Paso example</button>
     </div>
   </header>
 
@@ -22,6 +23,7 @@
     <div id="error-box" class="error-box" role="alert" hidden>
       <h2 id="error-title"></h2>
       <p id="error-reason"></p>
+      <button id="error-back" class="back-btn" type="button" hidden>Back to the El Paso example</button>
     </div>
 
     <div id="loading-box" class="loading-box">
@@ -29,6 +31,18 @@
     </div>
 
     <div id="app-shell" class="app-shell" hidden>
+      <section id="drop-zone" class="drop-zone" aria-label="Open a workbook file">
+        <div class="drop-row">
+          <span>Drop an .xlsx, .xlsm or .xls file here, or </span>
+          <label class="file-btn">
+            <span>choose one</span>
+            <input id="file-input" type="file" accept=".xlsx,.xlsm,.xls,.cells.json,.json">
+          </label>
+        </div>
+        <p class="drop-note">Your file is read in this browser tab. Nothing is uploaded.</p>
+      </section>
+
+      <div id="capped-note" class="notice-banner" hidden></div>
       <div id="sheet-tabs" class="sheet-tabs" role="tablist" aria-label="Sheets" hidden></div>
 
       <div class="workspace">
