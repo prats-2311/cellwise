@@ -11,9 +11,10 @@ from pathlib import Path
 
 from cellwise.audit import audit_corpus
 from cellwise import cypher_guard
-from cellwise.checks import DEFAULT_VAULT, risks as find_risks, suggest_fix
+from cellwise.checks import risks as find_risks, suggest_fix
 from cellwise.graph import Blocked, SmellError, Stale, Store, _cell_sig, _mask_numbers, _pos, load_smells
 from cellwise.ingest import load_any
+from cellwise.resources import vault_dir
 
 
 class ApiError(Exception):
@@ -206,7 +207,7 @@ def history(store: Store) -> dict:
 
 def _load_smells(vault: str | Path | None):
     try:
-        return load_smells(vault or DEFAULT_VAULT)
+        return load_smells(vault or vault_dir())
     except FileNotFoundError as e:
         raise Usage(str(e)) from None
 

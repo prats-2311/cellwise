@@ -18,3 +18,6 @@ data/cache/
 vault/.relate/
 vault/log.md
 vault/**/index.md
+web/data/_test_*
+build/
+dist/

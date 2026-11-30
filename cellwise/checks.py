@@ -8,8 +8,8 @@ from pathlib import Path
 
 from cellwise.graph import Smell, Store, load_smells
 from cellwise.refs import replace_literal
+from cellwise.resources import vault_dir
 
-DEFAULT_VAULT = Path(__file__).resolve().parents[1] / "vault"
 _REL_ORDER = {"x": 0, "1+x": 1, "1-x": 2, "x*100": 3, "x/100": 4}
 _DIR_ORDER = {"row": 0, "column": 1}
 
@@ -189,7 +189,7 @@ def _format_generic(smell: Smell, rows: list[dict], meta: dict[str, dict], total
 
 def risks(store: Store, vault: str | Path | None = None, *, smells: list[Smell] | None = None) -> list[Risk]:
     """Run every smell query in the vault and return formatted risks ordered by smell then position."""
-    smells_list = smells if smells is not None else load_smells(vault or DEFAULT_VAULT)
+    smells_list = smells if smells is not None else load_smells(vault or vault_dir())
     raw_by_smell = [(s, store.smell_rows(s)) for s in smells_list]
 
     meta_keys: set[str] = set()

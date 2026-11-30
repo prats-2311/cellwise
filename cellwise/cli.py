@@ -23,6 +23,7 @@ from cellwise import api
 from cellwise.api import ApiError, BlockedByDecision, Usage
 from cellwise.graph import Store
 from cellwise.ingest import load_any
+from cellwise.resources import checkout_root, web_dir
 
 EXIT_OK, EXIT_RUNTIME, EXIT_USAGE = 0, 1, 2
 EXAMPLE = "el-paso.cells.json"
@@ -607,8 +608,13 @@ def cmd_cypher(args) -> int:
 
 
 def cmd_export_web(args) -> int:
-    default_out = Path(__file__).resolve().parents[1] / "web" / "data" / "el-paso.json"
-    out_path = Path(args.out) if args.out is not None else default_out
+    if args.out is not None:
+        out_path = Path(args.out)
+    else:
+        root = checkout_root()
+        if root is None:
+            raise Usage("outside a repository checkout, pass --out FILE (for example --out el-paso.json)")
+        out_path = root / "web" / "data" / "el-paso.json"
     payload = api.export_web(args.workbook, out=out_path)
     _emit(
         args.json,
@@ -619,12 +625,12 @@ def cmd_export_web(args) -> int:
 
 
 def cmd_web(args) -> int:
-    web_dir = Path(__file__).resolve().parents[1] / "web"
-    if not web_dir.exists():
-        raise Usage(f"no web directory at {web_dir}")
-    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(web_dir))
+    target_dir = web_dir()
+    if not target_dir.exists():
+        raise Usage(f"no web directory at {target_dir}")
+    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(target_dir))
     httpd = http.server.ThreadingHTTPServer(("127.0.0.1", args.port), handler)
-    url = f"http://127.0.0.1:{httpd.server_address[1]}/?cell=L14"
+    url = f"http://127.0.0.1:{httpd.server_address[1]}/"
     print(url, flush=True)
     try:
         httpd.serve_forever()

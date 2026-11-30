@@ -14,7 +14,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
-from cellwise.checks import DEFAULT_VAULT
+from cellwise.resources import vault_dir
 from cellwise.graph import load_smells
 
 RARE_KINDS = ("input_ignored", "near_miss_number")
@@ -289,7 +289,7 @@ def audit_corpus(
     if not files:
         raise ValueError(f"no workbooks (.cells.json, .xlsx, .xlsm) in {directory}")
 
-    smells = load_smells(DEFAULT_VAULT)
+    smells = load_smells(vault_dir())
     smell_kinds = [s.kind for s in smells]
     smell_by_kind = {s.kind: s.name for s in smells}
     workers = jobs if jobs is not None else min(4, os.cpu_count() or 1)
