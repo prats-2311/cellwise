@@ -311,6 +311,23 @@ class Store:
         feeds = self._rows("MATCH (:Cell)-[r:FEEDS]->(:Cell) RETURN count(r) AS n")[0]["n"]
         return {"cells": cells, "feeds": feeds}
 
+    def read_query(self, query: str, params: dict | None = None) -> list[dict]:
+        """Run one caller-supplied query and always roll it back, so nothing it does can persist."""
+        self.conn.autocommit = False
+        try:
+            return self._rows(query, params)
+        finally:
+            self.conn.rollback()
+            self.conn.autocommit = True
+
+    def distances(self, key: str) -> dict[str, dict[str, int]]:
+        """Shortest step count from every cell upstream of `key`, and to every cell downstream."""
+        up = self._rows("MATCH p = SHORTEST 1 (u:Cell)-[:FEEDS]->+(c:Cell {key: $k}) "
+                        "RETURN u.key AS k, length(p) AS d", {"k": key})
+        down = self._rows("MATCH p = SHORTEST 1 (c:Cell {key: $k})-[:FEEDS]->+(t:Cell) "
+                          "RETURN t.key AS k, length(p) AS d", {"k": key})
+        return {"upstream": {r["k"]: r["d"] for r in up}, "downstream": {r["k"]: r["d"] for r in down}}
+
     def has_cell(self, key: str) -> bool:
         return bool(self._rows("MATCH (c:Cell {key: $key}) RETURN c.key AS k", {"key": key}))
 

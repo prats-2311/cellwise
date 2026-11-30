@@ -10,6 +10,7 @@ from importlib.resources import as_file, files
 from pathlib import Path
 
 from cellwise.audit import audit_corpus
+from cellwise import cypher_guard
 from cellwise.checks import DEFAULT_VAULT, risks as find_risks, suggest_fix
 from cellwise.graph import Blocked, SmellError, Stale, Store, _cell_sig, _mask_numbers, _pos, load_smells
 from cellwise.ingest import load_any
@@ -64,6 +65,11 @@ def open_store(path) -> Store:
     if not (Path(path) / "manifest.json").exists():
         raise NoGraph(path)
     return Store(path)
+
+
+class UnsafeQuery(ApiError):
+    def __init__(self, reason: str):
+        super().__init__("unsafe_query", f"{reason}. Use instead:\n{cypher_guard.RECIPE}", 2)
 
 
 def _fresh(store: Store) -> str:
@@ -463,4 +469,43 @@ def export_web(
         "cells": len(cells),
         "edges": len(edges),
         "smells": len(smells_list),
+    }
+
+
+READ_CYPHER_ROWS = 500
+
+
+def read_cypher(store: Store, query: str, params: dict | None = None) -> dict:
+    """Run an agent's own read-only Cypher, refusing the traps that hang or write and naming what a step limit missed."""
+    verdict = cypher_guard.check(query)
+    if verdict.refusal:
+        raise UnsafeQuery(verdict.refusal)
+    status = _fresh(store)
+    try:
+        rows = store.read_query(query, params)
+    except Exception as e:  # a Cypher error is the agent's to fix: report it, don't crash
+        raise Usage(f"the query failed: {e}") from None
+    warnings, missed = [], {}
+    if verdict.bound is not None:
+        for key in dict.fromkeys(k for k in verdict.strings if store.has_cell(k)):
+            dist = store.distances(key)
+            beyond = {side: sorted(k for k, d in dist[side].items() if d > verdict.bound) for side in dist}
+            if beyond["upstream"] or beyond["downstream"]:
+                missed[key] = beyond
+        cells = sorted({k.split("!")[-1] for m in missed.values() for side in m.values() for k in side})
+        if cells:
+            message = (f"This query stops at {verdict.bound} steps and missed {len(cells)} cells "
+                       f"({', '.join(cells)}) that are further away. Use a SHORTEST path instead.")
+        else:
+            message = (f"This query stops at {verdict.bound} steps, so it can miss cells further away. "
+                       "Use a SHORTEST path instead.")
+        warnings.append({"kind": "bounded_path", "bound": verdict.bound, "message": message})
+    return {
+        "rows": rows[:READ_CYPHER_ROWS],
+        "truncated": len(rows) > READ_CYPHER_ROWS,
+        "warnings": warnings,
+        "missed": missed,
+        "recipe": cypher_guard.RECIPE if warnings else None,
+        "graph": _graph_stamp(store),
+        "freshness": status,
     }

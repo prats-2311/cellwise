@@ -587,6 +587,25 @@ def cmd_drivers(args) -> int:
     return EXIT_OK
 
 
+def _cypher_human(p: dict) -> str:
+    lines = []
+    for w in p["warnings"]:
+        lines.append(f"warning: {w['message']}")
+    if p["recipe"]:
+        lines.append(p["recipe"])
+        lines.append("")
+    lines.append(f"{len(p['rows'])} row(s){' (truncated)' if p['truncated'] else ''}")
+    lines += [json.dumps(r, default=str) for r in p["rows"][:50]]
+    return "\n".join(lines)
+
+
+def cmd_cypher(args) -> int:
+    with api.open_store(args.store) as s:
+        payload = api.read_cypher(s, args.query)
+    _emit(args.json, payload, _freshness_note(payload["freshness"]) + _cypher_human(payload))
+    return EXIT_OK
+
+
 def cmd_export_web(args) -> int:
     default_out = Path(__file__).resolve().parents[1] / "web" / "data" / "el-paso.json"
     out_path = Path(args.out) if args.out is not None else default_out
@@ -907,6 +926,12 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--store", required=True)
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_report)
+
+    p = sub.add_parser("cypher", help="run your own read-only Cypher, checked for path traps")
+    p.add_argument("query")
+    p.add_argument("--store", required=True)
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(fn=cmd_cypher)
 
     p = sub.add_parser("drivers", help="rank which inputs and typed-in numbers decide a total")
     p.add_argument("cell", help="'Sheet!A1', or 'A1' for a one-sheet workbook")
