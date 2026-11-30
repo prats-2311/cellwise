@@ -60,7 +60,7 @@ def client(tmp_path):
 def test_exactly_five_tools(client):
     c, _ = client
     names = sorted(t["name"] for t in c.request("tools/list")["result"]["tools"])
-    assert names == ["apply_edit", "decide", "drivers", "impact", "read_cypher", "report", "risks", "simulate_edit"]
+    assert names == ["apply_edit", "checked_cypher", "decide", "drivers", "impact", "report", "risks", "simulate_edit"]
 
 
 def test_impact_matches_the_cli(client):

@@ -127,14 +127,14 @@ def build_server(store_path: str | Path) -> MCPServer:
 
     @mcp.tool(
         description=(
-            "Run your own read-only Cypher on the workbook graph (Cell nodes, FEEDS relationships, Decision "
+            "Run your own read-only Cypher on the workbook graph, checked (unlike a raw read_cypher) (Cell nodes, FEEDS relationships, Decision "
             "nodes ABOUT cells). It is checked first: writes and unbounded FEEDS paths without SHORTEST are "
             "refused, and a step-limited path like -[:FEEDS*0..5]-> still runs but the answer names every cell "
             "it missed. Prefer impact, report and drivers when they answer the question."
         ),
         structured_output=False,
     )
-    def read_cypher(query: str) -> CallToolResult:
+    def checked_cypher(query: str) -> CallToolResult:
         return _call(path, lambda s: api.read_cypher(s, query))
 
     return mcp

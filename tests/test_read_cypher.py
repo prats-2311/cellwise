@@ -119,8 +119,8 @@ def test_cli_and_agent_tool(tmp_path):
                                  "clientInfo": {"name": "test", "version": "0"}})
         c.send({"jsonrpc": "2.0", "method": "notifications/initialized"})
         names = sorted(t["name"] for t in c.request("tools/list")["result"]["tools"])
-        assert "read_cypher" in names and len(names) == 8
-        err, out = c.tool("read_cypher", query=QWEN)
+        assert "checked_cypher" in names and len(names) == 8  # not read_cypher: Relate's own MCP uses that name
+        err, out = c.tool("checked_cypher", query=QWEN)
         assert not err and short(out["missed"][N32]["upstream"]) == ["G14", "I14"]
     finally:
         c.close()

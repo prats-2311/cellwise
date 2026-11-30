@@ -144,7 +144,7 @@ def test_agents_get_the_drivers_tool(tmp_path):
                                  "clientInfo": {"name": "test", "version": "0"}})
         c.send({"jsonrpc": "2.0", "method": "notifications/initialized"})
         names = sorted(t["name"] for t in c.request("tools/list")["result"]["tools"])
-        assert names == ["apply_edit", "decide", "drivers", "impact", "read_cypher", "report", "risks", "simulate_edit"]
+        assert names == ["apply_edit", "checked_cypher", "decide", "drivers", "impact", "report", "risks", "simulate_edit"]
         err, out = c.tool("drivers", total="N32")
         assert not err and out["assumptions"][0]["cell"].endswith("!L29")
     finally:
