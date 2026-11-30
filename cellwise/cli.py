@@ -247,12 +247,12 @@ def _cite_short(c: dict) -> str:
 
 def _smells_human(smells: list[dict]) -> str:
     if not smells:
-        return "no smells in vault"
+        return "no checks in vault"
     lines = []
     for s in smells:
         cites = "; ".join(_cite_short(c) for c in s.get("cites") or [])
         suffix = f"  ({cites})" if cites else ""
-        lines.append(f"{s['name']}  {s['title']}{suffix}")
+        lines.append(f"{s['title']}{suffix}")
     return "\n".join(lines)
 
 
@@ -785,7 +785,7 @@ def cmd_demo(args) -> int:
         },
         {
             "n": 2, "key": "risks", "title": "Problems already in the sheet",
-            "command": "cellwise risks --store data/el-paso", "exit_code": 0, "result": r2,
+            "command": "cellwise problems --store data/el-paso", "exit_code": 0, "result": r2,
             "_lines": [f"    {r2['counts']['input_ignored']} ignored inputs: {r2['risks'][0]['detail']}"],
         },
         {
@@ -851,24 +851,64 @@ def cmd_demo(args) -> int:
     return EXIT_OK
 
 
-def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(prog="cellwise", description=__doc__.splitlines()[0])
-    sub = ap.add_subparsers(dest="cmd", required=True)
+_HELP_EPILOG = """1. Find
+  problems     problems already in the workbook: ignored inputs, typed-in numbers, formulas that break their neighbours' pattern
+  audit        run checks across all workbooks in a directory
+  checks       list the named Cypher checks in the vault
 
-    p = sub.add_parser("load", help="build the graph for a workbook (.xlsx or cells.json)")
+2. Understand
+  impact       every final total a cell feeds, with the route
+  drivers      rank which inputs and typed-in numbers decide a total
+  report       explain where each total comes from: inputs, typed-in numbers, decisions, problems, and changes
+
+3. Try
+  simulate     preview an edit: which totals move and by how much (nothing is written)
+
+4. Decide
+  decide       record a decision (intentional or accidental) on a cell
+  decisions    list recorded decisions and their current status
+
+5. Apply
+  apply        write an edit to the workbook, back up the original, and rebuild the graph
+
+6. Prove
+  history      list edits and outside changes recorded in the graph
+  cypher       run your own read-only Cypher, checked for path traps
+
+Setup and tools
+  demo         run the built-in example (no setup, no key)
+  reset-demo   rebuild the El Paso demo store from the packaged example
+  doctor       check Python, Relate, MCP, and demo store health
+  load         build the graph for a workbook (.xlsx or cells.json)
+  web          serve the static Cellwise browser page on 127.0.0.1
+  export-web   export a workbook and vault check queries as JSON for the browser page
+  mcp          run the Cellwise MCP server on stdio
+"""
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(
+        prog="cellwise",
+        description="Before you change a number: see every total a spreadsheet cell feeds.",
+        epilog=_HELP_EPILOG,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    sub = ap.add_subparsers(dest="cmd", required=True, metavar="COMMAND")
+
+    p = sub.add_parser("load", description="build the graph for a workbook (.xlsx or cells.json)")
     p.add_argument("workbook")
     p.add_argument("--store", required=True, help="directory for the Relate store")
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_load)
 
-    p = sub.add_parser("impact", help="every final total a cell feeds, with the route")
+    p = sub.add_parser("impact", description="every final total a cell feeds, with the route")
     p.add_argument("cell", help="'Sheet!A1', or 'A1' for a one-sheet workbook")
     p.add_argument("--store", required=True)
     p.add_argument("--limit", type=int, default=None)
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_impact)
 
-    p = sub.add_parser("simulate", help="preview an edit: which totals move and by how much (nothing is written)")
+    p = sub.add_parser("simulate", description="preview an edit: which totals move and by how much (nothing is written)")
     p.add_argument("cell")
     g = p.add_mutually_exclusive_group()
     g.add_argument("--value", help="new constant value")
@@ -877,7 +917,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_simulate)
 
-    p = sub.add_parser("apply", help="write an edit to the workbook, back up the original, and rebuild the graph")
+    p = sub.add_parser("apply", description="write an edit to the workbook, back up the original, and rebuild the graph")
     p.add_argument("cell")
     g = p.add_mutually_exclusive_group()
     g.add_argument("--value", help="new constant value")
@@ -888,19 +928,23 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_apply)
 
-    p = sub.add_parser("risks", help="find ignored inputs and typed-in numbers on the way to totals")
+    p = sub.add_parser(
+        "problems",
+        aliases=["risks"],
+        description="problems already in the workbook: ignored inputs, typed-in numbers, formulas that break their neighbours' pattern",
+    )
     p.add_argument("--store", required=True)
-    p.add_argument("--vault", default=None, help="directory of the smell pack vault")
+    p.add_argument("--vault", default=None, help="directory of the check vault")
     p.add_argument("--limit", type=int, default=None)
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_risks)
 
-    p = sub.add_parser("smells", help="list the named Cypher checks in the smell pack vault")
-    p.add_argument("--vault", default=None, help="directory of the smell pack vault")
+    p = sub.add_parser("checks", aliases=["smells"], description="list the named Cypher checks in vault/Smell")
+    p.add_argument("--vault", default=None, help="directory of the check vault")
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_smells)
 
-    p = sub.add_parser("decide", help="record a decision (intentional or accidental) on a cell")
+    p = sub.add_parser("decide", description="record a decision (intentional or accidental) on a cell")
     p.add_argument("cell")
     p.add_argument("--verdict", required=True)
     p.add_argument("--note", default="")
@@ -909,17 +953,17 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_decide)
 
-    p = sub.add_parser("decisions", help="list recorded decisions and their current status")
+    p = sub.add_parser("decisions", description="list recorded decisions and their current status")
     p.add_argument("--store", required=True)
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_decisions)
 
-    p = sub.add_parser("history", help="list applied edits recorded in the graph")
+    p = sub.add_parser("history", description="list edits and outside changes recorded in the graph")
     p.add_argument("--store", required=True)
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_history)
 
-    p = sub.add_parser("report", help="explain where each total comes from: inputs, assumptions, decisions, problems, and changes")
+    p = sub.add_parser("report", description="explain where each total comes from: inputs, typed-in numbers, decisions, problems, and changes")
     p.add_argument("--total", default=None, help="cell key or shorthand address (default: every final total)")
     p.add_argument("--sheet", default=None, help="report every final total on this sheet")
     p.add_argument("--since", default=None, help="only include timeline entries at or after this ISO date/datetime")
@@ -927,13 +971,13 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_report)
 
-    p = sub.add_parser("cypher", help="run your own read-only Cypher, checked for path traps")
+    p = sub.add_parser("cypher", description="run your own read-only Cypher, checked for path traps")
     p.add_argument("query")
     p.add_argument("--store", required=True)
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_cypher)
 
-    p = sub.add_parser("drivers", help="rank which inputs and typed-in numbers decide a total")
+    p = sub.add_parser("drivers", description="rank which inputs and typed-in numbers decide a total")
     p.add_argument("cell", help="'Sheet!A1', or 'A1' for a one-sheet workbook")
     p.add_argument("--step", type=float, default=0.1, help="fractional bump (default: 0.1 for ±10%%)")
     p.add_argument("--limit", type=int, default=200, help="maximum assumptions to preview")
@@ -941,34 +985,34 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_drivers)
 
-    p = sub.add_parser("export-web", help="export a workbook and vault smell queries as JSON for the browser page")
+    p = sub.add_parser("export-web", description="export a workbook and vault check queries as JSON for the browser page")
     p.add_argument("workbook", nargs="?", default=None, help="workbook (.xlsx or cells.json; default: El Paso example)")
     p.add_argument("--out", default=None, help="output JSON path (default: web/data/el-paso.json)")
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_export_web)
 
-    p = sub.add_parser("web", help="serve the static Cellwise browser page on 127.0.0.1")
+    p = sub.add_parser("web", description="serve the static Cellwise browser page on 127.0.0.1")
     p.add_argument("--port", type=int, default=8000)
     p.set_defaults(fn=cmd_web)
 
-    p = sub.add_parser("mcp", help="run the Cellwise MCP server on stdio")
+    p = sub.add_parser("mcp", description="run the Cellwise MCP server on stdio")
     p.add_argument("--store", required=True)
     p.set_defaults(fn=cmd_mcp)
 
-    p = sub.add_parser("demo", help="run the built-in example (no setup, no key)")
+    p = sub.add_parser("demo", description="run the built-in example (no setup, no key)")
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_demo)
 
-    p = sub.add_parser("reset-demo", help="rebuild the El Paso demo store from the packaged example")
+    p = sub.add_parser("reset-demo", description="rebuild the El Paso demo store from the packaged example")
     p.add_argument("--store", default="data/el-paso")
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_reset_demo)
 
-    p = sub.add_parser("doctor", help="check Python, Relate, MCP, and demo store health")
+    p = sub.add_parser("doctor", description="check Python, Relate, MCP, and demo store health")
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_doctor)
 
-    p = sub.add_parser("audit", help="run checks across all workbooks in a directory")
+    p = sub.add_parser("audit", description="run checks across all workbooks in a directory")
     p.add_argument("dir")
     p.add_argument("--out", default=None)
     p.add_argument("--write-vault", default=None)

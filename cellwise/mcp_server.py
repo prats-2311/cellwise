@@ -1,4 +1,4 @@
-"""MCP stdio server exposing Cellwise's seven graph-backed operations via cellwise.api."""
+"""MCP stdio server exposing Cellwise's eight graph-backed operations via cellwise.api."""
 from __future__ import annotations
 
 import json
@@ -38,7 +38,7 @@ def build_server(store_path: str | Path) -> MCPServer:
 
     @mcp.tool(
         description=(
-            "Before editing any spreadsheet cell, call this: every final total the cell feeds, "
+            "Step 2 · Understand — Before editing any spreadsheet cell, call this: every final total the cell feeds, "
             "with the route. Cells are 'Sheet!A1', or 'A1' for a one-sheet workbook. "
             f"Returns at most {IMPACT_LIMIT} totals; `truncated` says if more exist."
         ),
@@ -49,7 +49,7 @@ def build_server(store_path: str | Path) -> MCPServer:
 
     @mcp.tool(
         description=(
-            "Preview an edit without writing it: the edit is applied inside a Relate transaction, "
+            "Step 3 · Try — Preview an edit without writing it: the edit is applied inside a Relate transaction, "
             "totals are recomputed, then it is rolled back. Shows each total before and after."
         ),
         structured_output=False,
@@ -59,19 +59,19 @@ def build_server(store_path: str | Path) -> MCPServer:
 
     @mcp.tool(
         description=(
-            "List problems already in the workbook: inputs the sheet ignores, typed-in numbers "
+            "Step 1 · Find — List problems already in the workbook: inputs the sheet ignores, typed-in numbers "
             "on the way to a total, and formulas that break their neighbours' pattern, each with any "
             "decision a person recorded. The checks are named Cypher queries in vault/Smell. "
-            f"Returns at most {RISKS_LIMIT} risks per kind; `truncated` says if more exist."
+            f"Returns at most {RISKS_LIMIT} problems per kind; `truncated` says if more exist."
         ),
         structured_output=False,
     )
-    def risks() -> CallToolResult:
+    def problems() -> CallToolResult:
         return _call(path, lambda s: api.risks(s, limit=RISKS_LIMIT))
 
     @mcp.tool(
         description=(
-            "Write an edit to the workbook. Blocked when a person marked the cell intentional: "
+            "Step 5 · Apply — Write an edit to the workbook. Blocked when a person marked the cell intentional: "
             "then ask the person, and only pass override_reason if they agree."
         ),
         structured_output=False,
@@ -89,7 +89,7 @@ def build_server(store_path: str | Path) -> MCPServer:
 
     @mcp.tool(
         description=(
-            "Record a person's verdict on a cell (intentional or accidental), with their reason. "
+            "Step 4 · Decide — Record a person's verdict on a cell (intentional or accidental), with their reason. "
             "Only call this with the person's words, never your own judgement."
         ),
         structured_output=False,
@@ -99,7 +99,7 @@ def build_server(store_path: str | Path) -> MCPServer:
 
     @mcp.tool(
         description=(
-            "Explain where a total comes from before you change or present it: its inputs, "
+            "Step 2 · Understand — Explain where a total comes from before you change or present it: its inputs, "
             "typed-in numbers, the decisions on it and every cell feeding it, open problems, "
             "and what changed when. Read-only."
         ),
@@ -117,7 +117,7 @@ def build_server(store_path: str | Path) -> MCPServer:
 
     @mcp.tool(
         description=(
-            "Which assumptions decide a total: every input and every number typed into a formula "
+            "Step 2 · Understand — Which assumptions decide a total: every input and every number typed into a formula "
             "upstream of it, each moved ±10% in a rolled-back Relate transaction, ranked by effect. Read-only."
         ),
         structured_output=False,
@@ -127,7 +127,7 @@ def build_server(store_path: str | Path) -> MCPServer:
 
     @mcp.tool(
         description=(
-            "Run your own read-only Cypher on the workbook graph, checked (unlike a raw read_cypher) (Cell nodes, FEEDS relationships, Decision "
+            "Step 6 · Prove — Run your own read-only Cypher on the workbook graph, checked (unlike a raw read_cypher) (Cell nodes, FEEDS relationships, Decision "
             "nodes ABOUT cells). It is checked first: writes and unbounded FEEDS paths without SHORTEST are "
             "refused, and a step-limited path like -[:FEEDS*0..5]-> still runs but the answer names every cell "
             "it missed. Prefer impact, report and drivers when they answer the question."

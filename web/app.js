@@ -321,6 +321,8 @@ async function main() {
     db: null,
     data: null,
     cellMap: new Map(),
+    feedingKeys: new Set(),
+    sheetHasLinks: new Set(),
     problemsByCell: new Map(),
     sheets: [],
     activeSheet: '',
@@ -328,6 +330,13 @@ async function main() {
     bounds: { minRow: 1, maxRow: 1, minCol: 1, maxCol: 1 },
     tdByKey: new Map(),
   };
+
+  function formatCellNumber(cell) {
+    if (cell.formula || state.feedingKeys.has(cell.key)) {
+      return fmtNumber(cell.num);
+    }
+    return fmtRawNum(cell.num);
+  }
 
   function renderTabs() {
     if (state.sheets.length <= 1) {
@@ -350,9 +359,11 @@ async function main() {
       btn.addEventListener('click', () => {
         if (state.sheets[idx] !== state.activeSheet) {
           state.activeSheet = state.sheets[idx];
+          state.selectedKey = null;
           renderTabs();
           renderGrid();
           applyHighlight(new Set(), new Set());
+          renderPanelEmpty();
         }
       });
     });
@@ -402,7 +413,7 @@ async function main() {
           }
           if (cell.num !== null && cell.num !== undefined) {
             classes.push('is-num');
-            text = fmtNumber(cell.num);
+            text = formatCellNumber(cell);
           } else if (cell.text !== null && cell.text !== undefined) {
             text = cell.text;
           } else if (cell.formula) {
@@ -416,6 +427,7 @@ async function main() {
           className: classes.join(' '),
           'data-addr': addr,
           'data-key': key,
+          'data-hover-text': cell && cell.formula ? `${addr} · =${cell.formula}` : addr,
           title,
           tabindex: '-1',
         }, [text]);
@@ -438,7 +450,35 @@ async function main() {
       tbodyRows.push(el('tr', {}, rowCells));
     }
     const tbody = el('tbody', {}, tbodyRows);
-    gridWrap.replaceChildren(el('table', { className: 'sheet-table', role: 'grid' }, [thead, tbody]));
+    const table = el('table', { className: 'sheet-table', role: 'grid' }, [thead, tbody]);
+    const hoverLabel = el('div', { id: 'hover-label', className: 'hover-label', hidden: '' });
+
+    table.addEventListener('mouseover', (e) => {
+      const td = e.target.closest('td.cell');
+      if (!td) {
+        hoverLabel.hidden = true;
+        return;
+      }
+      const wrapRect = gridWrap.getBoundingClientRect();
+      const tdRect = td.getBoundingClientRect();
+      const x = tdRect.left - wrapRect.left + gridWrap.scrollLeft + 4;
+      const above = tdRect.top - wrapRect.top > 30;
+      const y = above
+        ? tdRect.top - wrapRect.top + gridWrap.scrollTop - 24
+        : tdRect.bottom - wrapRect.top + gridWrap.scrollTop + 2;
+      hoverLabel.textContent = td.getAttribute('data-hover-text') || td.getAttribute('data-addr') || '';
+      hoverLabel.style.left = `${Math.max(2, Math.round(x))}px`;
+      hoverLabel.style.top = `${Math.max(2, Math.round(y))}px`;
+      hoverLabel.hidden = false;
+    });
+    table.addEventListener('mouseleave', () => {
+      hoverLabel.hidden = true;
+    });
+    gridWrap.onscroll = () => {
+      hoverLabel.hidden = true;
+    };
+
+    gridWrap.replaceChildren(table, hoverLabel);
   }
 
   function applyHighlight(onPath, totalKeys) {
@@ -455,9 +495,27 @@ async function main() {
   }
 
   function renderPanelEmpty() {
+    if (state.data.edges.length === 0) {
+      const btn = el('button', { type: 'button', className: 'link-btn', textContent: 'El Paso example' });
+      btn.addEventListener('click', backToExample);
+      panelEl.replaceChildren(
+        el('div', { className: 'panel-empty-notice', 'data-empty': 'no-formulas' }, [
+          el('p', { className: 'panel-hint' }, [
+            "This workbook has no formulas, so there's nothing to trace. Cellwise maps how formulas feed totals. Try a workbook with calculations, or the ",
+            btn,
+            '.',
+          ]),
+        ])
+      );
+      return;
+    }
+    if (!state.sheetHasLinks.has(state.activeSheet)) {
+      panelEl.replaceChildren(el('p', { className: 'panel-hint', textContent: 'No formulas on this sheet' }));
+      return;
+    }
     const firstInteresting = state.cellMap.has(`${state.activeSheet}!L14`)
       ? 'L14'
-      : (state.data.cells.find((c) => c.formula)?.addr || null);
+      : (state.data.cells.find((c) => c.sheet === state.activeSheet && c.formula)?.addr || null);
     if (firstInteresting) {
       const btn = el('button', { type: 'button', className: 'link-btn', textContent: firstInteresting });
       btn.addEventListener('click', () => jumpToCell(firstInteresting));
@@ -490,14 +548,14 @@ async function main() {
       if (cell.formula) {
         exprNodes.push(el('div', { textContent: `=${cell.formula}` }));
         if (cell.num !== null && cell.num !== undefined) {
-          exprNodes.push(el('div', { className: 'panel-val-line', textContent: `Value: ${fmtNumber(cell.num)}` }));
+          exprNodes.push(el('div', { className: 'panel-val-line', textContent: `Value: ${formatCellNumber(cell)}` }));
         } else if (cell.text !== null && cell.text !== undefined) {
           exprNodes.push(el('div', { className: 'panel-val-line', textContent: `Value: ${cell.text}` }));
         } else {
           exprNodes.push(el('div', { className: 'panel-val-line', textContent: '– (value not saved in the file)' }));
         }
       } else if (cell.num !== null && cell.num !== undefined) {
-        exprNodes.push(el('div', { textContent: `Value: ${fmtNumber(cell.num)}` }));
+        exprNodes.push(el('div', { textContent: `Value: ${formatCellNumber(cell)}` }));
       } else if (cell.text !== null && cell.text !== undefined) {
         exprNodes.push(el('div', { textContent: cell.text }));
       } else {
@@ -672,6 +730,16 @@ async function main() {
     state.db = db;
     state.data = wbData;
     state.cellMap = cellMap;
+    state.feedingKeys = new Set(wbData.edges.map((e) => e.src));
+    const sheetHasLinks = new Set();
+    for (const e of wbData.edges) {
+      sheetHasLinks.add(sheetOf(e.src));
+      sheetHasLinks.add(sheetOf(e.dst));
+    }
+    for (const c of wbData.cells) {
+      if (c.formula) sheetHasLinks.add(c.sheet);
+    }
+    state.sheetHasLinks = sheetHasLinks;
     state.problemsByCell = problemsByCell;
     state.selectedKey = null;
     state.sheets = wbData.workbook?.sheets?.length

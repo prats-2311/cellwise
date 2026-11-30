@@ -61,12 +61,33 @@
   </main>
 
   <footer class="site-footer">
-    <section class="how-it-works">
-      <h2>How it works</h2>
-      <ol>
-        <li>The workbook becomes a graph of cells and <code>FEEDS</code> links inside your browser tab.</li>
-        <li>Relate runs shortest-path Cypher queries in WebAssembly to trace every path from a cell to the final totals.</li>
-        <li>Problem checks are named Cypher queries loaded directly from <code>vault/Smell</code>.</li>
+    <section class="journey-strip" aria-label="Before you change a number">
+      <h2>Before you change a number — how Cellwise works</h2>
+      <ol class="steps-grid">
+        <li class="step-card" data-step-covered="true">
+          <div class="step-head"><span class="step-num">1. Find</span><span class="step-badge">In this page</span></div>
+          <p>Spot problems automatically with named Cypher checks from <code>vault/Smell</code>.</p>
+        </li>
+        <li class="step-card" data-step-covered="true">
+          <div class="step-head"><span class="step-num">2. Understand</span><span class="step-badge">In this page</span></div>
+          <p>Click any cell to light up every path and total it feeds inside your browser tab.</p>
+        </li>
+        <li class="step-card">
+          <div class="step-head"><span class="step-num">3. Try</span></div>
+          <p>Preview what moves before writing, with the CLI or an agent: <code>cellwise simulate</code></p>
+        </li>
+        <li class="step-card">
+          <div class="step-head"><span class="step-num">4. Decide</span></div>
+          <p>Record intentional vs. accidental cells, with the CLI or an agent: <code>cellwise decide</code></p>
+        </li>
+        <li class="step-card">
+          <div class="step-head"><span class="step-num">5. Apply</span></div>
+          <p>Write approved edits with automatic backups, with the CLI or an agent: <code>cellwise apply</code></p>
+        </li>
+        <li class="step-card">
+          <div class="step-head"><span class="step-num">6. Prove</span></div>
+          <p>Trace edits and outside changes in graph history, with the CLI or an agent: <code>cellwise history</code></p>
+        </li>
       </ol>
       <p class="footer-links">
         Powered by <a href="https://relatedb.ai" target="_blank" rel="noopener noreferrer">Relate by Neo4j</a>

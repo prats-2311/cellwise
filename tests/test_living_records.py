@@ -205,7 +205,7 @@ def test_the_agent_tools_really_apply_the_caps(tmp_path):
         c.send({"jsonrpc": "2.0", "method": "notifications/initialized"})
         err, out = c.tool("impact", cell="A1")
         assert not err and len(out["totals"]) == 50 and out["truncated"] is True and out["total_count"] == 60
-        err, out = c.tool("risks")
+        err, out = c.tool("problems")
         assert not err and out["truncated"] == {"hardcoded_on_path": 34}  # B1 = A1*1 has only the trivial 1
     finally:
         c.close()

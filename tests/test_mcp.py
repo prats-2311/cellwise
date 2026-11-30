@@ -60,7 +60,7 @@ def client(tmp_path):
 def test_exactly_five_tools(client):
     c, _ = client
     names = sorted(t["name"] for t in c.request("tools/list")["result"]["tools"])
-    assert names == ["apply_edit", "checked_cypher", "decide", "drivers", "impact", "report", "risks", "simulate_edit"]
+    assert names == ["apply_edit", "checked_cypher", "decide", "drivers", "impact", "problems", "report", "simulate_edit"]
 
 
 def test_impact_matches_the_cli(client):
@@ -89,7 +89,7 @@ def test_errors_come_back_as_tool_errors_and_the_server_survives(client):
     c, _ = client
     err, out = c.tool("impact", cell="ZZ999")
     assert err and out["error"]["kind"] == "unknown_cell"
-    err, out = c.tool("risks")
+    err, out = c.tool("problems")
     assert not err and out["counts"]["input_ignored"] == 2
 
 
@@ -131,7 +131,7 @@ def test_mcp_unloaded_store_returns_no_graph_tool_error(tmp_path):
                                         "clientInfo": {"name": "test", "version": "0"}})
         assert init["result"]["serverInfo"]["name"] == "cellwise"
         c.send({"jsonrpc": "2.0", "method": "notifications/initialized"})
-        err, out = c.tool("risks")
+        err, out = c.tool("problems")
         assert err and out["error"]["kind"] == "no_graph"
         assert not missing.exists()
     finally:
