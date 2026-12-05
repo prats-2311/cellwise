@@ -1,0 +1,1194 @@
+{
+ "workbook": {
+  "name": "cara_semperger_000_1_1.pst.40.xls",
+  "source_sha256": "d047f6af8e28d8f2ed094814baf3b844163285c41a23c24b37c6ac3cc13dd603",
+  "sheets": [
+   "Sheet1",
+   "Sheet2"
+  ]
+ },
+ "cells": [
+  {
+   "sheet": "Sheet1",
+   "addr": "A2",
+   "formula": null,
+   "value": "ENPOWER"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "B2",
+   "formula": null,
+   "value": "CP"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "C2",
+   "formula": null,
+   "value": "ENABLING"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "E2",
+   "formula": null,
+   "value": "BUY/SELL"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "F2",
+   "formula": null,
+   "value": "START DATE"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "G2",
+   "formula": null,
+   "value": "END DATE"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "H2",
+   "formula": null,
+   "value": "BPA C #"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "I2",
+   "formula": null,
+   "value": "PRICE"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "J2",
+   "formula": null,
+   "value": "DEAL TYPE"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "K2",
+   "formula": null,
+   "value": "DELIVERY PT"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "L2",
+   "formula": null,
+   "value": 37165
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "N2",
+   "formula": null,
+   "value": 37196
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "P2",
+   "formula": null,
+   "value": 37226
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "R2",
+   "formula": null,
+   "value": "CAL '02"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "T2",
+   "formula": null,
+   "value": "CAL '03"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "V2",
+   "formula": null,
+   "value": "CAL '04"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "X2",
+   "formula": null,
+   "value": "CAL '05"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "L3",
+   "formula": null,
+   "value": "ON"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "M3",
+   "formula": null,
+   "value": "OFF"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "N3",
+   "formula": null,
+   "value": "ON"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "O3",
+   "formula": null,
+   "value": "OFF"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "P3",
+   "formula": null,
+   "value": "ON"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "Q3",
+   "formula": null,
+   "value": "OFF"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "R3",
+   "formula": null,
+   "value": "ON"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "S3",
+   "formula": null,
+   "value": "OFF"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "T3",
+   "formula": null,
+   "value": "ON"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "U3",
+   "formula": null,
+   "value": "OFF"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "V3",
+   "formula": null,
+   "value": "ON"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "W3",
+   "formula": null,
+   "value": "OFF"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "X3",
+   "formula": null,
+   "value": "ON"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "Y3",
+   "formula": null,
+   "value": "OFF"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "A4",
+   "formula": null,
+   "value": 51353.1
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "B4",
+   "formula": null,
+   "value": "BPA"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "C4",
+   "formula": null,
+   "value": "Surplus Firm"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "D4",
+   "formula": null,
+   "value": "James River"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "E4",
+   "formula": null,
+   "value": "B"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "F4",
+   "formula": null,
+   "value": 37165
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "G4",
+   "formula": null,
+   "value": 38717
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "H4",
+   "formula": null,
+   "value": 10123
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "I4",
+   "formula": null,
+   "value": 21.6
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "J4",
+   "formula": null,
+   "value": "FORWARD"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "K4",
+   "formula": null,
+   "value": "Mid Columbia"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "L4",
+   "formula": null,
+   "value": 102
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "M4",
+   "formula": null,
+   "value": 102
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "N4",
+   "formula": null,
+   "value": 102
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "O4",
+   "formula": null,
+   "value": 102
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "P4",
+   "formula": null,
+   "value": 102
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "Q4",
+   "formula": null,
+   "value": 102
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "R4",
+   "formula": null,
+   "value": 102
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "S4",
+   "formula": null,
+   "value": 102
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "T4",
+   "formula": null,
+   "value": 102
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "U4",
+   "formula": null,
+   "value": 102
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "V4",
+   "formula": null,
+   "value": 102
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "W4",
+   "formula": null,
+   "value": 102
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "X4",
+   "formula": null,
+   "value": 102
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "Y4",
+   "formula": null,
+   "value": 102
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "A8",
+   "formula": null,
+   "value": 315551.1
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "B8",
+   "formula": null,
+   "value": "BPA"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "C8",
+   "formula": null,
+   "value": "C-Firm"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "E8",
+   "formula": null,
+   "value": "S"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "F8",
+   "formula": null,
+   "value": 37165
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "G8",
+   "formula": null,
+   "value": 37256
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "H8",
+   "formula": null,
+   "value": 23342
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "I8",
+   "formula": null,
+   "value": 36.95
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "J8",
+   "formula": null,
+   "value": "FORWARD"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "K8",
+   "formula": null,
+   "value": "Mid Columbia"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "L8",
+   "formula": null,
+   "value": -25
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "N8",
+   "formula": null,
+   "value": -25
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "P8",
+   "formula": null,
+   "value": -25
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "A9",
+   "formula": null,
+   "value": 330315.1
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "B9",
+   "formula": null,
+   "value": "BPA"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "C9",
+   "formula": null,
+   "value": "C-Firm"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "E9",
+   "formula": null,
+   "value": "S"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "F9",
+   "formula": null,
+   "value": 37165
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "G9",
+   "formula": null,
+   "value": 37621
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "H9",
+   "formula": null,
+   "value": 23397
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "I9",
+   "formula": null,
+   "value": 38
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "J9",
+   "formula": null,
+   "value": "FORWARD"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "K9",
+   "formula": null,
+   "value": "Mid Columbia"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "L9",
+   "formula": null,
+   "value": -25
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "N9",
+   "formula": null,
+   "value": -25
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "P9",
+   "formula": null,
+   "value": -25
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "R9",
+   "formula": null,
+   "value": -25
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "A10",
+   "formula": null,
+   "value": 281938.1
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "B10",
+   "formula": null,
+   "value": "BPA"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "C10",
+   "formula": null,
+   "value": "C-Firm"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "E10",
+   "formula": null,
+   "value": "S"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "F10",
+   "formula": null,
+   "value": 37165
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "G10",
+   "formula": null,
+   "value": 38990
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "H10",
+   "formula": null,
+   "value": 10642
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "I10",
+   "formula": null,
+   "value": 30.65
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "J10",
+   "formula": null,
+   "value": "FORWARD"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "K10",
+   "formula": null,
+   "value": "Mid Columbia"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "L10",
+   "formula": null,
+   "value": -50
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "M10",
+   "formula": null,
+   "value": -50
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "N10",
+   "formula": null,
+   "value": -50
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "O10",
+   "formula": null,
+   "value": -50
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "P10",
+   "formula": null,
+   "value": -50
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "Q10",
+   "formula": null,
+   "value": -50
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "R10",
+   "formula": null,
+   "value": -50
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "S10",
+   "formula": null,
+   "value": -50
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "T10",
+   "formula": null,
+   "value": -50
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "U10",
+   "formula": null,
+   "value": -50
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "V10",
+   "formula": null,
+   "value": -50
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "W10",
+   "formula": null,
+   "value": -50
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "X10",
+   "formula": null,
+   "value": -50
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "Y10",
+   "formula": null,
+   "value": -50
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "A11",
+   "formula": null,
+   "value": 447576.1
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "B11",
+   "formula": null,
+   "value": "BPA"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "C11",
+   "formula": null,
+   "value": "C-Firm"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "E11",
+   "formula": null,
+   "value": "S"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "F11",
+   "formula": null,
+   "value": 37257
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "G11",
+   "formula": null,
+   "value": 39082
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "H11",
+   "formula": null,
+   "value": 10742
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "I11",
+   "formula": null,
+   "value": 42.75
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "J11",
+   "formula": null,
+   "value": "FORWARD"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "K11",
+   "formula": null,
+   "value": "Mid Columbia"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "R11",
+   "formula": null,
+   "value": -25
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "S11",
+   "formula": null,
+   "value": -50
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "T11",
+   "formula": null,
+   "value": -50
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "U11",
+   "formula": null,
+   "value": -50
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "V11",
+   "formula": null,
+   "value": -50
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "W11",
+   "formula": null,
+   "value": -50
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "X11",
+   "formula": null,
+   "value": -50
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "Y11",
+   "formula": null,
+   "value": -50
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "A12",
+   "formula": null,
+   "value": 664061.1
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "B12",
+   "formula": null,
+   "value": "BPA"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "C12",
+   "formula": null,
+   "value": "C-Firm"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "E12",
+   "formula": null,
+   "value": "S"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "F12",
+   "formula": null,
+   "value": 37073
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "G12",
+   "formula": null,
+   "value": 38990
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "H12",
+   "formula": null,
+   "value": 42022
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "I12",
+   "formula": null,
+   "value": 47.5
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "J12",
+   "formula": null,
+   "value": "FORWARD"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "K12",
+   "formula": null,
+   "value": "Mid Columbia"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "L12",
+   "formula": null,
+   "value": -2
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "N12",
+   "formula": null,
+   "value": -2
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "P12",
+   "formula": null,
+   "value": -2
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "R12",
+   "formula": null,
+   "value": -2
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "T12",
+   "formula": null,
+   "value": -2
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "V12",
+   "formula": null,
+   "value": -2
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "X12",
+   "formula": null,
+   "value": -2
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "A13",
+   "formula": null,
+   "value": 664061.2
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "B13",
+   "formula": null,
+   "value": "BPA"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "C13",
+   "formula": null,
+   "value": "C-Firm"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "E13",
+   "formula": null,
+   "value": "S"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "F13",
+   "formula": null,
+   "value": 37073
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "G13",
+   "formula": null,
+   "value": 38990
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "H13",
+   "formula": null,
+   "value": 42022
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "I13",
+   "formula": null,
+   "value": 47.5
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "J13",
+   "formula": null,
+   "value": "FORWARD"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "K13",
+   "formula": null,
+   "value": "Mid Columbia"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "M13",
+   "formula": null,
+   "value": -2
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "O13",
+   "formula": null,
+   "value": -2
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "Q13",
+   "formula": null,
+   "value": -2
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "S13",
+   "formula": null,
+   "value": -2
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "U13",
+   "formula": null,
+   "value": -2
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "W13",
+   "formula": null,
+   "value": -2
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "Y13",
+   "formula": null,
+   "value": -2
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "A15",
+   "formula": null,
+   "value": 207866.1
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "B15",
+   "formula": null,
+   "value": "BPA"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "C15",
+   "formula": null,
+   "value": "C-Firm"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "E15",
+   "formula": null,
+   "value": "S"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "F15",
+   "formula": null,
+   "value": 37165
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "G15",
+   "formula": null,
+   "value": 37256
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "H15",
+   "formula": null,
+   "value": 22576
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "I15",
+   "formula": null,
+   "value": 29.15
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "J15",
+   "formula": null,
+   "value": "FORWARD"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "K15",
+   "formula": null,
+   "value": "Busbar"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "M15",
+   "formula": null,
+   "value": -50
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "O15",
+   "formula": null,
+   "value": -50
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "Q15",
+   "formula": null,
+   "value": -50
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "A16",
+   "formula": null,
+   "value": 246561.1
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "B16",
+   "formula": null,
+   "value": "BPA"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "C16",
+   "formula": null,
+   "value": "C-Firm"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "E16",
+   "formula": null,
+   "value": "S"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "F16",
+   "formula": null,
+   "value": 37257
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "G16",
+   "formula": null,
+   "value": 38717
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "H16",
+   "formula": null,
+   "value": 10605
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "I16",
+   "formula": null,
+   "value": 30.75
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "J16",
+   "formula": null,
+   "value": "FORWARD"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "K16",
+   "formula": null,
+   "value": "Busbar"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "K19",
+   "formula": null,
+   "value": "TOTAL"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "L19",
+   "formula": "SUM(L8:L17)+L4",
+   "value": 0
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "M19",
+   "formula": "SUM(M8:M17)+M4",
+   "value": 0
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "N19",
+   "formula": "SUM(N8:N17)+N4",
+   "value": 0
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "O19",
+   "formula": "SUM(O8:O17)+O4",
+   "value": 0
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "P19",
+   "formula": "SUM(P8:P17)+P4",
+   "value": 0
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "Q19",
+   "formula": "SUM(Q8:Q17)+Q4",
+   "value": 0
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "R19",
+   "formula": "SUM(R8:R17)+R4",
+   "value": 0
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "S19",
+   "formula": "SUM(S8:S17)+S4",
+   "value": 0
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "T19",
+   "formula": "SUM(T8:T17)+T4",
+   "value": 0
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "U19",
+   "formula": "SUM(U8:U17)+U4",
+   "value": 0
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "V19",
+   "formula": "SUM(V8:V17)+V4",
+   "value": 0
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "W19",
+   "formula": "SUM(W8:W17)+W4",
+   "value": 0
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "X19",
+   "formula": "SUM(X8:X17)+X4",
+   "value": 0
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "Y19",
+   "formula": "SUM(Y8:Y17)+Y4",
+   "value": 0
+  }
+ ]
+}

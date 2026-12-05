@@ -1,0 +1,3811 @@
+{
+ "workbook": {
+  "name": "james_steffes_000_1_1.pst.222.xls",
+  "source_sha256": "11affa8bf64e81bb8eabc633d08b5647a00887fa2222676214da3ab580c23bc0",
+  "sheets": [
+   "ROSENBERG_11_05_2001",
+   "COMMON_ST1_PRODUCTION",
+   "COMMON_ALL_PRODUCTION"
+  ]
+ },
+ "cells": [
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A1",
+   "formula": null,
+   "value": "EXHIBIT No. AEP - 9"
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A2",
+   "formula": null,
+   "value": "Contains protected materials -- not available to competitive duty personnel."
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A3",
+   "formula": null,
+   "value": "Page 1 of 3"
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "B3",
+   "formula": null,
+   "value": "1 of 7"
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A4",
+   "formula": null,
+   "value": "Exhibit No. AEP-9, Page 1 of 7, Contains Protected Materials -- Not Available to Competitive Duty Personnel            Gas Units O&M Direct & Common Allocable Costs - (Non-Fuel Costs Only) "
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A6",
+   "formula": null,
+   "value": "Ref Num"
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "B6",
+   "formula": null,
+   "value": "ST1 (401)"
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A7",
+   "formula": null,
+   "value": 1
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "B7",
+   "formula": null,
+   "value": "Year"
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "C7",
+   "formula": null,
+   "value": "Inflation Adjustment Factor"
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "D7",
+   "formula": null,
+   "value": "Common Area Costs Allocable"
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "E7",
+   "formula": null,
+   "value": "Direct O&M "
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "F7",
+   "formula": null,
+   "value": "Total O&M Costs "
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "G7",
+   "formula": null,
+   "value": "Reflected in 2000 Dollars"
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "H7",
+   "formula": null,
+   "value": "Unit Production in MWh's"
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A8",
+   "formula": null,
+   "value": 2
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A9",
+   "formula": null,
+   "value": 3
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "B9",
+   "formula": null,
+   "value": 1993
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "C9",
+   "formula": null,
+   "value": 94.05
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "D9",
+   "formula": null,
+   "value": 278557.8146653959
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "E9",
+   "formula": null,
+   "value": 1339515
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "F9",
+   "formula": null,
+   "value": 1618072.8146653958
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "G9",
+   "formula": "($C$17/$C9)*F9",
+   "value": 1841557.8318105687
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "H9",
+   "formula": null,
+   "value": 163991.017
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A10",
+   "formula": null,
+   "value": 4
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "B10",
+   "formula": null,
+   "value": 1994
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "C10",
+   "formula": null,
+   "value": 96.01
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "D10",
+   "formula": null,
+   "value": -1055.2292833985875
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "E10",
+   "formula": null,
+   "value": 1489862
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "F10",
+   "formula": null,
+   "value": 1488806.7707166015
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "G10",
+   "formula": "($C$17/$C10)*F10",
+   "value": 1659846.6486564423
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "H10",
+   "formula": null,
+   "value": -615.383
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A11",
+   "formula": null,
+   "value": 5
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "B11",
+   "formula": null,
+   "value": 1995
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "C11",
+   "formula": null,
+   "value": 98.1
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "D11",
+   "formula": null,
+   "value": 179461.87837065753
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "E11",
+   "formula": null,
+   "value": 930119
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "F11",
+   "formula": null,
+   "value": 1109580.8783706576
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "G11",
+   "formula": "($C$17/$C11)*F11",
+   "value": 1210698.6464912863
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "H11",
+   "formula": null,
+   "value": 99917.919
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A12",
+   "formula": null,
+   "value": 6
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "B12",
+   "formula": null,
+   "value": 1996
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "C12",
+   "formula": null,
+   "value": 100
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "D12",
+   "formula": null,
+   "value": 83106.08936376679
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "E12",
+   "formula": null,
+   "value": 573608
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "F12",
+   "formula": null,
+   "value": 656714.0893637668
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "G12",
+   "formula": "($C$17/$C12)*F12",
+   "value": 702946.761254976
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "H12",
+   "formula": null,
+   "value": 43119.73
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A13",
+   "formula": null,
+   "value": 7
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "B13",
+   "formula": null,
+   "value": 1997
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "C13",
+   "formula": null,
+   "value": 101.95
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "D13",
+   "formula": null,
+   "value": 113093.69543534517
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "E13",
+   "formula": null,
+   "value": 279802
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "F13",
+   "formula": null,
+   "value": 392895.6954353452
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "G13",
+   "formula": "($C$17/$C13)*F13",
+   "value": 412511.5766493315
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "H13",
+   "formula": null,
+   "value": 63891.601
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A14",
+   "formula": null,
+   "value": 8
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "B14",
+   "formula": null,
+   "value": 1998
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "C14",
+   "formula": null,
+   "value": 103.2
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "D14",
+   "formula": null,
+   "value": 243007.48066527207
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "E14",
+   "formula": null,
+   "value": 767122
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "F14",
+   "formula": null,
+   "value": 1010129.4806652721
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "G14",
+   "formula": "($C$17/$C14)*F14",
+   "value": 1047715.6938993288
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "H14",
+   "formula": null,
+   "value": 120232.89
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A15",
+   "formula": null,
+   "value": 9
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "B15",
+   "formula": null,
+   "value": 1999
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "C15",
+   "formula": null,
+   "value": 104.66
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "D15",
+   "formula": null,
+   "value": 415925.7686344417
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "E15",
+   "formula": null,
+   "value": 1000917
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "F15",
+   "formula": null,
+   "value": 1416842.7686344418
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "G15",
+   "formula": "($C$17/$C15)*F15",
+   "value": 1449062.2009806102
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "H15",
+   "formula": null,
+   "value": 224751.509
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A16",
+   "formula": null,
+   "value": 10
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "B16",
+   "formula": null,
+   "value": 2000
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "C16",
+   "formula": null,
+   "value": 107.04
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "D16",
+   "formula": null,
+   "value": 668899.8255939905
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "E16",
+   "formula": null,
+   "value": 4505989
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "F16",
+   "formula": null,
+   "value": 5174888.82559399
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "G16",
+   "formula": "($C$17/$C16)*F16",
+   "value": 5174888.82559399
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "H16",
+   "formula": null,
+   "value": 371281.035
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A17",
+   "formula": null,
+   "value": 11
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "B17",
+   "formula": null,
+   "value": 2001
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "C17",
+   "formula": null,
+   "value": 107.04
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "D17",
+   "formula": null,
+   "value": 312795.3251300611
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "E17",
+   "formula": null,
+   "value": 677750
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "F17",
+   "formula": null,
+   "value": 990545.325130061
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "G17",
+   "formula": "($C$17/$C17)*F17",
+   "value": 990545.325130061
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "H17",
+   "formula": null,
+   "value": 164183.055
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "J17",
+   "formula": null,
+   "value": " "
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A18",
+   "formula": null,
+   "value": 12
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "B18",
+   "formula": null,
+   "value": "TOTAL ST1     "
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "D18",
+   "formula": "SUM(D9:D17)",
+   "value": 2293792.6485755323
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "E18",
+   "formula": "SUM(E9:E17)",
+   "value": 11564684
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "F18",
+   "formula": "SUM(F9:F17)",
+   "value": 13858476.648575533
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "G18",
+   "formula": "SUM(G9:G17)",
+   "value": 14489773.510466594
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "H18",
+   "formula": "SUM(H9:H17)",
+   "value": 1250753.373
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A19",
+   "formula": null,
+   "value": 15
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "B19",
+   "formula": null,
+   "value": "GT1 (404)"
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A20",
+   "formula": null,
+   "value": 16
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "B20",
+   "formula": null,
+   "value": "Year"
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "C20",
+   "formula": null,
+   "value": "Inflation Adjustment Factor"
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "D20",
+   "formula": null,
+   "value": "Common Area Costs Allocable"
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "E20",
+   "formula": null,
+   "value": "Direct O&M "
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "F20",
+   "formula": null,
+   "value": "Total O&M Costs "
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "G20",
+   "formula": null,
+   "value": "Reflected in 2000 Dollars"
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "H20",
+   "formula": null,
+   "value": "Unit Production in MWh's"
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A21",
+   "formula": null,
+   "value": 17
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A22",
+   "formula": null,
+   "value": 18
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "B22",
+   "formula": null,
+   "value": 1993
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "C22",
+   "formula": null,
+   "value": 94.05
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "D22",
+   "formula": null,
+   "value": 3067.6152390590714
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "E22",
+   "formula": null,
+   "value": 73099
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "F22",
+   "formula": null,
+   "value": 76166.61523905907
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "G22",
+   "formula": "($C$30/$C22)*F22",
+   "value": 86686.59750333741
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "H22",
+   "formula": null,
+   "value": 23842.19
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A23",
+   "formula": null,
+   "value": 19
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "B23",
+   "formula": null,
+   "value": 1994
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "C23",
+   "formula": null,
+   "value": 96.01
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "D23",
+   "formula": null,
+   "value": 47.67179357231989
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "E23",
+   "formula": null,
+   "value": 237929
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "F23",
+   "formula": null,
+   "value": 237976.6717935723
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "G23",
+   "formula": "($C$30/$C23)*F23",
+   "value": 265316.35192984046
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "H23",
+   "formula": null,
+   "value": 242.435
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A24",
+   "formula": null,
+   "value": 20
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "B24",
+   "formula": null,
+   "value": 1995
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "C24",
+   "formula": null,
+   "value": 98.1
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "D24",
+   "formula": null,
+   "value": 2419.792975768296
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "E24",
+   "formula": null,
+   "value": 63233
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "F24",
+   "formula": null,
+   "value": 65652.7929757683
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "G24",
+   "formula": "($C$30/$C24)*F24",
+   "value": 71635.830378453
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "H24",
+   "formula": null,
+   "value": 14940.788
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A25",
+   "formula": null,
+   "value": 21
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "B25",
+   "formula": null,
+   "value": 1996
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "C25",
+   "formula": null,
+   "value": 100
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "D25",
+   "formula": null,
+   "value": 2294.5033651447493
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "E25",
+   "formula": null,
+   "value": 36433
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "F25",
+   "formula": null,
+   "value": 38727.50336514475
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "G25",
+   "formula": "($C$30/$C25)*F25",
+   "value": 41453.91960205094
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "H25",
+   "formula": null,
+   "value": 10426.552
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A26",
+   "formula": null,
+   "value": 22
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "B26",
+   "formula": null,
+   "value": 1997
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "C26",
+   "formula": null,
+   "value": 101.95
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "D26",
+   "formula": null,
+   "value": 1922.3953078307998
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "E26",
+   "formula": null,
+   "value": 21736
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "F26",
+   "formula": null,
+   "value": 23658.3953078308
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "G26",
+   "formula": "($C$30/$C26)*F26",
+   "value": 24839.57463217468
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "H26",
+   "formula": null,
+   "value": 9232.997
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A27",
+   "formula": null,
+   "value": 23
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "B27",
+   "formula": null,
+   "value": 1998
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "C27",
+   "formula": null,
+   "value": 103.2
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "D27",
+   "formula": null,
+   "value": 5704.088583429962
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "E27",
+   "formula": null,
+   "value": 89372
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "F27",
+   "formula": null,
+   "value": 95076.08858342996
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "G27",
+   "formula": "($C$30/$C27)*F27",
+   "value": 98613.80350746457
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "H27",
+   "formula": null,
+   "value": 20003.045
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A28",
+   "formula": null,
+   "value": 24
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "B28",
+   "formula": null,
+   "value": 1999
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "C28",
+   "formula": null,
+   "value": 104.66
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "D28",
+   "formula": null,
+   "value": 9734.316075541403
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "E28",
+   "formula": null,
+   "value": 85171
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "F28",
+   "formula": null,
+   "value": 94905.3160755414
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "G28",
+   "formula": "($C$30/$C28)*F28",
+   "value": 97063.49161786692
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "H28",
+   "formula": null,
+   "value": 38846.071
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A29",
+   "formula": null,
+   "value": 25
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "B29",
+   "formula": null,
+   "value": 2000
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "C29",
+   "formula": null,
+   "value": 107.04
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "D29",
+   "formula": null,
+   "value": 10353.683495201865
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "E29",
+   "formula": null,
+   "value": 3919928
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "F29",
+   "formula": null,
+   "value": 3930281.6834952016
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "G29",
+   "formula": "($C$30/$C29)*F29",
+   "value": 3930281.6834952016
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "H29",
+   "formula": null,
+   "value": 46359.439
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A30",
+   "formula": null,
+   "value": 26
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "B30",
+   "formula": null,
+   "value": 2001
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "C30",
+   "formula": null,
+   "value": 107.04
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "D30",
+   "formula": null,
+   "value": 5497.621656014295
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "E30",
+   "formula": null,
+   "value": 239306
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "F30",
+   "formula": null,
+   "value": 244803.6216560143
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "G30",
+   "formula": "($C$30/$C30)*F30",
+   "value": 244803.6216560143
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "H30",
+   "formula": null,
+   "value": 21097.36
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A31",
+   "formula": null,
+   "value": 27
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "B31",
+   "formula": null,
+   "value": "TOTAL GT1"
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "D31",
+   "formula": "SUM(D22:D30)",
+   "value": 41041.68849156276
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "E31",
+   "formula": "SUM(E22:E30)",
+   "value": 4766207
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "F31",
+   "formula": "SUM(F22:F30)",
+   "value": 4807248.688491563
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "G31",
+   "formula": "SUM(G22:G30)",
+   "value": 4860694.874322404
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "H31",
+   "formula": "SUM(H22:H30)",
+   "value": 184990.87699999998
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "B32",
+   "formula": null,
+   "value": "TOTAL ST1 & GT1"
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "D32",
+   "formula": "D31+D18",
+   "value": 2334834.337067095
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "E32",
+   "formula": "E31+E18",
+   "value": 16330891
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "F32",
+   "formula": "F31+F18",
+   "value": 18665725.337067097
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "G32",
+   "formula": "G31+G18",
+   "value": 19350468.384788997
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "H32",
+   "formula": "H31+H18",
+   "value": 1435744.25
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A33",
+   "formula": null,
+   "value": 28
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "B33",
+   "formula": null,
+   "value": "Average $/MWh O&M ST1 & G1 "
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "H33",
+   "formula": "G32/H32",
+   "value": 13.47765689104379
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A34",
+   "formula": null,
+   "value": 29
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A35",
+   "formula": null,
+   "value": 30
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "B35",
+   "formula": null,
+   "value": "GT2 (405)"
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A36",
+   "formula": null,
+   "value": 31
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "B36",
+   "formula": null,
+   "value": "Year"
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "C36",
+   "formula": null,
+   "value": "Inflation Adjustment Factor"
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "D36",
+   "formula": null,
+   "value": "Common Area Costs Allocable"
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "E36",
+   "formula": null,
+   "value": "Direct O&M "
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "F36",
+   "formula": null,
+   "value": "Total O&M Costs "
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "G36",
+   "formula": null,
+   "value": "Reflected in 2000 Dollars"
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "H36",
+   "formula": null,
+   "value": "Unit Production in MWh's"
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A37",
+   "formula": null,
+   "value": 32
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A38",
+   "formula": null,
+   "value": 33
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "B38",
+   "formula": null,
+   "value": 1993
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "C38",
+   "formula": null,
+   "value": 94.05
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "D38",
+   "formula": null,
+   "value": 119.10144484789018
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "E38",
+   "formula": null,
+   "value": 42698
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "F38",
+   "formula": null,
+   "value": 42817.10144484789
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "G38",
+   "formula": null,
+   "value": 48730.91481825112
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "H38",
+   "formula": null,
+   "value": 925.683
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A39",
+   "formula": null,
+   "value": 34
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "B39",
+   "formula": null,
+   "value": 1994
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "C39",
+   "formula": null,
+   "value": 96.01
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "D39",
+   "formula": null,
+   "value": 563.0207240843522
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "E39",
+   "formula": null,
+   "value": 22877
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "F39",
+   "formula": null,
+   "value": 23440.020724084352
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "G39",
+   "formula": null,
+   "value": 26132.900930173826
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "H39",
+   "formula": null,
+   "value": 2863.243
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A40",
+   "formula": null,
+   "value": 35
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "B40",
+   "formula": null,
+   "value": 1995
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "C40",
+   "formula": null,
+   "value": 98.1
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "D40",
+   "formula": null,
+   "value": 2.616283406910067
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "E40",
+   "formula": null,
+   "value": 8368
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "F40",
+   "formula": null,
+   "value": 8370.616283406911
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "G40",
+   "formula": null,
+   "value": 9133.443088439102
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "H40",
+   "formula": null,
+   "value": 16.154
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A41",
+   "formula": null,
+   "value": 36
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "B41",
+   "formula": null,
+   "value": 1996
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "C41",
+   "formula": null,
+   "value": 100
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "D41",
+   "formula": null,
+   "value": 56.89103209388739
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "E41",
+   "formula": null,
+   "value": 7316
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "F41",
+   "formula": null,
+   "value": 7372.891032093888
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "G41",
+   "formula": null,
+   "value": 7891.942560753298
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "H41",
+   "formula": null,
+   "value": 258.521
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A42",
+   "formula": null,
+   "value": 37
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "B42",
+   "formula": null,
+   "value": 1997
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "C42",
+   "formula": null,
+   "value": 101.95
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "D42",
+   "formula": null,
+   "value": 74.52891463396452
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "E42",
+   "formula": null,
+   "value": 4762
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "F42",
+   "formula": null,
+   "value": 4836.528914633965
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "G42",
+   "formula": null,
+   "value": 5077.999558827068
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "H42",
+   "formula": null,
+   "value": 357.952
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A43",
+   "formula": null,
+   "value": 38
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "B43",
+   "formula": null,
+   "value": 1998
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "C43",
+   "formula": null,
+   "value": 103.2
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "D43",
+   "formula": null,
+   "value": 538.6634511059456
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "E43",
+   "formula": null,
+   "value": 71280
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "F43",
+   "formula": null,
+   "value": 71818.66345110594
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "G43",
+   "formula": null,
+   "value": 74490.98581207733
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "H43",
+   "formula": null,
+   "value": 1888.98
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A44",
+   "formula": null,
+   "value": 39
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "B44",
+   "formula": null,
+   "value": 1999
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "C44",
+   "formula": null,
+   "value": 104.66
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "D44",
+   "formula": null,
+   "value": 412.8068171991933
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "E44",
+   "formula": null,
+   "value": 54832
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "F44",
+   "formula": null,
+   "value": 55244.80681719919
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "G44",
+   "formula": null,
+   "value": 56501.090404290095
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "H44",
+   "formula": null,
+   "value": 1647.36
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A45",
+   "formula": null,
+   "value": 40
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "B45",
+   "formula": null,
+   "value": 2000
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "C45",
+   "formula": null,
+   "value": 107.04
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "D45",
+   "formula": null,
+   "value": 5563.267621990435
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "E45",
+   "formula": null,
+   "value": 92829
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "F45",
+   "formula": null,
+   "value": 98392.26762199044
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "G45",
+   "formula": null,
+   "value": 98392.26762199044
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "H45",
+   "formula": null,
+   "value": 24909.972
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A46",
+   "formula": null,
+   "value": 41
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "B46",
+   "formula": null,
+   "value": 2001
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "C46",
+   "formula": null,
+   "value": 107.04
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "D46",
+   "formula": null,
+   "value": 5398.062122481027
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "E46",
+   "formula": null,
+   "value": 144393
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "F46",
+   "formula": null,
+   "value": 149791.06212248103
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "G46",
+   "formula": null,
+   "value": 149791.06212248103
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "H46",
+   "formula": null,
+   "value": 20715.296
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A47",
+   "formula": null,
+   "value": 42
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "B47",
+   "formula": null,
+   "value": "TOTAL GT2"
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "D47",
+   "formula": "SUM(D38:D46)",
+   "value": 12728.958411843605
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "E47",
+   "formula": "SUM(E38:E46)",
+   "value": 449355
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "F47",
+   "formula": "SUM(F38:F46)",
+   "value": 462083.95841184363
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "G47",
+   "formula": "SUM(G38:G46)",
+   "value": 476142.60691728326
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "H47",
+   "formula": "SUM(H38:H46)",
+   "value": 53583.16099999999
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A48",
+   "formula": null,
+   "value": 43
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "B48",
+   "formula": null,
+   "value": "Average $/MWh O&M"
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "H48",
+   "formula": "G47/H47",
+   "value": 8.886049236947468
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A49",
+   "formula": null,
+   "value": 44
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A50",
+   "formula": null,
+   "value": 45
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "B50",
+   "formula": null,
+   "value": "GT3 (406)"
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A51",
+   "formula": null,
+   "value": 46
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "B51",
+   "formula": null,
+   "value": "Year"
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "C51",
+   "formula": null,
+   "value": "Inflation Adjustment Factor"
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "D51",
+   "formula": null,
+   "value": "Common Area Costs Allocable"
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "E51",
+   "formula": null,
+   "value": "Direct O&M "
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "F51",
+   "formula": null,
+   "value": "Total O&M Costs "
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "G51",
+   "formula": null,
+   "value": "Reflected in 2000 Dollars"
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "H51",
+   "formula": null,
+   "value": "Unit Production in MWh's"
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A52",
+   "formula": null,
+   "value": 47
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A53",
+   "formula": null,
+   "value": 48
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "B53",
+   "formula": null,
+   "value": 1993
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "C53",
+   "formula": null,
+   "value": 94.05
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "D53",
+   "formula": null,
+   "value": 539.794078226389
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "E53",
+   "formula": null,
+   "value": 333365
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "F53",
+   "formula": null,
+   "value": 333904.7940782264
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "G53",
+   "formula": null,
+   "value": 380023.0638823323
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "H53",
+   "formula": null,
+   "value": 4195.4
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A54",
+   "formula": null,
+   "value": 49
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "B54",
+   "formula": null,
+   "value": 1994
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "C54",
+   "formula": null,
+   "value": 96.01
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "D54",
+   "formula": null,
+   "value": 10958.308610947384
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "E54",
+   "formula": null,
+   "value": 380561
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "F54",
+   "formula": null,
+   "value": 391519.3086109474
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "G54",
+   "formula": null,
+   "value": 436498.56050115416
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "H54",
+   "formula": null,
+   "value": 55728.5
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A55",
+   "formula": null,
+   "value": 50
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "B55",
+   "formula": null,
+   "value": 1995
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "C55",
+   "formula": null,
+   "value": 98.1
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "D55",
+   "formula": null,
+   "value": 1591.148613522797
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "E55",
+   "formula": null,
+   "value": 104607
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "F55",
+   "formula": null,
+   "value": 106198.14861352279
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "G55",
+   "formula": null,
+   "value": 115876.14503151357
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "H55",
+   "formula": null,
+   "value": 9824.4
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A56",
+   "formula": null,
+   "value": 51
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "B56",
+   "formula": null,
+   "value": 1996
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "C56",
+   "formula": null,
+   "value": 100
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "D56",
+   "formula": null,
+   "value": 1849.4795433510535
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "E56",
+   "formula": null,
+   "value": 32035
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "F56",
+   "formula": null,
+   "value": 33884.47954335105
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "G56",
+   "formula": null,
+   "value": 36269.94690320297
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "H56",
+   "formula": null,
+   "value": 8404.3
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A57",
+   "formula": null,
+   "value": 52
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "B57",
+   "formula": null,
+   "value": 1997
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "C57",
+   "formula": null,
+   "value": 101.95
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "D57",
+   "formula": null,
+   "value": 3314.045685838743
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "E57",
+   "formula": null,
+   "value": 32505
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "F57",
+   "formula": null,
+   "value": 35819.04568583874
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "G57",
+   "formula": null,
+   "value": 37607.36292508268
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "H57",
+   "formula": null,
+   "value": 15916.9
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A58",
+   "formula": null,
+   "value": 53
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "B58",
+   "formula": null,
+   "value": 1998
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "C58",
+   "formula": null,
+   "value": 103.2
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "D58",
+   "formula": null,
+   "value": 11001.568929452722
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "E58",
+   "formula": null,
+   "value": 1341357
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "F58",
+   "formula": null,
+   "value": 1352358.5689294527
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "G58",
+   "formula": null,
+   "value": 1402678.8877733392
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "H58",
+   "formula": null,
+   "value": 38580.2
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A59",
+   "formula": null,
+   "value": 54
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "B59",
+   "formula": null,
+   "value": 1999
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "C59",
+   "formula": null,
+   "value": 104.66
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "D59",
+   "formula": null,
+   "value": 3190.9734424864796
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "E59",
+   "formula": null,
+   "value": 506168
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "F59",
+   "formula": null,
+   "value": 509358.9734424865
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "G59",
+   "formula": null,
+   "value": 520941.9502893537
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "H59",
+   "formula": null,
+   "value": 12734
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A60",
+   "formula": null,
+   "value": 55
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "B60",
+   "formula": null,
+   "value": 2000
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "C60",
+   "formula": null,
+   "value": 107.04
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "D60",
+   "formula": null,
+   "value": 32943.94220373656
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "E60",
+   "formula": null,
+   "value": 2529687
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "F60",
+   "formula": null,
+   "value": 2562630.9422037364
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "G60",
+   "formula": null,
+   "value": 2562630.9422037364
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "H60",
+   "formula": null,
+   "value": 147509.114
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A61",
+   "formula": null,
+   "value": 56
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "B61",
+   "formula": null,
+   "value": 2001
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "C61",
+   "formula": null,
+   "value": 107.04
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "D61",
+   "formula": null,
+   "value": 42341.45654388731
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "E61",
+   "formula": null,
+   "value": 462891
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "F61",
+   "formula": null,
+   "value": 505232.4565438873
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "G61",
+   "formula": null,
+   "value": 505232.4565438874
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "H61",
+   "formula": null,
+   "value": 162487.164
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A62",
+   "formula": null,
+   "value": 57
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "B62",
+   "formula": null,
+   "value": "TOTAL GT3"
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "D62",
+   "formula": "SUM(D53:D61)",
+   "value": 107730.71765144943
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "E62",
+   "formula": "SUM(E53:E61)",
+   "value": 5723176
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "F62",
+   "formula": "SUM(F53:F61)",
+   "value": 5830906.717651449
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "G62",
+   "formula": "SUM(G53:G61)",
+   "value": 5997759.316053602
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "H62",
+   "formula": "SUM(H53:H61)",
+   "value": 455379.978
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "A63",
+   "formula": null,
+   "value": 58
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "B63",
+   "formula": null,
+   "value": "Average $/MWh O&M"
+  },
+  {
+   "sheet": "ROSENBERG_11_05_2001",
+   "addr": "H63",
+   "formula": "G62/H62",
+   "value": 13.170889379887496
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "A1",
+   "formula": null,
+   "value": "EXHIBIT No. AEP - 9"
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "A2",
+   "formula": null,
+   "value": "Contains protected materials -- not available to competitive duty personnel."
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "A3",
+   "formula": null,
+   "value": "Page 2 of 7"
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "A4",
+   "formula": null,
+   "value": "Basis for Allocation of Common Costs (STEAM 1)"
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "A5",
+   "formula": null,
+   "value": "LOCATION 400 IS COMMON TO STM 1,2, & 3"
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "A6",
+   "formula": null,
+   "value": "STEAM ONE HERE IS CONSIDERED COMBINE CYCLE"
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "A8",
+   "formula": null,
+   "value": "DATE"
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "B8",
+   "formula": null,
+   "value": "ANNUAL STEAM PRODUCTION (STM1, 2, & 3) NET"
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "C8",
+   "formula": null,
+   "value": "ANNUAL PROUCTION STM1 ONLY NET"
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "D8",
+   "formula": null,
+   "value": "RATIO OF STM1 TO COMMON"
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "E8",
+   "formula": null,
+   "value": "ANNUAL DOLLARS FOR LOCATION 400"
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "F8",
+   "formula": null,
+   "value": "ANNUAL DOLLARS FROM (LOC_400) ALLOCABLE TO STM1"
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "A9",
+   "formula": null,
+   "value": 34304
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "B9",
+   "formula": null,
+   "value": 2485487.807
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "C9",
+   "formula": null,
+   "value": 163991.017
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "D9",
+   "formula": null,
+   "value": 0.06597940916794849
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "E9",
+   "formula": null,
+   "value": 3902099
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "F9",
+   "formula": null,
+   "value": 257458.18653484265
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "A10",
+   "formula": null,
+   "value": 34669
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "B10",
+   "formula": null,
+   "value": 2576740.804
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "C10",
+   "formula": null,
+   "value": -615.383
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "D10",
+   "formula": null,
+   "value": -0.00023882223584332235
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "E10",
+   "formula": null,
+   "value": 3911788
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "F10",
+   "formula": null,
+   "value": -934.2219563050783
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "A11",
+   "formula": null,
+   "value": 35034
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "B11",
+   "formula": null,
+   "value": 2245880.451
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "C11",
+   "formula": null,
+   "value": 99917.919
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "D11",
+   "formula": null,
+   "value": 0.04448942015391361
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "E11",
+   "formula": null,
+   "value": 3670070
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "F11",
+   "formula": null,
+   "value": 163279.28622427373
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "A12",
+   "formula": null,
+   "value": 35400
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "B12",
+   "formula": null,
+   "value": 1949712.967
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "C12",
+   "formula": null,
+   "value": 43119.73
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "D12",
+   "formula": null,
+   "value": 0.022115937437882364
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "E12",
+   "formula": null,
+   "value": 3328686
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "F12",
+   "formula": null,
+   "value": 73617.0113263549
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "A13",
+   "formula": null,
+   "value": 35765
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "B13",
+   "formula": null,
+   "value": 2542410.798
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "C13",
+   "formula": null,
+   "value": 63891.601
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "D13",
+   "formula": null,
+   "value": 0.02513032160273259
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "E13",
+   "formula": null,
+   "value": 3970935
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "F13",
+   "formula": null,
+   "value": 99790.87361354694
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "A14",
+   "formula": null,
+   "value": 36130
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "B14",
+   "formula": null,
+   "value": 2612326.835
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "C14",
+   "formula": null,
+   "value": 120232.89
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "D14",
+   "formula": null,
+   "value": 0.04602520955231086
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "E14",
+   "formula": null,
+   "value": 4534944
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "F14",
+   "formula": null,
+   "value": 208721.74790799484
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "A15",
+   "formula": null,
+   "value": 36495
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "B15",
+   "formula": null,
+   "value": 2887019.441
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "C15",
+   "formula": null,
+   "value": 224751.509
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "D15",
+   "formula": null,
+   "value": 0.07784897663250616
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "E15",
+   "formula": null,
+   "value": 4619277
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "F15",
+   "formula": null,
+   "value": 359605.98723207315
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "A16",
+   "formula": null,
+   "value": 36861
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "B16",
+   "formula": null,
+   "value": 3286542.274
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "C16",
+   "formula": null,
+   "value": 371281.035
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "D16",
+   "formula": null,
+   "value": 0.1129701078051613
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "E16",
+   "formula": null,
+   "value": 5187034
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "F16",
+   "formula": null,
+   "value": 585979.7901690371
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "A17",
+   "formula": null,
+   "value": 37073
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "B17",
+   "formula": null,
+   "value": 1727088.115
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "C17",
+   "formula": null,
+   "value": 164183.055
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "D17",
+   "formula": null,
+   "value": 0.09506350809437421
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "E17",
+   "formula": null,
+   "value": 2699956
+  },
+  {
+   "sheet": "COMMON_ST1_PRODUCTION",
+   "addr": "F17",
+   "formula": null,
+   "value": 256667.2890604542
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "A1",
+   "formula": null,
+   "value": "EXHIBIT No. AEP - 9"
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "A2",
+   "formula": null,
+   "value": "Contains protected materials -- not available to competitive duty personnel."
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "A3",
+   "formula": null,
+   "value": "Page 3 of 7"
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "A4",
+   "formula": null,
+   "value": "DATE"
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "B4",
+   "formula": null,
+   "value": "PLANT ANNUAL GROSS"
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "C4",
+   "formula": null,
+   "value": "TOTAL PLANT PRODUCTION ANNUAL NET"
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "D4",
+   "formula": null,
+   "value": "TOTAL 408 DOLLARS"
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "E4",
+   "formula": null,
+   "value": "TOTAL ALLOCABLE DOLLARS"
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "F4",
+   "formula": null,
+   "value": "TOTAL ALLOCABLE PERCENT"
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "G4",
+   "formula": null,
+   "value": "NET ANNUAL GENERATION GT1"
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "H4",
+   "formula": null,
+   "value": "ALLOCABLE PERCENT GT1"
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "I4",
+   "formula": null,
+   "value": "ALLOCABLE DOLLARS GT1"
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "J4",
+   "formula": null,
+   "value": "NET ANNUAL GENERATION GT2"
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "K4",
+   "formula": null,
+   "value": "ALLOCABLE PERCENT GT2"
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "L4",
+   "formula": null,
+   "value": "ALLOCABLE DOLLARS GT2"
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "M4",
+   "formula": null,
+   "value": "NET ANNUAL GENERATION GT3"
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "N4",
+   "formula": null,
+   "value": "ALLOCABLE PERCENT GT3"
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "O4",
+   "formula": null,
+   "value": "ALLOCABLE DOLLARS GT3"
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "P4",
+   "formula": null,
+   "value": "NET ANNUAL GENERATION ST1"
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "Q4",
+   "formula": null,
+   "value": "ALLOCABLE PERCENT ST1"
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "R4",
+   "formula": null,
+   "value": "ALLOCABLE DOLLARS ST1"
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "A5",
+   "formula": null,
+   "value": 34304
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "B5",
+   "formula": null,
+   "value": 2774746.26
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "C5",
+   "formula": null,
+   "value": 2490608.89
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "D5",
+   "formula": null,
+   "value": 320450
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "E5",
+   "formula": null,
+   "value": 24826.1388926866
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "F5",
+   "formula": null,
+   "value": 0.07747273800183055
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "G5",
+   "formula": null,
+   "value": 23842.19
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "H5",
+   "formula": null,
+   "value": 0.009572835821685353
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "I5",
+   "formula": null,
+   "value": 3067.6152390590714
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "J5",
+   "formula": null,
+   "value": 925.683
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "K5",
+   "formula": null,
+   "value": 0.0003716693551190207
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "L5",
+   "formula": null,
+   "value": 119.10144484789018
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "M5",
+   "formula": null,
+   "value": 4195.4
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "N5",
+   "formula": null,
+   "value": 0.0016844876836523295
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "O5",
+   "formula": null,
+   "value": 539.794078226389
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "P5",
+   "formula": null,
+   "value": 163991.017
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "Q5",
+   "formula": null,
+   "value": 0.06584374514137384
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "R5",
+   "formula": null,
+   "value": 21099.628130553247
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "A6",
+   "formula": null,
+   "value": 34669
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "B6",
+   "formula": null,
+   "value": 2936256.74
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "C6",
+   "formula": null,
+   "value": 2635332.547
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "D6",
+   "formula": null,
+   "value": 518205
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "E6",
+   "formula": null,
+   "value": 11447.993801510547
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "F6",
+   "formula": null,
+   "value": 0.022091631307128545
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "G6",
+   "formula": null,
+   "value": 242.435
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "H6",
+   "formula": null,
+   "value": 0.00009199408259727307
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "I6",
+   "formula": null,
+   "value": 47.67179357231989
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "J6",
+   "formula": null,
+   "value": 2863.243
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "K6",
+   "formula": null,
+   "value": 0.0010864826161159236
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "L6",
+   "formula": null,
+   "value": 563.0207240843522
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "M6",
+   "formula": null,
+   "value": 55728.5
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "N6",
+   "formula": null,
+   "value": 0.0211466670737399
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "O6",
+   "formula": null,
+   "value": 10958.308610947384
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "P6",
+   "formula": null,
+   "value": -615.383
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "Q6",
+   "formula": null,
+   "value": -0.00023351246532455174
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "R6",
+   "formula": null,
+   "value": -121.00732709350933
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "A7",
+   "formula": null,
+   "value": 35034
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "B7",
+   "formula": null,
+   "value": 2526189.72
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "C7",
+   "formula": null,
+   "value": 2255721.005
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "D7",
+   "formula": null,
+   "value": 365334
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "E7",
+   "formula": null,
+   "value": 20196.15001908181
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "F7",
+   "formula": null,
+   "value": 0.05528133165564063
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "G7",
+   "formula": null,
+   "value": 14940.788
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "H7",
+   "formula": null,
+   "value": 0.006623508832378853
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "I7",
+   "formula": null,
+   "value": 2419.792975768296
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "J7",
+   "formula": null,
+   "value": 16.154
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "K7",
+   "formula": null,
+   "value": 0.000007161346622296493
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "L7",
+   "formula": null,
+   "value": 2.616283406910067
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "M7",
+   "formula": null,
+   "value": 9824.4
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "N7",
+   "formula": null,
+   "value": 0.004355325848464137
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "O7",
+   "formula": null,
+   "value": 1591.148613522797
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "P7",
+   "formula": null,
+   "value": 99917.919
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "Q7",
+   "formula": null,
+   "value": 0.04429533562817534
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "R7",
+   "formula": null,
+   "value": 16182.592146383811
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "A8",
+   "formula": null,
+   "value": 35400
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "B8",
+   "formula": null,
+   "value": 2197924.28
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "C8",
+   "formula": null,
+   "value": 1958375.788
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "D8",
+   "formula": null,
+   "value": 430967
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "E8",
+   "formula": null,
+   "value": 13689.951978001578
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "F8",
+   "formula": null,
+   "value": 0.031765661820978355
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "G8",
+   "formula": null,
+   "value": 10426.552
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "H8",
+   "formula": null,
+   "value": 0.00532408134531124
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "I8",
+   "formula": null,
+   "value": 2294.5033651447493
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "J8",
+   "formula": null,
+   "value": 258.521
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "K8",
+   "formula": null,
+   "value": 0.0001320078616086322
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "L8",
+   "formula": null,
+   "value": 56.89103209388739
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "M8",
+   "formula": null,
+   "value": 8404.3
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "N8",
+   "formula": null,
+   "value": 0.004291464412242825
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "O8",
+   "formula": null,
+   "value": 1849.4795433510535
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "P8",
+   "formula": null,
+   "value": 43119.73
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "Q8",
+   "formula": null,
+   "value": 0.02201810820181566
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "R8",
+   "formula": null,
+   "value": 9489.07803741189
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "A9",
+   "formula": null,
+   "value": 35765
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "B9",
+   "formula": null,
+   "value": 2858125.7
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "C9",
+   "formula": null,
+   "value": 2558685.65
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "D9",
+   "formula": null,
+   "value": 532742
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "E9",
+   "formula": null,
+   "value": 18613.791730101744
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "F9",
+   "formula": null,
+   "value": 0.03493959877408153
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "G9",
+   "formula": null,
+   "value": 9232.997
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "H9",
+   "formula": null,
+   "value": 0.0036084921178183805
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "I9",
+   "formula": null,
+   "value": 1922.3953078307998
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "J9",
+   "formula": null,
+   "value": 357.952
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "K9",
+   "formula": null,
+   "value": 0.0001398968255440054
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "L9",
+   "formula": null,
+   "value": 74.52891463396452
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "M9",
+   "formula": null,
+   "value": 15916.9
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "N9",
+   "formula": null,
+   "value": 0.006220732898548909
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "O9",
+   "formula": null,
+   "value": 3314.045685838743
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "P9",
+   "formula": null,
+   "value": 63891.601
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "Q9",
+   "formula": null,
+   "value": 0.024970476932170235
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "R9",
+   "formula": null,
+   "value": 13302.821821798236
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "A10",
+   "formula": null,
+   "value": 36130
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "B10",
+   "formula": null,
+   "value": 2963247.13
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "C10",
+   "formula": null,
+   "value": 2652796.015
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "D10",
+   "formula": null,
+   "value": 756474
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "E10",
+   "formula": null,
+   "value": 51530.05372126586
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "F10",
+   "formula": null,
+   "value": 0.06811873735417986
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "G10",
+   "formula": null,
+   "value": 20003.045
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "H10",
+   "formula": null,
+   "value": 0.007540363030890634
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "I10",
+   "formula": null,
+   "value": 5704.088583429962
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "J10",
+   "formula": null,
+   "value": 1888.98
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "K10",
+   "formula": null,
+   "value": 0.0007120713350438292
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "L10",
+   "formula": null,
+   "value": 538.6634511059456
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "M10",
+   "formula": null,
+   "value": 38580.2
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "N10",
+   "formula": null,
+   "value": 0.014543221484747291
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "O10",
+   "formula": null,
+   "value": 11001.568929452722
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "P10",
+   "formula": null,
+   "value": 120232.89
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "Q10",
+   "formula": null,
+   "value": 0.04532308150349811
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "R10",
+   "formula": null,
+   "value": 34285.732757277234
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "A11",
+   "formula": null,
+   "value": 36495
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "B11",
+   "formula": null,
+   "value": 3213021.338
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "C11",
+   "formula": null,
+   "value": 2901400.801
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "D11",
+   "formula": null,
+   "value": 727053
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "E11",
+   "formula": null,
+   "value": 69657.87773759561
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "F11",
+   "formula": null,
+   "value": 0.09580852804072827
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "G11",
+   "formula": null,
+   "value": 38846.071
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "H11",
+   "formula": null,
+   "value": 0.013388729673822132
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "I11",
+   "formula": null,
+   "value": 9734.316075541403
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "J11",
+   "formula": null,
+   "value": 1647.36
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "K11",
+   "formula": null,
+   "value": 0.0005677809144576713
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "L11",
+   "formula": null,
+   "value": 412.8068171991933
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "M11",
+   "formula": null,
+   "value": 12734
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "N11",
+   "formula": null,
+   "value": 0.004388914484207451
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "O11",
+   "formula": null,
+   "value": 3190.9734424864796
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "P11",
+   "formula": null,
+   "value": 224751.509
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "Q11",
+   "formula": null,
+   "value": 0.07746310296824102
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "R11",
+   "formula": null,
+   "value": 56319.78140236854
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "A12",
+   "formula": null,
+   "value": 36861
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "B12",
+   "formula": null,
+   "value": 3795651.36
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "C12",
+   "formula": null,
+   "value": 3458961.36
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "D12",
+   "formula": null,
+   "value": 772507
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "E12",
+   "formula": null,
+   "value": 131780.92874588227
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "F12",
+   "formula": null,
+   "value": 0.17058865323664674
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "G12",
+   "formula": null,
+   "value": 46359.439
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "H12",
+   "formula": null,
+   "value": 0.013402705082545357
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "I12",
+   "formula": null,
+   "value": 10353.683495201865
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "J12",
+   "formula": null,
+   "value": 24909.972
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "K12",
+   "formula": null,
+   "value": 0.007201575677619019
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "L12",
+   "formula": null,
+   "value": 5563.267621990435
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "M12",
+   "formula": null,
+   "value": 147509.114
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "N12",
+   "formula": null,
+   "value": 0.04264549344373133
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "O12",
+   "formula": null,
+   "value": 32943.94220373656
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "P12",
+   "formula": null,
+   "value": 371281.035
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "Q12",
+   "formula": null,
+   "value": 0.10733887903275104
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "R12",
+   "formula": null,
+   "value": 82920.0354249534
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "A13",
+   "formula": null,
+   "value": 37073
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "B13",
+   "formula": null,
+   "value": 2096681.665
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "C13",
+   "formula": null,
+   "value": 1910290.575
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "D13",
+   "formula": null,
+   "value": 497790
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "E13",
+   "formula": null,
+   "value": 109365.17639198949
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "F13",
+   "formula": null,
+   "value": 0.21970143311836213
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "G13",
+   "formula": null,
+   "value": 21097.36
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "H13",
+   "formula": null,
+   "value": 0.011044058048603417
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "I13",
+   "formula": null,
+   "value": 5497.621656014295
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "J13",
+   "formula": null,
+   "value": 20715.296
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "K13",
+   "formula": null,
+   "value": 0.01084405496792026
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "L13",
+   "formula": null,
+   "value": 5398.062122481027
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "M13",
+   "formula": null,
+   "value": 162487.164
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "N13",
+   "formula": null,
+   "value": 0.08505887330779507
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "O13",
+   "formula": null,
+   "value": 42341.45654388731
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "P13",
+   "formula": null,
+   "value": 215393.757
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "Q13",
+   "formula": null,
+   "value": 0.11275444679404337
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "R13",
+   "formula": null,
+   "value": 56128.036069606846
+  },
+  {
+   "sheet": "COMMON_ALL_PRODUCTION",
+   "addr": "A14",
+   "formula": null,
+   "value": " "
+  }
+ ]
+}

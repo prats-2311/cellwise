@@ -1,0 +1,684 @@
+{
+ "workbook": {
+  "name": "darrell_schoolcraft_000_1_1_1.pst.109.xls",
+  "source_sha256": "b37c22ddcd69ce95663ce16002feacfde04c93eead07e3bb295986ecbff1c0b7",
+  "sheets": [
+   "El Paso Window Rock Study",
+   "BR Pressure & Flow Study"
+  ]
+ },
+ "cells": [
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "H2",
+   "formula": null,
+   "value": "Burlington Study"
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "H3",
+   "formula": null,
+   "value": "El Paso Window Rock I/C"
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "H4",
+   "formula": null,
+   "value": "Estimated Costs of Facilities"
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "H5",
+   "formula": null,
+   "value": "12/11/2001"
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "C8",
+   "formula": null,
+   "value": "CASE I."
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "E8",
+   "formula": null,
+   "value": "15.7 MILES OF 24\" PIPELINE"
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "E9",
+   "formula": null,
+   "value": "150 MMCF/D PIPELINE DESIGN CAPACITY"
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "E10",
+   "formula": null,
+   "value": "MINIMUM PRESSURE DROP TO STA. #4 SUCTION"
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "P12",
+   "formula": null,
+   "value": "Total Vol."
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "R12",
+   "formula": null,
+   "value": "Int., O/H, etc"
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "C13",
+   "formula": null,
+   "value": "From"
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "E13",
+   "formula": null,
+   "value": "To"
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "G13",
+   "formula": null,
+   "value": "Miles"
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "I13",
+   "formula": null,
+   "value": "Size (\")"
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "L13",
+   "formula": null,
+   "value": "Est. Costs"
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "P13",
+   "formula": null,
+   "value": "MMcf/d"
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "R13",
+   "formula": null,
+   "value": "Not Included"
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "C14",
+   "formula": null,
+   "value": "W. Rock"
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "E14",
+   "formula": null,
+   "value": "Sta. #4"
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "G14",
+   "formula": null,
+   "value": 15.7
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "I14",
+   "formula": null,
+   "value": 24
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "J14",
+   "formula": null,
+   "value": "\""
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "L14",
+   "formula": "I14*28000*1.1*G14",
+   "value": 11605440.000000002
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "R14",
+   "formula": "I14*28000*0.2*G14",
+   "value": 2110080
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "E15",
+   "formula": null,
+   "value": "TW connect (M/L Only) CS4"
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "L15",
+   "formula": null,
+   "value": 250000
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "R15",
+   "formula": "L15*0.2",
+   "value": 50000
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "E16",
+   "formula": null,
+   "value": "Valve @ Window Rock"
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "L16",
+   "formula": null,
+   "value": 50000
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "R16",
+   "formula": "L16*0.2",
+   "value": 10000
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "E17",
+   "formula": null,
+   "value": "Measurement Facility"
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "L17",
+   "formula": null,
+   "value": 500000
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "R17",
+   "formula": "L17*0.2",
+   "value": 100000
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "F20",
+   "formula": null,
+   "value": "Total Window Rock Pipeline"
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "G20",
+   "formula": "SUM(G14:G19)",
+   "value": 15.7
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "L20",
+   "formula": "SUM(L14:L17)",
+   "value": 12405440.000000002
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "P20",
+   "formula": null,
+   "value": 1630
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "R20",
+   "formula": "SUM(R14:R19)",
+   "value": 2270080
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "G23",
+   "formula": null,
+   "value": "Project Cost"
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "L23",
+   "formula": "L20+R20",
+   "value": 14675520.000000002
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "G25",
+   "formula": null,
+   "value": "Tax Gross Up"
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "L25",
+   "formula": "L23*0.3016",
+   "value": 4426136.832
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "G27",
+   "formula": null,
+   "value": "Total Project Cost"
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "L27",
+   "formula": "L23+L25",
+   "value": 19101656.832000002
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "H29",
+   "formula": null,
+   "value": "+"
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "I29",
+   "formula": null,
+   "value": 0.3
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "L29",
+   "formula": "L27*1.3",
+   "value": 24832153.881600004
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "H30",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "I30",
+   "formula": null,
+   "value": 0.3
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "L30",
+   "formula": "L27*0.7",
+   "value": 13371159.7824
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "I32",
+   "formula": null,
+   "value": "Cost Range"
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "L32",
+   "formula": "L30",
+   "value": 13371159.7824
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "M32",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "N32",
+   "formula": "L29",
+   "value": 24832153.881600004
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "I35",
+   "formula": null,
+   "value": "Pressure Range at Window Rock (New pipe)"
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "L35",
+   "formula": null,
+   "value": "775 - 875 psig"
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "N35",
+   "formula": null,
+   "value": "Based on suction pressure at CS#4."
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "I37",
+   "formula": null,
+   "value": "Volume Range from Window Rock (New pipe)"
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "L37",
+   "formula": null,
+   "value": "0 - 150 MMcf/d"
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "C44",
+   "formula": null,
+   "value": "Note:"
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "D44",
+   "formula": null,
+   "value": "1."
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "E44",
+   "formula": null,
+   "value": "No delivery made to proposed Big Sandy I/C in this study."
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "D45",
+   "formula": null,
+   "value": "2."
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "E45",
+   "formula": null,
+   "value": "Major west-end deliveries accounted for in the study for maximum daily swings."
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "D46",
+   "formula": null,
+   "value": "3."
+  },
+  {
+   "sheet": "El Paso Window Rock Study",
+   "addr": "E46",
+   "formula": null,
+   "value": "Measurment includes flow control, telementry, and monitoring devices."
+  },
+  {
+   "sheet": "BR Pressure & Flow Study",
+   "addr": "I1",
+   "formula": null,
+   "value": "El Paso Window Rock I/C Flow Pressure and Flow Analysis"
+  },
+  {
+   "sheet": "BR Pressure & Flow Study",
+   "addr": "I2",
+   "formula": null,
+   "value": "After Red Rock Project Completed"
+  },
+  {
+   "sheet": "BR Pressure & Flow Study",
+   "addr": "I3",
+   "formula": null,
+   "value": "02-12-02"
+  },
+  {
+   "sheet": "BR Pressure & Flow Study",
+   "addr": "G5",
+   "formula": null,
+   "value": "Est. Pressure"
+  },
+  {
+   "sheet": "BR Pressure & Flow Study",
+   "addr": "A6",
+   "formula": null,
+   "value": "SJCT"
+  },
+  {
+   "sheet": "BR Pressure & Flow Study",
+   "addr": "C6",
+   "formula": null,
+   "value": "Calculated"
+  },
+  {
+   "sheet": "BR Pressure & Flow Study",
+   "addr": "E6",
+   "formula": null,
+   "value": "Calculated"
+  },
+  {
+   "sheet": "BR Pressure & Flow Study",
+   "addr": "G6",
+   "formula": null,
+   "value": "Range to"
+  },
+  {
+   "sheet": "BR Pressure & Flow Study",
+   "addr": "A7",
+   "formula": null,
+   "value": "Press."
+  },
+  {
+   "sheet": "BR Pressure & Flow Study",
+   "addr": "C7",
+   "formula": null,
+   "value": "Flow Range"
+  },
+  {
+   "sheet": "BR Pressure & Flow Study",
+   "addr": "E7",
+   "formula": null,
+   "value": "Press. Range"
+  },
+  {
+   "sheet": "BR Pressure & Flow Study",
+   "addr": "G7",
+   "formula": null,
+   "value": "Burlington"
+  },
+  {
+   "sheet": "BR Pressure & Flow Study",
+   "addr": "I7",
+   "formula": null,
+   "value": "Sta. #4"
+  },
+  {
+   "sheet": "BR Pressure & Flow Study",
+   "addr": "A8",
+   "formula": null,
+   "value": "(Psig)"
+  },
+  {
+   "sheet": "BR Pressure & Flow Study",
+   "addr": "C8",
+   "formula": null,
+   "value": "MMcf/d"
+  },
+  {
+   "sheet": "BR Pressure & Flow Study",
+   "addr": "E8",
+   "formula": null,
+   "value": "Psig"
+  },
+  {
+   "sheet": "BR Pressure & Flow Study",
+   "addr": "G8",
+   "formula": null,
+   "value": "(Psig)"
+  },
+  {
+   "sheet": "BR Pressure & Flow Study",
+   "addr": "I8",
+   "formula": null,
+   "value": "Req'd Hp"
+  },
+  {
+   "sheet": "BR Pressure & Flow Study",
+   "addr": "K8",
+   "formula": null,
+   "value": "Comments"
+  },
+  {
+   "sheet": "BR Pressure & Flow Study",
+   "addr": "A10",
+   "formula": null,
+   "value": 960
+  },
+  {
+   "sheet": "BR Pressure & Flow Study",
+   "addr": "C10",
+   "formula": null,
+   "value": "0 - 150"
+  },
+  {
+   "sheet": "BR Pressure & Flow Study",
+   "addr": "E10",
+   "formula": null,
+   "value": "840 - 865"
+  },
+  {
+   "sheet": "BR Pressure & Flow Study",
+   "addr": "G10",
+   "formula": null,
+   "value": "800 - 950"
+  },
+  {
+   "sheet": "BR Pressure & Flow Study",
+   "addr": "I10",
+   "formula": null,
+   "value": 11700
+  },
+  {
+   "sheet": "BR Pressure & Flow Study",
+   "addr": "K10",
+   "formula": null,
+   "value": "1."
+  },
+  {
+   "sheet": "BR Pressure & Flow Study",
+   "addr": "L10",
+   "formula": null,
+   "value": "Sta. #4 max Hp is 11,700."
+  },
+  {
+   "sheet": "BR Pressure & Flow Study",
+   "addr": "K12",
+   "formula": null,
+   "value": "2."
+  },
+  {
+   "sheet": "BR Pressure & Flow Study",
+   "addr": "L12",
+   "formula": null,
+   "value": "Exceeds max Hp at Sta. #1 to"
+  },
+  {
+   "sheet": "BR Pressure & Flow Study",
+   "addr": "A13",
+   "formula": null,
+   "value": 950
+  },
+  {
+   "sheet": "BR Pressure & Flow Study",
+   "addr": "C13",
+   "formula": null,
+   "value": "0 - 150"
+  },
+  {
+   "sheet": "BR Pressure & Flow Study",
+   "addr": "E13",
+   "formula": null,
+   "value": "835 - 852"
+  },
+  {
+   "sheet": "BR Pressure & Flow Study",
+   "addr": "L13",
+   "formula": null,
+   "value": "maintain max flow west."
+  },
+  {
+   "sheet": "BR Pressure & Flow Study",
+   "addr": "K15",
+   "formula": null,
+   "value": "3."
+  },
+  {
+   "sheet": "BR Pressure & Flow Study",
+   "addr": "L15",
+   "formula": null,
+   "value": "Analysis assumes summer ambient conditions."
+  },
+  {
+   "sheet": "BR Pressure & Flow Study",
+   "addr": "A16",
+   "formula": null,
+   "value": 940
+  },
+  {
+   "sheet": "BR Pressure & Flow Study",
+   "addr": "C16",
+   "formula": null,
+   "value": "0 - 150"
+  },
+  {
+   "sheet": "BR Pressure & Flow Study",
+   "addr": "D16",
+   "formula": null,
+   "value": "See note 2."
+  },
+  {
+   "sheet": "BR Pressure & Flow Study",
+   "addr": "K17",
+   "formula": null,
+   "value": "4."
+  },
+  {
+   "sheet": "BR Pressure & Flow Study",
+   "addr": "L17",
+   "formula": null,
+   "value": "All pressures given are calculated and can vary"
+  },
+  {
+   "sheet": "BR Pressure & Flow Study",
+   "addr": "A19",
+   "formula": null,
+   "value": 930
+  },
+  {
+   "sheet": "BR Pressure & Flow Study",
+   "addr": "C19",
+   "formula": null,
+   "value": "0 -150 "
+  },
+  {
+   "sheet": "BR Pressure & Flow Study",
+   "addr": "D19",
+   "formula": null,
+   "value": "See note 2."
+  },
+  {
+   "sheet": "BR Pressure & Flow Study",
+   "addr": "L19",
+   "formula": null,
+   "value": "under normal operating conditions."
+  },
+  {
+   "sheet": "BR Pressure & Flow Study",
+   "addr": "A26",
+   "formula": null,
+   "value": "Note:"
+  },
+  {
+   "sheet": "BR Pressure & Flow Study",
+   "addr": "C26",
+   "formula": null,
+   "value": "Flows/pressures above are calculated numbers only."
+  },
+  {
+   "sheet": "BR Pressure & Flow Study",
+   "addr": "C27",
+   "formula": null,
+   "value": "Actuals may vary significantly."
+  }
+ ]
+}

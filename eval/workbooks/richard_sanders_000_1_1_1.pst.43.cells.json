@@ -1,0 +1,1661 @@
+{
+ "workbook": {
+  "name": "richard_sanders_000_1_1_1.pst.43.xls",
+  "source_sha256": "9e5dd9554fd8ac44dc8923d09fc94e1e77fb6e4d89fe9f48d37fed002fd5a92f",
+  "sheets": [
+   "PX - ISO  for EPMI and PGE"
+  ]
+ },
+ "cells": [
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "A1",
+   "formula": null,
+   "value": "RAC - Risk Assessment & Control"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "A2",
+   "formula": null,
+   "value": "California Exposure as of COB"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "B2",
+   "formula": null,
+   "value": 37082
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "E4",
+   "formula": null,
+   "value": "Net Sales"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "F4",
+   "formula": null,
+   "value": "Net Purchases"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "H4",
+   "formula": null,
+   "value": "Enron's Net"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "I4",
+   "formula": null,
+   "value": "CA ISO's"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "K4",
+   "formula": null,
+   "value": "ISO"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "A5",
+   "formula": null,
+   "value": "Counterparty"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "B5",
+   "formula": null,
+   "value": "Enron Entity"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "C5",
+   "formula": null,
+   "value": "Entity Code"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "D5",
+   "formula": null,
+   "value": "Activity Month"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "E5",
+   "formula": null,
+   "value": "(if A/R-A/P > $0)"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "F5",
+   "formula": null,
+   "value": "(if A/P-A/R < $0)"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "H5",
+   "formula": null,
+   "value": "Exposure"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "I5",
+   "formula": null,
+   "value": "Net Exposure"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "K5",
+   "formula": null,
+   "value": "Pmt. Date"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "A6",
+   "formula": null,
+   "value": "California ISO"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "B6",
+   "formula": null,
+   "value": "Enron Power Marketing, Inc."
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "C6",
+   "formula": null,
+   "value": "ENA"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "D6",
+   "formula": null,
+   "value": "Nov 2000"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "E6",
+   "formula": null,
+   "value": 41504394
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "G6",
+   "formula": null,
+   "value": "a"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "H6",
+   "formula": "+E6",
+   "value": 41504394
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "I6",
+   "formula": "+F6",
+   "value": 0
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "K6",
+   "formula": null,
+   "value": 36924
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "A7",
+   "formula": null,
+   "value": "California ISO"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "B7",
+   "formula": null,
+   "value": "Enron Power Marketing, Inc."
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "C7",
+   "formula": null,
+   "value": "ENA"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "D7",
+   "formula": null,
+   "value": "Dec 2000"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "F7",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "G7",
+   "formula": null,
+   "value": "b"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "H7",
+   "formula": "+E7",
+   "value": 0
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "I7",
+   "formula": "+F7",
+   "value": 0
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "A8",
+   "formula": null,
+   "value": "California ISO"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "B8",
+   "formula": null,
+   "value": "Enron Power Marketing, Inc."
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "D8",
+   "formula": null,
+   "value": "Jan 2001"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "F8",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "G8",
+   "formula": null,
+   "value": "b"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "H8",
+   "formula": "+E8",
+   "value": 0
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "I8",
+   "formula": "+F8",
+   "value": 0
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "A9",
+   "formula": null,
+   "value": "California ISO"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "B9",
+   "formula": null,
+   "value": "Enron Power Marketing, Inc."
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "C9",
+   "formula": null,
+   "value": "ENA"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "D9",
+   "formula": null,
+   "value": "Feb 2001"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "F9",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "G9",
+   "formula": null,
+   "value": "b"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "H9",
+   "formula": "+E9",
+   "value": 0
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "I9",
+   "formula": "+F9",
+   "value": 0
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "A10",
+   "formula": null,
+   "value": "California ISO"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "B10",
+   "formula": null,
+   "value": "Portland General"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "C10",
+   "formula": null,
+   "value": "PGE"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "D10",
+   "formula": null,
+   "value": "Nov 2000"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "E10",
+   "formula": null,
+   "value": 6243320
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "H10",
+   "formula": "+E10",
+   "value": 6243320
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "I10",
+   "formula": "+F10",
+   "value": 0
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "K10",
+   "formula": null,
+   "value": 36924
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "A11",
+   "formula": null,
+   "value": "California ISO"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "B11",
+   "formula": null,
+   "value": "Portland General"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "C11",
+   "formula": null,
+   "value": "PGE"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "D11",
+   "formula": null,
+   "value": "Dec 2000"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "E11",
+   "formula": null,
+   "value": 41224222
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "H11",
+   "formula": "+E11",
+   "value": 41224222
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "I11",
+   "formula": "+F11",
+   "value": 0
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "K11",
+   "formula": null,
+   "value": 36955
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "A12",
+   "formula": null,
+   "value": "California ISO"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "B12",
+   "formula": null,
+   "value": "Portland General"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "C12",
+   "formula": null,
+   "value": "PGE"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "D12",
+   "formula": null,
+   "value": "Jan 2001"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "E12",
+   "formula": null,
+   "value": 10535170
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "H12",
+   "formula": "+E12",
+   "value": 10535170
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "I12",
+   "formula": "+F12",
+   "value": 0
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "K12",
+   "formula": null,
+   "value": 36984
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "A13",
+   "formula": null,
+   "value": "California ISO"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "B13",
+   "formula": null,
+   "value": "Portland General"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "C13",
+   "formula": null,
+   "value": "PGE"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "D13",
+   "formula": null,
+   "value": "Feb 2001"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "E13",
+   "formula": null,
+   "value": 4144177
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "H13",
+   "formula": "+E13",
+   "value": 4144177
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "I13",
+   "formula": "+F13",
+   "value": 0
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "A14",
+   "formula": null,
+   "value": "Total CA ISO"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "E14",
+   "formula": "SUM(E6:E13)",
+   "value": 103651283
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "F14",
+   "formula": "SUM(F6:F13)",
+   "value": 0
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "H14",
+   "formula": "SUM(H6:H13)",
+   "value": 103651283
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "I14",
+   "formula": "SUM(I6:I13)",
+   "value": 0
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "J17",
+   "formula": null,
+   "value": "PX Net Purchases"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "K17",
+   "formula": null,
+   "value": "PX Net Sales"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "E18",
+   "formula": null,
+   "value": "Net Sales"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "F18",
+   "formula": null,
+   "value": "Net Purchases"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "H18",
+   "formula": null,
+   "value": "Enron's Net"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "I18",
+   "formula": null,
+   "value": "CA PX's"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "J18",
+   "formula": null,
+   "value": "Payment"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "K18",
+   "formula": null,
+   "value": "Receipt"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "A19",
+   "formula": null,
+   "value": "Counterparty"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "B19",
+   "formula": null,
+   "value": "Enron Entity"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "D19",
+   "formula": null,
+   "value": "Activity Month"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "E19",
+   "formula": null,
+   "value": "(if A/R-A/P > $0)"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "F19",
+   "formula": null,
+   "value": "(if A/P-A/R < $0)"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "H19",
+   "formula": null,
+   "value": "Exposure"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "I19",
+   "formula": null,
+   "value": "Net Exposure"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "J19",
+   "formula": null,
+   "value": "Date:"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "K19",
+   "formula": null,
+   "value": "Date:"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "A20",
+   "formula": null,
+   "value": "California Power Exchange Corporation"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "B20",
+   "formula": null,
+   "value": "Enron Power Marketing, Inc."
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "C20",
+   "formula": null,
+   "value": "ENA"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "D20",
+   "formula": null,
+   "value": "Nov 2000 (Real Time)"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "E20",
+   "formula": null,
+   "value": 19262.94
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "H20",
+   "formula": "+E20",
+   "value": 19262.94
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "I20",
+   "formula": "+F20",
+   "value": 0
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "J20",
+   "formula": null,
+   "value": 36923
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "K20",
+   "formula": null,
+   "value": 36927
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "A21",
+   "formula": null,
+   "value": "California Power Exchange Corporation"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "B21",
+   "formula": null,
+   "value": "Enron Power Marketing, Inc."
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "C21",
+   "formula": null,
+   "value": "ENA"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "D21",
+   "formula": null,
+   "value": "Dec 2000 (Real Time)"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "F21",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "G21",
+   "formula": null,
+   "value": "c"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "H21",
+   "formula": "+E21",
+   "value": 0
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "I21",
+   "formula": "+F21",
+   "value": 0
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "J21",
+   "formula": null,
+   "value": 36952
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "K21",
+   "formula": null,
+   "value": 36956
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "A22",
+   "formula": null,
+   "value": "California Power Exchange Corporation"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "B22",
+   "formula": null,
+   "value": "Enron Power Marketing, Inc."
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "C22",
+   "formula": null,
+   "value": "ENA"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "D22",
+   "formula": null,
+   "value": "Dec 2000 (Core)"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "E22",
+   "formula": "12526251.16-4116842.51-155542.37",
+   "value": 8253866.28
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "G22",
+   "formula": null,
+   "value": "d"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "H22",
+   "formula": "+E22",
+   "value": 8253866.28
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "I22",
+   "formula": "+F22",
+   "value": 0
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "J22",
+   "formula": null,
+   "value": 36907
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "K22",
+   "formula": null,
+   "value": 36909
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "L22",
+   "formula": null,
+   "value": "EPMI rec'd $4.2MM of $12.5MM"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "A23",
+   "formula": null,
+   "value": "California Power Exchange Corporation"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "B23",
+   "formula": null,
+   "value": "Enron Power Marketing, Inc."
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "C23",
+   "formula": null,
+   "value": "ENA"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "D23",
+   "formula": null,
+   "value": "Dec 2000 (Blk FW)"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "F23",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "G23",
+   "formula": null,
+   "value": "e"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "H23",
+   "formula": "+E23",
+   "value": 0
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "I23",
+   "formula": "+F23",
+   "value": 0
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "J23",
+   "formula": null,
+   "value": 36907
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "K23",
+   "formula": null,
+   "value": 36909
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "A24",
+   "formula": null,
+   "value": "California Power Exchange Corporation"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "B24",
+   "formula": null,
+   "value": "Enron Power Marketing, Inc."
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "C24",
+   "formula": null,
+   "value": "ENA"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "D24",
+   "formula": null,
+   "value": "Jan 2001 (Real Time)"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "F24",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "G24",
+   "formula": null,
+   "value": "f"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "H24",
+   "formula": "+E24",
+   "value": 0
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "I24",
+   "formula": "+F24",
+   "value": 0
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "J24",
+   "formula": null,
+   "value": 36983
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "K24",
+   "formula": null,
+   "value": 36985
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "A25",
+   "formula": null,
+   "value": "California Power Exchange Corporation"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "B25",
+   "formula": null,
+   "value": "Enron Power Marketing, Inc."
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "C25",
+   "formula": null,
+   "value": "ENA"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "D25",
+   "formula": null,
+   "value": "Jan 2001 (Core)"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "F25",
+   "formula": "-8406061",
+   "value": -8406061
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "G25",
+   "formula": null,
+   "value": "g"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "H25",
+   "formula": "+E25",
+   "value": 0
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "I25",
+   "formula": "+F25",
+   "value": -8406061
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "J25",
+   "formula": null,
+   "value": 36937
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "K25",
+   "formula": null,
+   "value": 36942
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "A26",
+   "formula": null,
+   "value": "California Power Exchange Corporation"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "B26",
+   "formula": null,
+   "value": "Enron Power Marketing, Inc."
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "C26",
+   "formula": null,
+   "value": "ENA"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "D26",
+   "formula": null,
+   "value": "Jan 2001 (Blk FW)"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "F26",
+   "formula": null,
+   "value": -13338624
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "G26",
+   "formula": null,
+   "value": "g"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "H26",
+   "formula": "+E26",
+   "value": 0
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "I26",
+   "formula": "+F26",
+   "value": -13338624
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "J26",
+   "formula": null,
+   "value": 36937
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "K26",
+   "formula": null,
+   "value": 36942
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "A27",
+   "formula": null,
+   "value": "California Power Exchange Corporation"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "B27",
+   "formula": null,
+   "value": "Enron Power Marketing, Inc."
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "D27",
+   "formula": null,
+   "value": "Jan 2001 (Admin Fees for Core and Blk FW)"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "F27",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "G27",
+   "formula": null,
+   "value": "h"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "H27",
+   "formula": "+E27",
+   "value": 0
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "I27",
+   "formula": "+F27",
+   "value": 0
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "A28",
+   "formula": null,
+   "value": "California Power Exchange Corporation"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "B28",
+   "formula": null,
+   "value": "Enron Power Marketing, Inc."
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "D28",
+   "formula": null,
+   "value": "Feb 2001 (Real Time)"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "E28",
+   "formula": null,
+   "value": 101
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "H28",
+   "formula": "+E28",
+   "value": 101
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "I28",
+   "formula": "+F28",
+   "value": 0
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "A29",
+   "formula": null,
+   "value": "California Power Exchange Corporation"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "B29",
+   "formula": null,
+   "value": "Enron Power Marketing, Inc."
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "D29",
+   "formula": null,
+   "value": "Feb 2001 (Blk FW)"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "E29",
+   "formula": null,
+   "value": 833880
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "H29",
+   "formula": "+E29",
+   "value": 833880
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "I29",
+   "formula": "+F29",
+   "value": 0
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "A30",
+   "formula": null,
+   "value": "California Power Exchange Corporation"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "B30",
+   "formula": null,
+   "value": "Portland General"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "C30",
+   "formula": null,
+   "value": "PGE"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "D30",
+   "formula": null,
+   "value": "Oct 2000 (Real Time)"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "E30",
+   "formula": null,
+   "value": 9280
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "H30",
+   "formula": "+E30",
+   "value": 9280
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "I30",
+   "formula": "+F30",
+   "value": 0
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "A31",
+   "formula": null,
+   "value": "California Power Exchange Corporation"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "B31",
+   "formula": null,
+   "value": "Portland General"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "C31",
+   "formula": null,
+   "value": "PGE"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "D31",
+   "formula": null,
+   "value": "Nov 2000 (Real Time)"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "E31",
+   "formula": null,
+   "value": 1221198
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "H31",
+   "formula": "+E31",
+   "value": 1221198
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "I31",
+   "formula": "+F31",
+   "value": 0
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "J31",
+   "formula": null,
+   "value": 36907
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "K31",
+   "formula": null,
+   "value": 36909
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "A32",
+   "formula": null,
+   "value": "California Power Exchange Corporation"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "B32",
+   "formula": null,
+   "value": "Portland General"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "D32",
+   "formula": null,
+   "value": "Dec 2000 (Core)"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "E32",
+   "formula": null,
+   "value": 333417.38
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "H32",
+   "formula": "+E32",
+   "value": 333417.38
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "I32",
+   "formula": "+F32",
+   "value": 0
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "A33",
+   "formula": null,
+   "value": "California Power Exchange Corporation"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "B33",
+   "formula": null,
+   "value": "Portland General"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "D33",
+   "formula": null,
+   "value": "January 2001 (Core)"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "E33",
+   "formula": null,
+   "value": 6131910
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "H33",
+   "formula": "+E33",
+   "value": 6131910
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "I33",
+   "formula": "+F33",
+   "value": 0
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "A34",
+   "formula": null,
+   "value": "California Power Exchange Corporation"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "B34",
+   "formula": null,
+   "value": "Portland General"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "D34",
+   "formula": null,
+   "value": "February 2001"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "E34",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "H34",
+   "formula": "+E34",
+   "value": 0
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "I34",
+   "formula": "+F34",
+   "value": 0
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "A35",
+   "formula": null,
+   "value": "California Power Exchange Corporation"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "B35",
+   "formula": null,
+   "value": "Portland General"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "D35",
+   "formula": null,
+   "value": "March 2001"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "E35",
+   "formula": null,
+   "value": -1770
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "H35",
+   "formula": "+E35",
+   "value": -1770
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "I35",
+   "formula": "+F35",
+   "value": 0
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "A36",
+   "formula": null,
+   "value": "Total CA PX"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "E36",
+   "formula": "SUM(E20:E35)",
+   "value": 16801145.6
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "F36",
+   "formula": "SUM(F20:F35)",
+   "value": -21744685
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "H36",
+   "formula": "SUM(H20:H35)",
+   "value": 16801145.6
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "I36",
+   "formula": "SUM(I20:I35)",
+   "value": -21744685
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "A39",
+   "formula": null,
+   "value": "NOTES:"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "A40",
+   "formula": null,
+   "value": "a- As of 5/9/01, CAPX does not have available to the industry details to the actual percentages repesenting the CAPX default to the CAISO for Nov 2000 real time.  CAPX estimated only that 80% of the CAPX default is attributed to PG&E."
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "A41",
+   "formula": null,
+   "value": "b- EPMI had paid in full the Dec, Jan, and Feb invoices due CAISO for real-time transmission and grid management charges to ensure EPMI compliance as a Scheduling Coordinator"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "A42",
+   "formula": null,
+   "value": "c- EPMI had CAPX net the Prelim and Final invoices of $864,091.23 and $15,297.24, respectively, from EPMI's cash collateral held by CAPX in escrow."
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "F43",
+   "formula": null,
+   "value": "ENRON"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "H43",
+   "formula": null,
+   "value": "PORTLAND GENERAL"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "J43",
+   "formula": null,
+   "value": "TOTAL"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "F44",
+   "formula": "+J44-H44",
+   "value": 289250071.65000004
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "H44",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "J44",
+   "formula": "+'PG&E Corp.  '!S15",
+   "value": 289250071.65000004
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "F45",
+   "formula": "+J45-H45",
+   "value": 316712645
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "H45",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "J45",
+   "formula": "+'PG&E Corp.  '!S21+'PG&E Corp.  '!S33+'PG&E Corp.  '!S39+'PG&E Corp.  '!S47",
+   "value": 316712645
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "F46",
+   "formula": "+J46-H46",
+   "value": 214243733
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "H46",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "J46",
+   "formula": "+'PG&E Corp.  '!Q57",
+   "value": 214243733
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "F47",
+   "formula": "+J47-H47",
+   "value": 102648253.11000001
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "H47",
+   "formula": "+'Edison Int'l '!Q8",
+   "value": 50379149
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "J47",
+   "formula": "+'Edison Int'l '!S12",
+   "value": 153027402.11
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "F48",
+   "formula": "+J48-H48",
+   "value": 23617361
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "H48",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "J48",
+   "formula": "+'Edison Int'l '!Q25",
+   "value": 23617361
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "F49",
+   "formula": "SUM(F44:F48)",
+   "value": 946472063.7600001
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "H49",
+   "formula": "SUM(H44:H48)",
+   "value": 50379149
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "J49",
+   "formula": "SUM(J44:J48)",
+   "value": 996851212.7600001
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "F51",
+   "formula": "+J51-H51",
+   "value": 41504394
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "H51",
+   "formula": "SUM(H10:H13)",
+   "value": 62146889
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "J51",
+   "formula": "+H14",
+   "value": 103651283
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "F52",
+   "formula": "+J52-H52",
+   "value": 15579947.600000001
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "H52",
+   "formula": "+H31",
+   "value": 1221198
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "J52",
+   "formula": "+H36",
+   "value": 16801145.6
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "F53",
+   "formula": "+F51+F52",
+   "value": 57084341.6
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "H53",
+   "formula": "+H51+H52",
+   "value": 63368087
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "J53",
+   "formula": "+J51+J52",
+   "value": 120452428.6
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "A56",
+   "formula": null,
+   "value": "d- all net sales due attributed to DEFAULT OF SOUTHERN CALIFORNIA EDISON COMPANY; FERC ordered reversal of previous chargebacks/shortpayments."
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "A57",
+   "formula": null,
+   "value": "e- EPMI had paid $32,648,116 in full to CAPX for the Dec Block Forward Market"
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "A58",
+   "formula": null,
+   "value": "f- EPMI had CAPX net the Prelim and Final invoices of $64,547.04 and $2,255.74, respectively, from EPMI's cash collateral held by CAPX in escrow."
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "A59",
+   "formula": null,
+   "value": "g- not yet billed by CAPX; EPMI has asked that CAPX apply cash collateral held by CAPX in escrow."
+  },
+  {
+   "sheet": "PX - ISO  for EPMI and PGE",
+   "addr": "A60",
+   "formula": null,
+   "value": "h- EPMI paid CAPX admin fees for the Core and Block Forward Markets of $55,007.32 and $1,232.00, respectively, by having CAPX net the fees against EPMI's cash collateral held by CAPX in escrow."
+  }
+ ]
+}

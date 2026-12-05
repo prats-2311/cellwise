@@ -1,0 +1,2624 @@
+{
+ "workbook": {
+  "name": "kimberly_watson_000_1_1.pst.94.xls",
+  "source_sha256": "59398f2c9d33a67a2e78b7a3447b2a6513779189c17b4b2effecc3d94f25e0bb",
+  "sheets": [
+   "250 MM Exp West with SJ Lat",
+   "250 MM Exp West without SJ Lat",
+   "300 MM Exp West with SJ Lat",
+   "300 MM Exp West without SJ Lat"
+  ]
+ },
+ "cells": [
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "H2",
+   "formula": null,
+   "value": "Mainline Expansion"
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "H3",
+   "formula": null,
+   "value": "San Juan (Bloomfield) to California (Topock)"
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "H4",
+   "formula": null,
+   "value": "Mainline Mid-Point Compression Only"
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "H5",
+   "formula": null,
+   "value": "Estimated Costs of Facilities"
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "H6",
+   "formula": null,
+   "value": "Dated 10-25-01"
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "C9",
+   "formula": null,
+   "value": "CASE XI."
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "D9",
+   "formula": null,
+   "value": "A."
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "E9",
+   "formula": null,
+   "value": "30\" MAINLINE LOOP, AND HP"
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "E10",
+   "formula": null,
+   "value": "250 MMCF/D MAINLINE EXPANSION (1460 MMCF/D TOTAL)"
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "N12",
+   "formula": null,
+   "value": "Vol. Incr."
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "P12",
+   "formula": null,
+   "value": "Total Vol."
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "R12",
+   "formula": null,
+   "value": "Int., O/H, etc"
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "C13",
+   "formula": null,
+   "value": "From"
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "E13",
+   "formula": null,
+   "value": "To"
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "G13",
+   "formula": null,
+   "value": "Miles"
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "I13",
+   "formula": null,
+   "value": "Size (\")"
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "L13",
+   "formula": null,
+   "value": "Est. Costs"
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "N13",
+   "formula": null,
+   "value": "MMcf/d"
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "P13",
+   "formula": null,
+   "value": "MMcf/d"
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "R13",
+   "formula": null,
+   "value": "Not Included"
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "C14",
+   "formula": null,
+   "value": "BLFD CS"
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "E14",
+   "formula": null,
+   "value": "SJCT"
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "G14",
+   "formula": null,
+   "value": 57.27
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "I14",
+   "formula": null,
+   "value": 30
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "J14",
+   "formula": null,
+   "value": "\""
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "L14",
+   "formula": "I14*33600*1.1*G14",
+   "value": 63500976
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "R14",
+   "formula": "I14*33600*0.2*G14",
+   "value": 11545632
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "E15",
+   "formula": null,
+   "value": "Bloomfield Piping Mods"
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "L15",
+   "formula": null,
+   "value": 905800
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "R15",
+   "formula": null,
+   "value": 94200
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "E16",
+   "formula": null,
+   "value": "Bloomfield Compressor Mods"
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "L16",
+   "formula": null,
+   "value": 2717000
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "R16",
+   "formula": null,
+   "value": 283000
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "E17",
+   "formula": null,
+   "value": "Blanco Hub Mods"
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "L17",
+   "formula": null,
+   "value": 1534500
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "R17",
+   "formula": null,
+   "value": 165500
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "E18",
+   "formula": null,
+   "value": "Bisti CS Mods"
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "L18",
+   "formula": null,
+   "value": 2352700
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "R18",
+   "formula": null,
+   "value": 247300
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "E19",
+   "formula": null,
+   "value": "Standing Rock CS (9,500 Hp)"
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "L19",
+   "formula": null,
+   "value": 22945300
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "R19",
+   "formula": null,
+   "value": 2400700
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "E20",
+   "formula": null,
+   "value": "Gallup CS  HP Add"
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "L20",
+   "formula": null,
+   "value": 10870000
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "R20",
+   "formula": null,
+   "value": 1130000
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "E21",
+   "formula": null,
+   "value": "Gallup CS Mods"
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "L21",
+   "formula": null,
+   "value": 5796000
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "R21",
+   "formula": null,
+   "value": 604000
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "F23",
+   "formula": null,
+   "value": "Total San Juan Expansion"
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "G23",
+   "formula": "SUM(G14:G22)",
+   "value": 57.27
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "L23",
+   "formula": "SUM(L14:L21)",
+   "value": 110622276
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "N23",
+   "formula": null,
+   "value": 300
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "P23",
+   "formula": null,
+   "value": 1150
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "R23",
+   "formula": "SUM(R14:R22)",
+   "value": 16470332
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "E25",
+   "formula": null,
+   "value": "CS4              (25,000 Hp)"
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "L25",
+   "formula": null,
+   "value": 26735000
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "R25",
+   "formula": null,
+   "value": 2925000
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "E26",
+   "formula": null,
+   "value": "CS3.5           (26,500 Hp)"
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "L26",
+   "formula": null,
+   "value": 26523000
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "R26",
+   "formula": null,
+   "value": 2877000
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "E27",
+   "formula": null,
+   "value": "CS2.5           (26,500 Hp)"
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "L27",
+   "formula": null,
+   "value": 26523000
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "R27",
+   "formula": null,
+   "value": 2877000
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "E28",
+   "formula": null,
+   "value": "CS1.5           (25,000 Hp)"
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "L28",
+   "formula": null,
+   "value": 26523000
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "R28",
+   "formula": null,
+   "value": 2877000
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "E29",
+   "formula": null,
+   "value": "Kingman CS    (25,000 Hp)"
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "L29",
+   "formula": null,
+   "value": 26523000
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "R29",
+   "formula": null,
+   "value": 2877000
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "F32",
+   "formula": null,
+   "value": "Total Mainline Expansion"
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "G32",
+   "formula": "SUM(G26:G31)",
+   "value": 0
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "L32",
+   "formula": "SUM(L25:L31)",
+   "value": 132827000
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "N32",
+   "formula": null,
+   "value": 250
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "P32",
+   "formula": null,
+   "value": 1460
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "R32",
+   "formula": "SUM(R26:R31)",
+   "value": 11508000
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "F34",
+   "formula": null,
+   "value": "Total Topock Lateral Expansion"
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "G34",
+   "formula": null,
+   "value": 18.41
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "I34",
+   "formula": null,
+   "value": 20
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "J34",
+   "formula": null,
+   "value": "\""
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "L34",
+   "formula": "I34*30000*1.1*G34",
+   "value": 12150600
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "N34",
+   "formula": null,
+   "value": 300
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "P34",
+   "formula": null,
+   "value": 700
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "R34",
+   "formula": "I34*30000*0.2*G34",
+   "value": 2209200
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "F36",
+   "formula": null,
+   "value": "Sub Total "
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "L36",
+   "formula": "L23+L32+L34",
+   "value": 255599876
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "B38",
+   "formula": null,
+   "value": "Extraordinary Detailed Line Items (Pipeline Only):"
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "F39",
+   "formula": null,
+   "value": "Native American land & labor costs"
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "L39",
+   "formula": "9335000+286000",
+   "value": 9621000
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "R39",
+   "formula": null,
+   "value": 1346000
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "F40",
+   "formula": null,
+   "value": "Gross receipt payments (AZ & NM)"
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "L40",
+   "formula": "(L23+L34)*0.3*0.075",
+   "value": 2762389.7099999995
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "F41",
+   "formula": null,
+   "value": "River & stream crossings"
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "L41",
+   "formula": null,
+   "value": 3030000
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "R41",
+   "formula": null,
+   "value": 315100
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "F42",
+   "formula": null,
+   "value": "Mountain terrain & "
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "L42",
+   "formula": null,
+   "value": 200000
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "R42",
+   "formula": "L42*0.104",
+   "value": 20800
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "F43",
+   "formula": null,
+   "value": "BLM Double ditching"
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "F44",
+   "formula": null,
+   "value": "Contingency on above"
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "L44",
+   "formula": "0.1*SUM(L39:L42)",
+   "value": 1561338.971
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "F46",
+   "formula": null,
+   "value": "Total Project  Excl. Int., O/H, etc."
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "G46",
+   "formula": "G23+G32+G34",
+   "value": 75.68
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "L46",
+   "formula": "L36+SUM(L39:L44)",
+   "value": 272774604.681
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "R46",
+   "formula": "R23+R32+R34+SUM(R39:R42)",
+   "value": 31869432
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "F48",
+   "formula": null,
+   "value": "Total Project  Incl. Int., O/H, etc."
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "L48",
+   "formula": "SUM(L46:R46)",
+   "value": 304644036.681
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "C51",
+   "formula": null,
+   "value": "Note:"
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "D51",
+   "formula": null,
+   "value": "1."
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "E51",
+   "formula": null,
+   "value": "Interest and overheads identified separately."
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "D52",
+   "formula": null,
+   "value": "2."
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "E52",
+   "formula": null,
+   "value": "Station #4 Hp changeout included in this project."
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "D53",
+   "formula": null,
+   "value": "3."
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "E53",
+   "formula": null,
+   "value": "No escalation added to the above line items."
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "D54",
+   "formula": null,
+   "value": "4."
+  },
+  {
+   "sheet": "250 MM Exp West with SJ Lat",
+   "addr": "E54",
+   "formula": null,
+   "value": "The above is a + 30% cost estimate."
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "H2",
+   "formula": null,
+   "value": "Mainline Expansion"
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "H3",
+   "formula": null,
+   "value": "San Juan Junction to California (Topock)"
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "H4",
+   "formula": null,
+   "value": "Mainline Mid-Point Compression Only"
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "H5",
+   "formula": null,
+   "value": "Estimated Costs of Facilities"
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "H6",
+   "formula": null,
+   "value": "Dated 10-25-01"
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "C9",
+   "formula": null,
+   "value": "CASE XI."
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "D9",
+   "formula": null,
+   "value": "B."
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "E9",
+   "formula": null,
+   "value": "30\" MAINLINE LOOP, AND HP"
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "E10",
+   "formula": null,
+   "value": "250 MMCF/D MAINLINE EXPANSION (1460 MMCF/D TOTAL)"
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "N12",
+   "formula": null,
+   "value": "Vol. Incr."
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "P12",
+   "formula": null,
+   "value": "Total Vol."
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "R12",
+   "formula": null,
+   "value": "Int., O/H, etc"
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "C13",
+   "formula": null,
+   "value": "From"
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "E13",
+   "formula": null,
+   "value": "To"
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "G13",
+   "formula": null,
+   "value": "Miles"
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "I13",
+   "formula": null,
+   "value": "Size (\")"
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "L13",
+   "formula": null,
+   "value": "Est. Costs"
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "N13",
+   "formula": null,
+   "value": "MMcf/d"
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "P13",
+   "formula": null,
+   "value": "MMcf/d"
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "R13",
+   "formula": null,
+   "value": "Not Included"
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "E15",
+   "formula": null,
+   "value": "CS4              (25,000 Hp)"
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "L15",
+   "formula": null,
+   "value": 26735000
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "R15",
+   "formula": null,
+   "value": 2925000
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "E16",
+   "formula": null,
+   "value": "CS3.5           (26,500 Hp)"
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "L16",
+   "formula": null,
+   "value": 26523000
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "R16",
+   "formula": null,
+   "value": 2877000
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "E17",
+   "formula": null,
+   "value": "CS2.5           (26,500 Hp)"
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "L17",
+   "formula": null,
+   "value": 26523000
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "R17",
+   "formula": null,
+   "value": 2877000
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "E18",
+   "formula": null,
+   "value": "CS1.5           (25,000 Hp)"
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "L18",
+   "formula": null,
+   "value": 26523000
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "R18",
+   "formula": null,
+   "value": 2877000
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "E19",
+   "formula": null,
+   "value": "Kingman CS    (25,000 Hp)"
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "L19",
+   "formula": null,
+   "value": 26523000
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "R19",
+   "formula": null,
+   "value": 2877000
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "F22",
+   "formula": null,
+   "value": "Total Mainline Expansion"
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "G22",
+   "formula": "SUM(G16:G21)",
+   "value": 0
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "L22",
+   "formula": "SUM(L15:L21)",
+   "value": 132827000
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "N22",
+   "formula": null,
+   "value": 250
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "P22",
+   "formula": null,
+   "value": 1460
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "R22",
+   "formula": "SUM(R15:R21)",
+   "value": 14433000
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "F24",
+   "formula": null,
+   "value": "Total Topock Lateral Expansion"
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "G24",
+   "formula": null,
+   "value": 18.41
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "I24",
+   "formula": null,
+   "value": 20
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "J24",
+   "formula": null,
+   "value": "\""
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "L24",
+   "formula": "I24*30000*1.1*G24",
+   "value": 12150600
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "N24",
+   "formula": null,
+   "value": 300
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "P24",
+   "formula": null,
+   "value": 700
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "R24",
+   "formula": "I24*30000*0.2*G24",
+   "value": 2209200
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "F26",
+   "formula": null,
+   "value": "Sub Total "
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "L26",
+   "formula": "L22+L24",
+   "value": 144977600
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "B28",
+   "formula": null,
+   "value": "Extraordinary Detailed Line Items (Pipeline Only):"
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "F29",
+   "formula": null,
+   "value": "Native American land & labor costs"
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "L29",
+   "formula": null,
+   "value": 600000
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "R29",
+   "formula": null,
+   "value": 62400
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "F30",
+   "formula": null,
+   "value": "Gross receipt payments (AZ & NM)"
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "L30",
+   "formula": "(L22+L24)*0.3*0.075",
+   "value": 3261996
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "R30",
+   "formula": null,
+   "value": 337400
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "F31",
+   "formula": null,
+   "value": "River & stream crossings"
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "L31",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "F32",
+   "formula": null,
+   "value": "Mountain terrain & "
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "L32",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "F33",
+   "formula": null,
+   "value": "BLM Double ditching"
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "F34",
+   "formula": null,
+   "value": "Contingency on above"
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "L34",
+   "formula": "0.1*SUM(L29:L32)",
+   "value": 386199.60000000003
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "F36",
+   "formula": null,
+   "value": "Total Project  Excl. Int., O/H, etc."
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "G36",
+   "formula": "G22+G24",
+   "value": 18.41
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "L36",
+   "formula": "L26+SUM(L29:L34)",
+   "value": 149225795.6
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "R36",
+   "formula": "R22+R24+SUM(R29:R30)",
+   "value": 17042000
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "F38",
+   "formula": null,
+   "value": "Total Project  Incl. Int., O/H, etc."
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "L38",
+   "formula": "SUM(L36:R36)",
+   "value": 166267795.6
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "C41",
+   "formula": null,
+   "value": "Note:"
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "D41",
+   "formula": null,
+   "value": "1."
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "E41",
+   "formula": null,
+   "value": "Interest and overheads identified separately."
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "D42",
+   "formula": null,
+   "value": "2."
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "E42",
+   "formula": null,
+   "value": "Station #4 Hp changeout included in this project."
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "D43",
+   "formula": null,
+   "value": "3."
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "E43",
+   "formula": null,
+   "value": "No escalation added to the above line items."
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "D44",
+   "formula": null,
+   "value": "4."
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "E44",
+   "formula": null,
+   "value": "The above is a + 30% cost estimate."
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "D45",
+   "formula": null,
+   "value": "5."
+  },
+  {
+   "sheet": "250 MM Exp West without SJ Lat",
+   "addr": "E45",
+   "formula": null,
+   "value": "Project costs to expand east facilities (WTX or PH Laterals) not included in this study."
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "H2",
+   "formula": null,
+   "value": "Mainline Expansion"
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "H3",
+   "formula": null,
+   "value": "San Juan (Bloomfield) to California (Topock)"
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "H4",
+   "formula": null,
+   "value": "Pipe Loop and Compression"
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "H5",
+   "formula": null,
+   "value": "Estimated Costs of Facilities"
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "H6",
+   "formula": null,
+   "value": "Dated 10-25-01"
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "C9",
+   "formula": null,
+   "value": "CASE XI."
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "D9",
+   "formula": null,
+   "value": "C."
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "E9",
+   "formula": null,
+   "value": "30\" MAINLINE LOOP, AND HP"
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "E10",
+   "formula": null,
+   "value": "330 MMCF/D MAINLINE EXPANSION (1740 MMCF/D TOTAL)"
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "N12",
+   "formula": null,
+   "value": "Vol. Incr."
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "P12",
+   "formula": null,
+   "value": "Total Vol."
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "R12",
+   "formula": null,
+   "value": "Int., O/H, etc"
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "C13",
+   "formula": null,
+   "value": "From"
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "E13",
+   "formula": null,
+   "value": "To"
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "G13",
+   "formula": null,
+   "value": "Miles"
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "I13",
+   "formula": null,
+   "value": "Size (\")"
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "L13",
+   "formula": null,
+   "value": "Est. Costs"
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "N13",
+   "formula": null,
+   "value": "MMcf/d"
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "P13",
+   "formula": null,
+   "value": "MMcf/d"
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "R13",
+   "formula": null,
+   "value": "Not Included"
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "C14",
+   "formula": null,
+   "value": "BLFD CS"
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "E14",
+   "formula": null,
+   "value": "SJCT"
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "G14",
+   "formula": null,
+   "value": 57.27
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "I14",
+   "formula": null,
+   "value": 30
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "J14",
+   "formula": null,
+   "value": "\""
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "L14",
+   "formula": "I14*33600*1.1*G14",
+   "value": 63500976
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "R14",
+   "formula": "I14*33600*0.2*G14",
+   "value": 11545632
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "E15",
+   "formula": null,
+   "value": "Bloomfield Mods"
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "L15",
+   "formula": null,
+   "value": 905800
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "R15",
+   "formula": null,
+   "value": 94200
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "E16",
+   "formula": null,
+   "value": "Bloomfield Compressor Mods"
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "L16",
+   "formula": null,
+   "value": 2717000
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "R16",
+   "formula": null,
+   "value": 283000
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "E17",
+   "formula": null,
+   "value": "Blanco Hub Mods"
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "L17",
+   "formula": null,
+   "value": 1534500
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "R17",
+   "formula": null,
+   "value": 165500
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "E18",
+   "formula": null,
+   "value": "Bisti CS Mods"
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "L18",
+   "formula": null,
+   "value": 2352700
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "R18",
+   "formula": null,
+   "value": 247300
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "E19",
+   "formula": null,
+   "value": "Standing Rock CS (9,500 Hp)"
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "L19",
+   "formula": null,
+   "value": 22945300
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "R19",
+   "formula": null,
+   "value": 2400700
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "E20",
+   "formula": null,
+   "value": "Gallup CS  HP Add"
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "L20",
+   "formula": null,
+   "value": 10870000
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "R20",
+   "formula": null,
+   "value": 1130000
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "E21",
+   "formula": null,
+   "value": "Gallup CS Mods"
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "L21",
+   "formula": null,
+   "value": 5796000
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "R21",
+   "formula": null,
+   "value": 604000
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "F23",
+   "formula": null,
+   "value": "Total San Juan Expansion"
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "G23",
+   "formula": "SUM(G14:G22)",
+   "value": 57.27
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "L23",
+   "formula": "SUM(L14:L21)",
+   "value": 110622276
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "N23",
+   "formula": null,
+   "value": 300
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "P23",
+   "formula": null,
+   "value": 1150
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "R23",
+   "formula": "SUM(R14:R22)",
+   "value": 16470332
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "C25",
+   "formula": null,
+   "value": "SJCT"
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "D25",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "E25",
+   "formula": null,
+   "value": "Sta. #4"
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "G25",
+   "formula": "0.8+12.8+2.9+7.136+3.364+1.23+15.67",
+   "value": 43.9
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "I25",
+   "formula": null,
+   "value": 30
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "J25",
+   "formula": null,
+   "value": "\""
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "L25",
+   "formula": "I25*28000*1.1*G25",
+   "value": 40563600.00000001
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "R25",
+   "formula": "I25*28000*0.2*G25",
+   "value": 7375200
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "C26",
+   "formula": null,
+   "value": "Sta. #4"
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "D26",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "E26",
+   "formula": null,
+   "value": "Sta. #3"
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "G26",
+   "formula": "10+3.9+15.4+11.9+1.8+12.1+16.1+14.3",
+   "value": 85.5
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "I26",
+   "formula": null,
+   "value": 30
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "J26",
+   "formula": null,
+   "value": "\""
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "L26",
+   "formula": "I26*28000*1.1*G26",
+   "value": 79002000.00000001
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "R26",
+   "formula": "I26*28000*0.2*G26",
+   "value": 14364000
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "C27",
+   "formula": null,
+   "value": "Sta. #3"
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "D27",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "E27",
+   "formula": null,
+   "value": "Sta. #2"
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "G27",
+   "formula": "12.31+13.8+5.1+7.9+1+10.666+8.334",
+   "value": 59.11
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "I27",
+   "formula": null,
+   "value": 30
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "J27",
+   "formula": null,
+   "value": "\""
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "L27",
+   "formula": "I27*28000*1.1*G27",
+   "value": 54617640.00000001
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "R27",
+   "formula": "I27*28000*0.2*G27",
+   "value": 9930480
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "E28",
+   "formula": null,
+   "value": "CS4              (25,000 Hp)"
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "L28",
+   "formula": null,
+   "value": 26735000
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "R28",
+   "formula": null,
+   "value": 2925000
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "E29",
+   "formula": null,
+   "value": "CS1.5           (25,000 Hp)"
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "L29",
+   "formula": null,
+   "value": 26523000
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "R29",
+   "formula": null,
+   "value": 2877000
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "E30",
+   "formula": null,
+   "value": "Kingman CS    (25,000 Hp)"
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "L30",
+   "formula": null,
+   "value": 26523000
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "R30",
+   "formula": null,
+   "value": 2877000
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "F32",
+   "formula": null,
+   "value": "Total Mainline Expansion"
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "G32",
+   "formula": "SUM(G25:G31)",
+   "value": 188.51
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "L32",
+   "formula": "SUM(L25:L31)",
+   "value": 253964240.00000003
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "N32",
+   "formula": null,
+   "value": 330
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "P32",
+   "formula": null,
+   "value": 1540
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "R32",
+   "formula": "SUM(R25:R31)",
+   "value": 40348680
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "F34",
+   "formula": null,
+   "value": "Total Topock Lateral Expansion"
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "G34",
+   "formula": null,
+   "value": 18.41
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "I34",
+   "formula": null,
+   "value": 20
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "J34",
+   "formula": null,
+   "value": "\""
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "L34",
+   "formula": "I34*30000*1.1*G34",
+   "value": 12150600
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "N34",
+   "formula": null,
+   "value": 300
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "P34",
+   "formula": null,
+   "value": 700
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "R34",
+   "formula": "I34*30000*0.2*G34",
+   "value": 2209200
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "F36",
+   "formula": null,
+   "value": "Sub Total "
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "L36",
+   "formula": "L23+L32+L34",
+   "value": 376737116
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "F37",
+   "formula": null,
+   "value": "Sub Total  w/interest, etc"
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "L37",
+   "formula": "L36+R32",
+   "value": 417085796
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "B39",
+   "formula": null,
+   "value": "Extraordinary Detailed Line Items (Pipeline Only):"
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "F40",
+   "formula": null,
+   "value": "Native American land & labor costs"
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "L40",
+   "formula": "21190000+610000",
+   "value": 21800000
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "R40",
+   "formula": null,
+   "value": 2267000
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "F41",
+   "formula": null,
+   "value": "Gross receipt payments (AZ & NM)"
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "L41",
+   "formula": "(L23+L32+L34)*0.3*0.075",
+   "value": 8476585.11
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "F42",
+   "formula": null,
+   "value": "River & stream crossings"
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "L42",
+   "formula": null,
+   "value": 7600000
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "R42",
+   "formula": null,
+   "value": 790000
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "F43",
+   "formula": null,
+   "value": "Mountain terrain & "
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "L43",
+   "formula": null,
+   "value": 4500000
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "R43",
+   "formula": null,
+   "value": 468000
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "F44",
+   "formula": null,
+   "value": "BLM Double ditching"
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "F45",
+   "formula": null,
+   "value": "Contingency on above"
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "L45",
+   "formula": "0.1*SUM(L40:L43)",
+   "value": 4237658.511
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "F47",
+   "formula": null,
+   "value": "Total Project  Excl. Int., O/H, etc."
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "G47",
+   "formula": "G23+G32+G34",
+   "value": 264.19
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "L47",
+   "formula": "L36+SUM(L40:L45)",
+   "value": 423351359.621
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "R47",
+   "formula": "R23+R32+R34+SUM(R40:R43)",
+   "value": 62553212
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "F49",
+   "formula": null,
+   "value": "Total Project  Incl. Int., O/H, etc."
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "L49",
+   "formula": "SUM(L47:R47)",
+   "value": 485904571.621
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "C52",
+   "formula": null,
+   "value": "Note:"
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "D52",
+   "formula": null,
+   "value": "1."
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "E52",
+   "formula": null,
+   "value": "Interest and overheads identified separately."
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "D53",
+   "formula": null,
+   "value": "2."
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "E53",
+   "formula": null,
+   "value": "Station #4 Hp changeout included in this project."
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "D54",
+   "formula": null,
+   "value": "3."
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "E54",
+   "formula": null,
+   "value": "No escalation added to the above line items."
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "D55",
+   "formula": null,
+   "value": "4."
+  },
+  {
+   "sheet": "300 MM Exp West with SJ Lat",
+   "addr": "E55",
+   "formula": null,
+   "value": "The above is a + 30% cost estimate."
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "H2",
+   "formula": null,
+   "value": "Mainline Expansion"
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "H3",
+   "formula": null,
+   "value": "San Juan Junction to California (Topock)"
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "H4",
+   "formula": null,
+   "value": "Pipe Loop and Compression"
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "H5",
+   "formula": null,
+   "value": "Estimated Costs of Facilities"
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "H6",
+   "formula": null,
+   "value": "Dated 10-25-01"
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "C9",
+   "formula": null,
+   "value": "CASE XI."
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "D9",
+   "formula": null,
+   "value": "D."
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "E9",
+   "formula": null,
+   "value": "30\" MAINLINE LOOP, AND HP"
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "E10",
+   "formula": null,
+   "value": "330 MMCF/D MAINLINE EXPANSION (1740 MMCF/D TOTAL)"
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "N12",
+   "formula": null,
+   "value": "Vol. Incr."
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "P12",
+   "formula": null,
+   "value": "Total Vol."
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "R12",
+   "formula": null,
+   "value": "Int., O/H, etc"
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "C13",
+   "formula": null,
+   "value": "From"
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "E13",
+   "formula": null,
+   "value": "To"
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "G13",
+   "formula": null,
+   "value": "Miles"
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "I13",
+   "formula": null,
+   "value": "Size (\")"
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "L13",
+   "formula": null,
+   "value": "Est. Costs"
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "N13",
+   "formula": null,
+   "value": "MMcf/d"
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "P13",
+   "formula": null,
+   "value": "MMcf/d"
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "R13",
+   "formula": null,
+   "value": "Not Included"
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "C14",
+   "formula": null,
+   "value": "SJCT"
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "D14",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "E14",
+   "formula": null,
+   "value": "Sta. #4"
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "G14",
+   "formula": "0.8+12.8+2.9+7.136+3.364+1.23+15.67",
+   "value": 43.9
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "I14",
+   "formula": null,
+   "value": 30
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "J14",
+   "formula": null,
+   "value": "\""
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "L14",
+   "formula": "I14*28000*1.1*G14",
+   "value": 40563600.00000001
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "R14",
+   "formula": "I14*28000*0.2*G14",
+   "value": 7375200
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "C15",
+   "formula": null,
+   "value": "Sta. #4"
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "D15",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "E15",
+   "formula": null,
+   "value": "Sta. #3"
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "G15",
+   "formula": "10+3.9+15.4+11.9+1.8+12.1+16.1+14.3",
+   "value": 85.5
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "I15",
+   "formula": null,
+   "value": 30
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "J15",
+   "formula": null,
+   "value": "\""
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "L15",
+   "formula": "I15*28000*1.1*G15",
+   "value": 79002000.00000001
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "R15",
+   "formula": "I15*28000*0.2*G15",
+   "value": 14364000
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "C16",
+   "formula": null,
+   "value": "Sta. #3"
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "D16",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "E16",
+   "formula": null,
+   "value": "Sta. #2"
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "G16",
+   "formula": "12.31+13.8+5.1+7.9+1+10.666+8.334",
+   "value": 59.11
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "I16",
+   "formula": null,
+   "value": 30
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "J16",
+   "formula": null,
+   "value": "\""
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "L16",
+   "formula": "I16*28000*1.1*G16",
+   "value": 54617640.00000001
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "R16",
+   "formula": "I16*28000*0.2*G16",
+   "value": 9930480
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "E17",
+   "formula": null,
+   "value": "CS4              (25,000 Hp)"
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "L17",
+   "formula": null,
+   "value": 26735000
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "R17",
+   "formula": null,
+   "value": 2925000
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "E18",
+   "formula": null,
+   "value": "CS1.5           (25,000 Hp)"
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "L18",
+   "formula": null,
+   "value": 26523000
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "R18",
+   "formula": null,
+   "value": 2877000
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "E19",
+   "formula": null,
+   "value": "Kingman CS    (25,000 Hp)"
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "L19",
+   "formula": null,
+   "value": 26523000
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "R19",
+   "formula": null,
+   "value": 2877000
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "F21",
+   "formula": null,
+   "value": "Total Mainline Expansion"
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "G21",
+   "formula": "SUM(G14:G20)",
+   "value": 188.51
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "L21",
+   "formula": "SUM(L14:L20)",
+   "value": 253964240.00000003
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "N21",
+   "formula": null,
+   "value": 330
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "P21",
+   "formula": null,
+   "value": 1540
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "R21",
+   "formula": "SUM(R14:R20)",
+   "value": 40348680
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "F23",
+   "formula": null,
+   "value": "Total Topock Lateral Expansion"
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "G23",
+   "formula": null,
+   "value": 18.41
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "I23",
+   "formula": null,
+   "value": 20
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "J23",
+   "formula": null,
+   "value": "\""
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "L23",
+   "formula": "I23*30000*1.1*G23",
+   "value": 12150600
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "N23",
+   "formula": null,
+   "value": 300
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "P23",
+   "formula": null,
+   "value": 700
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "R23",
+   "formula": "I23*30000*0.2*G23",
+   "value": 2209200
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "F25",
+   "formula": null,
+   "value": "Sub Total "
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "L25",
+   "formula": "L21+L23",
+   "value": 266114840.00000003
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "F26",
+   "formula": null,
+   "value": "Sub Total  w/interest, etc"
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "L26",
+   "formula": "L25+R21",
+   "value": 306463520
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "B28",
+   "formula": null,
+   "value": "Extraordinary Detailed Line Items (Pipeline Only):"
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "F29",
+   "formula": null,
+   "value": "Native American land & labor costs"
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "L29",
+   "formula": "16300000+610000",
+   "value": 16910000
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "R29",
+   "formula": null,
+   "value": 1759000
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "F30",
+   "formula": null,
+   "value": "Gross receipt payments (AZ & NM)"
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "L30",
+   "formula": "(L21+L23)*0.3*0.075",
+   "value": 5987583.899999999
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "F31",
+   "formula": null,
+   "value": "River & stream crossings"
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "L31",
+   "formula": null,
+   "value": 5600000
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "R31",
+   "formula": "L31*0.104",
+   "value": 582400
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "F32",
+   "formula": null,
+   "value": "Mountain terrain & "
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "L32",
+   "formula": null,
+   "value": 4500000
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "R32",
+   "formula": "L32*0.104",
+   "value": 468000
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "F33",
+   "formula": null,
+   "value": "BLM Double ditching"
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "F34",
+   "formula": null,
+   "value": "Contingency on above"
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "L34",
+   "formula": "0.1*SUM(L29:L32)",
+   "value": 3299758.39
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "F36",
+   "formula": null,
+   "value": "Total Project  Excl. Int., O/H, etc."
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "G36",
+   "formula": "G21+G23",
+   "value": 206.92
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "L36",
+   "formula": "L25+SUM(L29:L34)",
+   "value": 302412182.29
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "R36",
+   "formula": "R21+R23+SUM(R29:R32)",
+   "value": 45367280
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "F38",
+   "formula": null,
+   "value": "Total Project  Incl. Int., O/H, etc."
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "L38",
+   "formula": "SUM(L36:R36)",
+   "value": 347779462.29
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "C41",
+   "formula": null,
+   "value": "Note:"
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "D41",
+   "formula": null,
+   "value": "1."
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "E41",
+   "formula": null,
+   "value": "Interest and overheads identified separately."
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "D42",
+   "formula": null,
+   "value": "2."
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "E42",
+   "formula": null,
+   "value": "Station #4 Hp changeout included in this project."
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "D43",
+   "formula": null,
+   "value": "3."
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "E43",
+   "formula": null,
+   "value": "No escalation added to the above line items."
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "D44",
+   "formula": null,
+   "value": "4."
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "E44",
+   "formula": null,
+   "value": "The above is a + 30% cost estimate."
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "D45",
+   "formula": null,
+   "value": "5."
+  },
+  {
+   "sheet": "300 MM Exp West without SJ Lat",
+   "addr": "E45",
+   "formula": null,
+   "value": "Project costs to expand east facilities (WTX or PH Laterals) not included in this study."
+  }
+ ]
+}

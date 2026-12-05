@@ -1,0 +1,3401 @@
+{
+ "workbook": {
+  "name": "shelley_corman_000_1_1.pst.55.xls",
+  "source_sha256": "f1975d995bb079cdfe469e77b9e10e0823b9063ce4ad00ee9c5625bd2eaa6578",
+  "sheets": [
+   "Capacity_winter"
+  ]
+ },
+ "cells": [
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A1",
+   "formula": null,
+   "value": "Expiration Dates of Market Area Winter Capacity"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A4",
+   "formula": null,
+   "value": "Contract #"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B4",
+   "formula": null,
+   "value": "Shipper_Name"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C4",
+   "formula": null,
+   "value": "Expiration_Date"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D4",
+   "formula": null,
+   "value": "Capacity"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A5",
+   "formula": null,
+   "value": 108203
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B5",
+   "formula": null,
+   "value": "NEW ULM PUBLIC UTILITIES COMMISSION"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C5",
+   "formula": null,
+   "value": 37315
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D5",
+   "formula": null,
+   "value": 1500
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A6",
+   "formula": null,
+   "value": 105341
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B6",
+   "formula": null,
+   "value": "NICOR GAS COMPANY"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C6",
+   "formula": null,
+   "value": 37346
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D6",
+   "formula": null,
+   "value": 10000
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A7",
+   "formula": null,
+   "value": 105597
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B7",
+   "formula": null,
+   "value": "WISCONSIN GAS COMPANY"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C7",
+   "formula": null,
+   "value": 37346
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D7",
+   "formula": null,
+   "value": 2000
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A8",
+   "formula": null,
+   "value": 105794
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B8",
+   "formula": null,
+   "value": "WISCONSIN ELECTRIC POWER COMPANY"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C8",
+   "formula": null,
+   "value": 37346
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D8",
+   "formula": null,
+   "value": 4000
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A9",
+   "formula": null,
+   "value": 106977
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B9",
+   "formula": null,
+   "value": "MID-AMERICA PIPELINE COMPANY"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C9",
+   "formula": null,
+   "value": 37346
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D9",
+   "formula": null,
+   "value": 600
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A10",
+   "formula": null,
+   "value": 106978
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B10",
+   "formula": null,
+   "value": "MID-AMERICA PIPELINE COMPANY"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C10",
+   "formula": null,
+   "value": 37346
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D10",
+   "formula": null,
+   "value": 450
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A11",
+   "formula": null,
+   "value": 107275
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B11",
+   "formula": null,
+   "value": "NICOR GAS COMPANY"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C11",
+   "formula": null,
+   "value": 37346
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D11",
+   "formula": null,
+   "value": 10000
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A12",
+   "formula": null,
+   "value": 108161
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B12",
+   "formula": null,
+   "value": "WPS ENERGY SERVICES, INC."
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C12",
+   "formula": null,
+   "value": 37346
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D12",
+   "formula": null,
+   "value": 7500
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A13",
+   "formula": null,
+   "value": 108162
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B13",
+   "formula": null,
+   "value": "AQUILA ENERGY MARKETING CORPORATION"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C13",
+   "formula": null,
+   "value": 37346
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D13",
+   "formula": null,
+   "value": 7000
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A14",
+   "formula": null,
+   "value": 108163
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B14",
+   "formula": null,
+   "value": "MIDAMERICAN ENERGY COMPANY"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C14",
+   "formula": null,
+   "value": 37346
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D14",
+   "formula": null,
+   "value": 5000
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A15",
+   "formula": null,
+   "value": 108216
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B15",
+   "formula": null,
+   "value": "RELIANT ENERGY RETAIL, INC."
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C15",
+   "formula": null,
+   "value": 37346
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D15",
+   "formula": null,
+   "value": 610
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A16",
+   "formula": null,
+   "value": 101552
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B16",
+   "formula": null,
+   "value": "SUPERIOR WATER, LIGHT & POWER COMPANY"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C16",
+   "formula": null,
+   "value": 37376
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D16",
+   "formula": null,
+   "value": 2670
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A17",
+   "formula": null,
+   "value": 106917
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B17",
+   "formula": null,
+   "value": "WPS ENERGY SERVICES, INC."
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C17",
+   "formula": null,
+   "value": 37376
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D17",
+   "formula": null,
+   "value": 2200
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C18",
+   "formula": null,
+   "value": "2002 Total"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D18",
+   "formula": "SUM(D5:D17)",
+   "value": 53530
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A20",
+   "formula": null,
+   "value": 100761
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B20",
+   "formula": null,
+   "value": "MN CORN PROCESSORS"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C20",
+   "formula": null,
+   "value": 37711
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D20",
+   "formula": null,
+   "value": 13000
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A21",
+   "formula": null,
+   "value": 104817
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B21",
+   "formula": null,
+   "value": "UTILICORP UNITED, INC."
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C21",
+   "formula": null,
+   "value": 37711
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D21",
+   "formula": null,
+   "value": 25000
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A22",
+   "formula": null,
+   "value": 105200
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B22",
+   "formula": null,
+   "value": "WISCONSIN GAS COMPANY"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C22",
+   "formula": null,
+   "value": 37711
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D22",
+   "formula": null,
+   "value": 1540
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A23",
+   "formula": null,
+   "value": 106193
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B23",
+   "formula": null,
+   "value": "CITY OF DULUTH, MN"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C23",
+   "formula": null,
+   "value": 37711
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D23",
+   "formula": null,
+   "value": 5000
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A24",
+   "formula": null,
+   "value": 106979
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B24",
+   "formula": null,
+   "value": "U.S. ENERGY SERVICES"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C24",
+   "formula": null,
+   "value": 37711
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D24",
+   "formula": null,
+   "value": 200
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A25",
+   "formula": null,
+   "value": 107902
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B25",
+   "formula": null,
+   "value": "NORTHERN STATES POWER COMPANY-MINNESOTA"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C25",
+   "formula": null,
+   "value": 37711
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D25",
+   "formula": null,
+   "value": 4400
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A26",
+   "formula": null,
+   "value": 102944
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B26",
+   "formula": null,
+   "value": "NORTHWESTERN ENERGY CORPORATION"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C26",
+   "formula": null,
+   "value": 37772
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D26",
+   "formula": null,
+   "value": 5000
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A27",
+   "formula": null,
+   "value": 108009
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B27",
+   "formula": null,
+   "value": "U.S. ENERGY SERVICES"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C27",
+   "formula": null,
+   "value": 37894
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D27",
+   "formula": null,
+   "value": 4000
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A28",
+   "formula": null,
+   "value": 6164
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B28",
+   "formula": null,
+   "value": "UTILICORP UNITED, INC."
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C28",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D28",
+   "formula": null,
+   "value": 1098
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A29",
+   "formula": null,
+   "value": 21264
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B29",
+   "formula": null,
+   "value": "INTERSTATE POWER COMPANY"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C29",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D29",
+   "formula": null,
+   "value": 51995
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A30",
+   "formula": null,
+   "value": 21265
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B30",
+   "formula": null,
+   "value": "MANNING MUNICIPAL GAS DEPT"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C30",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D30",
+   "formula": null,
+   "value": 916
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A31",
+   "formula": null,
+   "value": 21267
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B31",
+   "formula": null,
+   "value": "AUSTIN UTILITIES"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C31",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D31",
+   "formula": null,
+   "value": 12100
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A32",
+   "formula": null,
+   "value": 21268
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B32",
+   "formula": null,
+   "value": "GRAETTINGER MUNICIPAL GAS"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C32",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D32",
+   "formula": null,
+   "value": 275
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A33",
+   "formula": null,
+   "value": 21269
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B33",
+   "formula": null,
+   "value": "MANILLA MUNICIPAL GAS DEPT"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C33",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D33",
+   "formula": null,
+   "value": 300
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A34",
+   "formula": null,
+   "value": 21270
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B34",
+   "formula": null,
+   "value": "CITY OF HAWARDEN, IOWA"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C34",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D34",
+   "formula": null,
+   "value": 775
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A35",
+   "formula": null,
+   "value": 21276
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B35",
+   "formula": null,
+   "value": "LAKE PARK MUNICIPAL UTILITIES"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C35",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D35",
+   "formula": null,
+   "value": 450
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A36",
+   "formula": null,
+   "value": 21279
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B36",
+   "formula": null,
+   "value": "HUTCHINSON UTILITY COMMISSION"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C36",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D36",
+   "formula": null,
+   "value": 8253
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A37",
+   "formula": null,
+   "value": 21280
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B37",
+   "formula": null,
+   "value": "CITY OF FAIRBANK"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C37",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D37",
+   "formula": null,
+   "value": 450
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A38",
+   "formula": null,
+   "value": 21287
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B38",
+   "formula": null,
+   "value": "CIRCLE PINES UTILITIES"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C38",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D38",
+   "formula": null,
+   "value": 1650
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A39",
+   "formula": null,
+   "value": 21295
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B39",
+   "formula": null,
+   "value": "CITY OF SANBORN, IA"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C39",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D39",
+   "formula": null,
+   "value": 600
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A40",
+   "formula": null,
+   "value": 21299
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B40",
+   "formula": null,
+   "value": "COON RAPIDS MUNICIPAL UTILITIES"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C40",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D40",
+   "formula": null,
+   "value": 860
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A41",
+   "formula": null,
+   "value": 21300
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B41",
+   "formula": null,
+   "value": "NEW ULM PUBLIC UTILITIES COMMISSION"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C41",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D41",
+   "formula": null,
+   "value": 5540
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A42",
+   "formula": null,
+   "value": 21304
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B42",
+   "formula": null,
+   "value": "SEMCO ENERGY GAS COMPANY"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C42",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D42",
+   "formula": null,
+   "value": 45500
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A43",
+   "formula": null,
+   "value": 21305
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B43",
+   "formula": null,
+   "value": "MIDAMERICAN ENERGY COMPANY"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C43",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D43",
+   "formula": null,
+   "value": 237023
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A44",
+   "formula": null,
+   "value": 21312
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B44",
+   "formula": null,
+   "value": "SIOUX CENTER"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C44",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D44",
+   "formula": null,
+   "value": 1200
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A45",
+   "formula": null,
+   "value": 21316
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B45",
+   "formula": null,
+   "value": "CITY OF VIRGINIA, MN"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C45",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D45",
+   "formula": null,
+   "value": 4000
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A46",
+   "formula": null,
+   "value": 21328
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B46",
+   "formula": null,
+   "value": "OWATONNA PUBLIC UTILITIES"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C46",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D46",
+   "formula": null,
+   "value": 10001
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A47",
+   "formula": null,
+   "value": 21330
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B47",
+   "formula": null,
+   "value": "CITY OF WHITTEMORE"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C47",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D47",
+   "formula": null,
+   "value": 475
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A48",
+   "formula": null,
+   "value": 21336
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B48",
+   "formula": null,
+   "value": "ST CROIX VALLEY NATURAL GAS"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C48",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D48",
+   "formula": null,
+   "value": 7600
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A49",
+   "formula": null,
+   "value": 21337
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B49",
+   "formula": null,
+   "value": "WISCONSIN ELECTRIC POWER COMPANY"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C49",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D49",
+   "formula": null,
+   "value": 17120
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A50",
+   "formula": null,
+   "value": 21339
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B50",
+   "formula": null,
+   "value": "OSAGE MUNICIPAL UTILITIES"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C50",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D50",
+   "formula": null,
+   "value": 1500
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A51",
+   "formula": null,
+   "value": 21340
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B51",
+   "formula": null,
+   "value": "MADISON GAS & ELECTRIC COMPANY"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C51",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D51",
+   "formula": null,
+   "value": 48719
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A52",
+   "formula": null,
+   "value": 21343
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B52",
+   "formula": null,
+   "value": "VIROQUA GAS COMPANY"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C52",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D52",
+   "formula": null,
+   "value": 2389
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A53",
+   "formula": null,
+   "value": 21345
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B53",
+   "formula": null,
+   "value": "PRESTON MUNICIPAL NATURAL GAS DEPARTMENT"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C53",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D53",
+   "formula": null,
+   "value": 570
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A54",
+   "formula": null,
+   "value": 21351
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B54",
+   "formula": null,
+   "value": "HARLAN MUNICIPAL UTILITIES"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C54",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D54",
+   "formula": null,
+   "value": 2610
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A55",
+   "formula": null,
+   "value": 21429
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B55",
+   "formula": null,
+   "value": "SIOUX CENTER"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C55",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D55",
+   "formula": null,
+   "value": 600
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A56",
+   "formula": null,
+   "value": 21557
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B56",
+   "formula": null,
+   "value": "TOWN OF SABULA"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C56",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D56",
+   "formula": null,
+   "value": 368
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A57",
+   "formula": null,
+   "value": 21558
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B57",
+   "formula": null,
+   "value": "CITY OF SAC CITY, IOWA"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C57",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D57",
+   "formula": null,
+   "value": 1200
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A58",
+   "formula": null,
+   "value": 21560
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B58",
+   "formula": null,
+   "value": "CITY OF TIPTON"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C58",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D58",
+   "formula": null,
+   "value": 1700
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A59",
+   "formula": null,
+   "value": 21561
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B59",
+   "formula": null,
+   "value": "CITY OF TWO HARBORS, MINNESOTA"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C59",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D59",
+   "formula": null,
+   "value": 2261
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A60",
+   "formula": null,
+   "value": 21562
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B60",
+   "formula": null,
+   "value": "TOWN OF WAUKEE"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C60",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D60",
+   "formula": null,
+   "value": 700
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A61",
+   "formula": null,
+   "value": 21563
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B61",
+   "formula": null,
+   "value": "CITY OF WEST BEND, IOWA"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C61",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D61",
+   "formula": null,
+   "value": 500
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A62",
+   "formula": null,
+   "value": 21569
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B62",
+   "formula": null,
+   "value": "WOODBINE MUNICIPAL NATURAL GAS SYSTEMS"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C62",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D62",
+   "formula": null,
+   "value": 300
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A63",
+   "formula": null,
+   "value": 21570
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B63",
+   "formula": null,
+   "value": "TOWN OF BROOKLYN"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C63",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D63",
+   "formula": null,
+   "value": 500
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A64",
+   "formula": null,
+   "value": 21576
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B64",
+   "formula": null,
+   "value": "CASCADE MUNICIPAL UTILITIES"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C64",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D64",
+   "formula": null,
+   "value": 400
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A65",
+   "formula": null,
+   "value": 21578
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B65",
+   "formula": null,
+   "value": "EMMETSBURG MUNICIPAL GAS WORKS"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C65",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D65",
+   "formula": null,
+   "value": 1000
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A66",
+   "formula": null,
+   "value": 21579
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B66",
+   "formula": null,
+   "value": "CITY OF GILMORE, IOWA"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C66",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D66",
+   "formula": null,
+   "value": 275
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A67",
+   "formula": null,
+   "value": 21580
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B67",
+   "formula": null,
+   "value": "GUTHRIE CENTER MUNICIPAL UTILITIES"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C67",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D67",
+   "formula": null,
+   "value": 800
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A68",
+   "formula": null,
+   "value": 21589
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B68",
+   "formula": null,
+   "value": "PENINSULAR GAS COMPANY"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C68",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D68",
+   "formula": null,
+   "value": 3000
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A69",
+   "formula": null,
+   "value": 21590
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B69",
+   "formula": null,
+   "value": "CITY OF PONCA, NE"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C69",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D69",
+   "formula": null,
+   "value": 340
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A70",
+   "formula": null,
+   "value": 21591
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B70",
+   "formula": null,
+   "value": "CITY OF REMSEN, IOWA"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C70",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D70",
+   "formula": null,
+   "value": 400
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A71",
+   "formula": null,
+   "value": 21592
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B71",
+   "formula": null,
+   "value": "ROCK RAPIDS MUNICIPAL UTILITIES"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C71",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D71",
+   "formula": null,
+   "value": 750
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A72",
+   "formula": null,
+   "value": 21593
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B72",
+   "formula": null,
+   "value": "CITY OF ROLFE, IOWA"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C72",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D72",
+   "formula": null,
+   "value": 240
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A73",
+   "formula": null,
+   "value": 21594
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B73",
+   "formula": null,
+   "value": "CITY OF ROUND LAKE, MN"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C73",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D73",
+   "formula": null,
+   "value": 125
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A74",
+   "formula": null,
+   "value": 21596
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B74",
+   "formula": null,
+   "value": "CITY OF FREMONT"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C74",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D74",
+   "formula": null,
+   "value": 10000
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A75",
+   "formula": null,
+   "value": 21598
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B75",
+   "formula": null,
+   "value": "KN ENERGY, INC."
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C75",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D75",
+   "formula": null,
+   "value": 150
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A76",
+   "formula": null,
+   "value": 21624
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B76",
+   "formula": null,
+   "value": "ANR PIPELINE COMPANY"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C76",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D76",
+   "formula": null,
+   "value": 34375
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A77",
+   "formula": null,
+   "value": 21625
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B77",
+   "formula": null,
+   "value": "WESTBROOK LIGHT AND POWER"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C77",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D77",
+   "formula": null,
+   "value": 450
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A78",
+   "formula": null,
+   "value": 21722
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B78",
+   "formula": null,
+   "value": "NEBRASKA PUBLIC GAS AGENCY"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C78",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D78",
+   "formula": null,
+   "value": 900
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A79",
+   "formula": null,
+   "value": 21890
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B79",
+   "formula": null,
+   "value": "WISCONSIN POWER AND LIGHT COMPANY"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C79",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D79",
+   "formula": null,
+   "value": 53556
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A80",
+   "formula": null,
+   "value": 21935
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B80",
+   "formula": null,
+   "value": "GORHAM, INC."
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C80",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D80",
+   "formula": null,
+   "value": 1200
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A81",
+   "formula": null,
+   "value": 22054
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B81",
+   "formula": null,
+   "value": "ANR PIPELINE COMPANY"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C81",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D81",
+   "formula": null,
+   "value": 52137
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A82",
+   "formula": null,
+   "value": 22160
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B82",
+   "formula": null,
+   "value": "CITY OF DULUTH, MN"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C82",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D82",
+   "formula": null,
+   "value": 26425
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A83",
+   "formula": null,
+   "value": 22252
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B83",
+   "formula": null,
+   "value": "IES UTILITIES, INC."
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C83",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D83",
+   "formula": null,
+   "value": 140996
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A84",
+   "formula": null,
+   "value": 22585
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B84",
+   "formula": null,
+   "value": "UTILICORP UNITED, INC."
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C84",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D84",
+   "formula": null,
+   "value": 25000
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A85",
+   "formula": null,
+   "value": 22719
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B85",
+   "formula": null,
+   "value": "UTILICORP UNITED, INC."
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C85",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D85",
+   "formula": null,
+   "value": 6000
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A86",
+   "formula": null,
+   "value": 22836
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B86",
+   "formula": null,
+   "value": "CITY OF HARTLEY, IOWA"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C86",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D86",
+   "formula": null,
+   "value": 1050
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A87",
+   "formula": null,
+   "value": 23269
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B87",
+   "formula": null,
+   "value": "NORTHERN STATES POWER COMPANY-WISCONSIN"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C87",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D87",
+   "formula": null,
+   "value": 53518
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A88",
+   "formula": null,
+   "value": 23614
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B88",
+   "formula": null,
+   "value": "UTILICORP UNITED, INC."
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C88",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D88",
+   "formula": null,
+   "value": 511423
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A89",
+   "formula": null,
+   "value": 74994
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B89",
+   "formula": null,
+   "value": "UTILICORP UNITED, INC."
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C89",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D89",
+   "formula": null,
+   "value": 6000
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A90",
+   "formula": null,
+   "value": 100114
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B90",
+   "formula": null,
+   "value": "ARMOUR SWIFT-ECKRICH, INC."
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C90",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D90",
+   "formula": null,
+   "value": 195
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A91",
+   "formula": null,
+   "value": 100985
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B91",
+   "formula": null,
+   "value": "CARDINAL IG"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C91",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D91",
+   "formula": null,
+   "value": 3616
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A92",
+   "formula": null,
+   "value": 101506
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B92",
+   "formula": null,
+   "value": "U.S. ENERGY SERVICES"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C92",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D92",
+   "formula": null,
+   "value": 3425
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A93",
+   "formula": null,
+   "value": 102065
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B93",
+   "formula": null,
+   "value": "CITY OF FREMONT"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C93",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D93",
+   "formula": null,
+   "value": 1500
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A94",
+   "formula": null,
+   "value": 102229
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B94",
+   "formula": null,
+   "value": "WISCONSIN POWER AND LIGHT COMPANY"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C94",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D94",
+   "formula": null,
+   "value": 5000
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A95",
+   "formula": null,
+   "value": 102423
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B95",
+   "formula": null,
+   "value": "EVELETH MINES"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C95",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D95",
+   "formula": null,
+   "value": 4000
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A96",
+   "formula": null,
+   "value": 102733
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B96",
+   "formula": null,
+   "value": "HUTCHINSON UTILITY COMMISSION"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C96",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D96",
+   "formula": null,
+   "value": 9000
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A97",
+   "formula": null,
+   "value": 103032
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B97",
+   "formula": null,
+   "value": "FARMLAND INDUSTRIES, INC."
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C97",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D97",
+   "formula": null,
+   "value": 44000
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A98",
+   "formula": null,
+   "value": 103329
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B98",
+   "formula": null,
+   "value": "CITY OF DULUTH, MN"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C98",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D98",
+   "formula": null,
+   "value": 6000
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A99",
+   "formula": null,
+   "value": 104198
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B99",
+   "formula": null,
+   "value": "BUNGE CORPORATION"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C99",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D99",
+   "formula": null,
+   "value": 5000
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A100",
+   "formula": null,
+   "value": 104206
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B100",
+   "formula": null,
+   "value": "WPS ENERGY SERVICES, INC."
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C100",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D100",
+   "formula": null,
+   "value": 1100
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A101",
+   "formula": null,
+   "value": 104442
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B101",
+   "formula": null,
+   "value": "BEAR PAW ENERGY, LLC"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C101",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D101",
+   "formula": null,
+   "value": 20000
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A102",
+   "formula": null,
+   "value": 104684
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B102",
+   "formula": null,
+   "value": "TERRA NITROGEN CORPORATION"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C102",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D102",
+   "formula": null,
+   "value": 39000
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A103",
+   "formula": null,
+   "value": 105073
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B103",
+   "formula": null,
+   "value": "MIDWEST UNITED ENERGY, LLC"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C103",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D103",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A104",
+   "formula": null,
+   "value": 105506
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B104",
+   "formula": null,
+   "value": "AG PROCESSING INC"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C104",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D104",
+   "formula": null,
+   "value": 8500
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A105",
+   "formula": null,
+   "value": 105702
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B105",
+   "formula": null,
+   "value": "MIDAMERICAN ENERGY COMPANY"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C105",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D105",
+   "formula": null,
+   "value": 5000
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A106",
+   "formula": null,
+   "value": 105703
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B106",
+   "formula": null,
+   "value": "MIDAMERICAN ENERGY COMPANY"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C106",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D106",
+   "formula": null,
+   "value": 41000
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A107",
+   "formula": null,
+   "value": 105905
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B107",
+   "formula": null,
+   "value": "CITY OF WAHOO"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C107",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D107",
+   "formula": null,
+   "value": 2500
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A108",
+   "formula": null,
+   "value": 106156
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B108",
+   "formula": null,
+   "value": "ENERGYONE VENTURES L.P."
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C108",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D108",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A109",
+   "formula": null,
+   "value": 106158
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B109",
+   "formula": null,
+   "value": "ENERGYONE VENTURES L.P."
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C109",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D109",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A110",
+   "formula": null,
+   "value": 106236
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B110",
+   "formula": null,
+   "value": "ENERGYONE VENTURES L.P."
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C110",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D110",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A111",
+   "formula": null,
+   "value": 106443
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B111",
+   "formula": null,
+   "value": "AL-CORN CLEAN FUELS"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C111",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D111",
+   "formula": null,
+   "value": 250
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A112",
+   "formula": null,
+   "value": 106470
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B112",
+   "formula": null,
+   "value": "WICOR ENERGY SERVICES COMPANY"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C112",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D112",
+   "formula": null,
+   "value": 10979
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A113",
+   "formula": null,
+   "value": 106856
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B113",
+   "formula": null,
+   "value": "CARGILL, INC."
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C113",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D113",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A114",
+   "formula": null,
+   "value": 106931
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B114",
+   "formula": null,
+   "value": "WINDSOR WINDOWS COMPANY"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C114",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D114",
+   "formula": null,
+   "value": 125
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A115",
+   "formula": null,
+   "value": 107064
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B115",
+   "formula": null,
+   "value": "HAWKEYE LEISURE TRAILERS. LTD"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C115",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D115",
+   "formula": null,
+   "value": 56
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A116",
+   "formula": null,
+   "value": 107285
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B116",
+   "formula": null,
+   "value": "LIFE SKILLS TRAINING CENTER"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C116",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D116",
+   "formula": null,
+   "value": 38
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A117",
+   "formula": null,
+   "value": 107932
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B117",
+   "formula": null,
+   "value": "MIDWEST NATURAL GAS, INC."
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C117",
+   "formula": null,
+   "value": 37925
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D117",
+   "formula": null,
+   "value": 300
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A118",
+   "formula": null,
+   "value": 21374
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B118",
+   "formula": null,
+   "value": "NORTHWESTERN PUBLIC SERVICE COMPANY"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C118",
+   "formula": null,
+   "value": 37927
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D118",
+   "formula": null,
+   "value": 54101
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A119",
+   "formula": null,
+   "value": 105907
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B119",
+   "formula": null,
+   "value": "NORTHWESTERN PUBLIC SERVICE COMPANY"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C119",
+   "formula": null,
+   "value": 37927
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D119",
+   "formula": null,
+   "value": 6425
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A120",
+   "formula": null,
+   "value": 106883
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B120",
+   "formula": null,
+   "value": "CITY OF SCRIBNER"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C120",
+   "formula": null,
+   "value": 37955
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D120",
+   "formula": null,
+   "value": 1000
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C121",
+   "formula": null,
+   "value": "2003 Total"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D121",
+   "formula": "SUM(D20:D120)",
+   "value": 1732858
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A123",
+   "formula": null,
+   "value": 23021
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B123",
+   "formula": null,
+   "value": "NEBRASKA PUBLIC GAS AGENCY"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C123",
+   "formula": null,
+   "value": 38009
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D123",
+   "formula": null,
+   "value": 250
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A124",
+   "formula": null,
+   "value": 23527
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B124",
+   "formula": null,
+   "value": "MIDAMERICAN ENERGY COMPANY"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C124",
+   "formula": null,
+   "value": 38077
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D124",
+   "formula": null,
+   "value": 10000
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A125",
+   "formula": null,
+   "value": 104731
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B125",
+   "formula": null,
+   "value": "MINNESOTA MINING & MANUFACTURING CO"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C125",
+   "formula": null,
+   "value": 38077
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D125",
+   "formula": null,
+   "value": 400
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A126",
+   "formula": null,
+   "value": 106082
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B126",
+   "formula": null,
+   "value": "INTERSTATE POWER COMPANY"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C126",
+   "formula": null,
+   "value": 38077
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D126",
+   "formula": null,
+   "value": 1600
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A127",
+   "formula": null,
+   "value": 23352
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B127",
+   "formula": null,
+   "value": "MIDAMERICAN ENERGY COMPANY"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C127",
+   "formula": null,
+   "value": 38168
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D127",
+   "formula": null,
+   "value": 5300
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A128",
+   "formula": null,
+   "value": 21278
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B128",
+   "formula": null,
+   "value": "GREAT PLAINS NATURAL GAS CO."
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C128",
+   "formula": null,
+   "value": 38291
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D128",
+   "formula": null,
+   "value": 10945
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A129",
+   "formula": null,
+   "value": 21364
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B129",
+   "formula": null,
+   "value": "HIBBING PUBLIC UTILITIES COMMISSION"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C129",
+   "formula": null,
+   "value": 38291
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D129",
+   "formula": null,
+   "value": 3000
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A130",
+   "formula": null,
+   "value": 21505
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B130",
+   "formula": null,
+   "value": "NORTHWEST NATURAL GAS COMPANY"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C130",
+   "formula": null,
+   "value": 38291
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D130",
+   "formula": null,
+   "value": 1475
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A131",
+   "formula": null,
+   "value": 21527
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B131",
+   "formula": null,
+   "value": "NICOR GAS COMPANY"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C131",
+   "formula": null,
+   "value": 38291
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D131",
+   "formula": null,
+   "value": 116058
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A132",
+   "formula": null,
+   "value": 21544
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B132",
+   "formula": null,
+   "value": "NICOR GAS COMPANY"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C132",
+   "formula": null,
+   "value": 38291
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D132",
+   "formula": null,
+   "value": 70000
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A133",
+   "formula": null,
+   "value": 23336
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B133",
+   "formula": null,
+   "value": "HEARTLAND CORN PRODUCTS"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C133",
+   "formula": null,
+   "value": 38291
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D133",
+   "formula": null,
+   "value": 300
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A134",
+   "formula": null,
+   "value": 23430
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B134",
+   "formula": null,
+   "value": "MADISON GAS & ELECTRIC COMPANY"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C134",
+   "formula": null,
+   "value": 38291
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D134",
+   "formula": null,
+   "value": 1500
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A135",
+   "formula": null,
+   "value": 102789
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B135",
+   "formula": null,
+   "value": "FLOYD VALLEY HOSPITAL"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C135",
+   "formula": null,
+   "value": 38291
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D135",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A136",
+   "formula": null,
+   "value": 102792
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B136",
+   "formula": null,
+   "value": "FLOYD VALLEY HOSPITAL"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C136",
+   "formula": null,
+   "value": 38291
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D136",
+   "formula": null,
+   "value": 66
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A137",
+   "formula": null,
+   "value": 103034
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B137",
+   "formula": null,
+   "value": "UNITED STATES GYPSUM COMPANY"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C137",
+   "formula": null,
+   "value": 38291
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D137",
+   "formula": null,
+   "value": 4400
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A138",
+   "formula": null,
+   "value": 105835
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B138",
+   "formula": null,
+   "value": "WPS ENERGY SERVICES, INC."
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C138",
+   "formula": null,
+   "value": 38291
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D138",
+   "formula": null,
+   "value": 3050
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A139",
+   "formula": null,
+   "value": 106150
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B139",
+   "formula": null,
+   "value": "WATERTOWN MUNICIPAL UTILITIES"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C139",
+   "formula": null,
+   "value": 38291
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D139",
+   "formula": null,
+   "value": 400
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C140",
+   "formula": null,
+   "value": "2004 Total"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D140",
+   "formula": "SUM(D123:D139)",
+   "value": 228744
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A142",
+   "formula": null,
+   "value": 23777
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B142",
+   "formula": null,
+   "value": "UTILICORP UNITED, INC."
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C142",
+   "formula": null,
+   "value": 38411
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D142",
+   "formula": null,
+   "value": 11500
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A143",
+   "formula": null,
+   "value": 100248
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B143",
+   "formula": null,
+   "value": "CITY OF TWO HARBORS, MINNESOTA"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C143",
+   "formula": null,
+   "value": 38625
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D143",
+   "formula": null,
+   "value": 500
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A144",
+   "formula": null,
+   "value": 21559
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B144",
+   "formula": null,
+   "value": "SHEEHAN'S GAS COMPANY"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C144",
+   "formula": null,
+   "value": 38640
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D144",
+   "formula": null,
+   "value": 1584
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A145",
+   "formula": null,
+   "value": 21862
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B145",
+   "formula": null,
+   "value": "WISCONSIN GAS COMPANY"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C145",
+   "formula": null,
+   "value": 38656
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D145",
+   "formula": null,
+   "value": 108942
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A146",
+   "formula": null,
+   "value": 22521
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B146",
+   "formula": null,
+   "value": "COMMUNITY UTILITY COMPANY"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C146",
+   "formula": null,
+   "value": 38656
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D146",
+   "formula": null,
+   "value": 900
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A147",
+   "formula": null,
+   "value": 23843
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B147",
+   "formula": null,
+   "value": "IES UTILITIES, INC."
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C147",
+   "formula": null,
+   "value": 38656
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D147",
+   "formula": null,
+   "value": 2000
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "A148",
+   "formula": null,
+   "value": 24192
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "B148",
+   "formula": null,
+   "value": "AL-CORN CLEAN FUELS"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C148",
+   "formula": null,
+   "value": 38656
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D148",
+   "formula": null,
+   "value": 1450
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "C149",
+   "formula": null,
+   "value": "2005 Total"
+  },
+  {
+   "sheet": "Capacity_winter",
+   "addr": "D149",
+   "formula": "SUM(D142:D148)",
+   "value": 126876
+  }
+ ]
+}

@@ -1,0 +1,3656 @@
+{
+ "workbook": {
+  "name": "tracy_geaccone_000_1_1.pst.185.xls",
+  "source_sha256": "745f720b8b7cf93fecfc4c694740898a1de6c94b97fbbc93b0e1524ec96b12ba",
+  "sheets": [
+   "Aug01",
+   "July01",
+   "Sheet2",
+   "Sheet3"
+  ]
+ },
+ "cells": [
+  {
+   "sheet": "Aug01",
+   "addr": "A1",
+   "formula": null,
+   "value": "Transwestern Pipeline Co."
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A2",
+   "formula": null,
+   "value": "Selected Balance Sheet Item Detail"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A3",
+   "formula": null,
+   "value": "August 31, 2001"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A4",
+   "formula": null,
+   "value": "(In Thousands)"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H4",
+   "formula": null,
+   "value": "Current Month"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A5",
+   "formula": "NOW()",
+   "value": 37147.46976099537
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H5",
+   "formula": null,
+   "value": "Net"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B6",
+   "formula": null,
+   "value": "August"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D6",
+   "formula": null,
+   "value": "July"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F6",
+   "formula": null,
+   "value": "May"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H6",
+   "formula": null,
+   "value": "Change"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "I6",
+   "formula": null,
+   "value": "Explanations"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A8",
+   "formula": null,
+   "value": "Accounts Receivable - Assoc Co."
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A9",
+   "formula": null,
+   "value": "Enron Energy Services"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B9",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D9",
+   "formula": null,
+   "value": 32
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F9",
+   "formula": null,
+   "value": 31
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H9",
+   "formula": "+B9-D9",
+   "value": -32
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A10",
+   "formula": null,
+   "value": "Enron Asset Management"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B10",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D10",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F10",
+   "formula": null,
+   "value": 22
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H10",
+   "formula": "+B10-D10",
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A11",
+   "formula": null,
+   "value": "Enron Operations Services Corp"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B11",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D11",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F11",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H11",
+   "formula": "+B11-D11",
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A12",
+   "formula": null,
+   "value": "Enron Capital & Trade Resources"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B12",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D12",
+   "formula": null,
+   "value": 758
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F12",
+   "formula": null,
+   "value": 765
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H12",
+   "formula": "+B12-D12",
+   "value": -758
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A13",
+   "formula": null,
+   "value": "Others"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B13",
+   "formula": "B14-SUM(B9:B12)",
+   "value": -267
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D13",
+   "formula": "D14-SUM(D9:D12)",
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F13",
+   "formula": "F14-SUM(F9:F12)",
+   "value": -1
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H13",
+   "formula": "+B13-D13",
+   "value": -267
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B14",
+   "formula": null,
+   "value": -267
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D14",
+   "formula": null,
+   "value": 790
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F14",
+   "formula": null,
+   "value": 817
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H14",
+   "formula": "SUM(H9:H13)",
+   "value": -1057
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A16",
+   "formula": null,
+   "value": "Current Assets - Other"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A17",
+   "formula": null,
+   "value": "Unamortized Annual Incentive/Variable Pay"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B17",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D17",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F17",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H17",
+   "formula": "+B17-D17",
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A18",
+   "formula": null,
+   "value": "Santa Fe transport discount"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B18",
+   "formula": null,
+   "value": 150
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D18",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H18",
+   "formula": "+B18-D18",
+   "value": 150
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A19",
+   "formula": null,
+   "value": "Other"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B19",
+   "formula": "+B20-SUM(B17:B18)",
+   "value": 1
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D19",
+   "formula": "+D20-SUM(D17:D18)",
+   "value": 1
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F19",
+   "formula": "+F20-SUM(F17:F17)",
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H19",
+   "formula": "+B19-D19",
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B20",
+   "formula": null,
+   "value": 151
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D20",
+   "formula": null,
+   "value": 1
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F20",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H20",
+   "formula": "SUM(H17:H19)",
+   "value": 150
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A22",
+   "formula": null,
+   "value": "Deferred Charges - Other"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A23",
+   "formula": null,
+   "value": "Unamortized debt expense"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B23",
+   "formula": null,
+   "value": 11
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D23",
+   "formula": null,
+   "value": 11
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F23",
+   "formula": null,
+   "value": 11
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H23",
+   "formula": "+B23-D23",
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A24",
+   "formula": null,
+   "value": "Deferred Asset Dev Cost "
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B24",
+   "formula": null,
+   "value": 2404
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D24",
+   "formula": null,
+   "value": 2103
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F24",
+   "formula": null,
+   "value": 1452
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H24",
+   "formula": "+B24-D24",
+   "value": 301
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A25",
+   "formula": null,
+   "value": "Santa Fe transport discount"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B25",
+   "formula": "775-150",
+   "value": 625
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D25",
+   "formula": null,
+   "value": 787
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F25",
+   "formula": null,
+   "value": 813
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H25",
+   "formula": "+B25-D25",
+   "value": -162
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "I25",
+   "formula": null,
+   "value": "Recurring amortization"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A26",
+   "formula": null,
+   "value": "Compressor overhaul costs"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B26",
+   "formula": null,
+   "value": 547
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D26",
+   "formula": null,
+   "value": 547
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F26",
+   "formula": null,
+   "value": 547
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H26",
+   "formula": "+B26-D26",
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A27",
+   "formula": null,
+   "value": "Unamortized Revenue Management costs"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B27",
+   "formula": null,
+   "value": 567
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D27",
+   "formula": null,
+   "value": 567
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F27",
+   "formula": null,
+   "value": 567
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H27",
+   "formula": "+B27-D27",
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A28",
+   "formula": null,
+   "value": "Other"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B28",
+   "formula": "B29-SUM(B23:B27)",
+   "value": 10
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D28",
+   "formula": "D29-SUM(D23:D27)",
+   "value": 11
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F28",
+   "formula": "F29-SUM(F23:F27)",
+   "value": 11
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H28",
+   "formula": "+B28-D28",
+   "value": -1
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B29",
+   "formula": null,
+   "value": 4164
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D29",
+   "formula": null,
+   "value": 4026
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F29",
+   "formula": null,
+   "value": 3401
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H29",
+   "formula": "SUM(H23:H28)",
+   "value": 138
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A31",
+   "formula": null,
+   "value": "Accounts Payable - Assoc Co."
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A32",
+   "formula": null,
+   "value": "Enron Services Corp.#001"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B32",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D32",
+   "formula": null,
+   "value": 40
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F32",
+   "formula": null,
+   "value": 40
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H32",
+   "formula": "+B32-D32",
+   "value": -40
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A33",
+   "formula": null,
+   "value": "Enron North America #364"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B33",
+   "formula": null,
+   "value": 183
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D33",
+   "formula": null,
+   "value": 183
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F33",
+   "formula": null,
+   "value": 1028
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H33",
+   "formula": "+B33-D33",
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A34",
+   "formula": null,
+   "value": "Enron Capital & Trade #413"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B34",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D34",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F34",
+   "formula": null,
+   "value": 28
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H34",
+   "formula": "+B34-D34",
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A35",
+   "formula": null,
+   "value": "EMC Treasury #969"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B35",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D35",
+   "formula": null,
+   "value": 41
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F35",
+   "formula": null,
+   "value": 38
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H35",
+   "formula": "+B35-D35",
+   "value": -41
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A36",
+   "formula": null,
+   "value": "Enron Hydrocarbons Services"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B36",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D36",
+   "formula": null,
+   "value": 11
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F36",
+   "formula": null,
+   "value": 11
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H36",
+   "formula": "+B36-D36",
+   "value": -11
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A37",
+   "formula": null,
+   "value": "Enron Online, LLC"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B37",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D37",
+   "formula": null,
+   "value": 85
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F37",
+   "formula": null,
+   "value": 85
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H37",
+   "formula": "+B37-D37",
+   "value": -85
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A38",
+   "formula": null,
+   "value": "Enron Property & Service"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B38",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D38",
+   "formula": null,
+   "value": 622
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F38",
+   "formula": null,
+   "value": 521
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H38",
+   "formula": "+B38-D38",
+   "value": -622
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A39",
+   "formula": null,
+   "value": "Enron Networks 83E"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B39",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D39",
+   "formula": null,
+   "value": 187
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F39",
+   "formula": null,
+   "value": 138
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H39",
+   "formula": "+B39-D39",
+   "value": -187
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A40",
+   "formula": null,
+   "value": "Northern Natural Gas Co."
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B40",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D40",
+   "formula": null,
+   "value": 5
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F40",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H40",
+   "formula": "+B40-D40",
+   "value": -5
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A41",
+   "formula": null,
+   "value": "Enron Pipeline Co. 1N9 "
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B41",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D41",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F41",
+   "formula": null,
+   "value": 30
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H41",
+   "formula": "+B41-D41",
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A42",
+   "formula": null,
+   "value": "Others"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B42",
+   "formula": "B43-SUM(B32:B41)",
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D42",
+   "formula": "D43-SUM(D32:D41)",
+   "value": 6
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F42",
+   "formula": "F43-SUM(F32:F41)",
+   "value": 11
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H42",
+   "formula": "+B42-D42",
+   "value": -6
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B43",
+   "formula": null,
+   "value": 183
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D43",
+   "formula": null,
+   "value": 1180
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F43",
+   "formula": null,
+   "value": 1930
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H43",
+   "formula": "SUM(H32:H42)",
+   "value": -997
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A45",
+   "formula": null,
+   "value": "Accounts Payable - Other"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A46",
+   "formula": null,
+   "value": "Citibank - Delaware/NY"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B46",
+   "formula": null,
+   "value": 4092
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D46",
+   "formula": null,
+   "value": 778
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F46",
+   "formula": null,
+   "value": 636
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H46",
+   "formula": "+B46-D46",
+   "value": 3314
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "I46",
+   "formula": null,
+   "value": "Decrease in o/s wires/checks"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A47",
+   "formula": null,
+   "value": "Accounts payable -3rd party"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B47",
+   "formula": "-257+7+236-1",
+   "value": -15
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D47",
+   "formula": "730+7+446",
+   "value": 1183
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F47",
+   "formula": null,
+   "value": 893
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H47",
+   "formula": "+B47-D47",
+   "value": -1198
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "J47",
+   "formula": null,
+   "value": "Accounts payable - trade (DP)"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A48",
+   "formula": null,
+   "value": "Accounts payable - trade -3rd party"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F48",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H48",
+   "formula": "+B48-D48",
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A49",
+   "formula": null,
+   "value": "Accounts payable - non-trade 3rd party"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F49",
+   "formula": null,
+   "value": 516
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H49",
+   "formula": "+B49-D49",
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A50",
+   "formula": null,
+   "value": "Goods Rec/invoice Recpt - clearing"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B50",
+   "formula": null,
+   "value": 199
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D50",
+   "formula": null,
+   "value": 320
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F50",
+   "formula": null,
+   "value": 592
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H50",
+   "formula": "+B50-D50",
+   "value": -121
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A51",
+   "formula": null,
+   "value": "Escheatment"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B51",
+   "formula": null,
+   "value": 16
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D51",
+   "formula": null,
+   "value": 16
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F51",
+   "formula": null,
+   "value": 16
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H51",
+   "formula": "+B51-D51",
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A52",
+   "formula": null,
+   "value": "Others"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B52",
+   "formula": "B53-SUM(B46:B51)",
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D52",
+   "formula": "D53-SUM(D46:D51)",
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F52",
+   "formula": "F53-SUM(F46:F51)",
+   "value": 1
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H52",
+   "formula": "+B52-D52",
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B53",
+   "formula": null,
+   "value": 4292
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D53",
+   "formula": null,
+   "value": 2297
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F53",
+   "formula": null,
+   "value": 2654
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H53",
+   "formula": "SUM(H46:H52)",
+   "value": 1995
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A55",
+   "formula": null,
+   "value": "Accrued Taxes"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A56",
+   "formula": null,
+   "value": "Current SIT"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B56",
+   "formula": null,
+   "value": 480
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D56",
+   "formula": null,
+   "value": 480
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F56",
+   "formula": null,
+   "value": 548
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H56",
+   "formula": "+B56-D56",
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A57",
+   "formula": null,
+   "value": "Ad Valorem Tax"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B57",
+   "formula": null,
+   "value": 5432
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D57",
+   "formula": null,
+   "value": 4710
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F57",
+   "formula": null,
+   "value": 3367
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H57",
+   "formula": "+B57-D57",
+   "value": 722
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "I57",
+   "formula": null,
+   "value": "Recurring accrual $722K"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A58",
+   "formula": null,
+   "value": "Payroll Tax"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B58",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D58",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F58",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H58",
+   "formula": "+B58-D58",
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A59",
+   "formula": null,
+   "value": "Sales/Use Tax"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B59",
+   "formula": "180+1",
+   "value": 181
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D59",
+   "formula": null,
+   "value": 199
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F59",
+   "formula": null,
+   "value": 141
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H59",
+   "formula": "+B59-D59",
+   "value": -18
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A60",
+   "formula": null,
+   "value": "Franchise Tax"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B60",
+   "formula": null,
+   "value": 243
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D60",
+   "formula": null,
+   "value": 236
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F60",
+   "formula": null,
+   "value": 223
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H60",
+   "formula": "+B60-D60",
+   "value": 7
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "I60",
+   "formula": null,
+   "value": "Recurring accrual $7K "
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A61",
+   "formula": null,
+   "value": "Taxes Payable -Other-Business Tax"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B61",
+   "formula": null,
+   "value": 691
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D61",
+   "formula": null,
+   "value": 810
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F61",
+   "formula": "F62-SUM(F55:F59)",
+   "value": -3240
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H61",
+   "formula": "+B61-D61",
+   "value": -119
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "I61",
+   "formula": null,
+   "value": "Recurring accrual $96K "
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A62",
+   "formula": null,
+   "value": "Other"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B62",
+   "formula": "B63-SUM(B56:B61)",
+   "value": -1
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D62",
+   "formula": "D63-SUM(D56:D61)",
+   "value": -5
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F62",
+   "formula": "F63-SUM(F56:F60)",
+   "value": 816
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H62",
+   "formula": "+B62-D62",
+   "value": 4
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B63",
+   "formula": null,
+   "value": 7026
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D63",
+   "formula": null,
+   "value": 6430
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F63",
+   "formula": null,
+   "value": 5095
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H63",
+   "formula": "SUM(H56:H62)",
+   "value": 596
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A65",
+   "formula": null,
+   "value": "Accrued Interest"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A66",
+   "formula": null,
+   "value": "$150MM 7.4% Corp Interest"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B66",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D66",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F66",
+   "formula": null,
+   "value": 1335
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H66",
+   "formula": "+B66-D66",
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A67",
+   "formula": null,
+   "value": "3rd Party interest "
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B67",
+   "formula": null,
+   "value": 474
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D67",
+   "formula": null,
+   "value": 355
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F67",
+   "formula": null,
+   "value": 118
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H67",
+   "formula": "+B67-D67",
+   "value": 119
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "I67",
+   "formula": null,
+   "value": "Recurring accrual $118K "
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A68",
+   "formula": null,
+   "value": "Other"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B68",
+   "formula": "B69-SUM(B66:B67)",
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D68",
+   "formula": "D69-SUM(D66:D67)",
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F68",
+   "formula": "F69-SUM(F66:F67)",
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H68",
+   "formula": "+B68-D68",
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B69",
+   "formula": null,
+   "value": 474
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D69",
+   "formula": null,
+   "value": 355
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F69",
+   "formula": null,
+   "value": 1453
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H69",
+   "formula": "SUM(H66:H68)",
+   "value": 119
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A71",
+   "formula": null,
+   "value": "Current Liabilities - Other"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A72",
+   "formula": null,
+   "value": "Socal rate deferral"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B72",
+   "formula": "2245+245",
+   "value": 2490
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D72",
+   "formula": null,
+   "value": 2245
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F72",
+   "formula": "2198+47",
+   "value": 2245
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H72",
+   "formula": "+B72-D72",
+   "value": 245
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A73",
+   "formula": null,
+   "value": "Negotiated rate reserve"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B73",
+   "formula": null,
+   "value": 10043
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D73",
+   "formula": null,
+   "value": 10043
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F73",
+   "formula": null,
+   "value": 9709
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H73",
+   "formula": "+B73-D73",
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A74",
+   "formula": null,
+   "value": "Grynberg legal reserve"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B74",
+   "formula": null,
+   "value": 200
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D74",
+   "formula": null,
+   "value": 200
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F74",
+   "formula": null,
+   "value": 200
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H74",
+   "formula": "+B74-D74",
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A75",
+   "formula": null,
+   "value": "Interest/finance charges"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B75",
+   "formula": null,
+   "value": 140
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D75",
+   "formula": null,
+   "value": 136
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F75",
+   "formula": null,
+   "value": 98
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H75",
+   "formula": "+B75-D75",
+   "value": 4
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A76",
+   "formula": null,
+   "value": "Other"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B76",
+   "formula": "B77-SUM(B72:B75)",
+   "value": 23
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D76",
+   "formula": "D77-SUM(D72:D75)",
+   "value": 21
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F76",
+   "formula": "F77-SUM(F72:F75)",
+   "value": -4
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H76",
+   "formula": "+B76-D76",
+   "value": 2
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B77",
+   "formula": null,
+   "value": 12896
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D77",
+   "formula": null,
+   "value": 12645
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F77",
+   "formula": null,
+   "value": 12248
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H77",
+   "formula": "SUM(H72:H76)",
+   "value": 251
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A79",
+   "formula": null,
+   "value": "Deferred Credits - Other"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A80",
+   "formula": null,
+   "value": "Gas stream project (Gallup)"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B80",
+   "formula": null,
+   "value": 2473
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D80",
+   "formula": null,
+   "value": 2497
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F80",
+   "formula": "2568-24",
+   "value": 2544
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H80",
+   "formula": "+B80-D80",
+   "value": -24
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "I80",
+   "formula": null,
+   "value": "Recurring amortization"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "A81",
+   "formula": null,
+   "value": "Other"
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B81",
+   "formula": "B82-SUM(B80:B80)",
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D81",
+   "formula": "D82-SUM(D80:D80)",
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F81",
+   "formula": "F82-SUM(F80:F80)",
+   "value": -2
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H81",
+   "formula": "+B81-D81",
+   "value": 0
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "B82",
+   "formula": null,
+   "value": 2473
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "D82",
+   "formula": null,
+   "value": 2497
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "F82",
+   "formula": null,
+   "value": 2542
+  },
+  {
+   "sheet": "Aug01",
+   "addr": "H82",
+   "formula": "SUM(H80:H81)",
+   "value": -24
+  },
+  {
+   "sheet": "July01",
+   "addr": "A1",
+   "formula": null,
+   "value": "Transwestern Pipeline Co."
+  },
+  {
+   "sheet": "July01",
+   "addr": "A2",
+   "formula": null,
+   "value": "Selected Balance Sheet Item Detail"
+  },
+  {
+   "sheet": "July01",
+   "addr": "A3",
+   "formula": null,
+   "value": "July 31, 2001"
+  },
+  {
+   "sheet": "July01",
+   "addr": "A4",
+   "formula": null,
+   "value": "(In Thousands)"
+  },
+  {
+   "sheet": "July01",
+   "addr": "H4",
+   "formula": null,
+   "value": "Current Month"
+  },
+  {
+   "sheet": "July01",
+   "addr": "A5",
+   "formula": "NOW()",
+   "value": 37147.46976099537
+  },
+  {
+   "sheet": "July01",
+   "addr": "H5",
+   "formula": null,
+   "value": "Net"
+  },
+  {
+   "sheet": "July01",
+   "addr": "B6",
+   "formula": null,
+   "value": "July"
+  },
+  {
+   "sheet": "July01",
+   "addr": "D6",
+   "formula": null,
+   "value": "June"
+  },
+  {
+   "sheet": "July01",
+   "addr": "F6",
+   "formula": null,
+   "value": "May"
+  },
+  {
+   "sheet": "July01",
+   "addr": "H6",
+   "formula": null,
+   "value": "Change"
+  },
+  {
+   "sheet": "July01",
+   "addr": "I6",
+   "formula": null,
+   "value": "Explanations"
+  },
+  {
+   "sheet": "July01",
+   "addr": "A8",
+   "formula": null,
+   "value": "Accounts Receivable - Assoc Co."
+  },
+  {
+   "sheet": "July01",
+   "addr": "A9",
+   "formula": null,
+   "value": "Enron Energy Services"
+  },
+  {
+   "sheet": "July01",
+   "addr": "B9",
+   "formula": null,
+   "value": 32
+  },
+  {
+   "sheet": "July01",
+   "addr": "D9",
+   "formula": null,
+   "value": 206
+  },
+  {
+   "sheet": "July01",
+   "addr": "F9",
+   "formula": null,
+   "value": 31
+  },
+  {
+   "sheet": "July01",
+   "addr": "H9",
+   "formula": "+B9-D9",
+   "value": -174
+  },
+  {
+   "sheet": "July01",
+   "addr": "A10",
+   "formula": null,
+   "value": "Enron Asset Management"
+  },
+  {
+   "sheet": "July01",
+   "addr": "B10",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "July01",
+   "addr": "D10",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "July01",
+   "addr": "F10",
+   "formula": null,
+   "value": 22
+  },
+  {
+   "sheet": "July01",
+   "addr": "H10",
+   "formula": "+B10-D10",
+   "value": 0
+  },
+  {
+   "sheet": "July01",
+   "addr": "A11",
+   "formula": null,
+   "value": "Enron Operations Services Corp"
+  },
+  {
+   "sheet": "July01",
+   "addr": "B11",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "July01",
+   "addr": "D11",
+   "formula": null,
+   "value": -99
+  },
+  {
+   "sheet": "July01",
+   "addr": "F11",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "July01",
+   "addr": "H11",
+   "formula": "+B11-D11",
+   "value": 99
+  },
+  {
+   "sheet": "July01",
+   "addr": "A12",
+   "formula": null,
+   "value": "Enron Capital & Trade Resources"
+  },
+  {
+   "sheet": "July01",
+   "addr": "B12",
+   "formula": null,
+   "value": 758
+  },
+  {
+   "sheet": "July01",
+   "addr": "D12",
+   "formula": null,
+   "value": 455
+  },
+  {
+   "sheet": "July01",
+   "addr": "F12",
+   "formula": null,
+   "value": 765
+  },
+  {
+   "sheet": "July01",
+   "addr": "H12",
+   "formula": "+B12-D12",
+   "value": 303
+  },
+  {
+   "sheet": "July01",
+   "addr": "A13",
+   "formula": null,
+   "value": "Others"
+  },
+  {
+   "sheet": "July01",
+   "addr": "B13",
+   "formula": "B14-SUM(B9:B12)",
+   "value": 0
+  },
+  {
+   "sheet": "July01",
+   "addr": "D13",
+   "formula": "D14-SUM(D9:D12)",
+   "value": 0
+  },
+  {
+   "sheet": "July01",
+   "addr": "F13",
+   "formula": "F14-SUM(F9:F12)",
+   "value": -1
+  },
+  {
+   "sheet": "July01",
+   "addr": "H13",
+   "formula": "+B13-D13",
+   "value": 0
+  },
+  {
+   "sheet": "July01",
+   "addr": "B14",
+   "formula": null,
+   "value": 790
+  },
+  {
+   "sheet": "July01",
+   "addr": "D14",
+   "formula": null,
+   "value": 562
+  },
+  {
+   "sheet": "July01",
+   "addr": "F14",
+   "formula": null,
+   "value": 817
+  },
+  {
+   "sheet": "July01",
+   "addr": "H14",
+   "formula": "SUM(H9:H13)",
+   "value": 228
+  },
+  {
+   "sheet": "July01",
+   "addr": "A16",
+   "formula": null,
+   "value": "Current Assets - Other"
+  },
+  {
+   "sheet": "July01",
+   "addr": "A17",
+   "formula": null,
+   "value": "Unamortized Annual Incentive/Variable Pay"
+  },
+  {
+   "sheet": "July01",
+   "addr": "B17",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "July01",
+   "addr": "D17",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "July01",
+   "addr": "F17",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "July01",
+   "addr": "H17",
+   "formula": "+B17-D17",
+   "value": 0
+  },
+  {
+   "sheet": "July01",
+   "addr": "A18",
+   "formula": null,
+   "value": "Other"
+  },
+  {
+   "sheet": "July01",
+   "addr": "B18",
+   "formula": "+B19-SUM(B17:B17)",
+   "value": 1
+  },
+  {
+   "sheet": "July01",
+   "addr": "D18",
+   "formula": "+D19-SUM(D17:D17)",
+   "value": 2
+  },
+  {
+   "sheet": "July01",
+   "addr": "F18",
+   "formula": "+F19-SUM(F17:F17)",
+   "value": 0
+  },
+  {
+   "sheet": "July01",
+   "addr": "H18",
+   "formula": "+B18-D18",
+   "value": -1
+  },
+  {
+   "sheet": "July01",
+   "addr": "B19",
+   "formula": null,
+   "value": 1
+  },
+  {
+   "sheet": "July01",
+   "addr": "D19",
+   "formula": null,
+   "value": 2
+  },
+  {
+   "sheet": "July01",
+   "addr": "F19",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "July01",
+   "addr": "H19",
+   "formula": "SUM(H17:H18)",
+   "value": -1
+  },
+  {
+   "sheet": "July01",
+   "addr": "A21",
+   "formula": null,
+   "value": "Deferred Charges - Other"
+  },
+  {
+   "sheet": "July01",
+   "addr": "A22",
+   "formula": null,
+   "value": "Unamortized debt expense"
+  },
+  {
+   "sheet": "July01",
+   "addr": "B22",
+   "formula": null,
+   "value": 11
+  },
+  {
+   "sheet": "July01",
+   "addr": "D22",
+   "formula": null,
+   "value": 11
+  },
+  {
+   "sheet": "July01",
+   "addr": "F22",
+   "formula": null,
+   "value": 11
+  },
+  {
+   "sheet": "July01",
+   "addr": "H22",
+   "formula": "+B22-D22",
+   "value": 0
+  },
+  {
+   "sheet": "July01",
+   "addr": "A23",
+   "formula": null,
+   "value": "Deferred Asset Dev Cost "
+  },
+  {
+   "sheet": "July01",
+   "addr": "B23",
+   "formula": null,
+   "value": 2103
+  },
+  {
+   "sheet": "July01",
+   "addr": "D23",
+   "formula": null,
+   "value": 1850
+  },
+  {
+   "sheet": "July01",
+   "addr": "F23",
+   "formula": null,
+   "value": 1452
+  },
+  {
+   "sheet": "July01",
+   "addr": "H23",
+   "formula": "+B23-D23",
+   "value": 253
+  },
+  {
+   "sheet": "July01",
+   "addr": "I23",
+   "formula": null,
+   "value": "Increase due primarily to compressr overhaul"
+  },
+  {
+   "sheet": "July01",
+   "addr": "A24",
+   "formula": null,
+   "value": "Santa Fe transport discount"
+  },
+  {
+   "sheet": "July01",
+   "addr": "B24",
+   "formula": null,
+   "value": 787
+  },
+  {
+   "sheet": "July01",
+   "addr": "D24",
+   "formula": null,
+   "value": 800
+  },
+  {
+   "sheet": "July01",
+   "addr": "F24",
+   "formula": null,
+   "value": 813
+  },
+  {
+   "sheet": "July01",
+   "addr": "H24",
+   "formula": "+B24-D24",
+   "value": -13
+  },
+  {
+   "sheet": "July01",
+   "addr": "I24",
+   "formula": null,
+   "value": "Recurring amortization"
+  },
+  {
+   "sheet": "July01",
+   "addr": "A25",
+   "formula": null,
+   "value": "Compressor overhaul costs"
+  },
+  {
+   "sheet": "July01",
+   "addr": "B25",
+   "formula": null,
+   "value": 547
+  },
+  {
+   "sheet": "July01",
+   "addr": "D25",
+   "formula": null,
+   "value": 547
+  },
+  {
+   "sheet": "July01",
+   "addr": "F25",
+   "formula": null,
+   "value": 547
+  },
+  {
+   "sheet": "July01",
+   "addr": "H25",
+   "formula": "+B25-D25",
+   "value": 0
+  },
+  {
+   "sheet": "July01",
+   "addr": "A26",
+   "formula": null,
+   "value": "Unamortized Revenue Management costs"
+  },
+  {
+   "sheet": "July01",
+   "addr": "B26",
+   "formula": null,
+   "value": 567
+  },
+  {
+   "sheet": "July01",
+   "addr": "D26",
+   "formula": null,
+   "value": 567
+  },
+  {
+   "sheet": "July01",
+   "addr": "F26",
+   "formula": null,
+   "value": 567
+  },
+  {
+   "sheet": "July01",
+   "addr": "H26",
+   "formula": "+B26-D26",
+   "value": 0
+  },
+  {
+   "sheet": "July01",
+   "addr": "A27",
+   "formula": null,
+   "value": "Other"
+  },
+  {
+   "sheet": "July01",
+   "addr": "B27",
+   "formula": "B28-SUM(B22:B26)",
+   "value": 11
+  },
+  {
+   "sheet": "July01",
+   "addr": "D27",
+   "formula": "D28-SUM(D22:D26)",
+   "value": 11
+  },
+  {
+   "sheet": "July01",
+   "addr": "F27",
+   "formula": "F28-SUM(F22:F26)",
+   "value": 11
+  },
+  {
+   "sheet": "July01",
+   "addr": "H27",
+   "formula": "+B27-D27",
+   "value": 0
+  },
+  {
+   "sheet": "July01",
+   "addr": "B28",
+   "formula": null,
+   "value": 4026
+  },
+  {
+   "sheet": "July01",
+   "addr": "D28",
+   "formula": null,
+   "value": 3786
+  },
+  {
+   "sheet": "July01",
+   "addr": "F28",
+   "formula": null,
+   "value": 3401
+  },
+  {
+   "sheet": "July01",
+   "addr": "H28",
+   "formula": "SUM(H22:H27)",
+   "value": 240
+  },
+  {
+   "sheet": "July01",
+   "addr": "A30",
+   "formula": null,
+   "value": "Accounts Payable - Assoc Co."
+  },
+  {
+   "sheet": "July01",
+   "addr": "A31",
+   "formula": null,
+   "value": "Enron Services Corp.#001"
+  },
+  {
+   "sheet": "July01",
+   "addr": "B31",
+   "formula": null,
+   "value": 40
+  },
+  {
+   "sheet": "July01",
+   "addr": "D31",
+   "formula": null,
+   "value": 40
+  },
+  {
+   "sheet": "July01",
+   "addr": "F31",
+   "formula": null,
+   "value": 40
+  },
+  {
+   "sheet": "July01",
+   "addr": "H31",
+   "formula": "+B31-D31",
+   "value": 0
+  },
+  {
+   "sheet": "July01",
+   "addr": "A32",
+   "formula": null,
+   "value": "Enron North America #364"
+  },
+  {
+   "sheet": "July01",
+   "addr": "B32",
+   "formula": null,
+   "value": 183
+  },
+  {
+   "sheet": "July01",
+   "addr": "D32",
+   "formula": null,
+   "value": 183
+  },
+  {
+   "sheet": "July01",
+   "addr": "F32",
+   "formula": null,
+   "value": 1028
+  },
+  {
+   "sheet": "July01",
+   "addr": "H32",
+   "formula": "+B32-D32",
+   "value": 0
+  },
+  {
+   "sheet": "July01",
+   "addr": "A33",
+   "formula": null,
+   "value": "Enron Capital & Trade #413"
+  },
+  {
+   "sheet": "July01",
+   "addr": "B33",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "July01",
+   "addr": "D33",
+   "formula": null,
+   "value": 32
+  },
+  {
+   "sheet": "July01",
+   "addr": "F33",
+   "formula": null,
+   "value": 28
+  },
+  {
+   "sheet": "July01",
+   "addr": "H33",
+   "formula": "+B33-D33",
+   "value": -32
+  },
+  {
+   "sheet": "July01",
+   "addr": "A34",
+   "formula": null,
+   "value": "EMC Treasury #969"
+  },
+  {
+   "sheet": "July01",
+   "addr": "B34",
+   "formula": null,
+   "value": 41
+  },
+  {
+   "sheet": "July01",
+   "addr": "D34",
+   "formula": null,
+   "value": 39
+  },
+  {
+   "sheet": "July01",
+   "addr": "F34",
+   "formula": null,
+   "value": 38
+  },
+  {
+   "sheet": "July01",
+   "addr": "H34",
+   "formula": "+B34-D34",
+   "value": 2
+  },
+  {
+   "sheet": "July01",
+   "addr": "A35",
+   "formula": null,
+   "value": "Enron Hydrocarbons Services"
+  },
+  {
+   "sheet": "July01",
+   "addr": "B35",
+   "formula": null,
+   "value": 11
+  },
+  {
+   "sheet": "July01",
+   "addr": "D35",
+   "formula": null,
+   "value": 11
+  },
+  {
+   "sheet": "July01",
+   "addr": "F35",
+   "formula": null,
+   "value": 11
+  },
+  {
+   "sheet": "July01",
+   "addr": "H35",
+   "formula": "+B35-D35",
+   "value": 0
+  },
+  {
+   "sheet": "July01",
+   "addr": "A36",
+   "formula": null,
+   "value": "Enron Online, LLC"
+  },
+  {
+   "sheet": "July01",
+   "addr": "B36",
+   "formula": null,
+   "value": 85
+  },
+  {
+   "sheet": "July01",
+   "addr": "D36",
+   "formula": null,
+   "value": 85
+  },
+  {
+   "sheet": "July01",
+   "addr": "F36",
+   "formula": null,
+   "value": 85
+  },
+  {
+   "sheet": "July01",
+   "addr": "H36",
+   "formula": "+B36-D36",
+   "value": 0
+  },
+  {
+   "sheet": "July01",
+   "addr": "A37",
+   "formula": null,
+   "value": "Enron Property & Service"
+  },
+  {
+   "sheet": "July01",
+   "addr": "B37",
+   "formula": null,
+   "value": 622
+  },
+  {
+   "sheet": "July01",
+   "addr": "D37",
+   "formula": null,
+   "value": 571
+  },
+  {
+   "sheet": "July01",
+   "addr": "F37",
+   "formula": null,
+   "value": 521
+  },
+  {
+   "sheet": "July01",
+   "addr": "H37",
+   "formula": "+B37-D37",
+   "value": 51
+  },
+  {
+   "sheet": "July01",
+   "addr": "A38",
+   "formula": null,
+   "value": "Enron Networks 83E"
+  },
+  {
+   "sheet": "July01",
+   "addr": "B38",
+   "formula": null,
+   "value": 187
+  },
+  {
+   "sheet": "July01",
+   "addr": "D38",
+   "formula": null,
+   "value": 164
+  },
+  {
+   "sheet": "July01",
+   "addr": "F38",
+   "formula": null,
+   "value": 138
+  },
+  {
+   "sheet": "July01",
+   "addr": "H38",
+   "formula": "+B38-D38",
+   "value": 23
+  },
+  {
+   "sheet": "July01",
+   "addr": "A39",
+   "formula": null,
+   "value": "Northern Natural Gas Co."
+  },
+  {
+   "sheet": "July01",
+   "addr": "B39",
+   "formula": null,
+   "value": 5
+  },
+  {
+   "sheet": "July01",
+   "addr": "D39",
+   "formula": null,
+   "value": 48
+  },
+  {
+   "sheet": "July01",
+   "addr": "F39",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "July01",
+   "addr": "H39",
+   "formula": "+B39-D39",
+   "value": -43
+  },
+  {
+   "sheet": "July01",
+   "addr": "A40",
+   "formula": null,
+   "value": "Enron Pipeline Co. 1N9 "
+  },
+  {
+   "sheet": "July01",
+   "addr": "B40",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "July01",
+   "addr": "D40",
+   "formula": null,
+   "value": 52
+  },
+  {
+   "sheet": "July01",
+   "addr": "F40",
+   "formula": null,
+   "value": 30
+  },
+  {
+   "sheet": "July01",
+   "addr": "H40",
+   "formula": "+B40-D40",
+   "value": -52
+  },
+  {
+   "sheet": "July01",
+   "addr": "A41",
+   "formula": null,
+   "value": "Others"
+  },
+  {
+   "sheet": "July01",
+   "addr": "B41",
+   "formula": "B42-SUM(B31:B40)",
+   "value": 6
+  },
+  {
+   "sheet": "July01",
+   "addr": "D41",
+   "formula": "D42-SUM(D31:D40)",
+   "value": 7
+  },
+  {
+   "sheet": "July01",
+   "addr": "F41",
+   "formula": "F42-SUM(F31:F40)",
+   "value": 11
+  },
+  {
+   "sheet": "July01",
+   "addr": "H41",
+   "formula": "+B41-D41",
+   "value": -1
+  },
+  {
+   "sheet": "July01",
+   "addr": "B42",
+   "formula": null,
+   "value": 1180
+  },
+  {
+   "sheet": "July01",
+   "addr": "D42",
+   "formula": null,
+   "value": 1232
+  },
+  {
+   "sheet": "July01",
+   "addr": "F42",
+   "formula": null,
+   "value": 1930
+  },
+  {
+   "sheet": "July01",
+   "addr": "H42",
+   "formula": "SUM(H31:H41)",
+   "value": -52
+  },
+  {
+   "sheet": "July01",
+   "addr": "A44",
+   "formula": null,
+   "value": "Accounts Payable - Other"
+  },
+  {
+   "sheet": "July01",
+   "addr": "A45",
+   "formula": null,
+   "value": "Citibank - Delaware/NY"
+  },
+  {
+   "sheet": "July01",
+   "addr": "B45",
+   "formula": null,
+   "value": 778
+  },
+  {
+   "sheet": "July01",
+   "addr": "D45",
+   "formula": null,
+   "value": 3820
+  },
+  {
+   "sheet": "July01",
+   "addr": "F45",
+   "formula": null,
+   "value": 636
+  },
+  {
+   "sheet": "July01",
+   "addr": "H45",
+   "formula": "+B45-D45",
+   "value": -3042
+  },
+  {
+   "sheet": "July01",
+   "addr": "I45",
+   "formula": null,
+   "value": "Decrease in o/s wires/checks"
+  },
+  {
+   "sheet": "July01",
+   "addr": "A46",
+   "formula": null,
+   "value": "Accounts payable -3rd party"
+  },
+  {
+   "sheet": "July01",
+   "addr": "B46",
+   "formula": "730+7+446",
+   "value": 1183
+  },
+  {
+   "sheet": "July01",
+   "addr": "D46",
+   "formula": "647+38+261",
+   "value": 946
+  },
+  {
+   "sheet": "July01",
+   "addr": "F46",
+   "formula": null,
+   "value": 893
+  },
+  {
+   "sheet": "July01",
+   "addr": "H46",
+   "formula": "+B46-D46",
+   "value": 237
+  },
+  {
+   "sheet": "July01",
+   "addr": "J46",
+   "formula": null,
+   "value": "Accounts payable - trade (DP)"
+  },
+  {
+   "sheet": "July01",
+   "addr": "A47",
+   "formula": null,
+   "value": "Accounts payable - trade -3rd party"
+  },
+  {
+   "sheet": "July01",
+   "addr": "F47",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "July01",
+   "addr": "H47",
+   "formula": "+B47-D47",
+   "value": 0
+  },
+  {
+   "sheet": "July01",
+   "addr": "A48",
+   "formula": null,
+   "value": "Accounts payable - non-trade 3rd party"
+  },
+  {
+   "sheet": "July01",
+   "addr": "F48",
+   "formula": null,
+   "value": 516
+  },
+  {
+   "sheet": "July01",
+   "addr": "H48",
+   "formula": "+B48-D48",
+   "value": 0
+  },
+  {
+   "sheet": "July01",
+   "addr": "A49",
+   "formula": null,
+   "value": "Goods Rec/invoice Recpt - clearing"
+  },
+  {
+   "sheet": "July01",
+   "addr": "B49",
+   "formula": null,
+   "value": 320
+  },
+  {
+   "sheet": "July01",
+   "addr": "D49",
+   "formula": null,
+   "value": 395
+  },
+  {
+   "sheet": "July01",
+   "addr": "F49",
+   "formula": null,
+   "value": 592
+  },
+  {
+   "sheet": "July01",
+   "addr": "H49",
+   "formula": "+B49-D49",
+   "value": -75
+  },
+  {
+   "sheet": "July01",
+   "addr": "A50",
+   "formula": null,
+   "value": "Escheatment"
+  },
+  {
+   "sheet": "July01",
+   "addr": "B50",
+   "formula": null,
+   "value": 16
+  },
+  {
+   "sheet": "July01",
+   "addr": "D50",
+   "formula": null,
+   "value": 16
+  },
+  {
+   "sheet": "July01",
+   "addr": "F50",
+   "formula": null,
+   "value": 16
+  },
+  {
+   "sheet": "July01",
+   "addr": "H50",
+   "formula": "+B50-D50",
+   "value": 0
+  },
+  {
+   "sheet": "July01",
+   "addr": "A51",
+   "formula": null,
+   "value": "Others"
+  },
+  {
+   "sheet": "July01",
+   "addr": "B51",
+   "formula": "B52-SUM(B45:B50)",
+   "value": 0
+  },
+  {
+   "sheet": "July01",
+   "addr": "D51",
+   "formula": "D52-SUM(D45:D50)",
+   "value": 0
+  },
+  {
+   "sheet": "July01",
+   "addr": "F51",
+   "formula": "F52-SUM(F45:F50)",
+   "value": 1
+  },
+  {
+   "sheet": "July01",
+   "addr": "H51",
+   "formula": "+B51-D51",
+   "value": 0
+  },
+  {
+   "sheet": "July01",
+   "addr": "B52",
+   "formula": null,
+   "value": 2297
+  },
+  {
+   "sheet": "July01",
+   "addr": "D52",
+   "formula": null,
+   "value": 5177
+  },
+  {
+   "sheet": "July01",
+   "addr": "F52",
+   "formula": null,
+   "value": 2654
+  },
+  {
+   "sheet": "July01",
+   "addr": "H52",
+   "formula": "SUM(H45:H51)",
+   "value": -2880
+  },
+  {
+   "sheet": "July01",
+   "addr": "A54",
+   "formula": null,
+   "value": "Accrued Taxes"
+  },
+  {
+   "sheet": "July01",
+   "addr": "A55",
+   "formula": null,
+   "value": "Current SIT"
+  },
+  {
+   "sheet": "July01",
+   "addr": "B55",
+   "formula": null,
+   "value": 480
+  },
+  {
+   "sheet": "July01",
+   "addr": "D55",
+   "formula": null,
+   "value": 564
+  },
+  {
+   "sheet": "July01",
+   "addr": "F55",
+   "formula": null,
+   "value": 548
+  },
+  {
+   "sheet": "July01",
+   "addr": "H55",
+   "formula": "+B55-D55",
+   "value": -84
+  },
+  {
+   "sheet": "July01",
+   "addr": "A56",
+   "formula": null,
+   "value": "Ad Valorem Tax"
+  },
+  {
+   "sheet": "July01",
+   "addr": "B56",
+   "formula": null,
+   "value": 4710
+  },
+  {
+   "sheet": "July01",
+   "addr": "D56",
+   "formula": null,
+   "value": 3989
+  },
+  {
+   "sheet": "July01",
+   "addr": "F56",
+   "formula": null,
+   "value": 3367
+  },
+  {
+   "sheet": "July01",
+   "addr": "H56",
+   "formula": "+B56-D56",
+   "value": 721
+  },
+  {
+   "sheet": "July01",
+   "addr": "I56",
+   "formula": null,
+   "value": "Recurring accrual $722K"
+  },
+  {
+   "sheet": "July01",
+   "addr": "A57",
+   "formula": null,
+   "value": "Payroll Tax"
+  },
+  {
+   "sheet": "July01",
+   "addr": "B57",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "July01",
+   "addr": "D57",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "July01",
+   "addr": "F57",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "July01",
+   "addr": "H57",
+   "formula": "+B57-D57",
+   "value": 0
+  },
+  {
+   "sheet": "July01",
+   "addr": "A58",
+   "formula": null,
+   "value": "Sales/Use Tax"
+  },
+  {
+   "sheet": "July01",
+   "addr": "B58",
+   "formula": null,
+   "value": 199
+  },
+  {
+   "sheet": "July01",
+   "addr": "D58",
+   "formula": null,
+   "value": 170
+  },
+  {
+   "sheet": "July01",
+   "addr": "F58",
+   "formula": null,
+   "value": 141
+  },
+  {
+   "sheet": "July01",
+   "addr": "H58",
+   "formula": "+B58-D58",
+   "value": 29
+  },
+  {
+   "sheet": "July01",
+   "addr": "A59",
+   "formula": null,
+   "value": "Franchise Tax"
+  },
+  {
+   "sheet": "July01",
+   "addr": "B59",
+   "formula": null,
+   "value": 236
+  },
+  {
+   "sheet": "July01",
+   "addr": "D59",
+   "formula": null,
+   "value": 230
+  },
+  {
+   "sheet": "July01",
+   "addr": "F59",
+   "formula": null,
+   "value": 223
+  },
+  {
+   "sheet": "July01",
+   "addr": "H59",
+   "formula": "+B59-D59",
+   "value": 6
+  },
+  {
+   "sheet": "July01",
+   "addr": "I59",
+   "formula": null,
+   "value": "Recurring accrual $7K "
+  },
+  {
+   "sheet": "July01",
+   "addr": "A60",
+   "formula": null,
+   "value": "Taxes Payable -Other-Business Tax"
+  },
+  {
+   "sheet": "July01",
+   "addr": "B60",
+   "formula": null,
+   "value": 810
+  },
+  {
+   "sheet": "July01",
+   "addr": "D60",
+   "formula": null,
+   "value": 714
+  },
+  {
+   "sheet": "July01",
+   "addr": "F60",
+   "formula": "F61-SUM(F54:F58)",
+   "value": -3240
+  },
+  {
+   "sheet": "July01",
+   "addr": "H60",
+   "formula": "+B60-D60",
+   "value": 96
+  },
+  {
+   "sheet": "July01",
+   "addr": "I60",
+   "formula": null,
+   "value": "Recurring accrual $96K "
+  },
+  {
+   "sheet": "July01",
+   "addr": "A61",
+   "formula": null,
+   "value": "Other"
+  },
+  {
+   "sheet": "July01",
+   "addr": "B61",
+   "formula": "B62-SUM(B55:B60)",
+   "value": -5
+  },
+  {
+   "sheet": "July01",
+   "addr": "D61",
+   "formula": "D62-SUM(D55:D60)",
+   "value": 1
+  },
+  {
+   "sheet": "July01",
+   "addr": "F61",
+   "formula": "F62-SUM(F55:F59)",
+   "value": 816
+  },
+  {
+   "sheet": "July01",
+   "addr": "H61",
+   "formula": "+B61-D61",
+   "value": -6
+  },
+  {
+   "sheet": "July01",
+   "addr": "B62",
+   "formula": null,
+   "value": 6430
+  },
+  {
+   "sheet": "July01",
+   "addr": "D62",
+   "formula": null,
+   "value": 5668
+  },
+  {
+   "sheet": "July01",
+   "addr": "F62",
+   "formula": null,
+   "value": 5095
+  },
+  {
+   "sheet": "July01",
+   "addr": "H62",
+   "formula": "SUM(H55:H61)",
+   "value": 762
+  },
+  {
+   "sheet": "July01",
+   "addr": "A64",
+   "formula": null,
+   "value": "Accrued Interest"
+  },
+  {
+   "sheet": "July01",
+   "addr": "A65",
+   "formula": null,
+   "value": "$150MM 7.4% Corp Interest"
+  },
+  {
+   "sheet": "July01",
+   "addr": "B65",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "July01",
+   "addr": "D65",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "July01",
+   "addr": "F65",
+   "formula": null,
+   "value": 1335
+  },
+  {
+   "sheet": "July01",
+   "addr": "H65",
+   "formula": "+B65-D65",
+   "value": 0
+  },
+  {
+   "sheet": "July01",
+   "addr": "A66",
+   "formula": null,
+   "value": "3rd Party interest "
+  },
+  {
+   "sheet": "July01",
+   "addr": "B66",
+   "formula": null,
+   "value": 355
+  },
+  {
+   "sheet": "July01",
+   "addr": "D66",
+   "formula": null,
+   "value": 236
+  },
+  {
+   "sheet": "July01",
+   "addr": "F66",
+   "formula": null,
+   "value": 118
+  },
+  {
+   "sheet": "July01",
+   "addr": "H66",
+   "formula": "+B66-D66",
+   "value": 119
+  },
+  {
+   "sheet": "July01",
+   "addr": "I66",
+   "formula": null,
+   "value": "Recurring accrual $118K "
+  },
+  {
+   "sheet": "July01",
+   "addr": "A67",
+   "formula": null,
+   "value": "Other"
+  },
+  {
+   "sheet": "July01",
+   "addr": "B67",
+   "formula": "B68-SUM(B65:B66)",
+   "value": 0
+  },
+  {
+   "sheet": "July01",
+   "addr": "D67",
+   "formula": "D68-SUM(D65:D66)",
+   "value": 1
+  },
+  {
+   "sheet": "July01",
+   "addr": "F67",
+   "formula": "F68-SUM(F65:F66)",
+   "value": 0
+  },
+  {
+   "sheet": "July01",
+   "addr": "H67",
+   "formula": "+B67-D67",
+   "value": -1
+  },
+  {
+   "sheet": "July01",
+   "addr": "B68",
+   "formula": null,
+   "value": 355
+  },
+  {
+   "sheet": "July01",
+   "addr": "D68",
+   "formula": null,
+   "value": 237
+  },
+  {
+   "sheet": "July01",
+   "addr": "F68",
+   "formula": null,
+   "value": 1453
+  },
+  {
+   "sheet": "July01",
+   "addr": "H68",
+   "formula": "SUM(H65:H67)",
+   "value": 118
+  },
+  {
+   "sheet": "July01",
+   "addr": "A70",
+   "formula": null,
+   "value": "Current Liabilities - Other"
+  },
+  {
+   "sheet": "July01",
+   "addr": "A71",
+   "formula": null,
+   "value": "Socal rate deferral"
+  },
+  {
+   "sheet": "July01",
+   "addr": "B71",
+   "formula": null,
+   "value": 2245
+  },
+  {
+   "sheet": "July01",
+   "addr": "D71",
+   "formula": "2198+47",
+   "value": 2245
+  },
+  {
+   "sheet": "July01",
+   "addr": "F71",
+   "formula": "2198+47",
+   "value": 2245
+  },
+  {
+   "sheet": "July01",
+   "addr": "H71",
+   "formula": "+B71-D71",
+   "value": 0
+  },
+  {
+   "sheet": "July01",
+   "addr": "A72",
+   "formula": null,
+   "value": "Negotiated rate reserve"
+  },
+  {
+   "sheet": "July01",
+   "addr": "B72",
+   "formula": null,
+   "value": 10043
+  },
+  {
+   "sheet": "July01",
+   "addr": "D72",
+   "formula": null,
+   "value": 10035
+  },
+  {
+   "sheet": "July01",
+   "addr": "F72",
+   "formula": null,
+   "value": 9709
+  },
+  {
+   "sheet": "July01",
+   "addr": "H72",
+   "formula": "+B72-D72",
+   "value": 8
+  },
+  {
+   "sheet": "July01",
+   "addr": "A73",
+   "formula": null,
+   "value": "Grynberg legal reserve"
+  },
+  {
+   "sheet": "July01",
+   "addr": "B73",
+   "formula": null,
+   "value": 200
+  },
+  {
+   "sheet": "July01",
+   "addr": "D73",
+   "formula": null,
+   "value": 200
+  },
+  {
+   "sheet": "July01",
+   "addr": "F73",
+   "formula": null,
+   "value": 200
+  },
+  {
+   "sheet": "July01",
+   "addr": "H73",
+   "formula": "+B73-D73",
+   "value": 0
+  },
+  {
+   "sheet": "July01",
+   "addr": "A74",
+   "formula": null,
+   "value": "Interest/finance charges"
+  },
+  {
+   "sheet": "July01",
+   "addr": "B74",
+   "formula": null,
+   "value": 136
+  },
+  {
+   "sheet": "July01",
+   "addr": "D74",
+   "formula": null,
+   "value": 100
+  },
+  {
+   "sheet": "July01",
+   "addr": "F74",
+   "formula": null,
+   "value": 98
+  },
+  {
+   "sheet": "July01",
+   "addr": "H74",
+   "formula": "+B74-D74",
+   "value": 36
+  },
+  {
+   "sheet": "July01",
+   "addr": "A75",
+   "formula": null,
+   "value": "Other"
+  },
+  {
+   "sheet": "July01",
+   "addr": "B75",
+   "formula": "B76-SUM(B71:B74)",
+   "value": 21
+  },
+  {
+   "sheet": "July01",
+   "addr": "D75",
+   "formula": "D76-SUM(D71:D74)",
+   "value": 19
+  },
+  {
+   "sheet": "July01",
+   "addr": "F75",
+   "formula": "F76-SUM(F71:F74)",
+   "value": -4
+  },
+  {
+   "sheet": "July01",
+   "addr": "H75",
+   "formula": "+B75-D75",
+   "value": 2
+  },
+  {
+   "sheet": "July01",
+   "addr": "B76",
+   "formula": null,
+   "value": 12645
+  },
+  {
+   "sheet": "July01",
+   "addr": "D76",
+   "formula": null,
+   "value": 12599
+  },
+  {
+   "sheet": "July01",
+   "addr": "F76",
+   "formula": null,
+   "value": 12248
+  },
+  {
+   "sheet": "July01",
+   "addr": "H76",
+   "formula": "SUM(H71:H75)",
+   "value": 46
+  },
+  {
+   "sheet": "July01",
+   "addr": "A78",
+   "formula": null,
+   "value": "Deferred Credits - Other"
+  },
+  {
+   "sheet": "July01",
+   "addr": "A79",
+   "formula": null,
+   "value": "Gas stream project (Gallup)"
+  },
+  {
+   "sheet": "July01",
+   "addr": "B79",
+   "formula": null,
+   "value": 2497
+  },
+  {
+   "sheet": "July01",
+   "addr": "D79",
+   "formula": null,
+   "value": 2521
+  },
+  {
+   "sheet": "July01",
+   "addr": "F79",
+   "formula": "2568-24",
+   "value": 2544
+  },
+  {
+   "sheet": "July01",
+   "addr": "H79",
+   "formula": "+B79-D79",
+   "value": -24
+  },
+  {
+   "sheet": "July01",
+   "addr": "I79",
+   "formula": null,
+   "value": "Recurring amortization"
+  },
+  {
+   "sheet": "July01",
+   "addr": "A80",
+   "formula": null,
+   "value": "Other"
+  },
+  {
+   "sheet": "July01",
+   "addr": "B80",
+   "formula": "B81-SUM(B79:B79)",
+   "value": 0
+  },
+  {
+   "sheet": "July01",
+   "addr": "D80",
+   "formula": "D81-SUM(D79:D79)",
+   "value": -1
+  },
+  {
+   "sheet": "July01",
+   "addr": "F80",
+   "formula": "F81-SUM(F79:F79)",
+   "value": -2
+  },
+  {
+   "sheet": "July01",
+   "addr": "H80",
+   "formula": "+B80-D80",
+   "value": 1
+  },
+  {
+   "sheet": "July01",
+   "addr": "B81",
+   "formula": null,
+   "value": 2497
+  },
+  {
+   "sheet": "July01",
+   "addr": "D81",
+   "formula": null,
+   "value": 2520
+  },
+  {
+   "sheet": "July01",
+   "addr": "F81",
+   "formula": null,
+   "value": 2542
+  },
+  {
+   "sheet": "July01",
+   "addr": "H81",
+   "formula": "SUM(H79:H80)",
+   "value": -23
+  }
+ ]
+}

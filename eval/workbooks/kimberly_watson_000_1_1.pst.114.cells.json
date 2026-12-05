@@ -1,0 +1,5376 @@
+{
+ "workbook": {
+  "name": "kimberly_watson_000_1_1.pst.114.xls",
+  "source_sha256": "734b36d019bf8a5b8fed5c732e0c8045b762b13c7f995cc07663d6b5abce047b",
+  "sheets": [
+   "sort by releasing shipper",
+   "sort by acquiring shipper"
+  ]
+ },
+ "cells": [
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "A1",
+   "formula": null,
+   "value": "TRANSWESTERN PIPELINE COMPANY"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "AA1",
+   "formula": null,
+   "value": "Rate calculation is based on the spread of two indices less variable charges (fuel/usage) less fixed rate or spread.  PG&E to provide index price calc."
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "A2",
+   "formula": null,
+   "value": "CAPACITY RELEASE REPORT"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "AA2",
+   "formula": null,
+   "value": "Settlement Based Max Reservation Rates and TCR Surcharges changed eff 11/1/00; GRD rate changed eff 1/1/01."
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "A3",
+   "formula": null,
+   "value": "8/1/2001 THROUGH 8/31/2001"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "A6",
+   "formula": null,
+   "value": "                                                                                                                                                                                                                                                               "
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "C6",
+   "formula": null,
+   "value": "RLSE"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "E6",
+   "formula": null,
+   "value": "REPLACEMENT"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "G6",
+   "formula": null,
+   "value": "REPLACEMENT"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "I6",
+   "formula": null,
+   "value": "OFFER"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "J6",
+   "formula": null,
+   "value": "REPLACEMENT"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "L6",
+   "formula": null,
+   "value": "REPLACEMENT"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "M6",
+   "formula": null,
+   "value": "1-PART"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "Q6",
+   "formula": null,
+   "value": "TERM"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "R6",
+   "formula": null,
+   "value": "TERM"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "S6",
+   "formula": null,
+   "value": "RE-"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "T6",
+   "formula": null,
+   "value": "PRE-"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "X6",
+   "formula": null,
+   "value": "Rate"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "A7",
+   "formula": null,
+   "value": "REL #"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "B7",
+   "formula": null,
+   "value": "RLSE SHIPPER"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "C7",
+   "formula": null,
+   "value": "CTRC#"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "D7",
+   "formula": null,
+   "value": "VOLUME"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "E7",
+   "formula": null,
+   "value": "RECEIPT POI"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "G7",
+   "formula": null,
+   "value": "DELIVERY POI"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "I7",
+   "formula": null,
+   "value": "RATE"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "J7",
+   "formula": null,
+   "value": "ENTITY"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "K7",
+   "formula": null,
+   "value": "CTRC#"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "L7",
+   "formula": null,
+   "value": "VOL"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "M7",
+   "formula": null,
+   "value": "% VOL COM"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "N7",
+   "formula": null,
+   "value": "RATE"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "Q7",
+   "formula": null,
+   "value": "START"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "R7",
+   "formula": null,
+   "value": "END"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "S7",
+   "formula": null,
+   "value": "CALL"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "T7",
+   "formula": null,
+   "value": "ARR"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "U7",
+   "formula": null,
+   "value": "STATUS"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "X7",
+   "formula": null,
+   "value": "Sched"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "A9",
+   "formula": null,
+   "value": 2501
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "B9",
+   "formula": null,
+   "value": "citizens utilities company"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "C9",
+   "formula": null,
+   "value": 20834
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "D9",
+   "formula": null,
+   "value": 25000
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "E9",
+   "formula": null,
+   "value": 56498
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "F9",
+   "formula": null,
+   "value": "bloomfield compressor"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "G9",
+   "formula": null,
+   "value": 56709
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "H9",
+   "formula": null,
+   "value": "thoreau/san juan area boundary"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "I9",
+   "formula": null,
+   "value": 0.101
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "J9",
+   "formula": null,
+   "value": "enron capital & trade resources corp."
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "K9",
+   "formula": null,
+   "value": 26519
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "L9",
+   "formula": null,
+   "value": 25000
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "N9",
+   "formula": null,
+   "value": 0.1052
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "O9",
+   "formula": null,
+   "value": 31
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "P9",
+   "formula": "ROUND(O9*N9*L9,2)",
+   "value": 81530
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "Q9",
+   "formula": null,
+   "value": 36100
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "R9",
+   "formula": null,
+   "value": 37195
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "S9",
+   "formula": null,
+   "value": "O"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "T9",
+   "formula": null,
+   "value": "Y"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "U9",
+   "formula": null,
+   "value": "Awarded"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "W9",
+   "formula": null,
+   "value": 100
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "X9",
+   "formula": null,
+   "value": "FTS-1"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "A10",
+   "formula": null,
+   "value": 2502
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "B10",
+   "formula": null,
+   "value": "citizens utilities company"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "C10",
+   "formula": null,
+   "value": 20822
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "D10",
+   "formula": null,
+   "value": 24750
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "E10",
+   "formula": null,
+   "value": 56709
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "F10",
+   "formula": null,
+   "value": "thoreau/san juan area boundary"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "G10",
+   "formula": null,
+   "value": 500134
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "H10",
+   "formula": null,
+   "value": "flagstaff delivery point"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "I10",
+   "formula": null,
+   "value": 0.2071
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "J10",
+   "formula": null,
+   "value": "enron capital & trade resources corp."
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "K10",
+   "formula": null,
+   "value": 26520
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "L10",
+   "formula": null,
+   "value": 24750
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "N10",
+   "formula": null,
+   "value": 0.2096
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "O10",
+   "formula": null,
+   "value": 31
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "P10",
+   "formula": "ROUND(O10*N10*L10,2)",
+   "value": 160815.6
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "Q10",
+   "formula": null,
+   "value": 36100
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "R10",
+   "formula": null,
+   "value": 37195
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "S10",
+   "formula": null,
+   "value": "O"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "T10",
+   "formula": null,
+   "value": "Y"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "U10",
+   "formula": null,
+   "value": "Awarded"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "W10",
+   "formula": null,
+   "value": 100
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "X10",
+   "formula": null,
+   "value": "FTS-1"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "A11",
+   "formula": null,
+   "value": 2502
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "B11",
+   "formula": null,
+   "value": "citizens utilities company"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "C11",
+   "formula": null,
+   "value": 20822
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "D11",
+   "formula": null,
+   "value": 250
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "E11",
+   "formula": null,
+   "value": 56709
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "F11",
+   "formula": null,
+   "value": "thoreau/san juan area boundary"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "G11",
+   "formula": null,
+   "value": 500619
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "H11",
+   "formula": null,
+   "value": "citizens forest branch"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "I11",
+   "formula": null,
+   "value": 0.2071
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "J11",
+   "formula": null,
+   "value": "enron capital & trade resources corp."
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "K11",
+   "formula": null,
+   "value": 26520
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "L11",
+   "formula": null,
+   "value": 250
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "N11",
+   "formula": null,
+   "value": 0.2096
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "O11",
+   "formula": null,
+   "value": 31
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "P11",
+   "formula": "161324.01-P10",
+   "value": 508.4100000000035
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "Q11",
+   "formula": null,
+   "value": 36100
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "R11",
+   "formula": null,
+   "value": 37195
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "S11",
+   "formula": null,
+   "value": "O"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "T11",
+   "formula": null,
+   "value": "Y"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "U11",
+   "formula": null,
+   "value": "Awarded"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "W11",
+   "formula": null,
+   "value": 100
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "X11",
+   "formula": null,
+   "value": "FTS-1"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "A12",
+   "formula": null,
+   "value": 3071
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "B12",
+   "formula": null,
+   "value": "pacific gas and electric company"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "C12",
+   "formula": null,
+   "value": 21175
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "D12",
+   "formula": null,
+   "value": 60000
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "E12",
+   "formula": null,
+   "value": 56498
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "F12",
+   "formula": null,
+   "value": "bloomfield compressor"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "G12",
+   "formula": null,
+   "value": 56709
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "H12",
+   "formula": null,
+   "value": "thoreau/san juan area boundary"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "I12",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "J12",
+   "formula": null,
+   "value": "pg&e energy trading-gas corporation"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "K12",
+   "formula": null,
+   "value": 27587
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "L12",
+   "formula": null,
+   "value": 60000
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "N12",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "O12",
+   "formula": null,
+   "value": 31
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "P12",
+   "formula": "ROUND(O12*N12*L12,2)",
+   "value": 0
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "Q12",
+   "formula": null,
+   "value": 37073
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "R12",
+   "formula": null,
+   "value": 37195
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "S12",
+   "formula": null,
+   "value": "N"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "T12",
+   "formula": null,
+   "value": "Y"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "U12",
+   "formula": null,
+   "value": "Awarded-Special Calc"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "V12",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "W12",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "X12",
+   "formula": null,
+   "value": "FTS-1"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "A13",
+   "formula": null,
+   "value": 3072
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "B13",
+   "formula": null,
+   "value": "pacific gas and electric company"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "C13",
+   "formula": null,
+   "value": 21165
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "D13",
+   "formula": null,
+   "value": 60000
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "E13",
+   "formula": null,
+   "value": 56709
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "F13",
+   "formula": null,
+   "value": "thoreau/san juan area boundary"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "G13",
+   "formula": null,
+   "value": 56698
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "H13",
+   "formula": null,
+   "value": "pg&e topock"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "I13",
+   "formula": null,
+   "value": 0.4455
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "J13",
+   "formula": null,
+   "value": "pg&e energy trading-gas corporation"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "K13",
+   "formula": null,
+   "value": 27586
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "L13",
+   "formula": null,
+   "value": 60000
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "N13",
+   "formula": null,
+   "value": 0.5767
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "O13",
+   "formula": null,
+   "value": 31
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "P13",
+   "formula": "ROUND(O13*N13*L13,2)",
+   "value": 1072662
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "Q13",
+   "formula": null,
+   "value": 37073
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "R13",
+   "formula": null,
+   "value": 37195
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "S13",
+   "formula": null,
+   "value": "N"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "T13",
+   "formula": null,
+   "value": "Y"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "U13",
+   "formula": null,
+   "value": "Awarded-Special Calc"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "V13",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "W13",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "X13",
+   "formula": null,
+   "value": "FTS-1"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "A14",
+   "formula": null,
+   "value": 3018
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "B14",
+   "formula": null,
+   "value": "pacific gas and electric company"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "C14",
+   "formula": null,
+   "value": 21175
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "D14",
+   "formula": null,
+   "value": 15000
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "E14",
+   "formula": null,
+   "value": 56498
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "F14",
+   "formula": null,
+   "value": "bloomfield compressor"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "G14",
+   "formula": null,
+   "value": 56709
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "H14",
+   "formula": null,
+   "value": "thoreau/san juan area boundary"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "I14",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "J14",
+   "formula": null,
+   "value": "sempra energy trading corp."
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "K14",
+   "formula": null,
+   "value": 27443
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "L14",
+   "formula": null,
+   "value": 15000
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "N14",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "O14",
+   "formula": null,
+   "value": 31
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "P14",
+   "formula": "ROUND(O14*N14*L14,2)",
+   "value": 0
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "Q14",
+   "formula": null,
+   "value": 37012
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "R14",
+   "formula": null,
+   "value": 37195
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "S14",
+   "formula": null,
+   "value": "N"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "T14",
+   "formula": null,
+   "value": "Y"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "U14",
+   "formula": null,
+   "value": "Awarded-Special Calc"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "V14",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "W14",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "X14",
+   "formula": null,
+   "value": "FTS-1"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "A15",
+   "formula": null,
+   "value": 3020
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "B15",
+   "formula": null,
+   "value": "pacific gas and electric company"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "C15",
+   "formula": null,
+   "value": 21165
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "D15",
+   "formula": null,
+   "value": 15000
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "E15",
+   "formula": null,
+   "value": 56709
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "F15",
+   "formula": null,
+   "value": "thoreau/san juan area boundary"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "G15",
+   "formula": null,
+   "value": 56698
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "H15",
+   "formula": null,
+   "value": "pg&e topock"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "I15",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "J15",
+   "formula": null,
+   "value": "sempra energy trading corp."
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "K15",
+   "formula": null,
+   "value": 27444
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "L15",
+   "formula": null,
+   "value": 15000
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "N15",
+   "formula": null,
+   "value": 1.0177
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "O15",
+   "formula": null,
+   "value": 31
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "P15",
+   "formula": "ROUND(O15*N15*L15,2)",
+   "value": 473230.5
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "Q15",
+   "formula": null,
+   "value": 37012
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "R15",
+   "formula": null,
+   "value": 37195
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "S15",
+   "formula": null,
+   "value": "N"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "T15",
+   "formula": null,
+   "value": "Y"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "U15",
+   "formula": null,
+   "value": "Awarded-Special Calc"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "V15",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "W15",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "X15",
+   "formula": null,
+   "value": "FTS-1"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "A16",
+   "formula": null,
+   "value": 3066
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "B16",
+   "formula": null,
+   "value": "pacific gas and electric company"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "C16",
+   "formula": null,
+   "value": 21175
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "D16",
+   "formula": null,
+   "value": 50000
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "E16",
+   "formula": null,
+   "value": 56498
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "F16",
+   "formula": null,
+   "value": "bloomfield compressor"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "G16",
+   "formula": null,
+   "value": 56709
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "H16",
+   "formula": null,
+   "value": "thoreau/san juan area boundary"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "I16",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "J16",
+   "formula": null,
+   "value": "texaco natural gas, inc."
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "K16",
+   "formula": null,
+   "value": 27567
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "L16",
+   "formula": null,
+   "value": 50000
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "N16",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "O16",
+   "formula": null,
+   "value": 31
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "P16",
+   "formula": "ROUND(O16*N16*L16,2)",
+   "value": 0
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "Q16",
+   "formula": null,
+   "value": 37043
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "R16",
+   "formula": null,
+   "value": 37195
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "S16",
+   "formula": null,
+   "value": "N"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "T16",
+   "formula": null,
+   "value": "Y"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "U16",
+   "formula": null,
+   "value": "Awarded-Special Calc"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "V16",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "W16",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "X16",
+   "formula": null,
+   "value": "FTS-1"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "A17",
+   "formula": null,
+   "value": 3067
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "B17",
+   "formula": null,
+   "value": "pacific gas and electric company"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "C17",
+   "formula": null,
+   "value": 21165
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "D17",
+   "formula": null,
+   "value": 50000
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "E17",
+   "formula": null,
+   "value": 56709
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "F17",
+   "formula": null,
+   "value": "thoreau/san juan area boundary"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "G17",
+   "formula": null,
+   "value": 56698
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "H17",
+   "formula": null,
+   "value": "pg&e topock"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "I17",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "J17",
+   "formula": null,
+   "value": "texaco natural gas, inc."
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "K17",
+   "formula": null,
+   "value": 27568
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "L17",
+   "formula": null,
+   "value": 50000
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "N17",
+   "formula": null,
+   "value": 0.6008
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "O17",
+   "formula": null,
+   "value": 31
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "P17",
+   "formula": "ROUND(O17*N17*L17,2)",
+   "value": 931240
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "Q17",
+   "formula": null,
+   "value": 37043
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "R17",
+   "formula": null,
+   "value": 37195
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "S17",
+   "formula": null,
+   "value": "N"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "T17",
+   "formula": null,
+   "value": "Y"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "U17",
+   "formula": null,
+   "value": "Awarded-Special Calc"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "V17",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "W17",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "X17",
+   "formula": null,
+   "value": "FTS-1"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "A18",
+   "formula": null,
+   "value": 3118
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "B18",
+   "formula": null,
+   "value": "pacific gas and electric company"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "C18",
+   "formula": null,
+   "value": 21175
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "D18",
+   "formula": null,
+   "value": 25000
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "E18",
+   "formula": null,
+   "value": 56498
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "F18",
+   "formula": null,
+   "value": "bloomfield compressor"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "G18",
+   "formula": null,
+   "value": 56709
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "H18",
+   "formula": null,
+   "value": "thoreau/san juan area boundary"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "I18",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "J18",
+   "formula": null,
+   "value": "bp energy company"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "K18",
+   "formula": null,
+   "value": 27676
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "L18",
+   "formula": null,
+   "value": 25000
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "N18",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "O18",
+   "formula": null,
+   "value": 31
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "P18",
+   "formula": "ROUND(O18*N18*L18,2)",
+   "value": 0
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "Q18",
+   "formula": null,
+   "value": 37104
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "R18",
+   "formula": null,
+   "value": 37134
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "S18",
+   "formula": null,
+   "value": "N"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "T18",
+   "formula": null,
+   "value": "Y"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "U18",
+   "formula": null,
+   "value": "Awarded"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "V18",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "W18",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "X18",
+   "formula": null,
+   "value": "FTS-1"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "A19",
+   "formula": null,
+   "value": 3119
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "B19",
+   "formula": null,
+   "value": "pacific gas and electric company"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "C19",
+   "formula": null,
+   "value": 21165
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "D19",
+   "formula": null,
+   "value": 25000
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "E19",
+   "formula": null,
+   "value": 56709
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "F19",
+   "formula": null,
+   "value": "thoreau/san juan area boundary"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "G19",
+   "formula": null,
+   "value": 56698
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "H19",
+   "formula": null,
+   "value": "pg&e topock"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "I19",
+   "formula": null,
+   "value": 1.13
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "J19",
+   "formula": null,
+   "value": "bp energy company"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "K19",
+   "formula": null,
+   "value": 27675
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "L19",
+   "formula": null,
+   "value": 25000
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "N19",
+   "formula": null,
+   "value": 1.13
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "O19",
+   "formula": null,
+   "value": 31
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "P19",
+   "formula": "ROUND(O19*N19*L19,2)",
+   "value": 875750
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "Q19",
+   "formula": null,
+   "value": 37104
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "R19",
+   "formula": null,
+   "value": 37134
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "S19",
+   "formula": null,
+   "value": "N"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "T19",
+   "formula": null,
+   "value": "Y"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "U19",
+   "formula": null,
+   "value": "Awarded"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "V19",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "W19",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "X19",
+   "formula": null,
+   "value": "FTS-1"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "A20",
+   "formula": null,
+   "value": 3111
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "B20",
+   "formula": null,
+   "value": "southern california gas company"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "C20",
+   "formula": null,
+   "value": 8255
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "D20",
+   "formula": null,
+   "value": 481
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "E20",
+   "formula": null,
+   "value": 58646
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "F20",
+   "formula": null,
+   "value": "west texas pool"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "G20",
+   "formula": null,
+   "value": 10487
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "H20",
+   "formula": null,
+   "value": "socal needles"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "I20",
+   "formula": null,
+   "value": 0.4006
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "J20",
+   "formula": null,
+   "value": "acn power, inc."
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "K20",
+   "formula": null,
+   "value": 27671
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "L20",
+   "formula": null,
+   "value": 481
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "N20",
+   "formula": null,
+   "value": 0.4006
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "O20",
+   "formula": null,
+   "value": 31
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "P20",
+   "formula": "ROUND(O20*N20*L20,2)",
+   "value": 5973.35
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "Q20",
+   "formula": null,
+   "value": 37104
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "R20",
+   "formula": null,
+   "value": 37134
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "S20",
+   "formula": null,
+   "value": "N"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "T20",
+   "formula": null,
+   "value": "Y"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "U20",
+   "formula": null,
+   "value": "Awarded"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "V20",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "W20",
+   "formula": null,
+   "value": 100
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "X20",
+   "formula": null,
+   "value": "FTS-1"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "A21",
+   "formula": null,
+   "value": 3114
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "B21",
+   "formula": null,
+   "value": "southern california gas company"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "C21",
+   "formula": null,
+   "value": 8255
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "D21",
+   "formula": null,
+   "value": 2314
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "E21",
+   "formula": null,
+   "value": 58646
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "F21",
+   "formula": null,
+   "value": "west texas pool"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "G21",
+   "formula": null,
+   "value": 10487
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "H21",
+   "formula": null,
+   "value": "socal needles"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "I21",
+   "formula": null,
+   "value": 0.4006
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "J21",
+   "formula": null,
+   "value": "enron energy services, inc."
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "K21",
+   "formula": null,
+   "value": 27668
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "L21",
+   "formula": null,
+   "value": 2314
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "N21",
+   "formula": null,
+   "value": 0.4006
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "O21",
+   "formula": null,
+   "value": 31
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "P21",
+   "formula": "ROUND(O21*N21*L21,2)",
+   "value": 28736.64
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "Q21",
+   "formula": null,
+   "value": 37104
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "R21",
+   "formula": null,
+   "value": 37134
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "S21",
+   "formula": null,
+   "value": "N"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "T21",
+   "formula": null,
+   "value": "Y"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "U21",
+   "formula": null,
+   "value": "Awarded"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "V21",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "W21",
+   "formula": null,
+   "value": 100
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "X21",
+   "formula": null,
+   "value": "FTS-1"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "A22",
+   "formula": null,
+   "value": 3116
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "B22",
+   "formula": null,
+   "value": "southern california gas company"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "C22",
+   "formula": null,
+   "value": 8255
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "D22",
+   "formula": null,
+   "value": 7
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "E22",
+   "formula": null,
+   "value": 58646
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "F22",
+   "formula": null,
+   "value": "west texas pool"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "G22",
+   "formula": null,
+   "value": 10487
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "H22",
+   "formula": null,
+   "value": "socal needles"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "I22",
+   "formula": null,
+   "value": 0.4006
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "J22",
+   "formula": null,
+   "value": "enron energy services, inc."
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "K22",
+   "formula": null,
+   "value": 27670
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "L22",
+   "formula": null,
+   "value": 7
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "N22",
+   "formula": null,
+   "value": 0.4006
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "O22",
+   "formula": null,
+   "value": 31
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "P22",
+   "formula": "ROUND(O22*N22*L22,2)",
+   "value": 86.93
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "Q22",
+   "formula": null,
+   "value": 37104
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "R22",
+   "formula": null,
+   "value": 37134
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "S22",
+   "formula": null,
+   "value": "N"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "T22",
+   "formula": null,
+   "value": "Y"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "U22",
+   "formula": null,
+   "value": "Awarded"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "V22",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "W22",
+   "formula": null,
+   "value": 100
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "X22",
+   "formula": null,
+   "value": "FTS-1"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "A23",
+   "formula": null,
+   "value": 3115
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "B23",
+   "formula": null,
+   "value": "southern california gas company"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "C23",
+   "formula": null,
+   "value": 8255
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "D23",
+   "formula": null,
+   "value": 11
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "E23",
+   "formula": null,
+   "value": 58646
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "F23",
+   "formula": null,
+   "value": "west texas pool"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "G23",
+   "formula": null,
+   "value": 10487
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "H23",
+   "formula": null,
+   "value": "socal needles"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "I23",
+   "formula": null,
+   "value": 0.4006
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "J23",
+   "formula": null,
+   "value": "enron energy services, inc."
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "K23",
+   "formula": null,
+   "value": 27669
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "L23",
+   "formula": null,
+   "value": 11
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "N23",
+   "formula": null,
+   "value": 0.4006
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "O23",
+   "formula": null,
+   "value": 31
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "P23",
+   "formula": "ROUND(O23*N23*L23,2)",
+   "value": 136.6
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "Q23",
+   "formula": null,
+   "value": 37104
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "R23",
+   "formula": null,
+   "value": 37134
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "S23",
+   "formula": null,
+   "value": "N"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "T23",
+   "formula": null,
+   "value": "Y"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "U23",
+   "formula": null,
+   "value": "Awarded"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "V23",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "W23",
+   "formula": null,
+   "value": 100
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "X23",
+   "formula": null,
+   "value": "FTS-1"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "A24",
+   "formula": null,
+   "value": 3113
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "B24",
+   "formula": null,
+   "value": "southern california gas company"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "C24",
+   "formula": null,
+   "value": 8255
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "D24",
+   "formula": null,
+   "value": 306
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "E24",
+   "formula": null,
+   "value": 58646
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "F24",
+   "formula": null,
+   "value": "west texas pool"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "G24",
+   "formula": null,
+   "value": 10487
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "H24",
+   "formula": null,
+   "value": "socal needles"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "I24",
+   "formula": null,
+   "value": 0.4006
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "J24",
+   "formula": null,
+   "value": "exelon energy ohio, inc."
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "K24",
+   "formula": null,
+   "value": 27667
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "L24",
+   "formula": null,
+   "value": 306
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "N24",
+   "formula": null,
+   "value": 0.4006
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "O24",
+   "formula": null,
+   "value": 31
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "P24",
+   "formula": "ROUND(O24*N24*L24,2)",
+   "value": 3800.09
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "Q24",
+   "formula": null,
+   "value": 37104
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "R24",
+   "formula": null,
+   "value": 37134
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "S24",
+   "formula": null,
+   "value": "N"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "T24",
+   "formula": null,
+   "value": "Y"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "U24",
+   "formula": null,
+   "value": "Awarded"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "V24",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "W24",
+   "formula": null,
+   "value": 100
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "X24",
+   "formula": null,
+   "value": "FTS-1"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "A25",
+   "formula": null,
+   "value": 3112
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "B25",
+   "formula": null,
+   "value": "southern california gas company"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "C25",
+   "formula": null,
+   "value": 8255
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "D25",
+   "formula": null,
+   "value": 208
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "E25",
+   "formula": null,
+   "value": 58649
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "F25",
+   "formula": null,
+   "value": "central pool"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "G25",
+   "formula": null,
+   "value": 10487
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "H25",
+   "formula": null,
+   "value": "socal needles"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "I25",
+   "formula": null,
+   "value": 0.4006
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "J25",
+   "formula": null,
+   "value": "sempra energy solutions, llc"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "K25",
+   "formula": null,
+   "value": 27673
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "L25",
+   "formula": null,
+   "value": 208
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "N25",
+   "formula": null,
+   "value": 0.4006
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "O25",
+   "formula": null,
+   "value": 31
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "P25",
+   "formula": "ROUND(O25*N25*L25,2)",
+   "value": 2583.07
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "Q25",
+   "formula": null,
+   "value": 37104
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "R25",
+   "formula": null,
+   "value": 37134
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "S25",
+   "formula": null,
+   "value": "N"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "T25",
+   "formula": null,
+   "value": "Y"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "U25",
+   "formula": null,
+   "value": "Awarded"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "V25",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "W25",
+   "formula": null,
+   "value": 100
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "X25",
+   "formula": null,
+   "value": "FTS-1"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "A26",
+   "formula": null,
+   "value": 3117
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "B26",
+   "formula": null,
+   "value": "southern california gas company"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "C26",
+   "formula": null,
+   "value": 8255
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "D26",
+   "formula": null,
+   "value": 1267
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "E26",
+   "formula": null,
+   "value": 58646
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "F26",
+   "formula": null,
+   "value": "west texas pool"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "G26",
+   "formula": null,
+   "value": 10487
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "H26",
+   "formula": null,
+   "value": "socal needles"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "I26",
+   "formula": null,
+   "value": 0.4006
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "J26",
+   "formula": null,
+   "value": "txu energy trading california"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "K26",
+   "formula": null,
+   "value": 27672
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "L26",
+   "formula": null,
+   "value": 1267
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "N26",
+   "formula": null,
+   "value": 0.4006
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "O26",
+   "formula": null,
+   "value": 31
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "P26",
+   "formula": "ROUND(O26*N26*L26,2)",
+   "value": 15734.37
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "Q26",
+   "formula": null,
+   "value": 37104
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "R26",
+   "formula": null,
+   "value": 37134
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "S26",
+   "formula": null,
+   "value": "N"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "T26",
+   "formula": null,
+   "value": "Y"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "U26",
+   "formula": null,
+   "value": "Awarded"
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "V26",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "W26",
+   "formula": null,
+   "value": 100
+  },
+  {
+   "sheet": "sort by releasing shipper",
+   "addr": "X26",
+   "formula": null,
+   "value": "FTS-1"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "A1",
+   "formula": null,
+   "value": "TRANSWESTERN PIPELINE COMPANY"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "AA1",
+   "formula": null,
+   "value": "Rate calculation is based on the spread of two indices less variable charges (fuel/usage), with a min of $0.00 and max of max tariff rate.  PG&E to provide index price calc."
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "A2",
+   "formula": null,
+   "value": "CAPACITY RELEASE REPORT"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "AA2",
+   "formula": null,
+   "value": "Settlement Based Max Reservation Rates and TCR Surcharges changed eff 11/1/00; GRD rate changed eff 1/1/00."
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "A3",
+   "formula": null,
+   "value": "8/1/2001 THROUGH 8/31/2001"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "A6",
+   "formula": null,
+   "value": "                                                                                                                                                                                                                                                               "
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "C6",
+   "formula": null,
+   "value": "RLSE"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "E6",
+   "formula": null,
+   "value": "REPLACEMENT"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "G6",
+   "formula": null,
+   "value": "REPLACEMENT"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "I6",
+   "formula": null,
+   "value": "OFFER"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "J6",
+   "formula": null,
+   "value": "REPLACEMENT"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "L6",
+   "formula": null,
+   "value": "REPLACEMENT"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "M6",
+   "formula": null,
+   "value": "1-PART"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "Q6",
+   "formula": null,
+   "value": "TERM"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "R6",
+   "formula": null,
+   "value": "TERM"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "S6",
+   "formula": null,
+   "value": "RE-"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "T6",
+   "formula": null,
+   "value": "PRE-"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "X6",
+   "formula": null,
+   "value": "Rate"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "A7",
+   "formula": null,
+   "value": "REL #"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "B7",
+   "formula": null,
+   "value": "RLSE SHIPPER"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "C7",
+   "formula": null,
+   "value": "CTRC#"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "D7",
+   "formula": null,
+   "value": "VOLUME"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "E7",
+   "formula": null,
+   "value": "RECEIPT POI"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "G7",
+   "formula": null,
+   "value": "DELIVERY POI"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "I7",
+   "formula": null,
+   "value": "RATE"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "J7",
+   "formula": null,
+   "value": "ENTITY"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "K7",
+   "formula": null,
+   "value": "CTRC#"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "L7",
+   "formula": null,
+   "value": "VOL"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "M7",
+   "formula": null,
+   "value": "% VOL COM"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "N7",
+   "formula": null,
+   "value": "RATE"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "Q7",
+   "formula": null,
+   "value": "START"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "R7",
+   "formula": null,
+   "value": "END"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "S7",
+   "formula": null,
+   "value": "CALL"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "T7",
+   "formula": null,
+   "value": "ARR"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "U7",
+   "formula": null,
+   "value": "STATUS"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "X7",
+   "formula": null,
+   "value": "Sched"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "A9",
+   "formula": null,
+   "value": 3111
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "B9",
+   "formula": null,
+   "value": "southern california gas company"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "C9",
+   "formula": null,
+   "value": 8255
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "D9",
+   "formula": null,
+   "value": 481
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "E9",
+   "formula": null,
+   "value": 58646
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "F9",
+   "formula": null,
+   "value": "west texas pool"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "G9",
+   "formula": null,
+   "value": 10487
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "H9",
+   "formula": null,
+   "value": "socal needles"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "I9",
+   "formula": null,
+   "value": 0.4006
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "J9",
+   "formula": null,
+   "value": "acn power, inc."
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "K9",
+   "formula": null,
+   "value": 27671
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "L9",
+   "formula": null,
+   "value": 481
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "N9",
+   "formula": null,
+   "value": 0.4006
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "O9",
+   "formula": null,
+   "value": 153
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "P9",
+   "formula": null,
+   "value": 29481.3558
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "Q9",
+   "formula": null,
+   "value": 37104
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "R9",
+   "formula": null,
+   "value": 37134
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "S9",
+   "formula": null,
+   "value": "N"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "T9",
+   "formula": null,
+   "value": "Y"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "U9",
+   "formula": null,
+   "value": "Awarded"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "V9",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "W9",
+   "formula": null,
+   "value": 100
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "X9",
+   "formula": null,
+   "value": "FTS-1"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "A10",
+   "formula": null,
+   "value": 3118
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "B10",
+   "formula": null,
+   "value": "pacific gas and electric company"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "C10",
+   "formula": null,
+   "value": 21175
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "D10",
+   "formula": null,
+   "value": 25000
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "E10",
+   "formula": null,
+   "value": 56498
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "F10",
+   "formula": null,
+   "value": "bloomfield compressor"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "G10",
+   "formula": null,
+   "value": 56709
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "H10",
+   "formula": null,
+   "value": "thoreau/san juan area boundary"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "I10",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "J10",
+   "formula": null,
+   "value": "bp energy company"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "K10",
+   "formula": null,
+   "value": 27676
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "L10",
+   "formula": null,
+   "value": 25000
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "N10",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "O10",
+   "formula": null,
+   "value": 153
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "P10",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "Q10",
+   "formula": null,
+   "value": 37104
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "R10",
+   "formula": null,
+   "value": 37134
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "S10",
+   "formula": null,
+   "value": "N"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "T10",
+   "formula": null,
+   "value": "Y"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "U10",
+   "formula": null,
+   "value": "Awarded"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "V10",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "W10",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "X10",
+   "formula": null,
+   "value": "FTS-1"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "A11",
+   "formula": null,
+   "value": 3119
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "B11",
+   "formula": null,
+   "value": "pacific gas and electric company"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "C11",
+   "formula": null,
+   "value": 21165
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "D11",
+   "formula": null,
+   "value": 25000
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "E11",
+   "formula": null,
+   "value": 56709
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "F11",
+   "formula": null,
+   "value": "thoreau/san juan area boundary"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "G11",
+   "formula": null,
+   "value": 56698
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "H11",
+   "formula": null,
+   "value": "pg&e topock"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "I11",
+   "formula": null,
+   "value": 1.13
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "J11",
+   "formula": null,
+   "value": "bp energy company"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "K11",
+   "formula": null,
+   "value": 27675
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "L11",
+   "formula": null,
+   "value": 25000
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "N11",
+   "formula": null,
+   "value": 1.13
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "O11",
+   "formula": null,
+   "value": 153
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "P11",
+   "formula": null,
+   "value": 4322250
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "Q11",
+   "formula": null,
+   "value": 37104
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "R11",
+   "formula": null,
+   "value": 37134
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "S11",
+   "formula": null,
+   "value": "N"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "T11",
+   "formula": null,
+   "value": "Y"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "U11",
+   "formula": null,
+   "value": "Awarded"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "V11",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "W11",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "X11",
+   "formula": null,
+   "value": "FTS-1"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "A12",
+   "formula": null,
+   "value": 2501
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "B12",
+   "formula": null,
+   "value": "citizens utilities company"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "C12",
+   "formula": null,
+   "value": 20834
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "D12",
+   "formula": null,
+   "value": 25000
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "E12",
+   "formula": null,
+   "value": 56498
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "F12",
+   "formula": null,
+   "value": "bloomfield compressor"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "G12",
+   "formula": null,
+   "value": 56709
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "H12",
+   "formula": null,
+   "value": "thoreau/san juan area boundary"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "I12",
+   "formula": null,
+   "value": 0.101
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "J12",
+   "formula": null,
+   "value": "enron capital & trade resources corp."
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "K12",
+   "formula": null,
+   "value": 26519
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "L12",
+   "formula": null,
+   "value": 25000
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "N12",
+   "formula": null,
+   "value": 0.1052
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "O12",
+   "formula": null,
+   "value": 153
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "P12",
+   "formula": null,
+   "value": 386325
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "Q12",
+   "formula": null,
+   "value": 36100
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "R12",
+   "formula": null,
+   "value": 37195
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "S12",
+   "formula": null,
+   "value": "O"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "T12",
+   "formula": null,
+   "value": "Y"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "U12",
+   "formula": null,
+   "value": "Awarded"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "W12",
+   "formula": null,
+   "value": 100
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "X12",
+   "formula": null,
+   "value": "FTS-1"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "A13",
+   "formula": null,
+   "value": 2502
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "B13",
+   "formula": null,
+   "value": "citizens utilities company"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "C13",
+   "formula": null,
+   "value": 20822
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "D13",
+   "formula": null,
+   "value": 24750
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "E13",
+   "formula": null,
+   "value": 56709
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "F13",
+   "formula": null,
+   "value": "thoreau/san juan area boundary"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "G13",
+   "formula": null,
+   "value": 500134
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "H13",
+   "formula": null,
+   "value": "flagstaff delivery point"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "I13",
+   "formula": null,
+   "value": 0.2071
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "J13",
+   "formula": null,
+   "value": "enron capital & trade resources corp."
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "K13",
+   "formula": null,
+   "value": 26520
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "L13",
+   "formula": null,
+   "value": 24750
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "N13",
+   "formula": null,
+   "value": 0.2096
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "O13",
+   "formula": null,
+   "value": 153
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "P13",
+   "formula": null,
+   "value": 792157.5
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "Q13",
+   "formula": null,
+   "value": 36100
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "R13",
+   "formula": null,
+   "value": 37195
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "S13",
+   "formula": null,
+   "value": "O"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "T13",
+   "formula": null,
+   "value": "Y"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "U13",
+   "formula": null,
+   "value": "Awarded"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "W13",
+   "formula": null,
+   "value": 100
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "X13",
+   "formula": null,
+   "value": "FTS-1"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "A14",
+   "formula": null,
+   "value": 2502
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "B14",
+   "formula": null,
+   "value": "citizens utilities company"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "C14",
+   "formula": null,
+   "value": 20822
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "D14",
+   "formula": null,
+   "value": 250
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "E14",
+   "formula": null,
+   "value": 56709
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "F14",
+   "formula": null,
+   "value": "thoreau/san juan area boundary"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "G14",
+   "formula": null,
+   "value": 500619
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "H14",
+   "formula": null,
+   "value": "citizens forest branch"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "I14",
+   "formula": null,
+   "value": 0.2071
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "J14",
+   "formula": null,
+   "value": "enron capital & trade resources corp."
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "K14",
+   "formula": null,
+   "value": 26520
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "L14",
+   "formula": null,
+   "value": 250
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "N14",
+   "formula": null,
+   "value": 0.2096
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "O14",
+   "formula": null,
+   "value": 153
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "P14",
+   "formula": null,
+   "value": 792157.5
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "Q14",
+   "formula": null,
+   "value": 36100
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "R14",
+   "formula": null,
+   "value": 37195
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "S14",
+   "formula": null,
+   "value": "O"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "T14",
+   "formula": null,
+   "value": "Y"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "U14",
+   "formula": null,
+   "value": "Awarded"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "W14",
+   "formula": null,
+   "value": 100
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "X14",
+   "formula": null,
+   "value": "FTS-1"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "A15",
+   "formula": null,
+   "value": 3114
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "B15",
+   "formula": null,
+   "value": "southern california gas company"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "C15",
+   "formula": null,
+   "value": 8255
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "D15",
+   "formula": null,
+   "value": 2314
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "E15",
+   "formula": null,
+   "value": 58646
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "F15",
+   "formula": null,
+   "value": "west texas pool"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "G15",
+   "formula": null,
+   "value": 10487
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "H15",
+   "formula": null,
+   "value": "socal needles"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "I15",
+   "formula": null,
+   "value": 0.4006
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "J15",
+   "formula": null,
+   "value": "enron energy services, inc."
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "K15",
+   "formula": null,
+   "value": 27668
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "L15",
+   "formula": null,
+   "value": 2314
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "N15",
+   "formula": null,
+   "value": 0.4006
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "O15",
+   "formula": null,
+   "value": 153
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "P15",
+   "formula": null,
+   "value": 141829.2252
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "Q15",
+   "formula": null,
+   "value": 37104
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "R15",
+   "formula": null,
+   "value": 37134
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "S15",
+   "formula": null,
+   "value": "N"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "T15",
+   "formula": null,
+   "value": "Y"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "U15",
+   "formula": null,
+   "value": "Awarded"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "V15",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "W15",
+   "formula": null,
+   "value": 100
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "X15",
+   "formula": null,
+   "value": "FTS-1"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "A16",
+   "formula": null,
+   "value": 3115
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "B16",
+   "formula": null,
+   "value": "southern california gas company"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "C16",
+   "formula": null,
+   "value": 8255
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "D16",
+   "formula": null,
+   "value": 11
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "E16",
+   "formula": null,
+   "value": 58646
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "F16",
+   "formula": null,
+   "value": "west texas pool"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "G16",
+   "formula": null,
+   "value": 10487
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "H16",
+   "formula": null,
+   "value": "socal needles"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "I16",
+   "formula": null,
+   "value": 0.4006
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "J16",
+   "formula": null,
+   "value": "enron energy services, inc."
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "K16",
+   "formula": null,
+   "value": 27669
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "L16",
+   "formula": null,
+   "value": 11
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "N16",
+   "formula": null,
+   "value": 0.4006
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "O16",
+   "formula": null,
+   "value": 153
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "P16",
+   "formula": null,
+   "value": 674.2098
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "Q16",
+   "formula": null,
+   "value": 37104
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "R16",
+   "formula": null,
+   "value": 37134
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "S16",
+   "formula": null,
+   "value": "N"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "T16",
+   "formula": null,
+   "value": "Y"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "U16",
+   "formula": null,
+   "value": "Awarded"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "V16",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "W16",
+   "formula": null,
+   "value": 100
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "X16",
+   "formula": null,
+   "value": "FTS-1"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "A17",
+   "formula": null,
+   "value": 3116
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "B17",
+   "formula": null,
+   "value": "southern california gas company"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "C17",
+   "formula": null,
+   "value": 8255
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "D17",
+   "formula": null,
+   "value": 7
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "E17",
+   "formula": null,
+   "value": 58646
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "F17",
+   "formula": null,
+   "value": "west texas pool"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "G17",
+   "formula": null,
+   "value": 10487
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "H17",
+   "formula": null,
+   "value": "socal needles"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "I17",
+   "formula": null,
+   "value": 0.4006
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "J17",
+   "formula": null,
+   "value": "enron energy services, inc."
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "K17",
+   "formula": null,
+   "value": 27670
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "L17",
+   "formula": null,
+   "value": 7
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "N17",
+   "formula": null,
+   "value": 0.4006
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "O17",
+   "formula": null,
+   "value": 153
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "P17",
+   "formula": null,
+   "value": 429.0426
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "Q17",
+   "formula": null,
+   "value": 37104
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "R17",
+   "formula": null,
+   "value": 37134
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "S17",
+   "formula": null,
+   "value": "N"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "T17",
+   "formula": null,
+   "value": "Y"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "U17",
+   "formula": null,
+   "value": "Awarded"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "V17",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "W17",
+   "formula": null,
+   "value": 100
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "X17",
+   "formula": null,
+   "value": "FTS-1"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "A18",
+   "formula": null,
+   "value": 3113
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "B18",
+   "formula": null,
+   "value": "southern california gas company"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "C18",
+   "formula": null,
+   "value": 8255
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "D18",
+   "formula": null,
+   "value": 306
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "E18",
+   "formula": null,
+   "value": 58646
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "F18",
+   "formula": null,
+   "value": "west texas pool"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "G18",
+   "formula": null,
+   "value": 10487
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "H18",
+   "formula": null,
+   "value": "socal needles"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "I18",
+   "formula": null,
+   "value": 0.4006
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "J18",
+   "formula": null,
+   "value": "exelon energy ohio, inc."
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "K18",
+   "formula": null,
+   "value": 27667
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "L18",
+   "formula": null,
+   "value": 306
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "N18",
+   "formula": null,
+   "value": 0.4006
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "O18",
+   "formula": null,
+   "value": 153
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "P18",
+   "formula": null,
+   "value": 18755.2908
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "Q18",
+   "formula": null,
+   "value": 37104
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "R18",
+   "formula": null,
+   "value": 37134
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "S18",
+   "formula": null,
+   "value": "N"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "T18",
+   "formula": null,
+   "value": "Y"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "U18",
+   "formula": null,
+   "value": "Awarded"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "V18",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "W18",
+   "formula": null,
+   "value": 100
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "X18",
+   "formula": null,
+   "value": "FTS-1"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "A19",
+   "formula": null,
+   "value": 3072
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "B19",
+   "formula": null,
+   "value": "pacific gas and electric company"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "C19",
+   "formula": null,
+   "value": 21165
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "D19",
+   "formula": null,
+   "value": 60000
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "E19",
+   "formula": null,
+   "value": 56709
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "F19",
+   "formula": null,
+   "value": "thoreau/san juan area boundary"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "G19",
+   "formula": null,
+   "value": 56698
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "H19",
+   "formula": null,
+   "value": "pg&e topock"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "I19",
+   "formula": null,
+   "value": 0.4455
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "J19",
+   "formula": null,
+   "value": "pg&e energy trading-gas corporation"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "K19",
+   "formula": null,
+   "value": 27586
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "L19",
+   "formula": null,
+   "value": 60000
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "N19",
+   "formula": null,
+   "value": 0.5767
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "O19",
+   "formula": null,
+   "value": 153
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "P19",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "Q19",
+   "formula": null,
+   "value": 37073
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "R19",
+   "formula": null,
+   "value": 37195
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "S19",
+   "formula": null,
+   "value": "N"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "T19",
+   "formula": null,
+   "value": "Y"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "U19",
+   "formula": null,
+   "value": "Awarded-Special Calc"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "V19",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "W19",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "X19",
+   "formula": null,
+   "value": "FTS-1"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "A20",
+   "formula": null,
+   "value": 3071
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "B20",
+   "formula": null,
+   "value": "pacific gas and electric company"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "C20",
+   "formula": null,
+   "value": 21175
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "D20",
+   "formula": null,
+   "value": 60000
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "E20",
+   "formula": null,
+   "value": 56498
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "F20",
+   "formula": null,
+   "value": "bloomfield compressor"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "G20",
+   "formula": null,
+   "value": 56709
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "H20",
+   "formula": null,
+   "value": "thoreau/san juan area boundary"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "I20",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "J20",
+   "formula": null,
+   "value": "pg&e energy trading-gas corporation"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "K20",
+   "formula": null,
+   "value": 27587
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "L20",
+   "formula": null,
+   "value": 60000
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "N20",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "O20",
+   "formula": null,
+   "value": 153
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "P20",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "Q20",
+   "formula": null,
+   "value": 37073
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "R20",
+   "formula": null,
+   "value": 37195
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "S20",
+   "formula": null,
+   "value": "N"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "T20",
+   "formula": null,
+   "value": "Y"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "U20",
+   "formula": null,
+   "value": "Awarded-Special Calc"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "V20",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "W20",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "X20",
+   "formula": null,
+   "value": "FTS-1"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "A21",
+   "formula": null,
+   "value": 3112
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "B21",
+   "formula": null,
+   "value": "southern california gas company"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "C21",
+   "formula": null,
+   "value": 8255
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "D21",
+   "formula": null,
+   "value": 208
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "E21",
+   "formula": null,
+   "value": 58649
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "F21",
+   "formula": null,
+   "value": "central pool"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "G21",
+   "formula": null,
+   "value": 10487
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "H21",
+   "formula": null,
+   "value": "socal needles"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "I21",
+   "formula": null,
+   "value": 0.4006
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "J21",
+   "formula": null,
+   "value": "sempra energy solutions, llc"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "K21",
+   "formula": null,
+   "value": 27673
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "L21",
+   "formula": null,
+   "value": 208
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "N21",
+   "formula": null,
+   "value": 0.4006
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "O21",
+   "formula": null,
+   "value": 153
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "P21",
+   "formula": null,
+   "value": 12748.6944
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "Q21",
+   "formula": null,
+   "value": 37104
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "R21",
+   "formula": null,
+   "value": 37134
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "S21",
+   "formula": null,
+   "value": "N"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "T21",
+   "formula": null,
+   "value": "Y"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "U21",
+   "formula": null,
+   "value": "Awarded"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "V21",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "W21",
+   "formula": null,
+   "value": 100
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "X21",
+   "formula": null,
+   "value": "FTS-1"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "A22",
+   "formula": null,
+   "value": 3018
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "B22",
+   "formula": null,
+   "value": "pacific gas and electric company"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "C22",
+   "formula": null,
+   "value": 21175
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "D22",
+   "formula": null,
+   "value": 15000
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "E22",
+   "formula": null,
+   "value": 56498
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "F22",
+   "formula": null,
+   "value": "bloomfield compressor"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "G22",
+   "formula": null,
+   "value": 56709
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "H22",
+   "formula": null,
+   "value": "thoreau/san juan area boundary"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "I22",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "J22",
+   "formula": null,
+   "value": "sempra energy trading corp."
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "K22",
+   "formula": null,
+   "value": 27443
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "L22",
+   "formula": null,
+   "value": 15000
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "N22",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "O22",
+   "formula": null,
+   "value": 153
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "P22",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "Q22",
+   "formula": null,
+   "value": 37012
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "R22",
+   "formula": null,
+   "value": 37195
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "S22",
+   "formula": null,
+   "value": "N"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "T22",
+   "formula": null,
+   "value": "Y"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "U22",
+   "formula": null,
+   "value": "Awarded-Special Calc"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "V22",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "W22",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "X22",
+   "formula": null,
+   "value": "FTS-1"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "A23",
+   "formula": null,
+   "value": 3020
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "B23",
+   "formula": null,
+   "value": "pacific gas and electric company"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "C23",
+   "formula": null,
+   "value": 21165
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "D23",
+   "formula": null,
+   "value": 15000
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "E23",
+   "formula": null,
+   "value": 56709
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "F23",
+   "formula": null,
+   "value": "thoreau/san juan area boundary"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "G23",
+   "formula": null,
+   "value": 56698
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "H23",
+   "formula": null,
+   "value": "pg&e topock"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "I23",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "J23",
+   "formula": null,
+   "value": "sempra energy trading corp."
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "K23",
+   "formula": null,
+   "value": 27444
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "L23",
+   "formula": null,
+   "value": 15000
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "N23",
+   "formula": null,
+   "value": 1.0177
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "O23",
+   "formula": null,
+   "value": 153
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "P23",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "Q23",
+   "formula": null,
+   "value": 37012
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "R23",
+   "formula": null,
+   "value": 37195
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "S23",
+   "formula": null,
+   "value": "N"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "T23",
+   "formula": null,
+   "value": "Y"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "U23",
+   "formula": null,
+   "value": "Awarded-Special Calc"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "V23",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "W23",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "X23",
+   "formula": null,
+   "value": "FTS-1"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "A24",
+   "formula": null,
+   "value": 3066
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "B24",
+   "formula": null,
+   "value": "pacific gas and electric company"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "C24",
+   "formula": null,
+   "value": 21175
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "D24",
+   "formula": null,
+   "value": 50000
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "E24",
+   "formula": null,
+   "value": 56498
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "F24",
+   "formula": null,
+   "value": "bloomfield compressor"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "G24",
+   "formula": null,
+   "value": 56709
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "H24",
+   "formula": null,
+   "value": "thoreau/san juan area boundary"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "I24",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "J24",
+   "formula": null,
+   "value": "texaco natural gas, inc."
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "K24",
+   "formula": null,
+   "value": 27567
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "L24",
+   "formula": null,
+   "value": 50000
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "N24",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "O24",
+   "formula": null,
+   "value": 153
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "P24",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "Q24",
+   "formula": null,
+   "value": 37043
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "R24",
+   "formula": null,
+   "value": 37195
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "S24",
+   "formula": null,
+   "value": "N"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "T24",
+   "formula": null,
+   "value": "Y"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "U24",
+   "formula": null,
+   "value": "Awarded-Special Calc"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "V24",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "W24",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "X24",
+   "formula": null,
+   "value": "FTS-1"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "A25",
+   "formula": null,
+   "value": 3067
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "B25",
+   "formula": null,
+   "value": "pacific gas and electric company"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "C25",
+   "formula": null,
+   "value": 21165
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "D25",
+   "formula": null,
+   "value": 50000
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "E25",
+   "formula": null,
+   "value": 56709
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "F25",
+   "formula": null,
+   "value": "thoreau/san juan area boundary"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "G25",
+   "formula": null,
+   "value": 56698
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "H25",
+   "formula": null,
+   "value": "pg&e topock"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "I25",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "J25",
+   "formula": null,
+   "value": "texaco natural gas, inc."
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "K25",
+   "formula": null,
+   "value": 27568
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "L25",
+   "formula": null,
+   "value": 50000
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "N25",
+   "formula": null,
+   "value": 0.6008
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "O25",
+   "formula": null,
+   "value": 153
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "P25",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "Q25",
+   "formula": null,
+   "value": 37043
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "R25",
+   "formula": null,
+   "value": 37195
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "S25",
+   "formula": null,
+   "value": "N"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "T25",
+   "formula": null,
+   "value": "Y"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "U25",
+   "formula": null,
+   "value": "Awarded-Special Calc"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "V25",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "W25",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "X25",
+   "formula": null,
+   "value": "FTS-1"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "A26",
+   "formula": null,
+   "value": 3117
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "B26",
+   "formula": null,
+   "value": "southern california gas company"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "C26",
+   "formula": null,
+   "value": 8255
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "D26",
+   "formula": null,
+   "value": 1267
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "E26",
+   "formula": null,
+   "value": 58646
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "F26",
+   "formula": null,
+   "value": "west texas pool"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "G26",
+   "formula": null,
+   "value": 10487
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "H26",
+   "formula": null,
+   "value": "socal needles"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "I26",
+   "formula": null,
+   "value": 0.4006
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "J26",
+   "formula": null,
+   "value": "txu energy trading california"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "K26",
+   "formula": null,
+   "value": 27672
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "L26",
+   "formula": null,
+   "value": 1267
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "N26",
+   "formula": null,
+   "value": 0.4006
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "O26",
+   "formula": null,
+   "value": 153
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "P26",
+   "formula": null,
+   "value": 77656.7106
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "Q26",
+   "formula": null,
+   "value": 37104
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "R26",
+   "formula": null,
+   "value": 37134
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "S26",
+   "formula": null,
+   "value": "N"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "T26",
+   "formula": null,
+   "value": "Y"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "U26",
+   "formula": null,
+   "value": "Awarded"
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "V26",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "W26",
+   "formula": null,
+   "value": 100
+  },
+  {
+   "sheet": "sort by acquiring shipper",
+   "addr": "X26",
+   "formula": null,
+   "value": "FTS-1"
+  }
+ ]
+}

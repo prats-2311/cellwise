@@ -1,0 +1,335 @@
+{
+ "workbook": {
+  "name": "benjamin_rogers_000_1_1.pst.71.xls",
+  "source_sha256": "a6b53052cba968239c16c302643e6626168bdb69675f41af4ddfc2fdc59b7fa4",
+  "sheets": [
+   "BLACKS"
+  ]
+ },
+ "cells": [
+  {
+   "sheet": "BLACKS",
+   "addr": "B1",
+   "formula": null,
+   "value": "x"
+  },
+  {
+   "sheet": "BLACKS",
+   "addr": "C1",
+   "formula": null,
+   "value": "t"
+  },
+  {
+   "sheet": "BLACKS",
+   "addr": "D1",
+   "formula": null,
+   "value": "N'(x)"
+  },
+  {
+   "sheet": "BLACKS",
+   "addr": "E1",
+   "formula": null,
+   "value": "N(x)"
+  },
+  {
+   "sheet": "BLACKS",
+   "addr": "B2",
+   "formula": "B15",
+   "value": -1.2213698166114406
+  },
+  {
+   "sheet": "BLACKS",
+   "addr": "C2",
+   "formula": "IF(B2>0,1/(1+0.33267*B2),1/(1-0.33267*B2))",
+   "value": 0.7110792057685754
+  },
+  {
+   "sheet": "BLACKS",
+   "addr": "D2",
+   "formula": "(1/SQRT(2*3.1415926))*EXP(-(B2^2)/2)",
+   "value": 0.18922648667978956
+  },
+  {
+   "sheet": "BLACKS",
+   "addr": "E2",
+   "formula": "IF(B2>0,1-D2*(0.4361836*C2-0.1201676*C2^2+0.937298*C2^3),D2*(0.4361836*C2-0.1201676*C2^2+0.937298*C2^3))",
+   "value": 0.11096272328287425
+  },
+  {
+   "sheet": "BLACKS",
+   "addr": "B3",
+   "formula": "B16",
+   "value": -1.3313698166114407
+  },
+  {
+   "sheet": "BLACKS",
+   "addr": "C3",
+   "formula": "IF(B3>0,1/(1+0.33267*B3),1/(1-0.33267*B3))",
+   "value": 0.6930454566808448
+  },
+  {
+   "sheet": "BLACKS",
+   "addr": "D3",
+   "formula": "(1/SQRT(2*3.1415926535))*EXP(-(B3^2)/2)",
+   "value": 0.1644397022767306
+  },
+  {
+   "sheet": "BLACKS",
+   "addr": "E3",
+   "formula": "IF(B3>0,1-D3*(0.4361836*C3-0.1201676*C3^2+0.937298*C3^3),D3*(0.4361836*C3-0.1201676*C3^2+0.937298*C3^3))",
+   "value": 0.09152435178491469
+  },
+  {
+   "sheet": "BLACKS",
+   "addr": "A5",
+   "formula": null,
+   "value": "Inputs:"
+  },
+  {
+   "sheet": "BLACKS",
+   "addr": "D5",
+   "formula": null,
+   "value": "Call Parameters:"
+  },
+  {
+   "sheet": "BLACKS",
+   "addr": "F5",
+   "formula": null,
+   "value": "Put Parameters:"
+  },
+  {
+   "sheet": "BLACKS",
+   "addr": "A6",
+   "formula": null,
+   "value": "S"
+  },
+  {
+   "sheet": "BLACKS",
+   "addr": "B6",
+   "formula": null,
+   "value": 60
+  },
+  {
+   "sheet": "BLACKS",
+   "addr": "D6",
+   "formula": null,
+   "value": "C"
+  },
+  {
+   "sheet": "BLACKS",
+   "addr": "E6",
+   "formula": "B6*E2-B14*E3",
+   "value": 0.338548093130691
+  },
+  {
+   "sheet": "BLACKS",
+   "addr": "F6",
+   "formula": null,
+   "value": "P"
+  },
+  {
+   "sheet": "BLACKS",
+   "addr": "G6",
+   "formula": "E6-B6+B14",
+   "value": 9.382635055823776
+  },
+  {
+   "sheet": "BLACKS",
+   "addr": "A7",
+   "formula": null,
+   "value": "K"
+  },
+  {
+   "sheet": "BLACKS",
+   "addr": "B7",
+   "formula": null,
+   "value": 70
+  },
+  {
+   "sheet": "BLACKS",
+   "addr": "D7",
+   "formula": null,
+   "value": "Delta"
+  },
+  {
+   "sheet": "BLACKS",
+   "addr": "E7",
+   "formula": "E2",
+   "value": 0.11096272328287425
+  },
+  {
+   "sheet": "BLACKS",
+   "addr": "F7",
+   "formula": null,
+   "value": "Delta"
+  },
+  {
+   "sheet": "BLACKS",
+   "addr": "G7",
+   "formula": "E7-1",
+   "value": -0.8890372767171257
+  },
+  {
+   "sheet": "BLACKS",
+   "addr": "A8",
+   "formula": null,
+   "value": "r"
+  },
+  {
+   "sheet": "BLACKS",
+   "addr": "B8",
+   "formula": null,
+   "value": 0.055
+  },
+  {
+   "sheet": "BLACKS",
+   "addr": "D8",
+   "formula": null,
+   "value": "Gamma"
+  },
+  {
+   "sheet": "BLACKS",
+   "addr": "E8",
+   "formula": "D2/(B6*B13)",
+   "value": 0.028670679799968117
+  },
+  {
+   "sheet": "BLACKS",
+   "addr": "F8",
+   "formula": null,
+   "value": "Gamma"
+  },
+  {
+   "sheet": "BLACKS",
+   "addr": "G8",
+   "formula": "E8",
+   "value": 0.028670679799968117
+  },
+  {
+   "sheet": "BLACKS",
+   "addr": "A9",
+   "formula": null,
+   "value": "tau"
+  },
+  {
+   "sheet": "BLACKS",
+   "addr": "B9",
+   "formula": null,
+   "value": 0.25
+  },
+  {
+   "sheet": "BLACKS",
+   "addr": "D9",
+   "formula": null,
+   "value": "Theta"
+  },
+  {
+   "sheet": "BLACKS",
+   "addr": "E9",
+   "formula": "-(B6*B10*D2)/(2*SQRT(B9))-(B8*B14*E3)",
+   "value": -2.845346465884519
+  },
+  {
+   "sheet": "BLACKS",
+   "addr": "F9",
+   "formula": null,
+   "value": "Theta"
+  },
+  {
+   "sheet": "BLACKS",
+   "addr": "G9",
+   "formula": "E9+B8*B14",
+   "value": 0.9520783170636005
+  },
+  {
+   "sheet": "BLACKS",
+   "addr": "A10",
+   "formula": null,
+   "value": "sigma"
+  },
+  {
+   "sheet": "BLACKS",
+   "addr": "B10",
+   "formula": null,
+   "value": 0.22
+  },
+  {
+   "sheet": "BLACKS",
+   "addr": "D10",
+   "formula": null,
+   "value": "Omega"
+  },
+  {
+   "sheet": "BLACKS",
+   "addr": "E10",
+   "formula": "B6*E7/E6",
+   "value": 19.66563549481383
+  },
+  {
+   "sheet": "BLACKS",
+   "addr": "F10",
+   "formula": null,
+   "value": "Omega"
+  },
+  {
+   "sheet": "BLACKS",
+   "addr": "G10",
+   "formula": "B6*G7/G6",
+   "value": -5.685208503331712
+  },
+  {
+   "sheet": "BLACKS",
+   "addr": "A12",
+   "formula": null,
+   "value": "Calculated Values:"
+  },
+  {
+   "sheet": "BLACKS",
+   "addr": "A13",
+   "formula": null,
+   "value": "st"
+  },
+  {
+   "sheet": "BLACKS",
+   "addr": "B13",
+   "formula": "B10*SQRT(B9)",
+   "value": 0.11
+  },
+  {
+   "sheet": "BLACKS",
+   "addr": "A14",
+   "formula": null,
+   "value": "KB"
+  },
+  {
+   "sheet": "BLACKS",
+   "addr": "B14",
+   "formula": "B7*EXP(-B8*B9)",
+   "value": 69.04408696269309
+  },
+  {
+   "sheet": "BLACKS",
+   "addr": "A15",
+   "formula": null,
+   "value": "d1"
+  },
+  {
+   "sheet": "BLACKS",
+   "addr": "B15",
+   "formula": "(1/B13)*LN(B6/B14)+B13/2",
+   "value": -1.2213698166114406
+  },
+  {
+   "sheet": "BLACKS",
+   "addr": "A16",
+   "formula": null,
+   "value": "d2"
+  },
+  {
+   "sheet": "BLACKS",
+   "addr": "B16",
+   "formula": "B15-B13",
+   "value": -1.3313698166114407
+  }
+ ]
+}

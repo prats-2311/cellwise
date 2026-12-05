@@ -1,0 +1,1967 @@
+{
+ "workbook": {
+  "name": "shelley_corman_000_1_1.pst.70.xls",
+  "source_sha256": "eade2a47c35cb3004ad7a9de26c12623014e5e1ead4f50edcd92aa5f10aa5aa8",
+  "sheets": [
+   "MORNING MEETING"
+  ]
+ },
+ "cells": [
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "G2",
+   "formula": null,
+   "value": " "
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "A3",
+   "formula": null,
+   "value": "Daily Market Summary of Scheduled Volumes"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "F3",
+   "formula": null,
+   "value": "Total East Market Nom."
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "G3",
+   "formula": null,
+   "value": " "
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "I3",
+   "formula": null,
+   "value": "Posted Capacity "
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "A4",
+   "formula": null,
+   "value": "Sch. Vol. by Ser.Type"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "B4",
+   "formula": "TODAY()-3",
+   "value": 37190
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "C4",
+   "formula": "TODAY()-2",
+   "value": 37191
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "D4",
+   "formula": "TODAY()-1",
+   "value": 37192
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "E4",
+   "formula": "TODAY()",
+   "value": 37193
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "F4",
+   "formula": "TODAY()",
+   "value": 37193
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "G4",
+   "formula": null,
+   "value": 98
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "H4",
+   "formula": null,
+   "value": "West FTS"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "I4",
+   "formula": null,
+   "value": "Allocation"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "A5",
+   "formula": null,
+   "value": "FTS 1"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "E5",
+   "formula": null,
+   "value": 683
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "G5",
+   "formula": null,
+   "value": 1572
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "H5",
+   "formula": null,
+   "value": "West IPS"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "I5",
+   "formula": null,
+   "value": 1725
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "A6",
+   "formula": null,
+   "value": "FTS 2"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "E6",
+   "formula": null,
+   "value": 661
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "G6",
+   "formula": null,
+   "value": 145
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "H6",
+   "formula": null,
+   "value": "West ITS"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "A7",
+   "formula": null,
+   "value": "SFTS"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "E7",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "G7",
+   "formula": null,
+   "value": 24
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "H7",
+   "formula": null,
+   "value": "West PNR"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "A8",
+   "formula": null,
+   "value": "ITS"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "E8",
+   "formula": null,
+   "value": 57
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "G8",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "H8",
+   "formula": null,
+   "value": "PNR-IDD"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "A9",
+   "formula": null,
+   "value": "Total East Market"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "B9",
+   "formula": null,
+   "value": 1525
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "C9",
+   "formula": null,
+   "value": 1336
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "D9",
+   "formula": null,
+   "value": 1386
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "E9",
+   "formula": "SUM(E5:E8)",
+   "value": 1401
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "F9",
+   "formula": null,
+   "value": 1403
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "G9",
+   "formula": "SUM(G4:G8)",
+   "value": 1839
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "H9",
+   "formula": null,
+   "value": "Ttl West"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "A10",
+   "formula": null,
+   "value": "Total Market Delivery"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "B10",
+   "formula": null,
+   "value": 1323
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "C10",
+   "formula": null,
+   "value": 1296
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "D10",
+   "formula": null,
+   "value": 1310
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "E10",
+   "formula": null,
+   "value": " "
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "G10",
+   "formula": null,
+   "value": " "
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "K10",
+   "formula": null,
+   "value": "Gas Spot Price($)"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "A11",
+   "formula": null,
+   "value": "Over\\Under"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "B11",
+   "formula": "B10-B9",
+   "value": -202
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "C11",
+   "formula": "C10-C9",
+   "value": -40
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "D11",
+   "formula": "D10-D9",
+   "value": -76
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "F11",
+   "formula": null,
+   "value": "Gas Control Meter Imbalances"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "I11",
+   "formula": null,
+   "value": "Cash In/Out Price(Estimate)*"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "K11",
+   "formula": null,
+   "value": "as of"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "D12",
+   "formula": null,
+   "value": " "
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "F12",
+   "formula": null,
+   "value": "Updated by Gas Control"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "I12",
+   "formula": null,
+   "value": "Location"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "J12",
+   "formula": null,
+   "value": "Mthly Ctrc Index($)"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "K12",
+   "formula": null,
+   "value": 37193
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "A13",
+   "formula": null,
+   "value": "FPL Ttl Sch. (grp#246)"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "B13",
+   "formula": null,
+   "value": 660
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "C13",
+   "formula": null,
+   "value": 610
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "D13",
+   "formula": null,
+   "value": 610
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "E13",
+   "formula": null,
+   "value": 609
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "F13",
+   "formula": null,
+   "value": "Mops Sch."
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "G13",
+   "formula": null,
+   "value": 33
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "H13",
+   "formula": null,
+   "value": " "
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "I13",
+   "formula": null,
+   "value": "Tivoli (Z1)"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "J13",
+   "formula": null,
+   "value": 1.79
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "K13",
+   "formula": null,
+   "value": 3.02
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "A14",
+   "formula": null,
+   "value": "FPL Actual Measured"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "B14",
+   "formula": null,
+   "value": 595
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "C14",
+   "formula": null,
+   "value": 586
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "D14",
+   "formula": null,
+   "value": 510
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "E14",
+   "formula": null,
+   "value": " "
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "F14",
+   "formula": null,
+   "value": "Mops Actual"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "G14",
+   "formula": null,
+   "value": 18
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "I14",
+   "formula": null,
+   "value": "Vermilion (Z2)"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "J14",
+   "formula": null,
+   "value": 1.84
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "K14",
+   "formula": null,
+   "value": 3.05
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "A15",
+   "formula": null,
+   "value": "Over\\Under"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "B15",
+   "formula": "B14-B13",
+   "value": -65
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "C15",
+   "formula": "C14-C13",
+   "value": -24
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "D15",
+   "formula": "D14-D13",
+   "value": -100
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "E15",
+   "formula": null,
+   "value": " "
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "F15",
+   "formula": null,
+   "value": "Over\\Under"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "G15",
+   "formula": "SUM(G14-G13)",
+   "value": -15
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "I15",
+   "formula": null,
+   "value": "St. Helena (Z3)"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "J15",
+   "formula": null,
+   "value": 1.76
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "K15",
+   "formula": null,
+   "value": 3.06
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "A16",
+   "formula": null,
+   "value": "M\\T\\D imbalance as of:"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "B16",
+   "formula": "TODAY()-1",
+   "value": 37192
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "C16",
+   "formula": null,
+   "value": "Due Fgt"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "D16",
+   "formula": null,
+   "value": 70
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "E16",
+   "formula": null,
+   "value": " "
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "F16",
+   "formula": null,
+   "value": "M\\T\\D imbalance as of:"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "G16",
+   "formula": null,
+   "value": "Due Fgt"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "I16",
+   "formula": null,
+   "value": "*Gas Daily"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "D17",
+   "formula": null,
+   "value": " "
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "E17",
+   "formula": null,
+   "value": " "
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "F17",
+   "formula": "TODAY()-1",
+   "value": 37192
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "G17",
+   "formula": null,
+   "value": 15
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "A18",
+   "formula": null,
+   "value": "FPC Ttl Sch (grp# 1204)"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "B18",
+   "formula": null,
+   "value": 160
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "C18",
+   "formula": null,
+   "value": 110
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "D18",
+   "formula": null,
+   "value": 110
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "E18",
+   "formula": null,
+   "value": 66
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "F18",
+   "formula": null,
+   "value": "Transco Vinton Sch."
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "G18",
+   "formula": null,
+   "value": 115
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "I18",
+   "formula": null,
+   "value": "Resid Oil Prices in MMBtu($)* as of: "
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "K18",
+   "formula": null,
+   "value": 37193
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "A19",
+   "formula": null,
+   "value": "FPC Actual Measured"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "B19",
+   "formula": null,
+   "value": 171
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "C19",
+   "formula": null,
+   "value": 161
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "D19",
+   "formula": null,
+   "value": 185
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "F19",
+   "formula": null,
+   "value": "Transco Vinton Actual"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "G19",
+   "formula": null,
+   "value": 45
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "I19",
+   "formula": null,
+   "value": "1%(No. 6)"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "J19",
+   "formula": null,
+   "value": 2.74
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "A20",
+   "formula": null,
+   "value": "Over\\Under"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "B20",
+   "formula": "B19-B18",
+   "value": 11
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "C20",
+   "formula": "C19-C18",
+   "value": 51
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "D20",
+   "formula": "D19-D18",
+   "value": 75
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "F20",
+   "formula": null,
+   "value": "Over\\Under"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "G20",
+   "formula": null,
+   "value": 2
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "I20",
+   "formula": null,
+   "value": 0.03
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "J20",
+   "formula": null,
+   "value": 2.19
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "A21",
+   "formula": null,
+   "value": "M\\T\\D imbalance as of:"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "B21",
+   "formula": "TODAY()-1",
+   "value": 37192
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "C21",
+   "formula": null,
+   "value": "Due Fgt"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "D21",
+   "formula": null,
+   "value": 20
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "F21",
+   "formula": null,
+   "value": "M\\T\\D imbalance as of:"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "G21",
+   "formula": null,
+   "value": "Due Fgt"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "I21",
+   "formula": null,
+   "value": "Blended 1& 3%"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "J21",
+   "formula": "+(J19+J20)/2",
+   "value": 2.465
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "B22",
+   "formula": null,
+   "value": " "
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "F22",
+   "formula": "TODAY()-1",
+   "value": 37192
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "G22",
+   "formula": null,
+   "value": 50
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "I22",
+   "formula": null,
+   "value": "*Platts Energy Trader"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "A23",
+   "formula": null,
+   "value": "FGU Ttl Sch (grp# 1202)"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "B23",
+   "formula": null,
+   "value": 53
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "C23",
+   "formula": null,
+   "value": 40
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "D23",
+   "formula": null,
+   "value": 40
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "E23",
+   "formula": null,
+   "value": 69
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "F23",
+   "formula": null,
+   "value": "Transco Citronelle Sch. "
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "G23",
+   "formula": null,
+   "value": 283
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "H23",
+   "formula": null,
+   "value": " "
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "A24",
+   "formula": null,
+   "value": "Cane Actual Measured"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "B24",
+   "formula": null,
+   "value": 41
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "C24",
+   "formula": null,
+   "value": 22
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "D24",
+   "formula": null,
+   "value": 25
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "F24",
+   "formula": null,
+   "value": "Citronelle Actual"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "G24",
+   "formula": null,
+   "value": 256
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "A25",
+   "formula": null,
+   "value": "Over\\Under"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "B25",
+   "formula": "B24-B23",
+   "value": -12
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "C25",
+   "formula": "C24-C23",
+   "value": -18
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "D25",
+   "formula": "D24-D23",
+   "value": -15
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "F25",
+   "formula": null,
+   "value": "Over\\Under"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "G25",
+   "formula": "SUM(G24-G23)",
+   "value": -27
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "A26",
+   "formula": null,
+   "value": "M\\T\\D imbalance as of:"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "B26",
+   "formula": "TODAY()-1",
+   "value": 37192
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "C26",
+   "formula": null,
+   "value": "Due Fgt"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "D26",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "E26",
+   "formula": null,
+   "value": " "
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "F26",
+   "formula": null,
+   "value": "M\\T\\D imbalance as of:"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "G26",
+   "formula": null,
+   "value": "Due FGT"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "F27",
+   "formula": "TODAY()-1",
+   "value": 37192
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "G27",
+   "formula": null,
+   "value": 10
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "A28",
+   "formula": null,
+   "value": "PGS Gas Ttl Sch(grp 102)"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "B28",
+   "formula": null,
+   "value": 240
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "C28",
+   "formula": null,
+   "value": 214
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "D28",
+   "formula": null,
+   "value": 215
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "E28",
+   "formula": null,
+   "value": 217
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "A29",
+   "formula": null,
+   "value": "Peoples Actual Measured"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "B29",
+   "formula": null,
+   "value": 210
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "C29",
+   "formula": null,
+   "value": 219
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "D29",
+   "formula": null,
+   "value": 235
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "E29",
+   "formula": null,
+   "value": " "
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "A30",
+   "formula": null,
+   "value": "Over\\Under"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "B30",
+   "formula": "B29-B28",
+   "value": -30
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "C30",
+   "formula": "C29-C28",
+   "value": 5
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "D30",
+   "formula": "D29-D28",
+   "value": 20
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "E30",
+   "formula": null,
+   "value": " "
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "A31",
+   "formula": null,
+   "value": "M\\T\\D imbalance as of:"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "B31",
+   "formula": "TODAY()-1",
+   "value": 37192
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "C31",
+   "formula": null,
+   "value": "Due Pgs"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "D31",
+   "formula": null,
+   "value": -83
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "A32",
+   "formula": null,
+   "value": "M\\T\\D imbalance as of:"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "B32",
+   "formula": "TODAY()-1",
+   "value": 37192
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "C32",
+   "formula": null,
+   "value": "Due Pgs"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "D32",
+   "formula": null,
+   "value": -85
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "A34",
+   "formula": null,
+   "value": "Imbalance Information (Summary Report of Operator Acct."
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "A35",
+   "formula": null,
+   "value": " Bal--Measured  vs. Scheduled, & OBA spreadsheet)"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "A36",
+   "formula": null,
+   "value": "Market Imbalance MTD"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "B36",
+   "formula": null,
+   "value": -217581
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "C36",
+   "formula": null,
+   "value": "Due MKT"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "D36",
+   "formula": "SUM(B36)+(D11*1000)",
+   "value": -293581
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "E36",
+   "formula": null,
+   "value": "10/27/01"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "F36",
+   "formula": null,
+   "value": "Park 'N Ride Current Day Activity(grp 1229)"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "H36",
+   "formula": "TODAY()",
+   "value": 37193
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "A37",
+   "formula": null,
+   "value": "Supply Imbalance Cum."
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "B37",
+   "formula": null,
+   "value": 1370708
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "C37",
+   "formula": null,
+   "value": "Due FGT"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "E37",
+   "formula": null,
+   "value": "10/27/01"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "F37",
+   "formula": null,
+   "value": "Customer Name/PNR Contract #"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "G37",
+   "formula": null,
+   "value": "Park Volume"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "H37",
+   "formula": null,
+   "value": "Ride Volume"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "I37",
+   "formula": null,
+   "value": "Pur Gas/Def Exch in"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "J37",
+   "formula": null,
+   "value": "Sales Gas/Def Exch out"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "A38",
+   "formula": null,
+   "value": "Supply Current Month "
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "B38",
+   "formula": null,
+   "value": 763324
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "C38",
+   "formula": null,
+   "value": "Due FGT"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "E38",
+   "formula": null,
+   "value": "10/27/01"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "F38",
+   "formula": null,
+   "value": "DYNEGY"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "G38",
+   "formula": null,
+   "value": 21986
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "H38",
+   "formula": null,
+   "value": -22476
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "J38",
+   "formula": null,
+   "value": " "
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "A39",
+   "formula": null,
+   "value": "Out of Balance Report Activities"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "F39",
+   "formula": null,
+   "value": "INFINITE"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "G39",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "H39",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "A40",
+   "formula": null,
+   "value": "(Note: Use Admin. Column Only)"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "F40",
+   "formula": null,
+   "value": "OTHERS"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "G40",
+   "formula": null,
+   "value": 2258
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "H40",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "I40",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "J40",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "K40",
+   "formula": null,
+   "value": "NET"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "A41",
+   "formula": null,
+   "value": "Sch. Month to Date"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "C41",
+   "formula": null,
+   "value": "Due FGT"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "F41",
+   "formula": null,
+   "value": "FPL"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "H41",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "J41",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "K41",
+   "formula": null,
+   "value": "+in/(out)"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "A42",
+   "formula": null,
+   "value": "Sch. Current Day"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "C42",
+   "formula": null,
+   "value": "Due FGT"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "F42",
+   "formula": null,
+   "value": "Total for the Current Day"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "G42",
+   "formula": "SUM(G38:G41)",
+   "value": 24244
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "H42",
+   "formula": "SUM(H38:H41)",
+   "value": -22476
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "I42",
+   "formula": "SUM(I38:I41)",
+   "value": 0
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "J42",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "K42",
+   "formula": "SUM(G42:J42)",
+   "value": 1768
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "A43",
+   "formula": null,
+   "value": "Purchs(9999)&Sales(9993)"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "C43",
+   "formula": null,
+   "value": "Due Shipper"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "F44",
+   "formula": null,
+   "value": "Park 'N Ride MTD Balance"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "A45",
+   "formula": null,
+   "value": "Line Pack at 9:00 am"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "B45",
+   "formula": "TODAY()-1",
+   "value": 37192
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "C45",
+   "formula": "TODAY()",
+   "value": 37193
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "D45",
+   "formula": null,
+   "value": "Difference"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "F45",
+   "formula": null,
+   "value": "Service Type"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "G45",
+   "formula": null,
+   "value": "Volume"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "H45",
+   "formula": null,
+   "value": "."
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "A46",
+   "formula": null,
+   "value": "12 West"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "B46",
+   "formula": null,
+   "value": 1398
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "C46",
+   "formula": null,
+   "value": 1416
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "D46",
+   "formula": "C46-B46",
+   "value": 18
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "F46",
+   "formula": null,
+   "value": "Park MTD Balance"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "G46",
+   "formula": null,
+   "value": 476261
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "A47",
+   "formula": null,
+   "value": "12 East"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "B47",
+   "formula": null,
+   "value": 3189
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "C47",
+   "formula": null,
+   "value": 3098
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "D47",
+   "formula": "C47-B47",
+   "value": -91
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "F47",
+   "formula": null,
+   "value": "Ride MTD Balance"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "G47",
+   "formula": null,
+   "value": -437750
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "H47",
+   "formula": null,
+   "value": " "
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "A48",
+   "formula": null,
+   "value": "Total"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "B48",
+   "formula": "SUM(B46:B47)",
+   "value": 4587
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "C48",
+   "formula": "SUM(C46:C47)",
+   "value": 4514
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "D48",
+   "formula": "C48-B48",
+   "value": -73
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "F48",
+   "formula": null,
+   "value": "Balance Month to Date"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "G48",
+   "formula": "SUM(G46:G47)",
+   "value": 38511
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "H48",
+   "formula": null,
+   "value": "Net +in/(out)"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "A49",
+   "formula": null,
+   "value": "15 South"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "B49",
+   "formula": null,
+   "value": 1995
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "C49",
+   "formula": null,
+   "value": 1960
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "D49",
+   "formula": "C49-B49",
+   "value": -35
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "A50",
+   "formula": null,
+   "value": "Customer Service Oncall:"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "B50",
+   "formula": null,
+   "value": "Sat. Morn."
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "C50",
+   "formula": null,
+   "value": "Sat. Eve."
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "D50",
+   "formula": null,
+   "value": "Sun Morn."
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "E50",
+   "formula": null,
+   "value": "Sun. Eve."
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "H50",
+   "formula": null,
+   "value": "Maitland Office Number"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "A51",
+   "formula": null,
+   "value": "Weekend of 10/27,10/28"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "B51",
+   "formula": null,
+   "value": "LL"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "C51",
+   "formula": null,
+   "value": "MC"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "D51",
+   "formula": null,
+   "value": "LL"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "E51",
+   "formula": null,
+   "value": "MC"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "H51",
+   "formula": null,
+   "value": "9-1-407-838-7016"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "A52",
+   "formula": null,
+   "value": "Gas Control Oncall:"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "B52",
+   "formula": null,
+   "value": "M.Bryant"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "C52",
+   "formula": null,
+   "value": "Pager #      1-800-701-8156"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "A53",
+   "formula": null,
+   "value": "Gas Control Updates:"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "B53",
+   "formula": null,
+   "value": " "
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "A54",
+   "formula": null,
+   "value": " "
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "B54",
+   "formula": null,
+   "value": "FGT Maintenance -- Inglis Hydrotest -- GRU Kelly plant down   "
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "A55",
+   "formula": null,
+   "value": " "
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "B55",
+   "formula": null,
+   "value": " "
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "A56",
+   "formula": null,
+   "value": "Scheduling Updates:"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "A57",
+   "formula": null,
+   "value": 37190
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "B57",
+   "formula": null,
+   "value": "1. Line pack -"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "E57",
+   "formula": null,
+   "value": "OK"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "B58",
+   "formula": null,
+   "value": "2.System Problems - "
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "E58",
+   "formula": null,
+   "value": "none"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "B59",
+   "formula": null,
+   "value": "3.Payback-"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "E59",
+   "formula": null,
+   "value": "none"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "B60",
+   "formula": null,
+   "value": "4. Park & Ride -"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "E60",
+   "formula": null,
+   "value": "Parks and Rides available"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "B61",
+   "formula": null,
+   "value": "5.Allocations - "
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "E61",
+   "formula": null,
+   "value": "none"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "B62",
+   "formula": null,
+   "value": "6.Measurment -"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "E62",
+   "formula": null,
+   "value": "none"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "B63",
+   "formula": null,
+   "value": "7.Rcpt. pt. op. sys.problems -"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "E63",
+   "formula": null,
+   "value": "none"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "B64",
+   "formula": null,
+   "value": "8.Rcpt. op. Work -"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "E64",
+   "formula": null,
+   "value": "none"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "B65",
+   "formula": null,
+   "value": "9. Alert/OFO/Warning -"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "E65",
+   "formula": null,
+   "value": "none"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "B66",
+   "formula": null,
+   "value": "10.Recpt. Capacity -"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "E66",
+   "formula": null,
+   "value": "none"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "B67",
+   "formula": null,
+   "value": "11.Del. Capacity -"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "E67",
+   "formula": null,
+   "value": "no change"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "B68",
+   "formula": null,
+   "value": "12.Special instructions - "
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "E68",
+   "formula": null,
+   "value": "no change"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "B69",
+   "formula": null,
+   "value": "13.Off duty - "
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "E69",
+   "formula": null,
+   "value": "JH-comp; CR-Comp; LC-comp"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "B70",
+   "formula": null,
+   "value": "14.Special Note:"
+  },
+  {
+   "sheet": "MORNING MEETING",
+   "addr": "E70",
+   "formula": null,
+   "value": "none"
+  }
+ ]
+}

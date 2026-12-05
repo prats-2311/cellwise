@@ -1,0 +1,6748 @@
+{
+ "workbook": {
+  "name": "kevin_hyatt_000_1_1.pst.144.xls",
+  "source_sha256": "63d5bb255e5b8e4c7b69ca29b259a4effce823d87b85da3943c19fe64a6cded9",
+  "sheets": [
+   "Summary",
+   "Station #2 Discharge",
+   "Upstream of Station #2",
+   "Sta. #2 Disch. 42\" ML Repl",
+   "Discharge Of Gallup CS",
+   "Fuel Summary"
+  ]
+ },
+ "cells": [
+  {
+   "sheet": "Summary",
+   "addr": "G3",
+   "formula": null,
+   "value": "Sun Devil Pipeline Project"
+  },
+  {
+   "sheet": "Summary",
+   "addr": "G4",
+   "formula": null,
+   "value": "San Juan to Phoenix"
+  },
+  {
+   "sheet": "Summary",
+   "addr": "G5",
+   "formula": null,
+   "value": "400 MMcf/d Expansion"
+  },
+  {
+   "sheet": "Summary",
+   "addr": "G6",
+   "formula": null,
+   "value": "Executive Summary"
+  },
+  {
+   "sheet": "Summary",
+   "addr": "A8",
+   "formula": null,
+   "value": "Conclusion"
+  },
+  {
+   "sheet": "Summary",
+   "addr": "B9",
+   "formula": null,
+   "value": "Several scenarios were reviewed with input from various groups.  The following selections were "
+  },
+  {
+   "sheet": "Summary",
+   "addr": "B10",
+   "formula": null,
+   "value": "considered the best two options (Case III. A. & B.) by Facility Planning.  Other scenarios are in the"
+  },
+  {
+   "sheet": "Summary",
+   "addr": "B11",
+   "formula": null,
+   "value": "cases attached.  All studies assumed base loading with no swings and no other customers attached."
+  },
+  {
+   "sheet": "Summary",
+   "addr": "B12",
+   "formula": null,
+   "value": "Also the assumption is made that Sun Devil is flowing at 400 MMcf/d.  Total capacity is reduced if "
+  },
+  {
+   "sheet": "Summary",
+   "addr": "B13",
+   "formula": null,
+   "value": "Sun Devil is at 0 MMcf/d."
+  },
+  {
+   "sheet": "Summary",
+   "addr": "B15",
+   "formula": null,
+   "value": "I."
+  },
+  {
+   "sheet": "Summary",
+   "addr": "C15",
+   "formula": null,
+   "value": "San Juan to Phoenix - 42\" Mainline Replacement"
+  },
+  {
+   "sheet": "Summary",
+   "addr": "C16",
+   "formula": null,
+   "value": "The total project costs is approximately $575,000,000 which would include expansion of the San"
+  },
+  {
+   "sheet": "Summary",
+   "addr": "C17",
+   "formula": null,
+   "value": "Juan lateral with about 78 miles of 36\" and 30\" pipe, expansion of the Blanco Hub facilities,"
+  },
+  {
+   "sheet": "Summary",
+   "addr": "C18",
+   "formula": null,
+   "value": "Bloomfield compressor add and mods, new Standing Rock CS, and mods to the Gallup CS.  The "
+  },
+  {
+   "sheet": "Summary",
+   "addr": "C19",
+   "formula": null,
+   "value": "mainline will have approximately 188 miles of 42\" pipe, and Station #4 is assumed completed"
+  },
+  {
+   "sheet": "Summary",
+   "addr": "C20",
+   "formula": null,
+   "value": "with the upgraded horsepower.  The Sun Devil pipeline would start at the discharge of Station #2"
+  },
+  {
+   "sheet": "Summary",
+   "addr": "C21",
+   "formula": null,
+   "value": "and basically follow major interstate highways.  The pipeline is approximately 160 miles of 30\""
+  },
+  {
+   "sheet": "Summary",
+   "addr": "C22",
+   "formula": null,
+   "value": "and 24\" pipe with no compression.  The San Juan analysis included about 50 - 60 MMcf/d of total"
+  },
+  {
+   "sheet": "Summary",
+   "addr": "C23",
+   "formula": null,
+   "value": "fuel which should be enough to handle total fuel.  Total flow west is 1270 MMcf/d which is a "
+  },
+  {
+   "sheet": "Summary",
+   "addr": "C24",
+   "formula": null,
+   "value": "30 MMcf/d expansion with no deliveries to the Big Sandy Project.  "
+  },
+  {
+   "sheet": "Summary",
+   "addr": "C26",
+   "formula": null,
+   "value": "System Impacts"
+  },
+  {
+   "sheet": "Summary",
+   "addr": "C27",
+   "formula": null,
+   "value": "Replacing the mainline and leaving the existing loops would slightly enhance operating flexibility"
+  },
+  {
+   "sheet": "Summary",
+   "addr": "C28",
+   "formula": null,
+   "value": "during the loads swings with the power plants recently connected to the system.  Also if about "
+  },
+  {
+   "sheet": "Summary",
+   "addr": "C29",
+   "formula": null,
+   "value": "17 miles of loop is added downstream of Station #1, the increased capacity delivered to the "
+  },
+  {
+   "sheet": "Summary",
+   "addr": "C30",
+   "formula": null,
+   "value": "California border would be 40 MMcf/d."
+  },
+  {
+   "sheet": "Summary",
+   "addr": "B33",
+   "formula": null,
+   "value": "II."
+  },
+  {
+   "sheet": "Summary",
+   "addr": "C33",
+   "formula": null,
+   "value": "San Juan to Phoenix - Partial 42\" Mainline Loop"
+  },
+  {
+   "sheet": "Summary",
+   "addr": "C34",
+   "formula": null,
+   "value": "This total project costs is approximately $520,000,000 which would include expansion of the San"
+  },
+  {
+   "sheet": "Summary",
+   "addr": "C35",
+   "formula": null,
+   "value": "Juan lateral with about 78 miles of 36\" and 30\" pipe, expansion of the Blanco Hub facilities, "
+  },
+  {
+   "sheet": "Summary",
+   "addr": "C36",
+   "formula": null,
+   "value": "Bloomfield compressor add and mods, and the new Standing Rock CS.  The mainline will be"
+  },
+  {
+   "sheet": "Summary",
+   "addr": "C37",
+   "formula": null,
+   "value": "about 152 miles 0f 42\" loop.  The Sun Devil pipeline would be approximately 280 miles of 36\" and"
+  },
+  {
+   "sheet": "Summary",
+   "addr": "C38",
+   "formula": null,
+   "value": "30\" pipe with no compression."
+  },
+  {
+   "sheet": "Summary",
+   "addr": "C40",
+   "formula": null,
+   "value": "System Impacts"
+  },
+  {
+   "sheet": "Summary",
+   "addr": "C41",
+   "formula": null,
+   "value": "Partial replacement of the mainline and leaving the existing loops would slightly enhance operating"
+  },
+  {
+   "sheet": "Summary",
+   "addr": "C42",
+   "formula": null,
+   "value": "flexibility during the loads swings with the power plants recently connected to the system.  There"
+  },
+  {
+   "sheet": "Summary",
+   "addr": "C43",
+   "formula": null,
+   "value": "is a slight increase in capacity delivered to the California border of 10 MMcf/d."
+  },
+  {
+   "sheet": "Summary",
+   "addr": "B46",
+   "formula": null,
+   "value": "San Juan Lateral Alternative"
+  },
+  {
+   "sheet": "Summary",
+   "addr": "B47",
+   "formula": null,
+   "value": "San Juan lateral could be expanded by replacing the existing 30\" with 42\" pipe.  This would increase"
+  },
+  {
+   "sheet": "Summary",
+   "addr": "B48",
+   "formula": null,
+   "value": "the lateral capacity to 1395 MMcf/d including fuel without a new station.  A fuel retention of 55 MMcf/d"
+  },
+  {
+   "sheet": "Summary",
+   "addr": "B49",
+   "formula": null,
+   "value": "would yield an expansion capacity of 490 MMcf/d.  Fuel retention amount is subject to contract terms."
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "H2",
+   "formula": null,
+   "value": "Sun Devil Project"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "H3",
+   "formula": null,
+   "value": "San Juan to Phoenix"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "H4",
+   "formula": null,
+   "value": "400 MMcf/d Expansion"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "H5",
+   "formula": null,
+   "value": "Estimated Costs of Facilities"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "C7",
+   "formula": null,
+   "value": "CASE I."
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "D7",
+   "formula": null,
+   "value": "A."
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "E7",
+   "formula": null,
+   "value": "30\" MAINLINE LOOP WITH 30\"/36\" SAN JUAN LOOP"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "E8",
+   "formula": null,
+   "value": "SUN DEVIL FROM STATION #2 DISCHARGE"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "C10",
+   "formula": null,
+   "value": "From"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "E10",
+   "formula": null,
+   "value": "To"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "G10",
+   "formula": null,
+   "value": "Miles"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "I10",
+   "formula": null,
+   "value": "Size (\")"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K10",
+   "formula": null,
+   "value": "Est. Costs"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "C11",
+   "formula": null,
+   "value": "BLFD CS"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "E11",
+   "formula": null,
+   "value": "SJCT"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "G11",
+   "formula": "1+2.786+1.33+2.03+0.538+2.656+5.928+0.739+3.502+5.872+9.97",
+   "value": 36.351
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "I11",
+   "formula": null,
+   "value": "36\""
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K11",
+   "formula": "36*28000*1.3*G11",
+   "value": 47634350.4
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "G12",
+   "formula": "1.582+2.14+0.1+3.72+2.037+2.162+2+0.001+4.043+0.1+2.959+7.131+3.34+0.458+3.793+2.703+2.879",
+   "value": 41.148
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "I12",
+   "formula": null,
+   "value": "30\""
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K12",
+   "formula": "30*28000*1.3*G12",
+   "value": 44933616
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "E13",
+   "formula": null,
+   "value": "Bloomfield Mods"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K13",
+   "formula": null,
+   "value": 1000000
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "E14",
+   "formula": null,
+   "value": "Blanco Hub Mods"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K14",
+   "formula": null,
+   "value": 2000000
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "E15",
+   "formula": null,
+   "value": "Bisti CS Mods"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K15",
+   "formula": null,
+   "value": 1000000
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "E16",
+   "formula": null,
+   "value": "Standing Rock CS"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K16",
+   "formula": null,
+   "value": 15000000
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "E17",
+   "formula": null,
+   "value": "Gallup CS Mods"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K17",
+   "formula": null,
+   "value": 5000000
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "F19",
+   "formula": null,
+   "value": "Total San Juan"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "G19",
+   "formula": "SUM(G11:G18)",
+   "value": 77.499
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K19",
+   "formula": "SUM(K11:K18)",
+   "value": 116567966.4
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "C21",
+   "formula": null,
+   "value": "SJCT"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "D21",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "E21",
+   "formula": null,
+   "value": "Sta. #4"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "G21",
+   "formula": "0.8+12.8+2.9+7.136+3.364+1.23+15.67",
+   "value": 43.9
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "I21",
+   "formula": null,
+   "value": "30\""
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K21",
+   "formula": "30*28000*1.3*G21",
+   "value": 47938800
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "C22",
+   "formula": null,
+   "value": "Sta. #4"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "D22",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "E22",
+   "formula": null,
+   "value": "Sta. #3"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "G22",
+   "formula": "10+3.9+15.4+11.9+1.8+12.1+16.1",
+   "value": 71.2
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "I22",
+   "formula": null,
+   "value": "30\""
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K22",
+   "formula": "30*28000*1.3*G22",
+   "value": 77750400
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "C23",
+   "formula": null,
+   "value": "Sta. #3"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "D23",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "E23",
+   "formula": null,
+   "value": "Sta. #2"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "G23",
+   "formula": "12.31+13.8+5.1+7.9+1+10.56+8",
+   "value": 58.67
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "I23",
+   "formula": null,
+   "value": "30\""
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K23",
+   "formula": "30*28000*1.3*G23",
+   "value": 64067640
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "F25",
+   "formula": null,
+   "value": "Mainline Loop Total"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "G25",
+   "formula": "SUM(G21:G24)",
+   "value": 173.76999999999998
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K25",
+   "formula": "SUM(K21:K24)",
+   "value": 189756840
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "C27",
+   "formula": null,
+   "value": "Sta. #2"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "D27",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "E27",
+   "formula": null,
+   "value": "I40"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "G27",
+   "formula": null,
+   "value": 3
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "I27",
+   "formula": null,
+   "value": "30\""
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K27",
+   "formula": "30*28000*1.3*G27",
+   "value": 3276000
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "C28",
+   "formula": null,
+   "value": "I40"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "D28",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "E28",
+   "formula": null,
+   "value": "I17"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "G28",
+   "formula": null,
+   "value": 12.5
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "I28",
+   "formula": null,
+   "value": "30\""
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K28",
+   "formula": "30*28000*1.3*G28",
+   "value": 13650000
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "C29",
+   "formula": null,
+   "value": "I17"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "D29",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "E29",
+   "formula": null,
+   "value": "Phoenix"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "G29",
+   "formula": "25.1+11.5+29.5",
+   "value": 66.1
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "I29",
+   "formula": null,
+   "value": "30\""
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K29",
+   "formula": "30*28000*1.3*G29",
+   "value": 72181200
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "G30",
+   "formula": "27.5+18.5+20.5+11.5",
+   "value": 78
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "I30",
+   "formula": null,
+   "value": "24\""
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K30",
+   "formula": "24*28000*1.3*G30",
+   "value": 68140800
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "F32",
+   "formula": null,
+   "value": "Sun Devil Pipeline Total"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "G32",
+   "formula": "SUM(G27:G31)",
+   "value": 159.6
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K32",
+   "formula": "SUM(K27:K31)",
+   "value": 157248000
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "F34",
+   "formula": null,
+   "value": "Total Project "
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "G34",
+   "formula": "G19+G25+G32",
+   "value": 410.86899999999997
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K34",
+   "formula": "K19+K25+K32",
+   "value": 463572806.4
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "C37",
+   "formula": null,
+   "value": "CASE I."
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "D37",
+   "formula": null,
+   "value": "B."
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "E37",
+   "formula": null,
+   "value": "30\" MAINLINE LOOP WITH NEW 36\" SAN JUAN LINE"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "E38",
+   "formula": null,
+   "value": "SUN DEVIL FROM STATION #2 DISCHARGE"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "C40",
+   "formula": null,
+   "value": "From"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "E40",
+   "formula": null,
+   "value": "To"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "G40",
+   "formula": null,
+   "value": "Miles"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "I40",
+   "formula": null,
+   "value": "Size (\")"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K40",
+   "formula": null,
+   "value": "Est. Costs"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "C41",
+   "formula": null,
+   "value": "BLFD CS"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "E41",
+   "formula": null,
+   "value": "SJCT"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "G41",
+   "formula": null,
+   "value": 96.83
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "I41",
+   "formula": null,
+   "value": "36\""
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K41",
+   "formula": "36*28000*1.3*G41",
+   "value": 126886032
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "E42",
+   "formula": null,
+   "value": "Bloomfield Mods"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K42",
+   "formula": null,
+   "value": 1000000
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "E43",
+   "formula": null,
+   "value": "Blanco Hub Mods"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K43",
+   "formula": null,
+   "value": 2000000
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "E44",
+   "formula": null,
+   "value": "Standing Rock CS"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K44",
+   "formula": null,
+   "value": 15000000
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "E45",
+   "formula": null,
+   "value": "Gallup CS Mods"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K45",
+   "formula": null,
+   "value": 5000000
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "F47",
+   "formula": null,
+   "value": "Total San Juan"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "G47",
+   "formula": "SUM(G41:G46)",
+   "value": 96.83
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K47",
+   "formula": "SUM(K41:K46)",
+   "value": 149886032
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "C49",
+   "formula": null,
+   "value": "SJCT"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "D49",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "E49",
+   "formula": null,
+   "value": "Sta. #4"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "G49",
+   "formula": "0.8+12.8+2.9+7.136+3.364+1.23+15.67",
+   "value": 43.9
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "I49",
+   "formula": null,
+   "value": "30\""
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K49",
+   "formula": "30*28000*1.3*G49",
+   "value": 47938800
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "C50",
+   "formula": null,
+   "value": "Sta. #4"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "D50",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "E50",
+   "formula": null,
+   "value": "Sta. #3"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "G50",
+   "formula": "10+3.9+15.4+11.9+1.8+12.1+16.1",
+   "value": 71.2
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "I50",
+   "formula": null,
+   "value": "30\""
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K50",
+   "formula": "30*28000*1.3*G50",
+   "value": 77750400
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "C51",
+   "formula": null,
+   "value": "Sta. #3"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "D51",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "E51",
+   "formula": null,
+   "value": "Sta. #2"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "G51",
+   "formula": "12.31+13.8+5.1+7.9+1+10.56+8",
+   "value": 58.67
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "I51",
+   "formula": null,
+   "value": "30\""
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K51",
+   "formula": "30*28000*1.3*G51",
+   "value": 64067640
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "F53",
+   "formula": null,
+   "value": "Mainline Loop Total"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "G53",
+   "formula": "SUM(G49:G52)",
+   "value": 173.76999999999998
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K53",
+   "formula": "SUM(K49:K52)",
+   "value": 189756840
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "C55",
+   "formula": null,
+   "value": "Sta. #2"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "D55",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "E55",
+   "formula": null,
+   "value": "I40"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "G55",
+   "formula": null,
+   "value": 3
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "I55",
+   "formula": null,
+   "value": "30\""
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K55",
+   "formula": "30*28000*1.3*G55",
+   "value": 3276000
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "C56",
+   "formula": null,
+   "value": "I40"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "D56",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "E56",
+   "formula": null,
+   "value": "I17"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "G56",
+   "formula": null,
+   "value": 12.5
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "I56",
+   "formula": null,
+   "value": "30\""
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K56",
+   "formula": "30*28000*1.3*G56",
+   "value": 13650000
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "C57",
+   "formula": null,
+   "value": "I17"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "D57",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "E57",
+   "formula": null,
+   "value": "Phoenix"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "G57",
+   "formula": "25.1+11.5+29.5",
+   "value": 66.1
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "I57",
+   "formula": null,
+   "value": "30\""
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K57",
+   "formula": "30*28000*1.3*G57",
+   "value": 72181200
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "G58",
+   "formula": "27.5+18.5+20.5+11.5",
+   "value": 78
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "I58",
+   "formula": null,
+   "value": "24\""
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K58",
+   "formula": "24*28000*1.3*G58",
+   "value": 68140800
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "F60",
+   "formula": null,
+   "value": "Sun Devil Pipeline Total"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "G60",
+   "formula": "SUM(G55:G59)",
+   "value": 159.6
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K60",
+   "formula": "SUM(K55:K59)",
+   "value": 157248000
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "F62",
+   "formula": null,
+   "value": "Total Project "
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "G62",
+   "formula": "G47+G53+G60",
+   "value": 430.19999999999993
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K62",
+   "formula": "K47+K53+K60",
+   "value": 496890872
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "H65",
+   "formula": null,
+   "value": "Sun Devil Project"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "H66",
+   "formula": null,
+   "value": "San Juan to Phoenix"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "H67",
+   "formula": null,
+   "value": "400 MMcf/d Expansion"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "H68",
+   "formula": null,
+   "value": "Estimated Costs of Facilities"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "C69",
+   "formula": null,
+   "value": "CASE I."
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "D69",
+   "formula": null,
+   "value": "C."
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "E69",
+   "formula": null,
+   "value": "30\" MAINLINE LOOP WITH NEW 42\" SAN JUAN LINE"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "E70",
+   "formula": null,
+   "value": "SUN DEVIL FROM STATION #2 DISCHARGE"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "C72",
+   "formula": null,
+   "value": "From"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "E72",
+   "formula": null,
+   "value": "To"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "G72",
+   "formula": null,
+   "value": "Miles"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "I72",
+   "formula": null,
+   "value": "Size (\")"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K72",
+   "formula": null,
+   "value": "Est. Costs"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "C73",
+   "formula": null,
+   "value": "BLFD CS"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "E73",
+   "formula": null,
+   "value": "SJCT"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "G73",
+   "formula": null,
+   "value": 96.83
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "I73",
+   "formula": null,
+   "value": "42\""
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K73",
+   "formula": "42*28000*1.3*G73",
+   "value": 148033704
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "E74",
+   "formula": null,
+   "value": "Bloomfield Mods"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K74",
+   "formula": null,
+   "value": 1000000
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "E75",
+   "formula": null,
+   "value": "Blanco Hub Mods"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K75",
+   "formula": null,
+   "value": 2000000
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "E76",
+   "formula": null,
+   "value": "Gallup CS Mods"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K76",
+   "formula": null,
+   "value": 5000000
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "F78",
+   "formula": null,
+   "value": "Total San Juan"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "G78",
+   "formula": "SUM(G73:G77)",
+   "value": 96.83
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K78",
+   "formula": "SUM(K73:K77)",
+   "value": 156033704
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "C80",
+   "formula": null,
+   "value": "SJCT"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "D80",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "E80",
+   "formula": null,
+   "value": "Sta. #4"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "G80",
+   "formula": "0.8+12.8+2.9+7.136+3.364+1.23+15.67",
+   "value": 43.9
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "I80",
+   "formula": null,
+   "value": "30\""
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K80",
+   "formula": "30*28000*1.3*G80",
+   "value": 47938800
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "C81",
+   "formula": null,
+   "value": "Sta. #4"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "D81",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "E81",
+   "formula": null,
+   "value": "Sta. #3"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "G81",
+   "formula": "10+3.9+15.4+11.9+1.8+12.1+16.1",
+   "value": 71.2
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "I81",
+   "formula": null,
+   "value": "30\""
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K81",
+   "formula": "30*28000*1.3*G81",
+   "value": 77750400
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "C82",
+   "formula": null,
+   "value": "Sta. #3"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "D82",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "E82",
+   "formula": null,
+   "value": "Sta. #2"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "G82",
+   "formula": "12.31+13.8+5.1+7.9+1+10.56+8",
+   "value": 58.67
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "I82",
+   "formula": null,
+   "value": "30\""
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K82",
+   "formula": "30*28000*1.3*G82",
+   "value": 64067640
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "F84",
+   "formula": null,
+   "value": "Mainline Loop Total"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "G84",
+   "formula": "SUM(G80:G83)",
+   "value": 173.76999999999998
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K84",
+   "formula": "SUM(K80:K83)",
+   "value": 189756840
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "C86",
+   "formula": null,
+   "value": "Sta. #2"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "D86",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "E86",
+   "formula": null,
+   "value": "I40"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "G86",
+   "formula": null,
+   "value": 3
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "I86",
+   "formula": null,
+   "value": "30\""
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K86",
+   "formula": "30*28000*1.3*G86",
+   "value": 3276000
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "C87",
+   "formula": null,
+   "value": "I40"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "D87",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "E87",
+   "formula": null,
+   "value": "I17"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "G87",
+   "formula": null,
+   "value": 12.5
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "I87",
+   "formula": null,
+   "value": "30\""
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K87",
+   "formula": "30*28000*1.3*G87",
+   "value": 13650000
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "C88",
+   "formula": null,
+   "value": "I17"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "D88",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "E88",
+   "formula": null,
+   "value": "Phoenix"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "G88",
+   "formula": "25.1+11.5+29.5",
+   "value": 66.1
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "I88",
+   "formula": null,
+   "value": "30\""
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K88",
+   "formula": "30*28000*1.3*G88",
+   "value": 72181200
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "G89",
+   "formula": "27.5+18.5+20.5+11.5",
+   "value": 78
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "I89",
+   "formula": null,
+   "value": "24\""
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K89",
+   "formula": "24*28000*1.3*G89",
+   "value": 68140800
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "F91",
+   "formula": null,
+   "value": "Sun Devil Pipeline Total"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "G91",
+   "formula": "SUM(G86:G90)",
+   "value": 159.6
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K91",
+   "formula": "SUM(K86:K90)",
+   "value": 157248000
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "F93",
+   "formula": null,
+   "value": "Total Project "
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "G93",
+   "formula": "G78+G84+G91",
+   "value": 430.19999999999993
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K93",
+   "formula": "K78+K84+K91",
+   "value": 503038544
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "E97",
+   "formula": null,
+   "value": "36\" MAINLINE LOOP ALTERNATIVE"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "C99",
+   "formula": null,
+   "value": "From"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "E99",
+   "formula": null,
+   "value": "To"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "G99",
+   "formula": null,
+   "value": "Miles"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "I99",
+   "formula": null,
+   "value": "Size (\")"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K99",
+   "formula": null,
+   "value": "Est. Costs"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "C100",
+   "formula": null,
+   "value": "SJCT"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "D100",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "E100",
+   "formula": null,
+   "value": "Sta. #4"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "G100",
+   "formula": "2.9+7.136+3.364+1.23+15.67",
+   "value": 30.299999999999997
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "I100",
+   "formula": null,
+   "value": "36\""
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K100",
+   "formula": "36*28000*1.3*G100",
+   "value": 39705120
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "C101",
+   "formula": null,
+   "value": "Sta. #4"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "D101",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "E101",
+   "formula": null,
+   "value": "Sta. #3"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "G101",
+   "formula": "10+3.9+15.4+11.9+1.8+12.1+16.1",
+   "value": 71.2
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "I101",
+   "formula": null,
+   "value": "36\""
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K101",
+   "formula": "36*28000*1.3*G101",
+   "value": 93300480
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "C102",
+   "formula": null,
+   "value": "Sta. #3"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "D102",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "E102",
+   "formula": null,
+   "value": "Sta. #2"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "G102",
+   "formula": "7.9+10.66",
+   "value": 18.560000000000002
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "I102",
+   "formula": null,
+   "value": "36\""
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K102",
+   "formula": "36*28000*1.3*G102",
+   "value": 24321024.000000004
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "F104",
+   "formula": null,
+   "value": "Pipeline Total"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "G104",
+   "formula": "SUM(G100:G102)",
+   "value": 120.06
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K104",
+   "formula": "SUM(K100:K102)",
+   "value": 157326624
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "F106",
+   "formula": null,
+   "value": "New Station #25(27,500 Hp)"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K106",
+   "formula": null,
+   "value": 24000000
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "F108",
+   "formula": null,
+   "value": "Mainline Loop Total"
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "G108",
+   "formula": "SUM(G100:G102)",
+   "value": 120.06
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K108",
+   "formula": "SUM(K104:K106)",
+   "value": 181326624
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "F110",
+   "formula": null,
+   "value": "Alternative Total Project  I. A."
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K110",
+   "formula": "$K$108+K19+K32",
+   "value": 455142590.4
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "F112",
+   "formula": null,
+   "value": "Alternative Total Project  I. B."
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K112",
+   "formula": "$K$108+K47+K60",
+   "value": 488460656
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "F114",
+   "formula": null,
+   "value": "Alternative Total Project  I. C."
+  },
+  {
+   "sheet": "Station #2 Discharge",
+   "addr": "K114",
+   "formula": "$K$108+K78+K91",
+   "value": 494608328
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "H2",
+   "formula": null,
+   "value": "Sun Devil Project"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "H3",
+   "formula": null,
+   "value": "San Juan to Phoenix"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "H4",
+   "formula": null,
+   "value": "400 MMcf/d Expansion"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "H5",
+   "formula": null,
+   "value": "Estimated Costs of Facilities"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "C7",
+   "formula": null,
+   "value": "CASE II."
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "D7",
+   "formula": null,
+   "value": "A."
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "E7",
+   "formula": null,
+   "value": "30\" MAINLINE LOOP WITH 30\"/36\" SAN JUAN LOOP"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "E8",
+   "formula": null,
+   "value": "SUN DEVIL FROM UPSTREAM OF STATION #2"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "C10",
+   "formula": null,
+   "value": "From"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "E10",
+   "formula": null,
+   "value": "To"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "G10",
+   "formula": null,
+   "value": "Miles"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "I10",
+   "formula": null,
+   "value": "Size (\")"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "K10",
+   "formula": null,
+   "value": "Est. Costs"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "C11",
+   "formula": null,
+   "value": "BLFD CS"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "E11",
+   "formula": null,
+   "value": "SJCT"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "G11",
+   "formula": "1+2.786+1.33+2.03+0.538+2.656+5.928+0.739+3.502+5.872+9.97",
+   "value": 36.351
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "I11",
+   "formula": null,
+   "value": "36\""
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "K11",
+   "formula": "36*28000*1.3*G11",
+   "value": 47634350.4
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "G12",
+   "formula": "1.582+2.14+0.1+3.72+2.037+2.162+2+0.001+4.043+0.1+2.959+7.131+3.34+0.458+3.793+2.703+2.879",
+   "value": 41.148
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "I12",
+   "formula": null,
+   "value": "30\""
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "K12",
+   "formula": "30*28000*1.3*G12",
+   "value": 44933616
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "E13",
+   "formula": null,
+   "value": "Bloomfield Mods"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "K13",
+   "formula": null,
+   "value": 1000000
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "E14",
+   "formula": null,
+   "value": "Blanco Hub Mods"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "K14",
+   "formula": null,
+   "value": 2000000
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "E15",
+   "formula": null,
+   "value": "Bisti CS Mods"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "K15",
+   "formula": null,
+   "value": 1000000
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "E16",
+   "formula": null,
+   "value": "Standing Rock CS"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "K16",
+   "formula": null,
+   "value": 15000000
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "E17",
+   "formula": null,
+   "value": "Gallup CS Mods"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "K17",
+   "formula": null,
+   "value": 5000000
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "F19",
+   "formula": null,
+   "value": "Total San Juan"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "G19",
+   "formula": "SUM(G11:G18)",
+   "value": 77.499
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "K19",
+   "formula": "SUM(K11:K18)",
+   "value": 116567966.4
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "C21",
+   "formula": null,
+   "value": "SJCT"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "D21",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "E21",
+   "formula": null,
+   "value": "Sta. #4"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "G21",
+   "formula": "0.8+12.8+2.9+7.136+3.364+1.23+15.67",
+   "value": 43.9
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "I21",
+   "formula": null,
+   "value": "30\""
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "K21",
+   "formula": "30*28000*1.3*G21",
+   "value": 47938800
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "C22",
+   "formula": null,
+   "value": "Sta. #4"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "D22",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "E22",
+   "formula": null,
+   "value": "Sta. #3"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "G22",
+   "formula": "10+3.9+15.4+11.9+1.8+12.1+16.1",
+   "value": 71.2
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "I22",
+   "formula": null,
+   "value": "30\""
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "K22",
+   "formula": "30*28000*1.3*G22",
+   "value": 77750400
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "C23",
+   "formula": null,
+   "value": "Sta. #3"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "D23",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "E23",
+   "formula": null,
+   "value": "Sta. #2"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "G23",
+   "formula": "12.31+13.8+5.1+7.9+1+7",
+   "value": 47.11
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "I23",
+   "formula": null,
+   "value": "30\""
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "K23",
+   "formula": "30*28000*1.3*G23",
+   "value": 51444120
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "F25",
+   "formula": null,
+   "value": "Mainline Loop Total"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "G25",
+   "formula": "SUM(G21:G24)",
+   "value": 162.20999999999998
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "K25",
+   "formula": "SUM(K21:K24)",
+   "value": 177133320
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "C27",
+   "formula": null,
+   "value": "M/L"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "D27",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "E27",
+   "formula": null,
+   "value": "I17"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "G27",
+   "formula": null,
+   "value": 8
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "I27",
+   "formula": null,
+   "value": "30\""
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "K27",
+   "formula": "30*28000*1.3*G27",
+   "value": 8736000
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "C28",
+   "formula": null,
+   "value": "I17"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "D28",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "E28",
+   "formula": null,
+   "value": "Phoenix"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "G28",
+   "formula": "25.1+11.5+29.5",
+   "value": 66.1
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "I28",
+   "formula": null,
+   "value": "30\""
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "K28",
+   "formula": "30*28000*1.3*G28",
+   "value": 72181200
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "G29",
+   "formula": "27.5+18.5+20.5+11.5",
+   "value": 78
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "I29",
+   "formula": null,
+   "value": "24\""
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "K29",
+   "formula": "24*28000*1.3*G29",
+   "value": 68140800
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "E30",
+   "formula": null,
+   "value": "Sun Devil CS  (10,000Hp)"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "K30",
+   "formula": null,
+   "value": 15000000
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "F32",
+   "formula": null,
+   "value": "Sun Devil Pipeline Total"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "G32",
+   "formula": "SUM(G27:G31)",
+   "value": 152.1
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "K32",
+   "formula": "SUM(K27:K31)",
+   "value": 164058000
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "F34",
+   "formula": null,
+   "value": "Total Project "
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "G34",
+   "formula": "G19+G25+G32",
+   "value": 391.80899999999997
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "K34",
+   "formula": "K19+K25+K32",
+   "value": 457759286.4
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "C36",
+   "formula": null,
+   "value": "CASE II."
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "D36",
+   "formula": null,
+   "value": "B."
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "E36",
+   "formula": null,
+   "value": "30\" MAINLINE LOOP WITH NEW 36\" SAN JUAN LINE"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "E37",
+   "formula": null,
+   "value": "SUN DEVIL FROM UPSTREAM OF STATION #2"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "C39",
+   "formula": null,
+   "value": "From"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "E39",
+   "formula": null,
+   "value": "To"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "G39",
+   "formula": null,
+   "value": "Miles"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "I39",
+   "formula": null,
+   "value": "Size (\")"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "K39",
+   "formula": null,
+   "value": "Est. Costs"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "C40",
+   "formula": null,
+   "value": "BLFD CS"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "E40",
+   "formula": null,
+   "value": "SJCT"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "G40",
+   "formula": null,
+   "value": 96.83
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "I40",
+   "formula": null,
+   "value": "36\""
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "K40",
+   "formula": "36*28000*1.3*G40",
+   "value": 126886032
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "E41",
+   "formula": null,
+   "value": "Bloomfield Mods"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "K41",
+   "formula": null,
+   "value": 1000000
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "E42",
+   "formula": null,
+   "value": "Blanco Hub Mods"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "K42",
+   "formula": null,
+   "value": 2000000
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "E43",
+   "formula": null,
+   "value": "Bisti CS Mods"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "K43",
+   "formula": null,
+   "value": 1000000
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "E44",
+   "formula": null,
+   "value": "Standing Rock CS"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "K44",
+   "formula": null,
+   "value": 15000000
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "E45",
+   "formula": null,
+   "value": "Gallup CS Mods"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "K45",
+   "formula": null,
+   "value": 5000000
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "F47",
+   "formula": null,
+   "value": "Total San Juan"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "G47",
+   "formula": "SUM(G40:G46)",
+   "value": 96.83
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "K47",
+   "formula": "SUM(K40:K46)",
+   "value": 150886032
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "C49",
+   "formula": null,
+   "value": "SJCT"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "D49",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "E49",
+   "formula": null,
+   "value": "Sta. #4"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "G49",
+   "formula": "0.8+12.8+2.9+7.136+3.364+1.23+15.67",
+   "value": 43.9
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "I49",
+   "formula": null,
+   "value": "30\""
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "K49",
+   "formula": "30*28000*1.3*G49",
+   "value": 47938800
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "C50",
+   "formula": null,
+   "value": "Sta. #4"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "D50",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "E50",
+   "formula": null,
+   "value": "Sta. #3"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "G50",
+   "formula": "10+3.9+15.4+11.9+1.8+12.1+16.1",
+   "value": 71.2
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "I50",
+   "formula": null,
+   "value": "30\""
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "K50",
+   "formula": "30*28000*1.3*G50",
+   "value": 77750400
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "C51",
+   "formula": null,
+   "value": "Sta. #3"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "D51",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "E51",
+   "formula": null,
+   "value": "Sta. #2"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "G51",
+   "formula": "12.31+13.8+5.1+7.9+1+7",
+   "value": 47.11
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "I51",
+   "formula": null,
+   "value": "30\""
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "K51",
+   "formula": "30*28000*1.3*G51",
+   "value": 51444120
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "F53",
+   "formula": null,
+   "value": "Mainline Loop Total"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "G53",
+   "formula": "SUM(G49:G52)",
+   "value": 162.20999999999998
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "K53",
+   "formula": "SUM(K49:K52)",
+   "value": 177133320
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "C55",
+   "formula": null,
+   "value": "M/L"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "D55",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "E55",
+   "formula": null,
+   "value": "I17"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "G55",
+   "formula": null,
+   "value": 8
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "I55",
+   "formula": null,
+   "value": "30\""
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "K55",
+   "formula": "30*28000*1.3*G55",
+   "value": 8736000
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "C56",
+   "formula": null,
+   "value": "I17"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "D56",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "E56",
+   "formula": null,
+   "value": "Phoenix"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "G56",
+   "formula": "25.1+11.5+29.5",
+   "value": 66.1
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "I56",
+   "formula": null,
+   "value": "30\""
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "K56",
+   "formula": "30*28000*1.3*G56",
+   "value": 72181200
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "G57",
+   "formula": "27.5+18.5+20.5+11.5",
+   "value": 78
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "I57",
+   "formula": null,
+   "value": "24\""
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "K57",
+   "formula": "24*28000*1.3*G57",
+   "value": 68140800
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "E58",
+   "formula": null,
+   "value": "Sun Devil CS  (10,000Hp)"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "K58",
+   "formula": null,
+   "value": 15000000
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "F60",
+   "formula": null,
+   "value": "Sun Devil Pipeline Total"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "G60",
+   "formula": "SUM(G55:G59)",
+   "value": 152.1
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "K60",
+   "formula": "SUM(K55:K59)",
+   "value": 164058000
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "F62",
+   "formula": null,
+   "value": "Total Project "
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "G62",
+   "formula": "G47+G53+G60",
+   "value": 411.14
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "K62",
+   "formula": "K47+K53+K60",
+   "value": 492077352
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "H64",
+   "formula": null,
+   "value": "Sun Devil Project"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "H65",
+   "formula": null,
+   "value": "San Juan to Phoenix"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "H66",
+   "formula": null,
+   "value": "400 MMcf/d Expansion"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "H67",
+   "formula": null,
+   "value": "Estimated Costs of Facilities"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "C69",
+   "formula": null,
+   "value": "CASE II."
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "D69",
+   "formula": null,
+   "value": "C."
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "E69",
+   "formula": null,
+   "value": "30\" MAINLINE LOOP WITH NEW 42\" SAN JUAN LINE"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "E70",
+   "formula": null,
+   "value": "SUN DEVIL FROM UPSTREAM OF STATION #2"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "C72",
+   "formula": null,
+   "value": "From"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "E72",
+   "formula": null,
+   "value": "To"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "G72",
+   "formula": null,
+   "value": "Miles"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "I72",
+   "formula": null,
+   "value": "Size (\")"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "K72",
+   "formula": null,
+   "value": "Est. Costs"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "C73",
+   "formula": null,
+   "value": "BLFD CS"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "E73",
+   "formula": null,
+   "value": "SJCT"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "G73",
+   "formula": null,
+   "value": 96.83
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "I73",
+   "formula": null,
+   "value": "42\""
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "K73",
+   "formula": "42*28000*1.3*G73",
+   "value": 148033704
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "E74",
+   "formula": null,
+   "value": "Bloomfield Mods"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "K74",
+   "formula": null,
+   "value": 1000000
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "E75",
+   "formula": null,
+   "value": "Blanco Hub Mods"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "K75",
+   "formula": null,
+   "value": 2000000
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "E76",
+   "formula": null,
+   "value": "Bisti CS Mods"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "K76",
+   "formula": null,
+   "value": 1000000
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "E77",
+   "formula": null,
+   "value": "Gallup CS Mods"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "K77",
+   "formula": null,
+   "value": 5000000
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "F79",
+   "formula": null,
+   "value": "Total San Juan"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "G79",
+   "formula": "SUM(G73:G78)",
+   "value": 96.83
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "K79",
+   "formula": "SUM(K73:K78)",
+   "value": 157033704
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "C81",
+   "formula": null,
+   "value": "SJCT"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "D81",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "E81",
+   "formula": null,
+   "value": "Sta. #4"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "G81",
+   "formula": "0.8+12.8+2.9+7.136+3.364+1.23+15.67",
+   "value": 43.9
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "I81",
+   "formula": null,
+   "value": "30\""
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "K81",
+   "formula": "30*28000*1.3*G81",
+   "value": 47938800
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "C82",
+   "formula": null,
+   "value": "Sta. #4"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "D82",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "E82",
+   "formula": null,
+   "value": "Sta. #3"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "G82",
+   "formula": "10+3.9+15.4+11.9+1.8+12.1+16.1",
+   "value": 71.2
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "I82",
+   "formula": null,
+   "value": "30\""
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "K82",
+   "formula": "30*28000*1.3*G82",
+   "value": 77750400
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "C83",
+   "formula": null,
+   "value": "Sta. #3"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "D83",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "E83",
+   "formula": null,
+   "value": "Sta. #2"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "G83",
+   "formula": "12.31+13.8+5.1+7.9+1+7",
+   "value": 47.11
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "I83",
+   "formula": null,
+   "value": "30\""
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "K83",
+   "formula": "30*28000*1.3*G83",
+   "value": 51444120
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "F85",
+   "formula": null,
+   "value": "Mainline Loop Total"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "G85",
+   "formula": "SUM(G81:G84)",
+   "value": 162.20999999999998
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "K85",
+   "formula": "SUM(K81:K84)",
+   "value": 177133320
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "C87",
+   "formula": null,
+   "value": "M/L"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "D87",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "E87",
+   "formula": null,
+   "value": "I17"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "G87",
+   "formula": null,
+   "value": 8
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "I87",
+   "formula": null,
+   "value": "30\""
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "K87",
+   "formula": "30*28000*1.3*G87",
+   "value": 8736000
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "C88",
+   "formula": null,
+   "value": "I17"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "D88",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "E88",
+   "formula": null,
+   "value": "Phoenix"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "G88",
+   "formula": "25.1+11.5+29.5",
+   "value": 66.1
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "I88",
+   "formula": null,
+   "value": "30\""
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "K88",
+   "formula": "30*28000*1.3*G88",
+   "value": 72181200
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "G89",
+   "formula": "27.5+18.5+20.5+11.5",
+   "value": 78
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "I89",
+   "formula": null,
+   "value": "24\""
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "K89",
+   "formula": "24*28000*1.3*G89",
+   "value": 68140800
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "F91",
+   "formula": null,
+   "value": "Sun Devil Pipeline Total"
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "G91",
+   "formula": "SUM(G87:G90)",
+   "value": 152.1
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "K91",
+   "formula": "SUM(K87:K90)",
+   "value": 149058000
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "F93",
+   "formula": null,
+   "value": "Total Project "
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "G93",
+   "formula": "G79+G85+G91",
+   "value": 411.14
+  },
+  {
+   "sheet": "Upstream of Station #2",
+   "addr": "K93",
+   "formula": "K79+K85+K91",
+   "value": 483225024
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "H2",
+   "formula": null,
+   "value": "Sun Devil Project"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "H3",
+   "formula": null,
+   "value": "San Juan to Phoenix"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "H4",
+   "formula": null,
+   "value": "400 MMcf/d Expansion"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "H5",
+   "formula": null,
+   "value": "Estimated Costs of Facilities"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "C7",
+   "formula": null,
+   "value": "CASE III."
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "D7",
+   "formula": null,
+   "value": "A."
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E7",
+   "formula": null,
+   "value": "42\" MAINLINE REPLACEMENT WITH 30\"/36\" SAN JUAN LOOP"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E8",
+   "formula": null,
+   "value": "SUN DEVIL FROM STATION #2 DISCHARGE"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E9",
+   "formula": null,
+   "value": "1270 MMcf/d Total Capacity West of Station #1"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "C11",
+   "formula": null,
+   "value": "From"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E11",
+   "formula": null,
+   "value": "To"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "G11",
+   "formula": null,
+   "value": "Miles"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "I11",
+   "formula": null,
+   "value": "Size (\")"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L11",
+   "formula": null,
+   "value": "Est. Costs"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "C12",
+   "formula": null,
+   "value": "BLFD CS"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E12",
+   "formula": null,
+   "value": "SJCT"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "G12",
+   "formula": "1+2.786+1.33+2.03+0.538+2.656+5.928+0.739+3.502+5.872+9.97",
+   "value": 36.351
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "I12",
+   "formula": null,
+   "value": 36
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "J12",
+   "formula": null,
+   "value": "\""
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L12",
+   "formula": "I12*28000*1.3*G12",
+   "value": 47634350.4
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "G13",
+   "formula": "1.582+2.14+0.1+3.72+2.037+2.162+2+0.001+4.043+0.1+2.959+7.131+3.34+0.458+3.793+2.703+2.879",
+   "value": 41.148
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "I13",
+   "formula": null,
+   "value": 30
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "J13",
+   "formula": null,
+   "value": "\""
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L13",
+   "formula": "I13*28000*1.3*G13",
+   "value": 44933616
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E14",
+   "formula": null,
+   "value": "Bloomfield Hp Add (7000 Hp turbine)"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L14",
+   "formula": null,
+   "value": 12000000
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E15",
+   "formula": null,
+   "value": "Bloomfield Mods"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L15",
+   "formula": null,
+   "value": 1000000
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E16",
+   "formula": null,
+   "value": "Blanco Hub Mods"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L16",
+   "formula": null,
+   "value": 2000000
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E17",
+   "formula": null,
+   "value": "Bisti CS Mods"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L17",
+   "formula": null,
+   "value": 1000000
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E18",
+   "formula": null,
+   "value": "Standing Rock CS"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L18",
+   "formula": null,
+   "value": 15000000
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E19",
+   "formula": null,
+   "value": "Gallup CS Mods"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L19",
+   "formula": null,
+   "value": 5000000
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "F21",
+   "formula": null,
+   "value": "Total San Juan"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "G21",
+   "formula": "SUM(G12:G20)",
+   "value": 77.499
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L21",
+   "formula": "SUM(L12:L20)",
+   "value": 128567966.4
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "C23",
+   "formula": null,
+   "value": "SJCT"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "D23",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E23",
+   "formula": null,
+   "value": "Sta. #4"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "G23",
+   "formula": "0.8+12.8+2.9+7.136+3.364+1.23+15.67",
+   "value": 43.9
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "I23",
+   "formula": null,
+   "value": 42
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "J23",
+   "formula": null,
+   "value": "\""
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L23",
+   "formula": "I23*28000*1.3*G23",
+   "value": 67114320
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "C24",
+   "formula": null,
+   "value": "Sta. #4"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "D24",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E24",
+   "formula": null,
+   "value": "Sta. #3"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "G24",
+   "formula": "10+3.9+15.4+11.9+1.8+12.1+16.1+14.3",
+   "value": 85.5
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "I24",
+   "formula": null,
+   "value": 42
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "J24",
+   "formula": null,
+   "value": "\""
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L24",
+   "formula": "I24*28000*1.3*G24",
+   "value": 130712400
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "C25",
+   "formula": null,
+   "value": "Sta. #3"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "D25",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E25",
+   "formula": null,
+   "value": "Sta. #2"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "G25",
+   "formula": "12.31+13.8+5.1+7.9+1+10.56+8",
+   "value": 58.67
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "I25",
+   "formula": null,
+   "value": 42
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "J25",
+   "formula": null,
+   "value": "\""
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L25",
+   "formula": "I25*28000*1.3*G25",
+   "value": 89694696
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "F27",
+   "formula": null,
+   "value": "Mainline Loop Total"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "G27",
+   "formula": "SUM(G23:G26)",
+   "value": 188.07
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L27",
+   "formula": "SUM(L23:L26)",
+   "value": 287521416
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "C29",
+   "formula": null,
+   "value": "Sta. #2"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "D29",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E29",
+   "formula": null,
+   "value": "I40"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "G29",
+   "formula": null,
+   "value": 3
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "I29",
+   "formula": null,
+   "value": 30
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "J29",
+   "formula": null,
+   "value": "\""
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L29",
+   "formula": "I29*28000*1.3*G29",
+   "value": 3276000
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "C30",
+   "formula": null,
+   "value": "I40"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "D30",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E30",
+   "formula": null,
+   "value": "I17"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "G30",
+   "formula": null,
+   "value": 12.5
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "I30",
+   "formula": null,
+   "value": 30
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "J30",
+   "formula": null,
+   "value": "\""
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L30",
+   "formula": "30*28000*1.3*G30",
+   "value": 13650000
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "C31",
+   "formula": null,
+   "value": "I17"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "D31",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E31",
+   "formula": null,
+   "value": "Phoenix"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "G31",
+   "formula": "25.1+11.5+29.5+5",
+   "value": 71.1
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "I31",
+   "formula": null,
+   "value": 30
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "J31",
+   "formula": null,
+   "value": "\""
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L31",
+   "formula": "30*28000*1.3*G31",
+   "value": 77641200
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "G32",
+   "formula": "27.5+18.5+20.5+6.5",
+   "value": 73
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "I32",
+   "formula": null,
+   "value": 24
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "J32",
+   "formula": null,
+   "value": "\""
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L32",
+   "formula": "24*28000*1.3*G32",
+   "value": 63772800
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "F34",
+   "formula": null,
+   "value": "Sun Devil Pipeline Total"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "G34",
+   "formula": "SUM(G29:G33)",
+   "value": 159.6
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L34",
+   "formula": "SUM(L29:L33)",
+   "value": 158340000
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "F36",
+   "formula": null,
+   "value": "Total Project "
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "G36",
+   "formula": "G21+G27+G34",
+   "value": 425.169
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L36",
+   "formula": "L21+L27+L34",
+   "value": 574429382.4
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "C38",
+   "formula": null,
+   "value": "CASE III."
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "D38",
+   "formula": null,
+   "value": "B."
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E38",
+   "formula": null,
+   "value": "42\" MAINLINE PARTIAL LOOP WITH NEW 42\" SAN JUAN LINE"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E39",
+   "formula": null,
+   "value": "SUN DEVIL FROM STATION #2 DISCHARGE"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E40",
+   "formula": null,
+   "value": "1250 MMcf/d Total Capacity West of Station #1"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "C42",
+   "formula": null,
+   "value": "From"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E42",
+   "formula": null,
+   "value": "To"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "G42",
+   "formula": null,
+   "value": "Miles"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "I42",
+   "formula": null,
+   "value": "Size (\")"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L42",
+   "formula": null,
+   "value": "Est. Costs"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "C43",
+   "formula": null,
+   "value": "BLFD CS"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E43",
+   "formula": null,
+   "value": "SJCT"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "G43",
+   "formula": "1+2.786+1.33+2.03+0.538+2.656+5.928+0.739+3.502+5.872+9.97",
+   "value": 36.351
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "I43",
+   "formula": null,
+   "value": 36
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "J43",
+   "formula": null,
+   "value": "\""
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L43",
+   "formula": "I43*28000*1.3*G43",
+   "value": 47634350.4
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "G44",
+   "formula": "1.582+2.14+0.1+3.72+2.037+2.162+2+0.001+4.043+0.1+2.959+7.131+3.34+0.458+3.793+2.703+2.879",
+   "value": 41.148
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "I44",
+   "formula": null,
+   "value": 30
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "J44",
+   "formula": null,
+   "value": "\""
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L44",
+   "formula": "I44*28000*1.3*G44",
+   "value": 44933616
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E45",
+   "formula": null,
+   "value": "Bloomfield Hp Add (7000 Hp turbine)"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L45",
+   "formula": null,
+   "value": 12000000
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E46",
+   "formula": null,
+   "value": "Bloomfield Mods"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L46",
+   "formula": null,
+   "value": 1000000
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E47",
+   "formula": null,
+   "value": "Blanco Hub Mods"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L47",
+   "formula": null,
+   "value": 2000000
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E48",
+   "formula": null,
+   "value": "Bisti CS Mods"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L48",
+   "formula": null,
+   "value": 1000000
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E49",
+   "formula": null,
+   "value": "Standing Rock CS"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L49",
+   "formula": null,
+   "value": 15000000
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E50",
+   "formula": null,
+   "value": "Gallup CS Mods"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L50",
+   "formula": null,
+   "value": 5000000
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "F52",
+   "formula": null,
+   "value": "Total San Juan"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "G52",
+   "formula": "SUM(G43:G51)",
+   "value": 77.499
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L52",
+   "formula": "SUM(L43:L51)",
+   "value": 128567966.4
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "C54",
+   "formula": null,
+   "value": "SJCT"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "D54",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E54",
+   "formula": null,
+   "value": "Sta. #4"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "G54",
+   "formula": "2.9+7.136+3.364+1.23+15.67",
+   "value": 30.299999999999997
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "I54",
+   "formula": null,
+   "value": 42
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "J54",
+   "formula": null,
+   "value": "\""
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L54",
+   "formula": "I54*28000*1.3*G54",
+   "value": 46322639.99999999
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "C55",
+   "formula": null,
+   "value": "Sta. #4"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "D55",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E55",
+   "formula": null,
+   "value": "Sta. #3"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "G55",
+   "formula": "10+3.9+15.4+11.9+1.8+12.1+16.1",
+   "value": 71.2
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "I55",
+   "formula": null,
+   "value": 42
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "J55",
+   "formula": null,
+   "value": "\""
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L55",
+   "formula": "I55*28000*1.3*G55",
+   "value": 108850560
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "C56",
+   "formula": null,
+   "value": "Sta. #3"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "D56",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E56",
+   "formula": null,
+   "value": "Sta. #2"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "G56",
+   "formula": "12.31+13.8+5.1+7.9+1+10.66",
+   "value": 50.769999999999996
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "I56",
+   "formula": null,
+   "value": 42
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "J56",
+   "formula": null,
+   "value": "\""
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L56",
+   "formula": "I56*28000*1.3*G56",
+   "value": 77617176
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "F58",
+   "formula": null,
+   "value": "Mainline Loop Total"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "G58",
+   "formula": "SUM(G54:G57)",
+   "value": 152.26999999999998
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L58",
+   "formula": "SUM(L54:L57)",
+   "value": 232790376
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "C60",
+   "formula": null,
+   "value": "Sta. #2"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "D60",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E60",
+   "formula": null,
+   "value": "I40"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "G60",
+   "formula": null,
+   "value": 3
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "I60",
+   "formula": null,
+   "value": 30
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "J60",
+   "formula": null,
+   "value": "\""
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L60",
+   "formula": "I60*28000*1.3*G60",
+   "value": 3276000
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "C61",
+   "formula": null,
+   "value": "I40"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "D61",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E61",
+   "formula": null,
+   "value": "I17"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "G61",
+   "formula": null,
+   "value": 12.5
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "I61",
+   "formula": null,
+   "value": 30
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "J61",
+   "formula": null,
+   "value": "\""
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L61",
+   "formula": "30*28000*1.3*G61",
+   "value": 13650000
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "C62",
+   "formula": null,
+   "value": "I17"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "D62",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E62",
+   "formula": null,
+   "value": "Phoenix"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "G62",
+   "formula": "25.1+11.5+29.5+5",
+   "value": 71.1
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "I62",
+   "formula": null,
+   "value": 30
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "J62",
+   "formula": null,
+   "value": "\""
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L62",
+   "formula": "30*28000*1.3*G62",
+   "value": 77641200
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "G63",
+   "formula": "27.5+18.5+20.5+6.5",
+   "value": 73
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "I63",
+   "formula": null,
+   "value": 24
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "J63",
+   "formula": null,
+   "value": "\""
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L63",
+   "formula": "24*28000*1.3*G63",
+   "value": 63772800
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "F65",
+   "formula": null,
+   "value": "Sun Devil Pipeline Total"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "G65",
+   "formula": "SUM(G60:G64)",
+   "value": 159.6
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L65",
+   "formula": "SUM(L60:L64)",
+   "value": 158340000
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "F67",
+   "formula": null,
+   "value": "Total Project "
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "G67",
+   "formula": "G52+G58+G65",
+   "value": 389.36899999999997
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L67",
+   "formula": "L52+L58+L65",
+   "value": 519698342.4
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "H69",
+   "formula": null,
+   "value": "Sun Devil Project"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "H70",
+   "formula": null,
+   "value": "San Juan to Phoenix"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "H71",
+   "formula": null,
+   "value": "400 MMcf/d Expansion"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "H72",
+   "formula": null,
+   "value": "Estimated Costs of Facilities"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "C74",
+   "formula": null,
+   "value": "CASE III."
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "D74",
+   "formula": null,
+   "value": "C."
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E74",
+   "formula": null,
+   "value": "42\" MAINLINE LOOP WITH NEW 42\" SAN JUAN LINE"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E75",
+   "formula": null,
+   "value": "SUN DEVIL FROM STATION #2 DISCHARGE"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E76",
+   "formula": null,
+   "value": "1270 MMcf/d Total Capacity West of Station #1"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "C78",
+   "formula": null,
+   "value": "From"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E78",
+   "formula": null,
+   "value": "To"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "G78",
+   "formula": null,
+   "value": "Miles"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "I78",
+   "formula": null,
+   "value": "Size (\")"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L78",
+   "formula": null,
+   "value": "Est. Costs"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "C79",
+   "formula": null,
+   "value": "BLFD CS"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E79",
+   "formula": null,
+   "value": "SJCT"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "G79",
+   "formula": null,
+   "value": 96.83
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "I79",
+   "formula": null,
+   "value": 42
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "J79",
+   "formula": null,
+   "value": "\""
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L79",
+   "formula": "I79*28000*1.3*G79",
+   "value": 148033704
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E80",
+   "formula": null,
+   "value": "Bloomfield Hp Add (7000 Hp turbine)"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L80",
+   "formula": null,
+   "value": 12000000
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E81",
+   "formula": null,
+   "value": "Bloomfield Mods"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L81",
+   "formula": null,
+   "value": 1000000
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E82",
+   "formula": null,
+   "value": "Blanco Hub Mods"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L82",
+   "formula": null,
+   "value": 2000000
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E83",
+   "formula": null,
+   "value": "Gallup CS Mods"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L83",
+   "formula": null,
+   "value": 5000000
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "F85",
+   "formula": null,
+   "value": "Total San Juan"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "G85",
+   "formula": "SUM(G79:G84)",
+   "value": 96.83
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L85",
+   "formula": "SUM(L79:L84)",
+   "value": 168033704
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "C87",
+   "formula": null,
+   "value": "SJCT"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "D87",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E87",
+   "formula": null,
+   "value": "Sta. #4"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "G87",
+   "formula": "0.8+12.8+2.9+7.136+3.364+1.23+15.67",
+   "value": 43.9
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "I87",
+   "formula": null,
+   "value": 42
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "J87",
+   "formula": null,
+   "value": "\""
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L87",
+   "formula": "I87*28000*1.3*G87",
+   "value": 67114320
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "C88",
+   "formula": null,
+   "value": "Sta. #4"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "D88",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E88",
+   "formula": null,
+   "value": "Sta. #3"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "G88",
+   "formula": "10+3.9+15.4+11.9+1.8+12.1+16.1+14.3",
+   "value": 85.5
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "I88",
+   "formula": null,
+   "value": 42
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "J88",
+   "formula": null,
+   "value": "\""
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L88",
+   "formula": "I88*28000*1.3*G88",
+   "value": 130712400
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "C89",
+   "formula": null,
+   "value": "Sta. #3"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "D89",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E89",
+   "formula": null,
+   "value": "Sta. #2"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "G89",
+   "formula": "12.31+13.8+5.1+7.9+1+10.56+8",
+   "value": 58.67
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "I89",
+   "formula": null,
+   "value": 42
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "J89",
+   "formula": null,
+   "value": "\""
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L89",
+   "formula": "I89*28000*1.3*G89",
+   "value": 89694696
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "F91",
+   "formula": null,
+   "value": "Mainline Loop Total"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "G91",
+   "formula": "SUM(G87:G90)",
+   "value": 188.07
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L91",
+   "formula": "SUM(L87:L90)",
+   "value": 287521416
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "C93",
+   "formula": null,
+   "value": "Sta. #2"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "D93",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E93",
+   "formula": null,
+   "value": "I40"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "G93",
+   "formula": null,
+   "value": 3
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "I93",
+   "formula": null,
+   "value": 30
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "J93",
+   "formula": null,
+   "value": "\""
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L93",
+   "formula": "I93*28000*1.3*G93",
+   "value": 3276000
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "C94",
+   "formula": null,
+   "value": "I40"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "D94",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E94",
+   "formula": null,
+   "value": "I17"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "G94",
+   "formula": null,
+   "value": 12.5
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "I94",
+   "formula": null,
+   "value": 30
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "J94",
+   "formula": null,
+   "value": "\""
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L94",
+   "formula": "30*28000*1.3*G94",
+   "value": 13650000
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "C95",
+   "formula": null,
+   "value": "I17"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "D95",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E95",
+   "formula": null,
+   "value": "Phoenix"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "G95",
+   "formula": "25.1+11.5+29.5+5",
+   "value": 71.1
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "I95",
+   "formula": null,
+   "value": 30
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "J95",
+   "formula": null,
+   "value": "\""
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L95",
+   "formula": "30*28000*1.3*G95",
+   "value": 77641200
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "G96",
+   "formula": "27.5+18.5+20.5+6.5",
+   "value": 73
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "I96",
+   "formula": null,
+   "value": 24
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "J96",
+   "formula": null,
+   "value": "\""
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L96",
+   "formula": "24*28000*1.3*G96",
+   "value": 63772800
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "F98",
+   "formula": null,
+   "value": "Sun Devil Pipeline Total"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "G98",
+   "formula": "SUM(G93:G97)",
+   "value": 159.6
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L98",
+   "formula": "SUM(L93:L97)",
+   "value": 158340000
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "F100",
+   "formula": null,
+   "value": "Total Project "
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "G100",
+   "formula": "G85+G91+G98",
+   "value": 444.5
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L100",
+   "formula": "L85+L91+L98",
+   "value": 613895120
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "C102",
+   "formula": null,
+   "value": "CASE III."
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "D102",
+   "formula": null,
+   "value": "D."
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E102",
+   "formula": null,
+   "value": "42\" MAINLINE REPLACEMENT WITH 36\" SAN JUAN LOOP"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E103",
+   "formula": null,
+   "value": "SUN DEVIL FROM STATION #2 DISCHARGE"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E104",
+   "formula": null,
+   "value": "1270 MMcf/d Total Capacity West of Station #1"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "C106",
+   "formula": null,
+   "value": "From"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E106",
+   "formula": null,
+   "value": "To"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "G106",
+   "formula": null,
+   "value": "Miles"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "I106",
+   "formula": null,
+   "value": "Size (\")"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L106",
+   "formula": null,
+   "value": "Est. Costs"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "C107",
+   "formula": null,
+   "value": "BLFD CS"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E107",
+   "formula": null,
+   "value": "SJCT"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "G107",
+   "formula": null,
+   "value": 96.83
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "I107",
+   "formula": null,
+   "value": 36
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "J107",
+   "formula": null,
+   "value": "\""
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L107",
+   "formula": "I107*28000*1.3*G107",
+   "value": 126886032
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E108",
+   "formula": null,
+   "value": "Bloomfield Hp Add (7000 Hp turbine)"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L108",
+   "formula": null,
+   "value": 12000000
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E109",
+   "formula": null,
+   "value": "Bloomfield Mods"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L109",
+   "formula": null,
+   "value": 1000000
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E110",
+   "formula": null,
+   "value": "Blanco Hub Mods"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L110",
+   "formula": null,
+   "value": 2000000
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E111",
+   "formula": null,
+   "value": "Standing Rock CS"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L111",
+   "formula": null,
+   "value": 15000000
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E112",
+   "formula": null,
+   "value": "Gallup CS Mods"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L112",
+   "formula": null,
+   "value": 5000000
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "F114",
+   "formula": null,
+   "value": "Total San Juan"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "G114",
+   "formula": "SUM(G107:G113)",
+   "value": 96.83
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L114",
+   "formula": "SUM(L107:L113)",
+   "value": 161886032
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "C116",
+   "formula": null,
+   "value": "SJCT"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "D116",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E116",
+   "formula": null,
+   "value": "Sta. #4"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "G116",
+   "formula": "0.8+12.8+2.9+7.136+3.364+1.23+15.67",
+   "value": 43.9
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "I116",
+   "formula": null,
+   "value": 42
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "J116",
+   "formula": null,
+   "value": "\""
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L116",
+   "formula": "I116*28000*1.3*G116",
+   "value": 67114320
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "C117",
+   "formula": null,
+   "value": "Sta. #4"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "D117",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E117",
+   "formula": null,
+   "value": "Sta. #3"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "G117",
+   "formula": "10+3.9+15.4+11.9+1.8+12.1+16.1+14.3",
+   "value": 85.5
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "I117",
+   "formula": null,
+   "value": 42
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "J117",
+   "formula": null,
+   "value": "\""
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L117",
+   "formula": "I117*28000*1.3*G117",
+   "value": 130712400
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "C118",
+   "formula": null,
+   "value": "Sta. #3"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "D118",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E118",
+   "formula": null,
+   "value": "Sta. #2"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "G118",
+   "formula": "12.31+13.8+5.1+7.9+1+10.56+8",
+   "value": 58.67
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "I118",
+   "formula": null,
+   "value": 42
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "J118",
+   "formula": null,
+   "value": "\""
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L118",
+   "formula": "I118*28000*1.3*G118",
+   "value": 89694696
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "F120",
+   "formula": null,
+   "value": "Mainline Loop Total"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "G120",
+   "formula": "SUM(G116:G119)",
+   "value": 188.07
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L120",
+   "formula": "SUM(L116:L119)",
+   "value": 287521416
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "C122",
+   "formula": null,
+   "value": "Sta. #2"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "D122",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E122",
+   "formula": null,
+   "value": "I40"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "G122",
+   "formula": null,
+   "value": 3
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "I122",
+   "formula": null,
+   "value": 30
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "J122",
+   "formula": null,
+   "value": "\""
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L122",
+   "formula": "I122*28000*1.3*G122",
+   "value": 3276000
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "C123",
+   "formula": null,
+   "value": "I40"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "D123",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E123",
+   "formula": null,
+   "value": "I17"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "G123",
+   "formula": null,
+   "value": 12.5
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "I123",
+   "formula": null,
+   "value": 30
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "J123",
+   "formula": null,
+   "value": "\""
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L123",
+   "formula": "30*28000*1.3*G123",
+   "value": 13650000
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "C124",
+   "formula": null,
+   "value": "I17"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "D124",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "E124",
+   "formula": null,
+   "value": "Phoenix"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "G124",
+   "formula": "25.1+11.5+29.5+5",
+   "value": 71.1
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "I124",
+   "formula": null,
+   "value": 30
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "J124",
+   "formula": null,
+   "value": "\""
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L124",
+   "formula": "30*28000*1.3*G124",
+   "value": 77641200
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "G125",
+   "formula": "27.5+18.5+20.5+6.5",
+   "value": 73
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "I125",
+   "formula": null,
+   "value": 24
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "J125",
+   "formula": null,
+   "value": "\""
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L125",
+   "formula": "24*28000*1.3*G125",
+   "value": 63772800
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "F127",
+   "formula": null,
+   "value": "Sun Devil Pipeline Total"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "G127",
+   "formula": "SUM(G122:G126)",
+   "value": 159.6
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L127",
+   "formula": "SUM(L122:L126)",
+   "value": 158340000
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "F129",
+   "formula": null,
+   "value": "Total Project "
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "G129",
+   "formula": "G114+G120+G127",
+   "value": 444.5
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "L129",
+   "formula": "L114+L120+L127",
+   "value": 607747448
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "A132",
+   "formula": null,
+   "value": "Note:"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "B132",
+   "formula": null,
+   "value": "1."
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "C132",
+   "formula": null,
+   "value": "San Juan 42\" replacement case yields total capacity of 1,340 MMcf/d which will have a"
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "C133",
+   "formula": null,
+   "value": "490 MMcf/d expansion.  This is without Standin Rock CS.  With Standing Rock CS, the "
+  },
+  {
+   "sheet": "Sta. #2 Disch. 42\" ML Repl",
+   "addr": "C134",
+   "formula": null,
+   "value": "expansion capacity would increase to 600 MMcf/d for a total lateral capacity of 1510 MMcf/d."
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "H2",
+   "formula": null,
+   "value": "Sun Devil Project"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "H3",
+   "formula": null,
+   "value": "San Juan to Phoenix"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "H4",
+   "formula": null,
+   "value": "400 MMcf/d Expansion"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "H5",
+   "formula": null,
+   "value": "Estimated Costs of Facilities"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "C7",
+   "formula": null,
+   "value": "CASE IV."
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "D7",
+   "formula": null,
+   "value": "A."
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "E7",
+   "formula": null,
+   "value": "NO MAINLINE LOOP WITH 30\"/36\" SAN JUAN LOOP"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "E8",
+   "formula": null,
+   "value": "SUN DEVIL FROM GALLUP SUCTION"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "C10",
+   "formula": null,
+   "value": "From"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "E10",
+   "formula": null,
+   "value": "To"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "G10",
+   "formula": null,
+   "value": "Miles"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "I10",
+   "formula": null,
+   "value": "Size (\")"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "K10",
+   "formula": null,
+   "value": "Est. Costs"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "C11",
+   "formula": null,
+   "value": "BLFD CS"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "E11",
+   "formula": null,
+   "value": "SJCT"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "G11",
+   "formula": "1+2.786+1.33+2.03+0.538+2.656+5.928+0.739+3.502+5.872+9.97",
+   "value": 36.351
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "I11",
+   "formula": null,
+   "value": "36\""
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "K11",
+   "formula": "36*28000*1.3*G11",
+   "value": 47634350.4
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "G12",
+   "formula": "1.582+2.14+0.1+3.72+2.037+2.162+2+0.001+4.043+0.1+2.959+7.131+3.34+0.458+3.793+2.703+2.879",
+   "value": 41.148
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "I12",
+   "formula": null,
+   "value": "30\""
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "K12",
+   "formula": "30*28000*1.3*G12",
+   "value": 44933616
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "E13",
+   "formula": null,
+   "value": "Bloomfield Mods"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "K13",
+   "formula": null,
+   "value": 1000000
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "E14",
+   "formula": null,
+   "value": "Blanco Hub Mods"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "K14",
+   "formula": null,
+   "value": 2000000
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "E15",
+   "formula": null,
+   "value": "Bisti CS Mods"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "K15",
+   "formula": null,
+   "value": 1000000
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "E16",
+   "formula": null,
+   "value": "Standing Rock CS"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "K16",
+   "formula": null,
+   "value": 15000000
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "F18",
+   "formula": null,
+   "value": "Total San Juan"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "G18",
+   "formula": "SUM(G11:G17)",
+   "value": 77.499
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "K18",
+   "formula": "SUM(K11:K17)",
+   "value": 111567966.4
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "C20",
+   "formula": null,
+   "value": "Sun Devil Compression (9,500 Hp)"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "K20",
+   "formula": null,
+   "value": 15000000
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "C21",
+   "formula": null,
+   "value": "Gallup disch. to Phoenix"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "G21",
+   "formula": null,
+   "value": 40
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "I21",
+   "formula": null,
+   "value": "36\""
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "K21",
+   "formula": "36*28000*1.3*G21",
+   "value": 52416000
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "G22",
+   "formula": null,
+   "value": 240
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "I22",
+   "formula": null,
+   "value": "30\""
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "K22",
+   "formula": "30*28000*1.3*G22",
+   "value": 262080000
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "F23",
+   "formula": null,
+   "value": "Total Sun Devil"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "G23",
+   "formula": "SUM(G21:G22)",
+   "value": 280
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "K23",
+   "formula": "SUM(K20:K22)",
+   "value": 329496000
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "F25",
+   "formula": null,
+   "value": "Total Project "
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "G25",
+   "formula": "G18+G23",
+   "value": 357.499
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "K25",
+   "formula": "K18+K23",
+   "value": 441063966.4
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "C28",
+   "formula": null,
+   "value": "CASE IV."
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "D28",
+   "formula": null,
+   "value": "B."
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "E28",
+   "formula": null,
+   "value": "NO MAINLINE LOOP WITH NEW 36\" SAN JUAN LINE"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "E29",
+   "formula": null,
+   "value": "SUN DEVIL FROM GALLUP SUCTION"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "C31",
+   "formula": null,
+   "value": "From"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "E31",
+   "formula": null,
+   "value": "To"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "G31",
+   "formula": null,
+   "value": "Miles"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "I31",
+   "formula": null,
+   "value": "Size (\")"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "K31",
+   "formula": null,
+   "value": "Est. Costs"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "C32",
+   "formula": null,
+   "value": "BLFD CS"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "E32",
+   "formula": null,
+   "value": "SJCT"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "G32",
+   "formula": null,
+   "value": 96.83
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "I32",
+   "formula": null,
+   "value": "36\""
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "K32",
+   "formula": "36*28000*1.3*G32",
+   "value": 126886032
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "E33",
+   "formula": null,
+   "value": "Bloomfield Mods"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "K33",
+   "formula": null,
+   "value": 1000000
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "E34",
+   "formula": null,
+   "value": "Blanco Hub Mods"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "K34",
+   "formula": null,
+   "value": 2000000
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "E35",
+   "formula": null,
+   "value": "Bisti CS Mods"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "K35",
+   "formula": null,
+   "value": 1000000
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "E36",
+   "formula": null,
+   "value": "Standing Rock CS"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "K36",
+   "formula": null,
+   "value": 15000000
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "F38",
+   "formula": null,
+   "value": "Total San Juan"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "G38",
+   "formula": "SUM(G32:G37)",
+   "value": 96.83
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "K38",
+   "formula": "SUM(K32:K37)",
+   "value": 145886032
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "C40",
+   "formula": null,
+   "value": "Sun Devil Compression (9,500 Hp)"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "K40",
+   "formula": null,
+   "value": 15000000
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "C41",
+   "formula": null,
+   "value": "Gallup disch. to Phoenix"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "G41",
+   "formula": null,
+   "value": 40
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "I41",
+   "formula": null,
+   "value": "36\""
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "K41",
+   "formula": "36*28000*1.3*G41",
+   "value": 52416000
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "G42",
+   "formula": null,
+   "value": 240
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "I42",
+   "formula": null,
+   "value": "30\""
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "K42",
+   "formula": "30*28000*1.3*G42",
+   "value": 262080000
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "F43",
+   "formula": null,
+   "value": "Total Sun Devil"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "G43",
+   "formula": "SUM(G41:G42)",
+   "value": 280
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "K43",
+   "formula": "SUM(K40:K42)",
+   "value": 329496000
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "F45",
+   "formula": null,
+   "value": "Total Project "
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "G45",
+   "formula": "G38+G43",
+   "value": 376.83
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "K45",
+   "formula": "K38+K43",
+   "value": 475382032
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "H62",
+   "formula": null,
+   "value": "Sun Devil Project"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "H63",
+   "formula": null,
+   "value": "San Juan to Phoenix"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "H64",
+   "formula": null,
+   "value": "400 MMcf/d Expansion"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "H65",
+   "formula": null,
+   "value": "Estimated Costs of Facilities"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "C67",
+   "formula": null,
+   "value": "CASE IV."
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "D67",
+   "formula": null,
+   "value": "C."
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "E67",
+   "formula": null,
+   "value": "NO MAINLINE LOOP WITH NEW 42\" SAN JUAN LINE"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "E68",
+   "formula": null,
+   "value": "SUN DEVIL FROM GALLUP SUCTION"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "C70",
+   "formula": null,
+   "value": "From"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "E70",
+   "formula": null,
+   "value": "To"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "G70",
+   "formula": null,
+   "value": "Miles"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "I70",
+   "formula": null,
+   "value": "Size (\")"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "K70",
+   "formula": null,
+   "value": "Est. Costs"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "C71",
+   "formula": null,
+   "value": "BLFD CS"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "E71",
+   "formula": null,
+   "value": "SJCT"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "G71",
+   "formula": null,
+   "value": 96.83
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "I71",
+   "formula": null,
+   "value": "42\""
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "K71",
+   "formula": "42*28000*1.3*G71",
+   "value": 148033704
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "E72",
+   "formula": null,
+   "value": "Bloomfield Mods"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "K72",
+   "formula": null,
+   "value": 1000000
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "E73",
+   "formula": null,
+   "value": "Blanco Hub Mods"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "K73",
+   "formula": null,
+   "value": 2000000
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "E74",
+   "formula": null,
+   "value": "Bisti CS Mods"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "K74",
+   "formula": null,
+   "value": 1000000
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "F76",
+   "formula": null,
+   "value": "Total San Juan"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "G76",
+   "formula": "SUM(G71:G75)",
+   "value": 96.83
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "K76",
+   "formula": "SUM(K71:K75)",
+   "value": 152033704
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "C78",
+   "formula": null,
+   "value": "Sun Devil Compression (9,500 Hp)"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "K78",
+   "formula": null,
+   "value": 15000000
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "C79",
+   "formula": null,
+   "value": "Gallup disch. to Phoenix"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "G79",
+   "formula": null,
+   "value": 40
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "I79",
+   "formula": null,
+   "value": "36\""
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "K79",
+   "formula": "36*28000*1.3*G79",
+   "value": 52416000
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "G80",
+   "formula": null,
+   "value": 240
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "I80",
+   "formula": null,
+   "value": "30\""
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "K80",
+   "formula": "30*28000*1.3*G80",
+   "value": 262080000
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "F81",
+   "formula": null,
+   "value": "Total Sun Devil"
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "G81",
+   "formula": "SUM(G79:G80)",
+   "value": 280
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "K81",
+   "formula": "SUM(K78:K80)",
+   "value": 329496000
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "F83",
+   "formula": null,
+   "value": "Total Project "
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "G83",
+   "formula": "G76+G81",
+   "value": 376.83
+  },
+  {
+   "sheet": "Discharge Of Gallup CS",
+   "addr": "K83",
+   "formula": "K76+K81",
+   "value": 481529704
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "B1",
+   "formula": null,
+   "value": "SUN DEVIL PROJECT"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "B4",
+   "formula": null,
+   "value": "RED ROCK EXPANSION BASE"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "F6",
+   "formula": null,
+   "value": "Fuel req'd"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "B7",
+   "formula": null,
+   "value": "Station"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "C7",
+   "formula": null,
+   "value": "HP (ISO)"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "D7",
+   "formula": null,
+   "value": "HP (site)"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "E7",
+   "formula": null,
+   "value": "HP (req'd)"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "F7",
+   "formula": null,
+   "value": "MMcf/d"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "B9",
+   "formula": null,
+   "value": "Sta. #4"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "C9",
+   "formula": null,
+   "value": 41500
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "D9",
+   "formula": null,
+   "value": 25000
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "E9",
+   "formula": null,
+   "value": 18285
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "F9",
+   "formula": null,
+   "value": 3.2
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "B10",
+   "formula": null,
+   "value": "Sta. #3"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "C10",
+   "formula": null,
+   "value": 41500
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "D10",
+   "formula": null,
+   "value": 28000
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "E10",
+   "formula": null,
+   "value": 20926
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "F10",
+   "formula": null,
+   "value": 3.7
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "B11",
+   "formula": null,
+   "value": "Sta. #2"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "C11",
+   "formula": null,
+   "value": 41500
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "D11",
+   "formula": null,
+   "value": 25000
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "E11",
+   "formula": null,
+   "value": 21441
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "F11",
+   "formula": null,
+   "value": 3.8
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "B12",
+   "formula": null,
+   "value": "Sta. #1"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "C12",
+   "formula": null,
+   "value": 41500
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "D12",
+   "formula": null,
+   "value": 27500
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "E12",
+   "formula": null,
+   "value": 21203
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "F12",
+   "formula": null,
+   "value": 3.7
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "C14",
+   "formula": null,
+   "value": "TOTAL"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "E14",
+   "formula": "SUM(E9:E13)",
+   "value": 81855
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "F14",
+   "formula": "SUM(F9:F13)",
+   "value": 14.399999999999999
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "B16",
+   "formula": null,
+   "value": "SUN DEVIL FUEL CHANGES"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "E17",
+   "formula": null,
+   "value": "CASE I"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "H17",
+   "formula": null,
+   "value": "CASE II"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "K17",
+   "formula": null,
+   "value": "CASE III"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "E18",
+   "formula": null,
+   "value": "Downstream of Sta. #2"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "H18",
+   "formula": null,
+   "value": "Upstream of Sta. #2"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "K18",
+   "formula": null,
+   "value": "Downstream of Sta. #2"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "E19",
+   "formula": null,
+   "value": "30\" and 36\" Loop"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "H19",
+   "formula": null,
+   "value": "30\" and 36\" Loop"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "K19",
+   "formula": null,
+   "value": "42\" Loop"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "F20",
+   "formula": null,
+   "value": "Fuel req'd"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "I20",
+   "formula": null,
+   "value": "Fuel req'd"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "L20",
+   "formula": null,
+   "value": "Fuel req'd"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "B21",
+   "formula": null,
+   "value": "Station"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "C21",
+   "formula": null,
+   "value": "HP (ISO)"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "D21",
+   "formula": null,
+   "value": "HP (site)"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "E21",
+   "formula": null,
+   "value": "HP (req'd)"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "F21",
+   "formula": null,
+   "value": "MMcf/d"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "H21",
+   "formula": null,
+   "value": "HP (req'd)"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "I21",
+   "formula": null,
+   "value": "MMcf/d"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "K21",
+   "formula": null,
+   "value": "HP (req'd)"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "L21",
+   "formula": null,
+   "value": "MMcf/d"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "B23",
+   "formula": null,
+   "value": "Sta. #4"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "C23",
+   "formula": null,
+   "value": 41500
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "D23",
+   "formula": null,
+   "value": 25000
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "E23",
+   "formula": null,
+   "value": 19110
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "F23",
+   "formula": null,
+   "value": 3.66
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "H23",
+   "formula": null,
+   "value": 21650
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "I23",
+   "formula": null,
+   "value": 3.534
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "K23",
+   "formula": null,
+   "value": 16714
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "L23",
+   "formula": null,
+   "value": 2.925
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "B24",
+   "formula": null,
+   "value": "Sta. #3"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "C24",
+   "formula": null,
+   "value": 41500
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "D24",
+   "formula": null,
+   "value": 28000
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "E24",
+   "formula": null,
+   "value": 27246
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "F24",
+   "formula": null,
+   "value": 3.94
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "H24",
+   "formula": null,
+   "value": 27500
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "I24",
+   "formula": null,
+   "value": 4.813
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "K24",
+   "formula": null,
+   "value": 13411
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "L24",
+   "formula": null,
+   "value": 2.347
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "B25",
+   "formula": null,
+   "value": "Sta. #2"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "C25",
+   "formula": null,
+   "value": 41500
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "D25",
+   "formula": null,
+   "value": 25000
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "E25",
+   "formula": null,
+   "value": 22517
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "F25",
+   "formula": null,
+   "value": 3.94
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "H25",
+   "formula": null,
+   "value": 18277
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "I25",
+   "formula": null,
+   "value": 3.199
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "K25",
+   "formula": null,
+   "value": 19532
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "L25",
+   "formula": null,
+   "value": 3.418
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "B26",
+   "formula": null,
+   "value": "Sta. #1"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "C26",
+   "formula": null,
+   "value": 41500
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "D26",
+   "formula": null,
+   "value": 27500
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "E26",
+   "formula": null,
+   "value": 20900
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "F26",
+   "formula": null,
+   "value": 3.66
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "H26",
+   "formula": null,
+   "value": 21650
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "I26",
+   "formula": null,
+   "value": 3.789
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "K26",
+   "formula": null,
+   "value": 24426
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "L26",
+   "formula": null,
+   "value": 4.275
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "B27",
+   "formula": null,
+   "value": "Sun Devil Hp"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "C27",
+   "formula": null,
+   "value": 10000
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "D27",
+   "formula": null,
+   "value": 10000
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "E27",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "F27",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "H27",
+   "formula": null,
+   "value": 7233
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "I27",
+   "formula": null,
+   "value": 1.447
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "K27",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "L27",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "C29",
+   "formula": null,
+   "value": "TOTAL"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "E29",
+   "formula": "SUM(E23:E28)",
+   "value": 89773
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "F29",
+   "formula": "SUM(F23:F28)",
+   "value": 15.2
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "H29",
+   "formula": "SUM(H23:H28)",
+   "value": 96310
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "I29",
+   "formula": "SUM(I23:I28)",
+   "value": 16.782
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "K29",
+   "formula": "SUM(K23:K28)",
+   "value": 74083
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "L29",
+   "formula": "SUM(L23:L28)",
+   "value": 12.965000000000002
+  }
+ ]
+}

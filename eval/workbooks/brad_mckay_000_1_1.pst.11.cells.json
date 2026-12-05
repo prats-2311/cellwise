@@ -1,0 +1,1010 @@
+{
+ "workbook": {
+  "name": "brad_mckay_000_1_1.pst.11.xls",
+  "source_sha256": "5bdd53691ca9427bba9c1486cee560b2c0fa1b15938dc9f474d52e402757a3b3",
+  "sheets": [
+   "Sheet1",
+   "Sheet2",
+   "Sheet3",
+   "Sheet4",
+   "Sheet5",
+   "Sheet6",
+   "Sheet7",
+   "Sheet8",
+   "Sheet9",
+   "Sheet10",
+   "Sheet11",
+   "Sheet12",
+   "Sheet13",
+   "Sheet14",
+   "Sheet15",
+   "Sheet16"
+  ]
+ },
+ "cells": [
+  {
+   "sheet": "Sheet1",
+   "addr": "B1",
+   "formula": null,
+   "value": "Composite"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "C1",
+   "formula": null,
+   "value": "Previous"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "D1",
+   "formula": null,
+   "value": "Weekly"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "B2",
+   "formula": "SUM(C2:D2)",
+   "value": 73.25
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "C2",
+   "formula": null,
+   "value": 49.25
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "D2",
+   "formula": null,
+   "value": 24
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "E2",
+   "formula": null,
+   "value": "Mills/Brad"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "B3",
+   "formula": "SUM(C3:D3)",
+   "value": 58.25
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "C3",
+   "formula": null,
+   "value": 43.75
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "D3",
+   "formula": null,
+   "value": 14.5
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "E3",
+   "formula": null,
+   "value": "Greer"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "B4",
+   "formula": "SUM(C4:D4)",
+   "value": 74.5
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "C4",
+   "formula": null,
+   "value": 48.25
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "D4",
+   "formula": null,
+   "value": 26.25
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "E4",
+   "formula": null,
+   "value": "Les/John"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "J4",
+   "formula": null,
+   "value": "Through Week 15"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "B5",
+   "formula": "SUM(C5:D5)",
+   "value": 75.25
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "C5",
+   "formula": null,
+   "value": 65.5
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "D5",
+   "formula": null,
+   "value": 9.75
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "E5",
+   "formula": null,
+   "value": "Kooken"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "J5",
+   "formula": null,
+   "value": "Balanced 12-12-00"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "B6",
+   "formula": "SUM(C6:D6)",
+   "value": 63.25
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "C6",
+   "formula": null,
+   "value": 41
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "D6",
+   "formula": null,
+   "value": 22.25
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "E6",
+   "formula": null,
+   "value": "Walter C."
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "F6",
+   "formula": null,
+   "value": "average "
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "G6",
+   "formula": null,
+   "value": "this week "
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "B7",
+   "formula": "SUM(C7:D7)",
+   "value": 99.75
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "C7",
+   "formula": null,
+   "value": 77.5
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "D7",
+   "formula": null,
+   "value": 22.25
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "E7",
+   "formula": null,
+   "value": "Jason"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "F7",
+   "formula": "AVERAGE(D2:D12)",
+   "value": 20.75
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "B8",
+   "formula": "SUM(C8:D8)",
+   "value": 105
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "C8",
+   "formula": null,
+   "value": 81
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "D8",
+   "formula": null,
+   "value": 24
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "E8",
+   "formula": null,
+   "value": "Kook/Todd"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "B9",
+   "formula": "SUM(C9:D9)",
+   "value": 75.75
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "C9",
+   "formula": null,
+   "value": 52.5
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "D9",
+   "formula": null,
+   "value": 23.25
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "E9",
+   "formula": null,
+   "value": "Bill Walker"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "B10",
+   "formula": "SUM(C10:D10)",
+   "value": 93.75
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "C10",
+   "formula": null,
+   "value": 67.5
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "D10",
+   "formula": null,
+   "value": 26.25
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "E10",
+   "formula": null,
+   "value": "Bryce"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "B11",
+   "formula": "SUM(C11:D11)",
+   "value": 80.25
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "C11",
+   "formula": null,
+   "value": 66.25
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "D11",
+   "formula": null,
+   "value": 14
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "E11",
+   "formula": null,
+   "value": "Moose/Taylor"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "B12",
+   "formula": "SUM(C12:D12)",
+   "value": 138.5
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "C12",
+   "formula": null,
+   "value": 116.75
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "D12",
+   "formula": null,
+   "value": 21.75
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "E12",
+   "formula": null,
+   "value": "Walker/Bryce"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "B13",
+   "formula": "AVERAGE(B2:B12)",
+   "value": 85.22727272727273
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "B14",
+   "formula": null,
+   "value": "Ignore this:"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "C14",
+   "formula": null,
+   "value": "Weekly"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "D14",
+   "formula": "SUM(D2:D13)-D2",
+   "value": 204.25
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "E14",
+   "formula": "SUM(D2:D12)-D3",
+   "value": 213.75
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "F14",
+   "formula": "SUM(D2:D12)-D4",
+   "value": 202
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "G14",
+   "formula": "SUM(D2:D12)-D5",
+   "value": 218.5
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "H14",
+   "formula": "SUM(D2:D12)-D6",
+   "value": 206
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "I14",
+   "formula": "SUM(D2:D12)-D7",
+   "value": 206
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "J14",
+   "formula": "SUM(D2:D12)-D8",
+   "value": 204.25
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "K14",
+   "formula": "SUM(D2:D12)-D9",
+   "value": 205
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "L14",
+   "formula": "SUM(D2:D12)-D10",
+   "value": 202
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "M14",
+   "formula": "SUM(D2:D12)-D11",
+   "value": 214.25
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "N14",
+   "formula": "SUM(D2:D12)-D12",
+   "value": 206.5
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "B15",
+   "formula": null,
+   "value": "Ignore this:"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "C15",
+   "formula": null,
+   "value": "Composite"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "D15",
+   "formula": "SUM(B2:B12)-B2",
+   "value": 864.25
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "E15",
+   "formula": "SUM(B2:B12)-B3",
+   "value": 879.25
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "F15",
+   "formula": "SUM(B2:B12)-B4",
+   "value": 863
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "G15",
+   "formula": "SUM(B2:B12)-B5",
+   "value": 862.25
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "H15",
+   "formula": "SUM(B2:B12)-B6",
+   "value": 874.25
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "I15",
+   "formula": "SUM(B2:B12)-B7",
+   "value": 837.75
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "J15",
+   "formula": "SUM(B2:B12)-B8",
+   "value": 832.5
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "K15",
+   "formula": "SUM(B2:B12)-B9",
+   "value": 861.75
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "L15",
+   "formula": "SUM(B2:B12)-B10",
+   "value": 843.75
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "M15",
+   "formula": "SUM(B2:B12)-B11",
+   "value": 857.25
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "N15",
+   "formula": "SUM(B2:B12)-B12",
+   "value": 799
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "C16",
+   "formula": null,
+   "value": "Winnings"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "D16",
+   "formula": "SUM(D2-D14/10)*10",
+   "value": 35.74999999999999
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "E16",
+   "formula": "SUM(D3-E14/10)*10",
+   "value": -68.75
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "F16",
+   "formula": "SUM(D4-F14/10)*10",
+   "value": 60.50000000000001
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "G16",
+   "formula": "SUM(D5-G14/10)*10",
+   "value": -121.00000000000001
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "H16",
+   "formula": "SUM(D6-H14/10)*10",
+   "value": 16.499999999999986
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "I16",
+   "formula": "SUM(D7-I14/10)*10",
+   "value": 16.499999999999986
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "J16",
+   "formula": "SUM(D8-J14/10)*10",
+   "value": 35.74999999999999
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "K16",
+   "formula": "SUM(D9-K14/10)*10",
+   "value": 27.5
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "L16",
+   "formula": "SUM(D10-L14/10)*10",
+   "value": 60.50000000000001
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "M16",
+   "formula": "SUM(D11-M14/10)*10",
+   "value": -74.25
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "N16",
+   "formula": "SUM(D12-N14/10)*10",
+   "value": 11.000000000000014
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "D17",
+   "formula": null,
+   "value": "Mills/Brad"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "E17",
+   "formula": null,
+   "value": "Greer"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "F17",
+   "formula": null,
+   "value": "Les/John"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "G17",
+   "formula": null,
+   "value": "Kooken"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "H17",
+   "formula": null,
+   "value": "Walter C."
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "I17",
+   "formula": null,
+   "value": "Jason"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "J17",
+   "formula": null,
+   "value": "Kook/Todd"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "K17",
+   "formula": null,
+   "value": "Bill Walker"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "L17",
+   "formula": null,
+   "value": "Bryce"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "M17",
+   "formula": null,
+   "value": "Moose/Taylor"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "N17",
+   "formula": null,
+   "value": "Walker/Bryce"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "C18",
+   "formula": null,
+   "value": "Win Bal"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "D18",
+   "formula": "SUM(D16:N16)",
+   "value": -2.842170943040401e-14
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "E18",
+   "formula": null,
+   "value": "Bal check"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "D19",
+   "formula": null,
+   "value": 1
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "E19",
+   "formula": null,
+   "value": 2
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "F19",
+   "formula": null,
+   "value": 3
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "G19",
+   "formula": null,
+   "value": 4
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "H19",
+   "formula": null,
+   "value": 5
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "I19",
+   "formula": null,
+   "value": 6
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "J19",
+   "formula": null,
+   "value": 7
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "K19",
+   "formula": null,
+   "value": 8
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "L19",
+   "formula": null,
+   "value": 9
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "M19",
+   "formula": null,
+   "value": 10
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "N19",
+   "formula": null,
+   "value": 11
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "B20",
+   "formula": "AVERAGE(B2:B12)",
+   "value": 85.22727272727273
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "C20",
+   "formula": "AVERAGE(C2:C12)",
+   "value": 64.47727272727273
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "D20",
+   "formula": "AVERAGE(D2:D12)",
+   "value": 20.75
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "E20",
+   "formula": null,
+   "value": "AVERAGES"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "B21",
+   "formula": null,
+   "value": "composite"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "C21",
+   "formula": null,
+   "value": "previous"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "D21",
+   "formula": null,
+   "value": "current"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "B22",
+   "formula": null,
+   "value": "average"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "C22",
+   "formula": null,
+   "value": "average"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "D22",
+   "formula": null,
+   "value": "Mills/Brad"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "E22",
+   "formula": null,
+   "value": "Greer"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "F22",
+   "formula": null,
+   "value": "Les/John"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "G22",
+   "formula": null,
+   "value": "Kooken"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "H22",
+   "formula": null,
+   "value": "Walter C."
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "I22",
+   "formula": null,
+   "value": "Jason"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "J22",
+   "formula": null,
+   "value": "Kook/Todd"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "K22",
+   "formula": null,
+   "value": "Bill Walker"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "L22",
+   "formula": null,
+   "value": "Bryce"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "M22",
+   "formula": null,
+   "value": "Moose/Taylor"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "N22",
+   "formula": null,
+   "value": "Walker/Bryce"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "D23",
+   "formula": null,
+   "value": "Standings"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "E23",
+   "formula": null,
+   "value": "Standings"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "F23",
+   "formula": null,
+   "value": "Standings"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "G23",
+   "formula": null,
+   "value": "Standings"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "H23",
+   "formula": null,
+   "value": "Standings"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "I23",
+   "formula": null,
+   "value": "Standings"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "J23",
+   "formula": null,
+   "value": "Standings"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "K23",
+   "formula": null,
+   "value": "Standings"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "L23",
+   "formula": null,
+   "value": "Standings"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "M23",
+   "formula": null,
+   "value": "Standings"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "N23",
+   "formula": null,
+   "value": "Standings"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "B24",
+   "formula": null,
+   "value": "What place you are in: "
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "B25",
+   "formula": null,
+   "value": "To Date"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "C25",
+   "formula": null,
+   "value": "Winnings"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "D25",
+   "formula": "SUM(B2-D15/10)*10",
+   "value": -131.74999999999997
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "E25",
+   "formula": "SUM(B3-E15/10)*10",
+   "value": -296.75
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "F25",
+   "formula": "SUM(B4-F15/10)*10",
+   "value": -117.99999999999997
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "G25",
+   "formula": "SUM(B5-G15/10)*10",
+   "value": -109.74999999999994
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "H25",
+   "formula": "SUM(B6-H15/10)*10",
+   "value": -241.74999999999997
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "I25",
+   "formula": "SUM(B7-I15/10)*10",
+   "value": 159.74999999999994
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "J25",
+   "formula": "SUM(B8-J15/10)*10",
+   "value": 217.5
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "K25",
+   "formula": "SUM(B9-K15/10)*10",
+   "value": -104.24999999999997
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "L25",
+   "formula": "SUM(B10-L15/10)*10",
+   "value": 93.75
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "M25",
+   "formula": "SUM(B11-M15/10)*10",
+   "value": -54.74999999999994
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "N25",
+   "formula": "SUM(B12-N15/10)*10",
+   "value": 586
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "C27",
+   "formula": null,
+   "value": "Win Bal"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "D27",
+   "formula": "SUM(D25:N25)",
+   "value": 0
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "E27",
+   "formula": null,
+   "value": "Bal check"
+  }
+ ]
+}

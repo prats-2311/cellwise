@@ -1,0 +1,2304 @@
+{
+ "workbook": {
+  "name": "darron_c_giron_002_1_1_1.pst.161.xls",
+  "source_sha256": "5299bbc0d47fce6b5d48bb2c298a412262f62e05b616b290b5a2259dfe0255f6",
+  "sheets": [
+   "Sheet1",
+   "Sheet1 (2)"
+  ]
+ },
+ "cells": [
+  {
+   "sheet": "Sheet1",
+   "addr": "M1",
+   "formula": null,
+   "value": "Tax Summary"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "A2",
+   "formula": null,
+   "value": "Darron 1st of Month"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "B2",
+   "formula": null,
+   "value": 74000
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "C2",
+   "formula": null,
+   "value": "Salary Per Year"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "F2",
+   "formula": null,
+   "value": "Darron 15th of Month"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "G2",
+   "formula": "+B2",
+   "value": 74000
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "H2",
+   "formula": null,
+   "value": "Salary Per Year"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "M2",
+   "formula": "B13+G13",
+   "value": 5097.02
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "A3",
+   "formula": null,
+   "value": "Gross"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "B3",
+   "formula": "ROUND(B2/12/2,2)",
+   "value": 3083.33
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "C3",
+   "formula": null,
+   "value": "Federal Witholding Tax"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "D3",
+   "formula": "ROUND(-B13*0.131579,2)",
+   "value": -335.33
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "F3",
+   "formula": null,
+   "value": "Gross"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "G3",
+   "formula": "ROUND(G2/12/2,2)",
+   "value": 3083.33
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "H3",
+   "formula": null,
+   "value": "Federal Witholding Tax"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "I3",
+   "formula": "ROUND(-G13*0.131579,2)",
+   "value": -335.33
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "M3",
+   "formula": "(D3+I3)*-1",
+   "value": 670.66
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "N3",
+   "formula": "+M3/M2",
+   "value": 0.1315788441089107
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "A4",
+   "formula": null,
+   "value": "Flex Dollars"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "B4",
+   "formula": "ROUND(440.66/2,2)",
+   "value": 220.33
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "C4",
+   "formula": null,
+   "value": "FICA"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "D4",
+   "formula": "ROUND(-B10*0.062311,2)",
+   "value": -187.62
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "F4",
+   "formula": null,
+   "value": "Flex Dollars"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "G4",
+   "formula": "ROUND(440.66/2,2)",
+   "value": 220.33
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "H4",
+   "formula": null,
+   "value": "FICA"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "I4",
+   "formula": "ROUND(-G10*0.062311,2)",
+   "value": -187.62
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "A5",
+   "formula": null,
+   "value": "Medical Insurance"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "B5",
+   "formula": "ROUND(-453.4/2,2)",
+   "value": -226.7
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "C5",
+   "formula": null,
+   "value": "Medicare"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "D5",
+   "formula": "ROUND(-B11*0.014573,2)",
+   "value": -43.88
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "F5",
+   "formula": null,
+   "value": "Medical Insurance"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "G5",
+   "formula": "ROUND(-453.4/2,2)",
+   "value": -226.7
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "H5",
+   "formula": null,
+   "value": "Medicare"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "I5",
+   "formula": "ROUND(-G11*0.014573,2)",
+   "value": -43.88
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "A6",
+   "formula": null,
+   "value": "Dental Insurance"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "B6",
+   "formula": "ROUND(-72.08/2,2)",
+   "value": -36.04
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "C6",
+   "formula": null,
+   "value": "Long Term Disability"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "D6",
+   "formula": "ROUND(-13.88/2,2)",
+   "value": -6.94
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "F6",
+   "formula": null,
+   "value": "Dental Insurance"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "G6",
+   "formula": "ROUND(-72.08/2,2)",
+   "value": -36.04
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "H6",
+   "formula": null,
+   "value": "Long Term Disability"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "I6",
+   "formula": "ROUND(-13.88/2,2)",
+   "value": -6.94
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "A7",
+   "formula": null,
+   "value": "Life Insurance"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "B7",
+   "formula": "ROUND(-29.76/2,2)",
+   "value": -14.88
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "C7",
+   "formula": null,
+   "value": "Life Insurance-Children"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "D7",
+   "formula": "ROUND(-0.83/2,2)+0.01",
+   "value": -0.41
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "F7",
+   "formula": null,
+   "value": "Life Insurance"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "G7",
+   "formula": "ROUND(-29.76/2,2)",
+   "value": -14.88
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "H7",
+   "formula": null,
+   "value": "Life Insurance-Children"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "I7",
+   "formula": "-0.83/2",
+   "value": -0.415
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "A8",
+   "formula": null,
+   "value": "Accidental D & D"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "B8",
+   "formula": "ROUND(-16.32/2,2)",
+   "value": -8.16
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "C8",
+   "formula": null,
+   "value": "401(k)"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "D8",
+   "formula": "B12",
+   "value": -462.5
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "F8",
+   "formula": null,
+   "value": "Accidental D & D"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "G8",
+   "formula": "ROUND(-16.32/2,2)",
+   "value": -8.16
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "H8",
+   "formula": null,
+   "value": "401(k)"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "I8",
+   "formula": "G12",
+   "value": -462.5
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "A9",
+   "formula": null,
+   "value": "Vision"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "B9",
+   "formula": "ROUND(-13.74/2,2)",
+   "value": -6.87
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "C9",
+   "formula": null,
+   "value": "Body Shop"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "D9",
+   "formula": "ROUND(-35/2,2)",
+   "value": -17.5
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "F9",
+   "formula": null,
+   "value": "Vision"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "G9",
+   "formula": "ROUND(-13.74/2,2)",
+   "value": -6.87
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "H9",
+   "formula": null,
+   "value": "Body Shop"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "I9",
+   "formula": "ROUND(-35/2,2)",
+   "value": -17.5
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "A10",
+   "formula": null,
+   "value": "SS Gross"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "B10",
+   "formula": "SUM(B3:B9)",
+   "value": 3011.01
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "C10",
+   "formula": null,
+   "value": "United Way"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "D10",
+   "formula": "ROUND(-10/2,2)",
+   "value": -5
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "F10",
+   "formula": null,
+   "value": "SS Gross"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "G10",
+   "formula": "SUM(G3:G9)",
+   "value": 3011.01
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "H10",
+   "formula": null,
+   "value": "United Way"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "I10",
+   "formula": "ROUND(-10/2,2)",
+   "value": -5
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "A11",
+   "formula": null,
+   "value": "Med Gross"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "B11",
+   "formula": "B10",
+   "value": 3011.01
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "F11",
+   "formula": null,
+   "value": "Med Gross"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "G11",
+   "formula": "G10",
+   "value": 3011.01
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "A12",
+   "formula": null,
+   "value": "401(k)"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "B12",
+   "formula": "ROUND((-B3*0.15*2)/2,1)",
+   "value": -462.5
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "F12",
+   "formula": null,
+   "value": "401(k)"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "G12",
+   "formula": "ROUND((-G3*0.15*2)/2,1)",
+   "value": -462.5
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "A13",
+   "formula": null,
+   "value": "Fed Gross"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "B13",
+   "formula": "SUM(B11:B12)",
+   "value": 2548.51
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "C13",
+   "formula": null,
+   "value": "Deducts"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "D13",
+   "formula": "SUM(D3:D10)+SUM(B4:B9)",
+   "value": -1131.5
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "F13",
+   "formula": null,
+   "value": "Fed Gross"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "G13",
+   "formula": "SUM(G11:G12)",
+   "value": 2548.51
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "H13",
+   "formula": null,
+   "value": "Deducts"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "I13",
+   "formula": "SUM(I3:I10)+SUM(G4:G9)",
+   "value": -1131.5049999999999
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "C15",
+   "formula": null,
+   "value": "Net Pay"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "D15",
+   "formula": "B3+D13",
+   "value": 1951.83
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "H15",
+   "formula": null,
+   "value": "Net Pay"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "I15",
+   "formula": "G3+I13",
+   "value": 1951.825
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "K15",
+   "formula": "D15+I15",
+   "value": 3903.6549999999997
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "L15",
+   "formula": "K15/M2",
+   "value": 0.765870057406092
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "M16",
+   "formula": null,
+   "value": "Tax Summary"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "A17",
+   "formula": null,
+   "value": "Kristi 1st of Month"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "B17",
+   "formula": null,
+   "value": 42412
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "C17",
+   "formula": null,
+   "value": "Salary Per Year"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "F17",
+   "formula": null,
+   "value": "Kristi 15th of Month"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "G17",
+   "formula": "B17",
+   "value": 42412
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "H17",
+   "formula": null,
+   "value": "Salary Per Year"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "M17",
+   "formula": "B22+G22",
+   "value": 3534.3333333333335
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "A18",
+   "formula": null,
+   "value": "Gross"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "B18",
+   "formula": "B17/12/2",
+   "value": 1767.1666666666667
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "C18",
+   "formula": null,
+   "value": "Federal Witholding Tax"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "D18",
+   "formula": "-B22*0.107262",
+   "value": -189.549831
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "F18",
+   "formula": null,
+   "value": "Gross"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "G18",
+   "formula": "G17/12/2",
+   "value": 1767.1666666666667
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "H18",
+   "formula": null,
+   "value": "Federal Witholding Tax"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "I18",
+   "formula": "-G22*0.107262",
+   "value": -189.549831
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "M18",
+   "formula": "(D18+I18)*-1",
+   "value": 379.099662
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "N18",
+   "formula": "+M18/M17",
+   "value": 0.107262
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "A19",
+   "formula": null,
+   "value": "SS Gross"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "B19",
+   "formula": "SUM(B18:B18)",
+   "value": 1767.1666666666667
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "C19",
+   "formula": null,
+   "value": "FICA"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "D19",
+   "formula": "-B20*0.0145",
+   "value": -25.62391666666667
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "F19",
+   "formula": null,
+   "value": "SS Gross"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "G19",
+   "formula": "SUM(G18:G18)",
+   "value": 1767.1666666666667
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "H19",
+   "formula": null,
+   "value": "FICA"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "I19",
+   "formula": "-G20*0.0145",
+   "value": -25.62391666666667
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "A20",
+   "formula": null,
+   "value": "Med Gross"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "B20",
+   "formula": "B19",
+   "value": 1767.1666666666667
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "C20",
+   "formula": null,
+   "value": "TRS"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "D20",
+   "formula": "-B19*0.064003",
+   "value": -113.10396816666668
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "F20",
+   "formula": null,
+   "value": "Med Gross"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "G20",
+   "formula": "G19",
+   "value": 1767.1666666666667
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "H20",
+   "formula": null,
+   "value": "TRS"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "I20",
+   "formula": "-G19*0.064003",
+   "value": -113.10396816666668
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "A21",
+   "formula": null,
+   "value": "401(k)"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "B21",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "C21",
+   "formula": null,
+   "value": "TRS Insurance"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "D21",
+   "formula": "-B19*0.002502",
+   "value": -4.421451
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "F21",
+   "formula": null,
+   "value": "401(k)"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "G21",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "H21",
+   "formula": null,
+   "value": "TRS Insurance"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "I21",
+   "formula": "-G19*0.002502",
+   "value": -4.421451
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "A22",
+   "formula": null,
+   "value": "Fed Gross"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "B22",
+   "formula": "SUM(B20:B21)",
+   "value": 1767.1666666666667
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "C22",
+   "formula": null,
+   "value": "Teachers Union"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "D22",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "F22",
+   "formula": null,
+   "value": "Fed Gross"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "G22",
+   "formula": "SUM(G20:G21)",
+   "value": 1767.1666666666667
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "H22",
+   "formula": null,
+   "value": "Teachers Union"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "I22",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "C23",
+   "formula": null,
+   "value": "Life Insurance"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "D23",
+   "formula": null,
+   "value": -0.88
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "H23",
+   "formula": null,
+   "value": "Life Insurance"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "I23",
+   "formula": null,
+   "value": -0.88
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "C24",
+   "formula": null,
+   "value": "Buck"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "D24",
+   "formula": null,
+   "value": -0.5
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "H24",
+   "formula": null,
+   "value": "Buck"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "I24",
+   "formula": null,
+   "value": -0.5
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "C26",
+   "formula": null,
+   "value": "Deducts"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "D26",
+   "formula": "SUM(D18:D25)",
+   "value": -334.0791668333333
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "H26",
+   "formula": null,
+   "value": "Deducts"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "I26",
+   "formula": "SUM(I18:I25)",
+   "value": -334.0791668333333
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "M27",
+   "formula": null,
+   "value": "Tax Summary"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "B28",
+   "formula": "+B3+B18",
+   "value": 4850.496666666667
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "C28",
+   "formula": null,
+   "value": "Net Pay"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "D28",
+   "formula": "B18+D26",
+   "value": 1433.0874998333334
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "H28",
+   "formula": null,
+   "value": "Net Pay"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "I28",
+   "formula": "G18+I26",
+   "value": 1433.0874998333334
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "K28",
+   "formula": "D28+I28",
+   "value": 2866.1749996666667
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "L28",
+   "formula": "K28/M17",
+   "value": 0.8109520889370933
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "M28",
+   "formula": "M2+M17",
+   "value": 8631.353333333334
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "M29",
+   "formula": "M3+M18",
+   "value": 1049.759662
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "N29",
+   "formula": "+M29/M28",
+   "value": 0.12162167639991564
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "I30",
+   "formula": null,
+   "value": "Total Gross"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "K30",
+   "formula": "M2+M17",
+   "value": 8631.353333333334
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "I31",
+   "formula": null,
+   "value": "Total Net"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "K31",
+   "formula": "K15+K28",
+   "value": 6769.8299996666665
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "I32",
+   "formula": null,
+   "value": "Percent"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "K32",
+   "formula": "K31/K30",
+   "value": 0.7843300741173843
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "D36",
+   "formula": "D15+D28",
+   "value": 3384.9174998333333
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "I36",
+   "formula": "I15+I28",
+   "value": 3384.9124998333336
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "A39",
+   "formula": null,
+   "value": "D"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "B39",
+   "formula": "+B3/B28",
+   "value": 0.6356730479146808
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "C39",
+   "formula": null,
+   "value": "D"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "D39",
+   "formula": "+D15/D36",
+   "value": 0.5766255750977991
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "H39",
+   "formula": null,
+   "value": "D"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "I39",
+   "formula": "+I15/I36",
+   "value": 0.5766249497132064
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "K39",
+   "formula": "+K15/K31",
+   "value": 0.5766252624057338
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "A40",
+   "formula": null,
+   "value": "K"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "B40",
+   "formula": "+B18/B28",
+   "value": 0.3643269520853191
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "C40",
+   "formula": null,
+   "value": "K"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "D40",
+   "formula": "+D28/D36",
+   "value": 0.42337442490220095
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "H40",
+   "formula": null,
+   "value": "K"
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "I40",
+   "formula": "+I28/I36",
+   "value": 0.42337505028679345
+  },
+  {
+   "sheet": "Sheet1",
+   "addr": "K40",
+   "formula": "+K28/K31",
+   "value": 0.4233747375942663
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "M1",
+   "formula": null,
+   "value": "Tax Summary"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "A2",
+   "formula": null,
+   "value": "Darron 1st of Month"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "B2",
+   "formula": null,
+   "value": 82000
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "C2",
+   "formula": null,
+   "value": "Salary Per Year"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "F2",
+   "formula": null,
+   "value": "Darron 15th of Month"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "G2",
+   "formula": "+B2",
+   "value": 82000
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "H2",
+   "formula": null,
+   "value": "Salary Per Year"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "M2",
+   "formula": "B13+G13",
+   "value": 5663.700000000001
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "A3",
+   "formula": null,
+   "value": "Gross"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "B3",
+   "formula": "ROUND(B2/12/2,2)",
+   "value": 3416.67
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "C3",
+   "formula": null,
+   "value": "Federal Witholding Tax"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "D3",
+   "formula": "ROUND(-B13*0.144626,2)",
+   "value": -409.56
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "F3",
+   "formula": null,
+   "value": "Gross"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "G3",
+   "formula": "ROUND(G2/12/2,2)",
+   "value": 3416.67
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "H3",
+   "formula": null,
+   "value": "Federal Witholding Tax"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "I3",
+   "formula": "ROUND(-G13*0.144626,2)",
+   "value": -409.56
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "M3",
+   "formula": "(D3+I3)*-1",
+   "value": 819.12
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "N3",
+   "formula": "+M3/M2",
+   "value": 0.14462630435934104
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "A4",
+   "formula": null,
+   "value": "Flex Dollars"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "B4",
+   "formula": "ROUND(440.66/2,2)",
+   "value": 220.33
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "C4",
+   "formula": null,
+   "value": "FICA"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "D4",
+   "formula": "ROUND(-B10*0.062278,2)",
+   "value": -208.28
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "F4",
+   "formula": null,
+   "value": "Flex Dollars"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "G4",
+   "formula": "ROUND(440.66/2,2)",
+   "value": 220.33
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "H4",
+   "formula": null,
+   "value": "FICA"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "I4",
+   "formula": "ROUND(-G10*0.062278,2)",
+   "value": -208.28
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "A5",
+   "formula": null,
+   "value": "Medical Insurance"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "B5",
+   "formula": "ROUND(-453.4/2,2)",
+   "value": -226.7
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "C5",
+   "formula": null,
+   "value": "Medicare"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "D5",
+   "formula": "ROUND(-B11*0.014565,2)",
+   "value": -48.71
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "F5",
+   "formula": null,
+   "value": "Medical Insurance"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "G5",
+   "formula": "ROUND(-453.4/2,2)",
+   "value": -226.7
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "H5",
+   "formula": null,
+   "value": "Medicare"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "I5",
+   "formula": "ROUND(-G11*0.014565,2)",
+   "value": -48.71
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "A6",
+   "formula": null,
+   "value": "Dental Insurance"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "B6",
+   "formula": "ROUND(-72.08/2,2)",
+   "value": -36.04
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "C6",
+   "formula": null,
+   "value": "Long Term Disability"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "D6",
+   "formula": "ROUND(-16.04/2,2)",
+   "value": -8.02
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "F6",
+   "formula": null,
+   "value": "Dental Insurance"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "G6",
+   "formula": "ROUND(-72.08/2,2)",
+   "value": -36.04
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "H6",
+   "formula": null,
+   "value": "Long Term Disability"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "I6",
+   "formula": "ROUND(-16.04/2,2)",
+   "value": -8.02
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "A7",
+   "formula": null,
+   "value": "Life Insurance"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "B7",
+   "formula": "ROUND(-29.76/2,2)",
+   "value": -14.88
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "C7",
+   "formula": null,
+   "value": "Life Insurance-Children"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "D7",
+   "formula": "ROUND(-0.84/2,2)",
+   "value": -0.42
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "F7",
+   "formula": null,
+   "value": "Life Insurance"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "G7",
+   "formula": "ROUND(-29.76/2,2)",
+   "value": -14.88
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "H7",
+   "formula": null,
+   "value": "Life Insurance-Children"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "I7",
+   "formula": "ROUND(-0.84/2,2)",
+   "value": -0.42
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "A8",
+   "formula": null,
+   "value": "Accidental D & D"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "B8",
+   "formula": "ROUND(-16.32/2,2)",
+   "value": -8.16
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "C8",
+   "formula": null,
+   "value": "401(k)"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "D8",
+   "formula": "B12",
+   "value": -512.5
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "F8",
+   "formula": null,
+   "value": "Accidental D & D"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "G8",
+   "formula": "ROUND(-16.32/2,2)",
+   "value": -8.16
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "H8",
+   "formula": null,
+   "value": "401(k)"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "I8",
+   "formula": "G12",
+   "value": -512.5
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "A9",
+   "formula": null,
+   "value": "Vision"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "B9",
+   "formula": "ROUND(-13.74/2,2)",
+   "value": -6.87
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "C9",
+   "formula": null,
+   "value": "Body Shop"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "D9",
+   "formula": "ROUND(-35/2,2)",
+   "value": -17.5
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "F9",
+   "formula": null,
+   "value": "Vision"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "G9",
+   "formula": "ROUND(-13.74/2,2)",
+   "value": -6.87
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "H9",
+   "formula": null,
+   "value": "Body Shop"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "I9",
+   "formula": "ROUND(-35/2,2)",
+   "value": -17.5
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "A10",
+   "formula": null,
+   "value": "SS Gross"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "B10",
+   "formula": "SUM(B3:B9)",
+   "value": 3344.3500000000004
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "C10",
+   "formula": null,
+   "value": "United Way"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "D10",
+   "formula": "ROUND(-10/2,2)",
+   "value": -5
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "F10",
+   "formula": null,
+   "value": "SS Gross"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "G10",
+   "formula": "SUM(G3:G9)",
+   "value": 3344.3500000000004
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "H10",
+   "formula": null,
+   "value": "United Way"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "I10",
+   "formula": "ROUND(-10/2,2)",
+   "value": -5
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "A11",
+   "formula": null,
+   "value": "Med Gross"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "B11",
+   "formula": "B10",
+   "value": 3344.3500000000004
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "F11",
+   "formula": null,
+   "value": "Med Gross"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "G11",
+   "formula": "G10",
+   "value": 3344.3500000000004
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "A12",
+   "formula": null,
+   "value": "401(k)"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "B12",
+   "formula": "ROUND((-B3*0.15*2)/2,1)",
+   "value": -512.5
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "F12",
+   "formula": null,
+   "value": "401(k)"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "G12",
+   "formula": "ROUND((-G3*0.15*2)/2,1)",
+   "value": -512.5
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "A13",
+   "formula": null,
+   "value": "Fed Gross"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "B13",
+   "formula": "SUM(B11:B12)",
+   "value": 2831.8500000000004
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "C13",
+   "formula": null,
+   "value": "Deducts"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "D13",
+   "formula": "SUM(D3:D10)+SUM(B4:B9)",
+   "value": -1282.31
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "F13",
+   "formula": null,
+   "value": "Fed Gross"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "G13",
+   "formula": "SUM(G11:G12)",
+   "value": 2831.8500000000004
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "H13",
+   "formula": null,
+   "value": "Deducts"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "I13",
+   "formula": "SUM(I3:I10)+SUM(G4:G9)",
+   "value": -1282.31
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "C15",
+   "formula": null,
+   "value": "Net Pay"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "D15",
+   "formula": "B3+D13",
+   "value": 2134.36
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "H15",
+   "formula": null,
+   "value": "Net Pay"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "I15",
+   "formula": "G3+I13",
+   "value": 2134.36
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "K15",
+   "formula": "D15+I15",
+   "value": 4268.72
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "L15",
+   "formula": "K15/M2",
+   "value": 0.7536981125412715
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "M16",
+   "formula": null,
+   "value": "Tax Summary"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "A17",
+   "formula": null,
+   "value": "Kristi 1st of Month"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "B17",
+   "formula": null,
+   "value": 59000
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "C17",
+   "formula": null,
+   "value": "Salary Per Year"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "F17",
+   "formula": null,
+   "value": "Kristi 15th of Month"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "G17",
+   "formula": "B17",
+   "value": 59000
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "H17",
+   "formula": null,
+   "value": "Salary Per Year"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "M17",
+   "formula": "B22+G22",
+   "value": 4916.666666666667
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "A18",
+   "formula": null,
+   "value": "Gross"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "B18",
+   "formula": "B17/12/2",
+   "value": 2458.3333333333335
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "C18",
+   "formula": null,
+   "value": "Federal Witholding Tax"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "D18",
+   "formula": "ROUND(-B22*0.13,2)",
+   "value": -319.58
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "F18",
+   "formula": null,
+   "value": "Gross"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "G18",
+   "formula": "G17/12/2",
+   "value": 2458.3333333333335
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "H18",
+   "formula": null,
+   "value": "Federal Witholding Tax"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "I18",
+   "formula": "ROUND(-G22*0.13,2)",
+   "value": -319.58
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "M18",
+   "formula": "(D18+I18)*-1",
+   "value": 639.16
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "N18",
+   "formula": "+M18/M17",
+   "value": 0.1299986440677966
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "A19",
+   "formula": null,
+   "value": "SS Gross"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "B19",
+   "formula": "SUM(B18:B18)",
+   "value": 2458.3333333333335
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "C19",
+   "formula": null,
+   "value": "FICA"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "D19",
+   "formula": "-B20*0.0145",
+   "value": -35.645833333333336
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "F19",
+   "formula": null,
+   "value": "SS Gross"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "G19",
+   "formula": "SUM(G18:G18)",
+   "value": 2458.3333333333335
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "H19",
+   "formula": null,
+   "value": "FICA"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "I19",
+   "formula": "-G20*0.0145",
+   "value": -35.645833333333336
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "A20",
+   "formula": null,
+   "value": "Med Gross"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "B20",
+   "formula": "B19",
+   "value": 2458.3333333333335
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "C20",
+   "formula": null,
+   "value": "TRS"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "D20",
+   "formula": "-B19*0.064003",
+   "value": -157.34070833333337
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "F20",
+   "formula": null,
+   "value": "Med Gross"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "G20",
+   "formula": "G19",
+   "value": 2458.3333333333335
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "H20",
+   "formula": null,
+   "value": "TRS"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "I20",
+   "formula": "-G19*0.064003",
+   "value": -157.34070833333337
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "A21",
+   "formula": null,
+   "value": "401(k)"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "B21",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "C21",
+   "formula": null,
+   "value": "TRS Insurance"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "D21",
+   "formula": "-B19*0.002502",
+   "value": -6.15075
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "F21",
+   "formula": null,
+   "value": "401(k)"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "G21",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "H21",
+   "formula": null,
+   "value": "TRS Insurance"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "I21",
+   "formula": "-G19*0.002502",
+   "value": -6.15075
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "A22",
+   "formula": null,
+   "value": "Fed Gross"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "B22",
+   "formula": "SUM(B20:B21)",
+   "value": 2458.3333333333335
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "C22",
+   "formula": null,
+   "value": "Teachers Union"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "D22",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "F22",
+   "formula": null,
+   "value": "Fed Gross"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "G22",
+   "formula": "SUM(G20:G21)",
+   "value": 2458.3333333333335
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "H22",
+   "formula": null,
+   "value": "Teachers Union"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "I22",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "C23",
+   "formula": null,
+   "value": "Life Insurance"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "D23",
+   "formula": null,
+   "value": -0.88
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "H23",
+   "formula": null,
+   "value": "Life Insurance"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "I23",
+   "formula": null,
+   "value": -0.88
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "C24",
+   "formula": null,
+   "value": "Buck"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "D24",
+   "formula": null,
+   "value": -0.5
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "H24",
+   "formula": null,
+   "value": "Buck"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "I24",
+   "formula": null,
+   "value": -0.5
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "C26",
+   "formula": null,
+   "value": "Deducts"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "D26",
+   "formula": "SUM(D18:D25)",
+   "value": -520.0972916666667
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "H26",
+   "formula": null,
+   "value": "Deducts"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "I26",
+   "formula": "SUM(I18:I25)",
+   "value": -520.0972916666667
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "M27",
+   "formula": null,
+   "value": "Tax Summary"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "B28",
+   "formula": "+B3+B18",
+   "value": 5875.003333333334
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "C28",
+   "formula": null,
+   "value": "Net Pay"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "D28",
+   "formula": "B18+D26",
+   "value": 1938.2360416666668
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "H28",
+   "formula": null,
+   "value": "Net Pay"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "I28",
+   "formula": "G18+I26",
+   "value": 1938.2360416666668
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "K28",
+   "formula": "D28+I28",
+   "value": 3876.4720833333336
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "L28",
+   "formula": "K28/M17",
+   "value": 0.788435
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "M28",
+   "formula": "M2+M17",
+   "value": 10580.366666666669
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "M29",
+   "formula": "M3+M18",
+   "value": 1458.28
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "N29",
+   "formula": "+M29/M28",
+   "value": 0.13782887171522093
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "I30",
+   "formula": null,
+   "value": "Total Gross"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "K30",
+   "formula": "M2+M17",
+   "value": 10580.366666666669
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "I31",
+   "formula": null,
+   "value": "Total Net"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "K31",
+   "formula": "K15+K28",
+   "value": 8145.192083333333
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "I32",
+   "formula": null,
+   "value": "Percent"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "K32",
+   "formula": "K31/K30",
+   "value": 0.7698402465573025
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "D36",
+   "formula": "D15+D28",
+   "value": 4072.5960416666667
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "I36",
+   "formula": "I15+I28",
+   "value": 4072.5960416666667
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "A39",
+   "formula": null,
+   "value": "D"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "B39",
+   "formula": "+B3/B28",
+   "value": 0.5815605211004135
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "C39",
+   "formula": null,
+   "value": "D"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "D39",
+   "formula": "+D15/D36",
+   "value": 0.5240784939540765
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "H39",
+   "formula": null,
+   "value": "D"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "I39",
+   "formula": "+I15/I36",
+   "value": 0.5240784939540765
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "K39",
+   "formula": "+K15/K31",
+   "value": 0.5240784939540765
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "A40",
+   "formula": null,
+   "value": "K"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "B40",
+   "formula": "+B18/B28",
+   "value": 0.41843947889958644
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "C40",
+   "formula": null,
+   "value": "K"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "D40",
+   "formula": "+D28/D36",
+   "value": 0.47592150604592354
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "H40",
+   "formula": null,
+   "value": "K"
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "I40",
+   "formula": "+I28/I36",
+   "value": 0.47592150604592354
+  },
+  {
+   "sheet": "Sheet1 (2)",
+   "addr": "K40",
+   "formula": "+K28/K31",
+   "value": 0.47592150604592354
+  }
+ ]
+}
