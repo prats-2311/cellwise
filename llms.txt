@@ -1,0 +1,15 @@
+# Cellwise
+
+> Before you change a spreadsheet number, see every total it feeds; people and agents preview edits in rolled-back Relate transactions, record decisions, and trace history.
+
+## Docs
+
+- [Agent and Judge Guide](AGENTS.md): Six-step journey, CLI and MCP usage, local model setup, Neo4j Browser steps, Relate architecture, data model, and exit codes.
+- [Smell Vault](vault/README.md): Relate markdown vault holding named Cypher checks, research citations, and audited corpus findings.
+- [MCP Configuration](.mcp.json): Stdio server definitions for Cellwise (8 tools) and Relate (`--read-only=live`).
+- [Browser Explorer](web/index.html): Static WebAssembly spreadsheet explorer running Relate 1.4.0 in the browser tab.
+- [Project Manifest](pyproject.toml): Python package metadata, dependencies (`relate-db==1.4.0`, `openpyxl`, `mcp`), and wheel bundle rules.
+
+## Evidence
+
+- [Enron Corpus Audit Summary](eval/audit/summary.md): Corpus audit across 616 Enron workbooks (599 ok, 309 with formulas).

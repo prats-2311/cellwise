@@ -676,10 +676,11 @@ async function main() {
     const topPad = head ? head.offsetHeight : 0;
     const leftPad = gutter ? gutter.offsetWidth : 0;
     const left = td.offsetLeft, top = td.offsetTop;
+    const edges = [...wrap.querySelectorAll('thead th:not(.corner)')].map((th) => th.offsetLeft - leftPad);
     if (left - leftPad < wrap.scrollLeft || left + td.offsetWidth > wrap.scrollLeft + wrap.clientWidth) {
-      const target = Math.max(0, left - leftPad - (wrap.clientWidth - leftPad - td.offsetWidth) / 2);
+      const maxScroll = Math.max(0, wrap.scrollWidth - wrap.clientWidth);
+      const target = Math.min(maxScroll, Math.max(0, left - leftPad - (wrap.clientWidth - leftPad - td.offsetWidth) / 2));
       // stop on a column edge so no half-hidden column sits beside the row numbers
-      const edges = [...wrap.querySelectorAll('thead th:not(.corner)')].map((th) => th.offsetLeft - leftPad);
       wrap.scrollLeft = edges.filter((x) => x <= target).pop() ?? 0;
     }
     if (top - topPad < wrap.scrollTop || top + td.offsetHeight > wrap.scrollTop + wrap.clientHeight) {
@@ -688,6 +689,7 @@ async function main() {
     const visible = left - leftPad >= wrap.scrollLeft - 1 && left + td.offsetWidth <= wrap.scrollLeft + wrap.clientWidth + 1
       && top - topPad >= wrap.scrollTop - 1 && top + td.offsetHeight <= wrap.scrollTop + wrap.clientHeight + 1;
     document.body.dataset.selectedVisible = String(visible);
+    document.body.dataset.gridAligned = String(edges.some((x) => Math.abs(wrap.scrollLeft - x) <= 1));
   }
   function resolveCellParam(raw) {
     if (!raw) return null;

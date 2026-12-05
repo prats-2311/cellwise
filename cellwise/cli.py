@@ -23,7 +23,7 @@ from cellwise import api
 from cellwise.api import ApiError, BlockedByDecision, Usage
 from cellwise.graph import Store
 from cellwise.ingest import load_any
-from cellwise.resources import checkout_root, web_dir
+from cellwise import resources
 
 EXIT_OK, EXIT_RUNTIME, EXIT_USAGE = 0, 1, 2
 EXAMPLE = "el-paso.cells.json"
@@ -611,7 +611,7 @@ def cmd_export_web(args) -> int:
     if args.out is not None:
         out_path = Path(args.out)
     else:
-        root = checkout_root()
+        root = resources.checkout_root()
         if root is None:
             raise Usage("outside a repository checkout, pass --out FILE (for example --out el-paso.json)")
         out_path = root / "web" / "data" / "el-paso.json"
@@ -625,7 +625,7 @@ def cmd_export_web(args) -> int:
 
 
 def cmd_web(args) -> int:
-    target_dir = web_dir()
+    target_dir = resources.web_dir()
     if not target_dir.exists():
         raise Usage(f"no web directory at {target_dir}")
     handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(target_dir))
@@ -699,7 +699,11 @@ def cmd_doctor(args) -> int:
         f"{'✓' if mcp_ver else 'optional:'} mcp {mcp_ver or 'not installed'}",
         f"{'✓' if rel_cli else 'optional:'} relate CLI {rel_cli or 'not found'}",
         f"{'✓' if key_set else 'optional:'} ANTHROPIC_API_KEY {'set' if key_set else 'not set'}",
-        f"{'✓' if demo_status == 'fresh' else '✗'} demo store data/el-paso: {demo_status}",
+        (
+            "optional: demo store (only in a repo clone)"
+            if demo_status == "missing" and resources.checkout_root() is None
+            else f"{'✓' if demo_status == 'fresh' else '✗'} demo store data/el-paso: {demo_status}"
+        ),
     ]
     _emit(args.json, payload, "\n".join(lines))
     return EXIT_OK if (py_ok and rel_ver is not None) else EXIT_RUNTIME
@@ -849,7 +853,11 @@ def cmd_demo(args) -> int:
     human_lines.extend([
         "",
         f"Before the fix, moving the range input I29 from 30% to 40% changed {n32['label']} by {before_s}. After the fix: {after_s}.",
-        "Try it on the committed graph: cellwise impact L14 --store data/el-paso  (cellwise reset-demo puts it back)",
+        (
+            "Try it on the committed graph: cellwise impact L14 --store data/el-paso  (cellwise reset-demo puts it back)"
+            if resources.checkout_root() is not None
+            else "Try it yourself: cellwise reset-demo --store ./el-paso, then cellwise impact L14 --store ./el-paso"
+        ),
     ])
 
     payload = {"workbook": wb, "steps": steps, "summary": summary, "impact": r1}
