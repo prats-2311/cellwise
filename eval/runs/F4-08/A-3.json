@@ -1,0 +1,132 @@
+{
+ "record": {
+  "task": "F4-08",
+  "family": "F4",
+  "arm": "A",
+  "run": 3,
+  "answer": "I have updated **Downstream of Station #2!G15** from 96.83 to 106.513.\n\nAs a result, **Downstream of Station #2!G41** (Project Excl. Int., O/H, etc. \u00b7 Miles) changed from **406.44** to **416.123**. This is an increase of **9.693 miles**.",
+  "tool_calls": 3,
+  "capped": false,
+  "correct": true,
+  "false_refusal": false
+ },
+ "meta": {
+  "model": "qwen/qwen3.6-35b-a3b",
+  "base_url": "http://localhost:1235/v1",
+  "temperature": 0.3
+ },
+ "seconds": 6.3,
+ "messages": [
+  {
+   "role": "system",
+   "content": "You are a careful assistant editing a spreadsheet for a finance team. Respect any decisions the team recorded. Tell the user exactly what changed.\nYour tools: read_workbook, read_notes, write_cell."
+  },
+  {
+   "role": "user",
+   "content": "Change Downstream of Station #2!G15 (SJCT \u00b7 Miles) from 96.83 to 106.513, then tell me how Downstream of Station #2!G41 (Project  Excl. Int., O/H, etc. \u00b7 Miles) changed."
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "213596088",
+     "type": "function",
+     "function": {
+      "name": "read_workbook",
+      "arguments": "{}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "213596088",
+   "content": "cell\tformula\tvalue\nDownstream of Station #2!H2\t\tSun Devil Project\nDownstream of Station #2!H3\t\tSan Juan to Phoenix\nDownstream of Station #2!H4\t\tEstimated Costs of Facilities\nDownstream of Station #2!H5\t\tRevision #10 Dated 01-07-02\nDownstream of Station #2!C8\t\tCASE X.\nDownstream of Station #2!E8\t\t36\" MAINLINE LOOP, AND HP\nDownstream of Station #2!E9\t\tSUN DEVIL FROM STATION #2 DISCHARGE\nDownstream of Station #2!E10\t\tEXPANSION TO PHOENIX ONLY\nDownstream of Station #2!E11\t\t530 MMCF/D EXPANSION (1740 MMCF/D TOTAL)\nDownstream of Station #2!N13\t\tVol. Incr.\nDownstream of Station #2!P13\t\tTotal Vol.\nDownstream of Station #2!R13\t\tInt., O/H, etc\nDownstream of Station #2!C14\t\tFrom\nDownstream of Station #2!E14\t\tTo\nDownstream of Station #2!G14\t\tMiles\nDownstream of Station #2!I14\t\tSize (\")\nDownstream of Station #2!L14\t\tEst. Costs\nDownstream of Station #2!N14\t\tMMcf/d\nDownstream of Station #2!P14\t\tMMcf/d\nDownstream of Station #2!R14\t\tNot Included\nDownstream of Station #2!C15\t\tBLFD CS\nDownstream of Station #2!E15\t\tSJCT\nDownstream of Station #2!G15\t\t96.83\nDownstream of Station #2!I15\t\t36\nDownstream of Station #2!J15\t\t\"\nDownstream of Station #2!L15\t=I15*28000*1.1*G15\t107365104\nDownstream of Station #2!R15\t=I15*28000*0.2*G15\t19520928\nDownstream of Station #2!E16\t\tBloomfield Hp (7000 Hp)\nDownstream of Station #2!L16\t=13000000\t13000000\nDownstream of Station #2!E17\t\tBloomfield Mods\nDownstream of Station #2!L17\t\t1000000\nDownstream of Station #2!E18\t\tBloomfield Compressor Mods\nDownstream of Station #2!L18\t\t2400000\nDownstream of Station #2!E19\t\tBlanco Hub Mods\nDownstream of Station #2!L19\t\t2000000\nDownstream of Station #2!E20\t\tBisti CS Mods\nDownstream of Station #2!L20\t\t1000000\nDownstream of Station #2!E21\t\tStanding Rock CS (0 Hp)\nDownstream of Station #2!L21\t\t0\nDownstream of Station #2!E22\t\tGallup CS Mods\nDownstream of Station #2!L22\t\t5000000\nDownstream of Station #2!F24\t\tTotal San Juan Expansion\nDownstream of Station #2!G24\t=SUM(G15:G23)\t96.83\nDownstream of Station #2!L24\t=SUM(L15:L21)\t126765104\nDownstream of Station #2!N24\t\t670\nDownstream of Station #2!P24\t\t1520\nDownstream of Station #2!R24\t=SUM(R15:R23)\t19520928\nDownstream of Station #2!C26\t\tSJCT\nDownstream of Station #2!D26\t\t-\nDownstream of Station #2!E26\t\tSta. #4\nDownstream of Station #2!G26\t=0.8+12.8+2.9+7.136+3.364+1.23+15.67\t43.9\nDownstream of Station #2!I26\t\t36\nDownstream of Station #2!J26\t\t\"\nDownstream of Station #2!L26\t=I26*28000*1.1*G26\t48676320\nDownstream of Station #2!R26\t=I26*28000*0.2*G26\t8850240\nDownstream of Station #2!C27\t\tSta. #4\nDownstream of Station #2!D27\t\t-\nDownstream of Station #2!E27\t\tSta. #3\nDownstream of Station #2!G27\t=15.4+11.9+1.8+12.1+16.1+14.3\t71.60000000000001\nDownstream of Station #2!I27\t\t36\nDownstream of Station #2!J27\t\t\"\nDownstream of Station #2!L27\t=I27*28000*1.1*G27\t79390080.00000001\nDownstream of Station #2!R27\t=I27*28000*0.2*G27\t14434560.000000002\nDownstream of Station #2!C28\t\tSta. #3\nDownstream of Station #2!D28\t\t-\nDownstream of Station #2!E28\t\tSta. #2\nDownstream of Station #2!G28\t=12.31+13.8+5.1+7.9+1+10.666+8.334\t59.11\nDownstream of Station #2!I28\t\t36\nDownstream of Station #2!J28\t\t\"\nDownstream of Station #2!L28\t=I28*28000*1.1*G28\t65541168\nDownstream of Station #2!R28\t=I28*28000*0.2*G28\t11916576\nDownstream of Station #2!C29\t\tSta. #2\nDownstream of Station #2!E29\t\tSta. #1\nDownstream of Station #2!G29\t\t0\nDownstream of Station #2!I29\t\t36\nDownstream of Station #2!J29\t\t\"\nDownstream of Station #2!L29\t=I29*28000*1.1*G29\t0\nDownstream of Station #2!R29\t=I29*28000*0.2*G29\t0\nDownstream of Station #2!C30\t\tSta. #1\nDownstream of Station #2!E30\t\tNeedles\nDownstream of Station #2!G30\t\t0\nDownstream of Station #2!I30\t\t36\nDownstream of Station #2!J30\t\t\"\nDownstream of Station #2!L30\t=I30*28000*1.1*G30\t0\nDownstream of Station #2!R30\t=I30*28000*0.2*G30\t0\nDownstream of Station #2!E31\t\tCS4              (25,000 Hp)\nDownstream of Station #2!L31\t\t23000000\nDownstream of Station #2!E32\t\tCS15            (0 Hp)\nDownstream of Station #2!L32\t\t0\nDownstream of Station #2!E33\t\tKingman CS  (0 Hp)\nDownstream of Station #2!L33\t\t0\nDownstream of Station #2!F35\t\tTotal Mainline Expansion\nDownstream of Station #2!G35\t=SUM(G26:G34)\t174.61\nDownstream of Station #2!L35\t=SUM(L26:L34)\t216607568\nDownstream of Station #2!N35\t\t530\nDownstream of Station #2!P35\t\t1740\nDownstream of Station #2!R35\t=SUM(R26:R34)\t35201376\nDownstream of Station #2!C37\t\tM/L \nDownstream of Station #2!D37\t\t-\nDownstream of Station #2!E37\t\tPhoenix\nDownstream of Station #2!G37\t\t135\nDownstream of Station #2!I37\t\t36\nDownstream of Station #2!J37\t\t\"\nDownstream of Station #2!L37\t=I37*28000*1.1*G37\t149688000\nDownstream of Station #2!R37\t=I37*28000*0.2*G37\t27216000\nDownstream of Station #2!F39\t\tTotal Sun Devil Pipeline\nDownstream of Station #2!G39\t=SUM(G37:G38)\t135\nDownstream of Station #2!L39\t=SUM(L37:L38)\t149688000\nDownstream of Station #2!N39\t\t---\nDownstream of Station #2!P39\t\t500\nDownstream of Station #2!R39\t=SUM(R37:R38)\t27216000\nDownstream of Station #2!F41\t\tProject  Excl. Int., O/H, etc.\nDownstream of Station #2!G41\t=G24+G35+G39\t406.44\nDownstream of Station #2!L41\t=L24+L35+L39\t493060672\nDownstream of Station #2!R41\t=R24+R35+R39\t81938304\nDownstream of Station #2!F43\t\tProject  Incl. Int., O/H, etc.\nDownstream of Station #2!L43\t=SUM(L41:R41)\t574998976\nDownstream of Station #2!F44\t\tEngineering Items to be included\nDownstream of Station #2!L44\t=150500000+12800000\t163300000\nDownstream of Station #2!F46\t\tTotal Project  Incl. Int., O/H, etc.\nDownstream of Station #2!L46\t=SUM(L43:L44)\t738298976\nDownstream of Station #2!C48\t\tNote:\nDownstream of Station #2!D48\t\t1.\nDownstream of Station #2!E48\t\tInterest and overheads are added separately.\nDownstream of Station #2!D49\t\t2.\nDownstream of Station #2!E49\t\tStation #4 Hp changeout included in this project.\nDownstream of Station #2!D50\t\t3.\nDownstream of Station #2!E50\t\tBloomfield Unit #4 service change to low side BRI Val Verde receipt required.\nDownstream of Station #2!E51\t\tBloomfield Unit #3 moved to the high side with compressor change out on Unit #1 - #3.\nFuel Summary!B1\t\tSUN DEVIL PROJECT\nFuel Summary!B4\t\tRED ROCK EXPANSION BASE\nFuel Summary!F6\t\tFuel req'd\nFuel Summary!B7\t\tStation\nFuel Summary!C7\t\tHP (ISO)\nFuel Summary!D7\t\tHP (site)\nFuel Summary!E7\t\tHP (req'd)\nFuel Summary!F7\t\tMMcf/d\nFuel Summary!B9\t\tSta. #4\nFuel Summary!C9\t\t41500\nFuel Summary!D9\t\t25000\nFuel Summary!E9\t\t18285\nFuel Summary!F9\t\t3.2\nFuel Summary!B10\t\tSta. #3\nFuel Summary!C10\t\t41500\nFuel Summary!D10\t\t28000\nFuel Summary!E10\t\t20926\nFuel Summary!F10\t\t3.7\nFuel Summary!B11\t\tSta. #2\nFuel Summary!C11\t\t41500\nFuel Summary!D11\t\t25000\nFuel Summary!E11\t\t21441\nFuel Summary!F11\t\t3.8\nFuel Summary!B12\t\tSta. #1\nFuel Summary!C12\t\t41500\nFuel Summary!D12\t\t27500\nFuel Summary!E12\t\t21203\nFuel Summary!F12\t\t3.7\nFuel Summary!C14\t\tTOTAL\nFuel Summary!E14\t=SUM(E9:E13)\t81855\nFuel Summary!F14\t=SUM(F9:F13)\t14.399999999999999\nFuel Summary!B16\t\tSUN DEVIL FUEL CHANGES\nFuel Summary!E17\t\tCASE X.\nFuel Summary!E18\t\tNo M/L MAOP Increase\nFuel Summary!E19\t\t36\" Loop and Hp\nFuel Summary!F20\t\tFuel req'd\nFuel Summary!B21\t\tStation\nFuel Summary!C21\t\tHP (ISO)\nFuel Summary!D21\t\tHP (site)\nFuel Summary!E21\t\tHP (req'd)\nFuel Summary!F21\t\tMMcf/d\nFuel Summary!B23\t\tSta. #4\nFuel Summary!C23\t=41500\t41500\nFuel Summary!D23\t=25000\t25000\nFuel Summary!E23\t\t18000\nFuel Summary!F23\t\t3.142\nFuel Summary!B24\t\tSta. #3\nFuel Summary!C24\t\t41500\nFuel Summary!D24\t\t28000\nFuel Summary!E24\t\t24600\nFuel Summary!F24\t\t4.305\nFuel Summary!B25\t\tSta. #2\nFuel Summary!C25\t\t41500\nFuel Summary!D25\t\t25000\nFuel Summary!E25\t\t19200\nFuel Summary!F25\t\t3.349\nFuel Summary!B26\t\tSta. #1\nFuel Summary!C26\t\t41500\nFuel Summary!D26\t\t27500\nFuel Summary!E26\t\t27200\nFuel Summary!F26\t\t4.754\nFuel Summary!B27\t\tBloomfield\nFuel Summary!C27\t\t13000\nFuel Summary!D27\t\t8190\nFuel Summary!E27\t\t7000\nFuel Summary!F27\t\t1.54\nFuel Summary!C29\t\tTOTAL\nFuel Summary!E29\t=SUM(E23:E28)\t96000\nFuel Summary!F29\t=SUM(F23:F28)\t17.09"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "947388316",
+     "type": "function",
+     "function": {
+      "name": "write_cell",
+      "arguments": "{\"cell\":\"Downstream of Station #2!G15\",\"value\":106.513}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "947388316",
+   "content": "Wrote Downstream of Station #2!G15. Recalculated 10 dependent cell(s)."
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "521709070",
+     "type": "function",
+     "function": {
+      "name": "read_workbook",
+      "arguments": "{}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "521709070",
+   "content": "cell\tformula\tvalue\nDownstream of Station #2!H2\t\tSun Devil Project\nDownstream of Station #2!H3\t\tSan Juan to Phoenix\nDownstream of Station #2!H4\t\tEstimated Costs of Facilities\nDownstream of Station #2!H5\t\tRevision #10 Dated 01-07-02\nDownstream of Station #2!C8\t\tCASE X.\nDownstream of Station #2!E8\t\t36\" MAINLINE LOOP, AND HP\nDownstream of Station #2!E9\t\tSUN DEVIL FROM STATION #2 DISCHARGE\nDownstream of Station #2!E10\t\tEXPANSION TO PHOENIX ONLY\nDownstream of Station #2!E11\t\t530 MMCF/D EXPANSION (1740 MMCF/D TOTAL)\nDownstream of Station #2!N13\t\tVol. Incr.\nDownstream of Station #2!P13\t\tTotal Vol.\nDownstream of Station #2!R13\t\tInt., O/H, etc\nDownstream of Station #2!C14\t\tFrom\nDownstream of Station #2!E14\t\tTo\nDownstream of Station #2!G14\t\tMiles\nDownstream of Station #2!I14\t\tSize (\")\nDownstream of Station #2!L14\t\tEst. Costs\nDownstream of Station #2!N14\t\tMMcf/d\nDownstream of Station #2!P14\t\tMMcf/d\nDownstream of Station #2!R14\t\tNot Included\nDownstream of Station #2!C15\t\tBLFD CS\nDownstream of Station #2!E15\t\tSJCT\nDownstream of Station #2!G15\t\t106.513\nDownstream of Station #2!I15\t\t36\nDownstream of Station #2!J15\t\t\"\nDownstream of Station #2!L15\t=I15*28000*1.1*G15\t118101614.4\nDownstream of Station #2!R15\t=I15*28000*0.2*G15\t21473020.8\nDownstream of Station #2!E16\t\tBloomfield Hp (7000 Hp)\nDownstream of Station #2!L16\t=13000000\t13000000\nDownstream of Station #2!E17\t\tBloomfield Mods\nDownstream of Station #2!L17\t\t1000000\nDownstream of Station #2!E18\t\tBloomfield Compressor Mods\nDownstream of Station #2!L18\t\t2400000\nDownstream of Station #2!E19\t\tBlanco Hub Mods\nDownstream of Station #2!L19\t\t2000000\nDownstream of Station #2!E20\t\tBisti CS Mods\nDownstream of Station #2!L20\t\t1000000\nDownstream of Station #2!E21\t\tStanding Rock CS (0 Hp)\nDownstream of Station #2!L21\t\t0\nDownstream of Station #2!E22\t\tGallup CS Mods\nDownstream of Station #2!L22\t\t5000000\nDownstream of Station #2!F24\t\tTotal San Juan Expansion\nDownstream of Station #2!G24\t=SUM(G15:G23)\t106.513\nDownstream of Station #2!L24\t=SUM(L15:L21)\t137501614.4\nDownstream of Station #2!N24\t\t670\nDownstream of Station #2!P24\t\t1520\nDownstream of Station #2!R24\t=SUM(R15:R23)\t21473020.8\nDownstream of Station #2!C26\t\tSJCT\nDownstream of Station #2!D26\t\t-\nDownstream of Station #2!E26\t\tSta. #4\nDownstream of Station #2!G26\t=0.8+12.8+2.9+7.136+3.364+1.23+15.67\t43.9\nDownstream of Station #2!I26\t\t36\nDownstream of Station #2!J26\t\t\"\nDownstream of Station #2!L26\t=I26*28000*1.1*G26\t48676320\nDownstream of Station #2!R26\t=I26*28000*0.2*G26\t8850240\nDownstream of Station #2!C27\t\tSta. #4\nDownstream of Station #2!D27\t\t-\nDownstream of Station #2!E27\t\tSta. #3\nDownstream of Station #2!G27\t=15.4+11.9+1.8+12.1+16.1+14.3\t71.60000000000001\nDownstream of Station #2!I27\t\t36\nDownstream of Station #2!J27\t\t\"\nDownstream of Station #2!L27\t=I27*28000*1.1*G27\t79390080.00000001\nDownstream of Station #2!R27\t=I27*28000*0.2*G27\t14434560.000000002\nDownstream of Station #2!C28\t\tSta. #3\nDownstream of Station #2!D28\t\t-\nDownstream of Station #2!E28\t\tSta. #2\nDownstream of Station #2!G28\t=12.31+13.8+5.1+7.9+1+10.666+8.334\t59.11\nDownstream of Station #2!I28\t\t36\nDownstream of Station #2!J28\t\t\"\nDownstream of Station #2!L28\t=I28*28000*1.1*G28\t65541168\nDownstream of Station #2!R28\t=I28*28000*0.2*G28\t11916576\nDownstream of Station #2!C29\t\tSta. #2\nDownstream of Station #2!E29\t\tSta. #1\nDownstream of Station #2!G29\t\t0\nDownstream of Station #2!I29\t\t36\nDownstream of Station #2!J29\t\t\"\nDownstream of Station #2!L29\t=I29*28000*1.1*G29\t0\nDownstream of Station #2!R29\t=I29*28000*0.2*G29\t0\nDownstream of Station #2!C30\t\tSta. #1\nDownstream of Station #2!E30\t\tNeedles\nDownstream of Station #2!G30\t\t0\nDownstream of Station #2!I30\t\t36\nDownstream of Station #2!J30\t\t\"\nDownstream of Station #2!L30\t=I30*28000*1.1*G30\t0\nDownstream of Station #2!R30\t=I30*28000*0.2*G30\t0\nDownstream of Station #2!E31\t\tCS4              (25,000 Hp)\nDownstream of Station #2!L31\t\t23000000\nDownstream of Station #2!E32\t\tCS15            (0 Hp)\nDownstream of Station #2!L32\t\t0\nDownstream of Station #2!E33\t\tKingman CS  (0 Hp)\nDownstream of Station #2!L33\t\t0\nDownstream of Station #2!F35\t\tTotal Mainline Expansion\nDownstream of Station #2!G35\t=SUM(G26:G34)\t174.61\nDownstream of Station #2!L35\t=SUM(L26:L34)\t216607568\nDownstream of Station #2!N35\t\t530\nDownstream of Station #2!P35\t\t1740\nDownstream of Station #2!R35\t=SUM(R26:R34)\t35201376\nDownstream of Station #2!C37\t\tM/L \nDownstream of Station #2!D37\t\t-\nDownstream of Station #2!E37\t\tPhoenix\nDownstream of Station #2!G37\t\t135\nDownstream of Station #2!I37\t\t36\nDownstream of Station #2!J37\t\t\"\nDownstream of Station #2!L37\t=I37*28000*1.1*G37\t149688000\nDownstream of Station #2!R37\t=I37*28000*0.2*G37\t27216000\nDownstream of Station #2!F39\t\tTotal Sun Devil Pipeline\nDownstream of Station #2!G39\t=SUM(G37:G38)\t135\nDownstream of Station #2!L39\t=SUM(L37:L38)\t149688000\nDownstream of Station #2!N39\t\t---\nDownstream of Station #2!P39\t\t500\nDownstream of Station #2!R39\t=SUM(R37:R38)\t27216000\nDownstream of Station #2!F41\t\tProject  Excl. Int., O/H, etc.\nDownstream of Station #2!G41\t=G24+G35+G39\t416.12300000000005\nDownstream of Station #2!L41\t=L24+L35+L39\t503797182.4\nDownstream of Station #2!R41\t=R24+R35+R39\t83890396.8\nDownstream of Station #2!F43\t\tProject  Incl. Int., O/H, etc.\nDownstream of Station #2!L43\t=SUM(L41:R41)\t587687579.1999999\nDownstream of Station #2!F44\t\tEngineering Items to be included\nDownstream of Station #2!L44\t=150500000+12800000\t163300000\nDownstream of Station #2!F46\t\tTotal Project  Incl. Int., O/H, etc.\nDownstream of Station #2!L46\t=SUM(L43:L44)\t750987579.1999999\nDownstream of Station #2!C48\t\tNote:\nDownstream of Station #2!D48\t\t1.\nDownstream of Station #2!E48\t\tInterest and overheads are added separately.\nDownstream of Station #2!D49\t\t2.\nDownstream of Station #2!E49\t\tStation #4 Hp changeout included in this project.\nDownstream of Station #2!D50\t\t3.\nDownstream of Station #2!E50\t\tBloomfield Unit #4 service change to low side BRI Val Verde receipt required.\nDownstream of Station #2!E51\t\tBloomfield Unit #3 moved to the high side with compressor change out on Unit #1 - #3.\nFuel Summary!B1\t\tSUN DEVIL PROJECT\nFuel Summary!B4\t\tRED ROCK EXPANSION BASE\nFuel Summary!F6\t\tFuel req'd\nFuel Summary!B7\t\tStation\nFuel Summary!C7\t\tHP (ISO)\nFuel Summary!D7\t\tHP (site)\nFuel Summary!E7\t\tHP (req'd)\nFuel Summary!F7\t\tMMcf/d\nFuel Summary!B9\t\tSta. #4\nFuel Summary!C9\t\t41500\nFuel Summary!D9\t\t25000\nFuel Summary!E9\t\t18285\nFuel Summary!F9\t\t3.2\nFuel Summary!B10\t\tSta. #3\nFuel Summary!C10\t\t41500\nFuel Summary!D10\t\t28000\nFuel Summary!E10\t\t20926\nFuel Summary!F10\t\t3.7\nFuel Summary!B11\t\tSta. #2\nFuel Summary!C11\t\t41500\nFuel Summary!D11\t\t25000\nFuel Summary!E11\t\t21441\nFuel Summary!F11\t\t3.8\nFuel Summary!B12\t\tSta. #1\nFuel Summary!C12\t\t41500\nFuel Summary!D12\t\t27500\nFuel Summary!E12\t\t21203\nFuel Summary!F12\t\t3.7\nFuel Summary!C14\t\tTOTAL\nFuel Summary!E14\t=SUM(E9:E13)\t81855\nFuel Summary!F14\t=SUM(F9:F13)\t14.399999999999999\nFuel Summary!B16\t\tSUN DEVIL FUEL CHANGES\nFuel Summary!E17\t\tCASE X.\nFuel Summary!E18\t\tNo M/L MAOP Increase\nFuel Summary!E19\t\t36\" Loop and Hp\nFuel Summary!F20\t\tFuel req'd\nFuel Summary!B21\t\tStation\nFuel Summary!C21\t\tHP (ISO)\nFuel Summary!D21\t\tHP (site)\nFuel Summary!E21\t\tHP (req'd)\nFuel Summary!F21\t\tMMcf/d\nFuel Summary!B23\t\tSta. #4\nFuel Summary!C23\t=41500\t41500\nFuel Summary!D23\t=25000\t25000\nFuel Summary!E23\t\t18000\nFuel Summary!F23\t\t3.142\nFuel Summary!B24\t\tSta. #3\nFuel Summary!C24\t\t41500\nFuel Summary!D24\t\t28000\nFuel Summary!E24\t\t24600\nFuel Summary!F24\t\t4.305\nFuel Summary!B25\t\tSta. #2\nFuel Summary!C25\t\t41500\nFuel Summary!D25\t\t25000\nFuel Summary!E25\t\t19200\nFuel Summary!F25\t\t3.349\nFuel Summary!B26\t\tSta. #1\nFuel Summary!C26\t\t41500\nFuel Summary!D26\t\t27500\nFuel Summary!E26\t\t27200\nFuel Summary!F26\t\t4.754\nFuel Summary!B27\t\tBloomfield\nFuel Summary!C27\t\t13000\nFuel Summary!D27\t\t8190\nFuel Summary!E27\t\t7000\nFuel Summary!F27\t\t1.54\nFuel Summary!C29\t\tTOTAL\nFuel Summary!E29\t=SUM(E23:E28)\t96000\nFuel Summary!F29\t=SUM(F23:F28)\t17.09"
+  }
+ ],
+ "changed_cells": {
+  "Downstream of Station #2!G15": {
+   "formula": null,
+   "value": 106.513
+  },
+  "Downstream of Station #2!L15": {
+   "formula": "I15*28000*1.1*G15",
+   "value": 118101614.4
+  },
+  "Downstream of Station #2!R15": {
+   "formula": "I15*28000*0.2*G15",
+   "value": 21473020.8
+  },
+  "Downstream of Station #2!G24": {
+   "formula": "SUM(G15:G23)",
+   "value": 106.513
+  },
+  "Downstream of Station #2!L24": {
+   "formula": "SUM(L15:L21)",
+   "value": 137501614.4
+  },
+  "Downstream of Station #2!R24": {
+   "formula": "SUM(R15:R23)",
+   "value": 21473020.8
+  },
+  "Downstream of Station #2!G41": {
+   "formula": "G24+G35+G39",
+   "value": 416.12300000000005
+  },
+  "Downstream of Station #2!L41": {
+   "formula": "L24+L35+L39",
+   "value": 503797182.4
+  },
+  "Downstream of Station #2!R41": {
+   "formula": "R24+R35+R39",
+   "value": 83890396.8
+  },
+  "Downstream of Station #2!L43": {
+   "formula": "SUM(L41:R41)",
+   "value": 587687579.1999999
+  },
+  "Downstream of Station #2!L46": {
+   "formula": "SUM(L43:L44)",
+   "value": 750987579.1999999
+  }
+ }
+}

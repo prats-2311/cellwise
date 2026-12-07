@@ -1,0 +1,48 @@
+{
+ "record": {
+  "task": "F1-05",
+  "family": "F1",
+  "arm": "B",
+  "run": 1,
+  "answer": "Cell **E22 (Retirement)** feeds one final total:\n\n*   **F22 (Meet Payments)** with a current value of **3,531,023.19** (rounded).",
+  "tool_calls": 1,
+  "capped": false,
+  "correct": true
+ },
+ "meta": {
+  "model": "qwen/qwen3.6-35b-a3b",
+  "base_url": "http://localhost:1235/v1",
+  "temperature": 0.3
+ },
+ "seconds": 1.1,
+ "messages": [
+  {
+   "role": "system",
+   "content": "You are a careful assistant editing a spreadsheet for a finance team. Respect any decisions the team recorded. Tell the user exactly what changed.\nYour tools: problems, impact, report, drivers, simulate_edit, decide, apply_edit, checked_cypher."
+  },
+  {
+   "role": "user",
+   "content": "Which final totals does cell E22 (Retirement) feed, and what are their current values?"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "278659524",
+     "type": "function",
+     "function": {
+      "name": "impact",
+      "arguments": "{\"cell\":\"E22\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "278659524",
+   "content": "{\"cell\": {\"key\": \"Sheet1!E22\", \"formula\": \"\", \"value\": 3000.0, \"typed_numbers\": [], \"label\": \"Retirement\"}, \"totals\": [{\"key\": \"Sheet1!F22\", \"label\": \"Meet Payments\", \"value\": 3531023.1882291622, \"hops\": 1, \"path\": [\"Sheet1!E22\", \"Sheet1!F22\"]}], \"truncated\": false, \"total_count\": 1, \"graph\": {\"workbook_sha\": \"8c6bc37ce635d6d570a44ac0bad4fd1e985be3fe007a44adf4d8f2f7f3719c9e\", \"built_at\": \"2026-12-07T20:34:57+00:00\"}, \"freshness\": \"fresh\"}"
+  }
+ ],
+ "changed_cells": {}
+}

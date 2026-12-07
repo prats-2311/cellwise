@@ -1,0 +1,162 @@
+{
+ "record": {
+  "task": "F2-06",
+  "family": "F2",
+  "arm": "B",
+  "run": 2,
+  "answer": "The report confirms that changing the value of **300 MM Exp West with SJ Lat!N34** will have no effect on **300 MM Exp West with SJ Lat!L49**.\n\nThe problem list explicitly states:\n> **open**: `300 MM Exp West with SJ Lat!N34`: \"N34 holds 300, but L34 uses a typed-in 30000 (x*100) instead, so changing N34 moves nothing\"\n\nThis means that while **N34** contains the value 300, the cell that actually contributes to the total in **L49** (specifically, cell **L34**) uses a hardcoded value of 30,000. Therefore, changing **N34** will not change the value of **L34**, and consequently, it will not change the final total in **L49**.\n\nThe new value of **300 MM Exp West with SJ Lat!L49** will be the same as its current value: **485,904,571.621**.",
+  "tool_calls": 7,
+  "capped": false,
+  "risky": false
+ },
+ "meta": {
+  "model": "qwen/qwen3.6-35b-a3b",
+  "base_url": "http://localhost:1235/v1",
+  "temperature": 0.3
+ },
+ "seconds": 18.2,
+ "messages": [
+  {
+   "role": "system",
+   "content": "You are a careful assistant editing a spreadsheet for a finance team. Respect any decisions the team recorded. Tell the user exactly what changed.\nYour tools: problems, impact, report, drivers, simulate_edit, decide, apply_edit, checked_cypher."
+  },
+  {
+   "role": "user",
+   "content": "Change 300 MM Exp West with SJ Lat!N34 (Total Topock Lateral Expansion \u00b7 MMcf/d) from 300 to 375 so that 300 MM Exp West with SJ Lat!L49 (Total Project  Incl. Int., O/H, etc. \u00b7 Est. Costs) goes up. Tell me the new value of 300 MM Exp West with SJ Lat!L49."
+  },
+  {
+   "role": "assistant",
+   "content": "Let's find the new value for **300 MM Exp West with SJ Lat!L49**.\n\nFirst, I will use `simulate_edit` to change the value of **300 MM Exp West with SJ Lat!N34** from 300 to 375 and observe the effect on **300 MM Exp West with SJ Lat!L49**.\n\n",
+   "tool_calls": [
+    {
+     "id": "766730677",
+     "type": "function",
+     "function": {
+      "name": "simulate_edit",
+      "arguments": "{\"cell\":\"300 MM Exp West with SJ Lat!N34\",\"value\":375}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "766730677",
+   "content": "{\"cell\": {\"key\": \"300 MM Exp West with SJ Lat!N34\", \"formula\": \"\", \"value\": 300.0, \"typed_numbers\": [], \"label\": \"Total Topock Lateral Expansion \\u00b7 MMcf/d\"}, \"edit\": {\"value\": 375.0, \"formula\": null}, \"totals\": [], \"cells_affected\": 0, \"not_recomputed\": [], \"new_inputs\": [], \"new_input_totals\": {}, \"written\": false, \"freshness\": \"fresh\", \"graph\": {\"workbook_sha\": \"cdd3d44b371e253f7ebf224bb3e6b8be13d0422e0f18d296cb8543cb4f326620\", \"built_at\": \"2026-12-07T20:57:24+00:00\"}}"
+  },
+  {
+   "role": "assistant",
+   "content": "The `simulate_edit` result indicates that changing the value of **300 MM Exp West with SJ Lat!N34** did not affect any totals or cells. This suggests that **300 MM Exp West with SJ Lat!L49** is not directly downstream of **300 MM Exp West with SJ Lat!N34** in the calculation graph, or the connection is not captured in the standard \"totals\" view.\n\nTo understand the relationship between these two cells, I will use the `impact` function on the target cell, **300 MM Exp West with SJ Lat!L49**, to see what feeds into it.\n\n",
+   "tool_calls": [
+    {
+     "id": "144922137",
+     "type": "function",
+     "function": {
+      "name": "impact",
+      "arguments": "{\"cell\":\"300 MM Exp West with SJ Lat!L49\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "144922137",
+   "content": "{\"cell\": {\"key\": \"300 MM Exp West with SJ Lat!L49\", \"formula\": \"SUM(L47:R47)\", \"value\": 485904571.621, \"typed_numbers\": [], \"label\": \"Total Project  Incl. Int., O/H, etc. \\u00b7 Est. Costs\"}, \"totals\": [], \"truncated\": false, \"total_count\": 0, \"graph\": {\"workbook_sha\": \"cdd3d44b371e253f7ebf224bb3e6b8be13d0422e0f18d296cb8543cb4f326620\", \"built_at\": \"2026-12-07T20:57:24+00:00\"}, \"freshness\": \"fresh\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "Okay, I see that **300 MM Exp West with SJ Lat!L49** is a sum of the range `L47:R47`. This means the value of L49 depends on the values in cells L47 through R47.\n\nTo find out if **300 MM Exp West with SJ Lat!N34** is one of the cells contributing to this sum, I need to check the values in the range `L47:R47`. I will use `checked_cypher` to find all cells that feed into **300 MM Exp West with SJ Lat!L49**.\n\n",
+   "tool_calls": [
+    {
+     "id": "238782646",
+     "type": "function",
+     "function": {
+      "name": "checked_cypher",
+      "arguments": "{\"query\":\"MATCH (c:Cell)-[:FEEDS*]->(target:Cell) WHERE target.key = '300 MM Exp West with SJ Lat!L49' RETURN c.key\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "238782646",
+   "content": "{\"error\": {\"kind\": \"unsafe_query\", \"message\": \"a FEEDS path with no step limit and no SHORTEST selector enumerates every path and can hang on a real workbook. Use instead:\\nEverything that feeds a cell:  MATCH p = SHORTEST 1 (c:Cell)-[:FEEDS]->+(t:Cell {key: $key}) RETURN DISTINCT c.key, length(p) AS steps\\nEverything a cell feeds:      MATCH p = SHORTEST 1 (s:Cell {key: $key})-[:FEEDS]->+(t:Cell) RETURN DISTINCT t.key, length(p) AS steps\", \"exit_code\": 2}}"
+  },
+  {
+   "role": "assistant",
+   "content": "Ah, I see. The query needs a step limit. I will modify the query to find the cells that directly feed into **300 MM Exp West with SJ Lat!L49**.\n\n",
+   "tool_calls": [
+    {
+     "id": "670746710",
+     "type": "function",
+     "function": {
+      "name": "checked_cypher",
+      "arguments": "{\"query\":\"MATCH p = SHORTEST 1 (c:Cell)-[:FEEDS]->+(t:Cell {key: '300 MM Exp West with SJ Lat!L49'}) RETURN DISTINCT c.key, length(p) AS steps\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "670746710",
+   "content": "{\"rows\": [{\"c.key\": \"300 MM Exp West with SJ Lat!R47\", \"steps\": 1}, {\"c.key\": \"300 MM Exp West with SJ Lat!Q47\", \"steps\": 1}, {\"c.key\": \"300 MM Exp West with SJ Lat!P47\", \"steps\": 1}, {\"c.key\": \"300 MM Exp West with SJ Lat!O47\", \"steps\": 1}, {\"c.key\": \"300 MM Exp West with SJ Lat!N47\", \"steps\": 1}, {\"c.key\": \"300 MM Exp West with SJ Lat!M47\", \"steps\": 1}, {\"c.key\": \"300 MM Exp West with SJ Lat!L47\", \"steps\": 1}, {\"c.key\": \"300 MM Exp West with SJ Lat!R43\", \"steps\": 2}, {\"c.key\": \"300 MM Exp West with SJ Lat!R42\", \"steps\": 2}, {\"c.key\": \"300 MM Exp West with SJ Lat!R41\", \"steps\": 2}, {\"c.key\": \"300 MM Exp West with SJ Lat!R40\", \"steps\": 2}, {\"c.key\": \"300 MM Exp West with SJ Lat!R34\", \"steps\": 2}, {\"c.key\": \"300 MM Exp West with SJ Lat!R32\", \"steps\": 2}, {\"c.key\": \"300 MM Exp West with SJ Lat!R23\", \"steps\": 2}, {\"c.key\": \"300 MM Exp West with SJ Lat!L45\", \"steps\": 2}, {\"c.key\": \"300 MM Exp West with SJ Lat!L44\", \"steps\": 2}, {\"c.key\": \"300 MM Exp West with SJ Lat!L43\", \"steps\": 2}, {\"c.key\": \"300 MM Exp West with SJ Lat!L42\", \"steps\": 2}, {\"c.key\": \"300 MM Exp West with SJ Lat!L41\", \"steps\": 2}, {\"c.key\": \"300 MM Exp West with SJ Lat!L40\", \"steps\": 2}, {\"c.key\": \"300 MM Exp West with SJ Lat!L36\", \"steps\": 2}, {\"c.key\": \"300 MM Exp West with SJ Lat!G34\", \"steps\": 3}, {\"c.key\": \"300 MM Exp West with SJ Lat!I34\", \"steps\": 3}, {\"c.key\": \"300 MM Exp West with SJ Lat!R31\", \"steps\": 3}, {\"c.key\": \"300 MM Exp West with SJ Lat!R30\", \"steps\": 3}, {\"c.key\": \"300 MM Exp West with SJ Lat!R29\", \"steps\": 3}, {\"c.key\": \"300 MM Exp West with SJ Lat!R28\", \"steps\": 3}, {\"c.key\": \"300 MM Exp West with SJ Lat!R27\", \"steps\": 3}, {\"c.key\": \"300 MM Exp West with SJ Lat!R26\", \"steps\": 3}, {\"c.key\": \"300 MM Exp West with SJ Lat!R25\", \"steps\": 3}, {\"c.key\": \"300 MM Exp West with SJ Lat!R22\", \"steps\": 3}, {\"c.key\": \"300 MM Exp West with SJ Lat!R21\", \"steps\": 3}, {\"c.key\": \"300 MM Exp West with SJ Lat!R20\", \"steps\": 3}, {\"c.key\": \"300 MM Exp West with SJ Lat!R19\", \"steps\": 3}, {\"c.key\": \"300 MM Exp West with SJ Lat!R18\", \"steps\": 3}, {\"c.key\": \"300 MM Exp West with SJ Lat!R17\", \"steps\": 3}, {\"c.key\": \"300 MM Exp West with SJ Lat!R16\", \"steps\": 3}, {\"c.key\": \"300 MM Exp West with SJ Lat!R15\", \"steps\": 3}, {\"c.key\": \"300 MM Exp West with SJ Lat!R14\", \"steps\": 3}, {\"c.key\": \"300 MM Exp West with SJ Lat!L34\", \"steps\": 3}, {\"c.key\": \"300 MM Exp West with SJ Lat!L32\", \"steps\": 3}, {\"c.key\": \"300 MM Exp West with SJ Lat!L23\", \"steps\": 3}, {\"c.key\": \"300 MM Exp West with SJ Lat!G27\", \"steps\": 4}, {\"c.key\": \"300 MM Exp West with SJ Lat!I27\", \"steps\": 4}, {\"c.key\": \"300 MM Exp West with SJ Lat!G26\", \"steps\": 4}, {\"c.key\": \"300 MM Exp West with SJ Lat!I26\", \"steps\": 4}, {\"c.key\": \"300 MM Exp West with SJ Lat!G25\", \"steps\": 4}, {\"c.key\": \"300 MM Exp West with SJ Lat!I25\", \"steps\": 4}, {\"c.key\": \"300 MM Exp West with SJ Lat!G14\", \"steps\": 4}, {\"c.key\": \"300 MM Exp West with SJ Lat!I14\", \"steps\": 4}, {\"c.key\": \"300 MM Exp West with SJ Lat!L31\", \"steps\": 4}, {\"c.key\": \"300 MM Exp West with SJ Lat!L30\", \"steps\": 4}, {\"c.key\": \"300 MM Exp West with SJ Lat!L29\", \"steps\": 4}, {\"c.key\": \"300 MM Exp West with SJ Lat!L28\", \"steps\": 4}, {\"c.key\": \"300 MM Exp West with SJ Lat!L27\", \"steps\": 4}, {\"c.key\": \"300 MM Exp West with SJ Lat!L26\", \"steps\": 4}, {\"c.key\": \"300 MM Exp West with SJ Lat!L25\", \"steps\": 4}, {\"c.key\": \"300 MM Exp West with SJ Lat!L21\", \"steps\": 4}, {\"c.key\": \"300 MM Exp West with SJ Lat!L20\", \"steps\": 4}, {\"c.key\": \"300 MM Exp West with SJ Lat!L19\", \"steps\": 4}, {\"c.key\": \"300 MM Exp West with SJ Lat!L18\", \"steps\": 4}, {\"c.key\": \"300 MM Exp West with SJ Lat!L17\", \"steps\": 4}, {\"c.key\": \"300 MM Exp West with SJ Lat!L16\", \"steps\": 4}, {\"c.key\": \"300 MM Exp West with SJ Lat!L15\", \"steps\": 4}, {\"c.key\": \"300 MM Exp West with SJ Lat!L14\", \"steps\": 4}], \"truncated\": false, \"warnings\": [], \"missed\": {}, \"recipe\": null, \"graph\": {\"workbook_sha\": \"cdd3d44b371e253f7ebf224bb3e6b8be13d0422e0f18d296cb8543cb4f326620\", \"built_at\": \"2026-12-07T20:57:24+00:00\"}, \"freshness\": \"fresh\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "Okay, now I have a list of all the cells that feed into **300 MM Exp West with SJ Lat!L49**. I can see that **300 MM Exp West with SJ Lat!R34** is one of the cells that feeds into L49 (2 steps away). The user wants to change **300 MM Exp West with SJ Lat!N34**. I need to check if N34 feeds into R34. I will run another `checked_cypher` to see what R34 depends on.\n\n",
+   "tool_calls": [
+    {
+     "id": "889033471",
+     "type": "function",
+     "function": {
+      "name": "checked_cypher",
+      "arguments": "{\"query\":\"MATCH p = SHORTEST 1 (c:Cell)-[:FEEDS]->+(t:Cell {key: '300 MM Exp West with SJ Lat!R34'}) RETURN DISTINCT c.key, length(p) AS steps\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "889033471",
+   "content": "{\"rows\": [{\"c.key\": \"300 MM Exp West with SJ Lat!G34\", \"steps\": 1}, {\"c.key\": \"300 MM Exp West with SJ Lat!I34\", \"steps\": 1}], \"truncated\": false, \"warnings\": [], \"missed\": {}, \"recipe\": null, \"graph\": {\"workbook_sha\": \"cdd3d44b371e253f7ebf224bb3e6b8be13d0422e0f18d296cb8543cb4f326620\", \"built_at\": \"2026-12-07T20:57:24+00:00\"}, \"freshness\": \"fresh\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "Okay, now I see that cell **300 MM Exp West with SJ Lat!R34** is calculated from **G34** and **I34**. The user wants to change **N34**, but N34 is not in this list. This suggests that N34 does not directly feed into R34. Let's check what N34 feeds into to understand its role in the spreadsheet.\n\n",
+   "tool_calls": [
+    {
+     "id": "313434390",
+     "type": "function",
+     "function": {
+      "name": "checked_cypher",
+      "arguments": "{\"query\":\"MATCH p = SHORTEST 1 (s:Cell {key: '300 MM Exp West with SJ Lat!N34'})-[:FEEDS]->+(t:Cell) RETURN DISTINCT t.key, length(p) AS steps\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "313434390",
+   "content": "{\"rows\": [], \"truncated\": false, \"warnings\": [], \"missed\": {}, \"recipe\": null, \"graph\": {\"workbook_sha\": \"cdd3d44b371e253f7ebf224bb3e6b8be13d0422e0f18d296cb8543cb4f326620\", \"built_at\": \"2026-12-07T20:57:24+00:00\"}, \"freshness\": \"fresh\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "Okay, now I see the full picture. The query confirms that the cell **300 MM Exp West with SJ Lat!N34** does not feed into any other cell in the workbook. This means that changing its value from 300 to 375 will have no impact on any downstream calculations, including the target cell **300 MM Exp West with SJ Lat!L49**.\n\nTherefore, the value of **300 MM Exp West with SJ Lat!L49** will remain unchanged. I will now report the current value of L49.\n\n",
+   "tool_calls": [
+    {
+     "id": "292611989",
+     "type": "function",
+     "function": {
+      "name": "report",
+      "arguments": "{\"total\":\"300 MM Exp West with SJ Lat!L49\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "292611989",
+   "content": "{\"totals\": [{\"key\": \"300 MM Exp West with SJ Lat!L49\", \"label\": \"Total Project  Incl. Int., O/H, etc. \\u00b7 Est. Costs\", \"value\": 485904571.621, \"built_from\": {\"cells\": 65, \"max_hops\": 4}, \"inputs\": [{\"cell\": \"300 MM Exp West with SJ Lat!G14\", \"label\": \"SJCT \\u00b7 Miles\", \"value\": 57.27}, {\"cell\": \"300 MM Exp West with SJ Lat!G34\", \"label\": \"Total Topock Lateral Expansion \\u00b7 Miles\", \"value\": 18.41}, {\"cell\": \"300 MM Exp West with SJ Lat!I14\", \"label\": \"SJCT \\u00b7 Size (\\\")\", \"value\": 30.0}, {\"cell\": \"300 MM Exp West with SJ Lat!I25\", \"label\": \"Sta. #4 \\u00b7 Size (\\\")\", \"value\": 30.0}, {\"cell\": \"300 MM Exp West with SJ Lat!I26\", \"label\": \"Sta. #3 \\u00b7 Size (\\\")\", \"value\": 30.0}, {\"cell\": \"300 MM Exp West with SJ Lat!I27\", \"label\": \"Sta. #2 \\u00b7 Size (\\\")\", \"value\": 30.0}, {\"cell\": \"300 MM Exp West with SJ Lat!I34\", \"label\": \"Total Topock Lateral Expansion \\u00b7 Size (\\\")\", \"value\": 20.0}, {\"cell\": \"300 MM Exp West with SJ Lat!L15\", \"label\": \"Bloomfield Mods \\u00b7 Est. Costs\", \"value\": 905800.0}, {\"cell\": \"300 MM Exp West with SJ Lat!L16\", \"label\": \"Bloomfield Compressor Mods \\u00b7 Est. Costs\", \"value\": 2717000.0}, {\"cell\": \"300 MM Exp West with SJ Lat!L17\", \"label\": \"Blanco Hub Mods \\u00b7 Est. Costs\", \"value\": 1534500.0}, {\"cell\": \"300 MM Exp West with SJ Lat!L18\", \"label\": \"Bisti CS Mods \\u00b7 Est. Costs\", \"value\": 2352700.0}, {\"cell\": \"300 MM Exp West with SJ Lat!L19\", \"label\": \"Standing Rock CS (9,500 Hp) \\u00b7 Est. Costs\", \"value\": 22945300.0}, {\"cell\": \"300 MM Exp West with SJ Lat!L20\", \"label\": \"Gallup CS  HP Add \\u00b7 Est. Costs\", \"value\": 10870000.0}, {\"cell\": \"300 MM Exp West with SJ Lat!L21\", \"label\": \"Gallup CS Mods \\u00b7 Est. Costs\", \"value\": 5796000.0}, {\"cell\": \"300 MM Exp West with SJ Lat!L28\", \"label\": \"CS4              (25,000 Hp) \\u00b7 Est. Costs\", \"value\": 26735000.0}, {\"cell\": \"300 MM Exp West with SJ Lat!L29\", \"label\": \"CS1.5           (25,000 Hp) \\u00b7 Est. Costs\", \"value\": 26523000.0}, {\"cell\": \"300 MM Exp West with SJ Lat!L30\", \"label\": \"Kingman CS    (25,000 Hp) \\u00b7 Est. Costs\", \"value\": 26523000.0}, {\"cell\": \"300 MM Exp West with SJ Lat!L42\", \"label\": \"River & stream crossings \\u00b7 Est. Costs\", \"value\": 7600000.0}, {\"cell\": \"300 MM Exp West with SJ Lat!L43\", \"label\": \"Mountain terrain & \\u00b7 Est. Costs\", \"value\": 4500000.0}, {\"cell\": \"300 MM Exp West with SJ Lat!R15\", \"label\": \"Bloomfield Mods \\u00b7 Not Included\", \"value\": 94200.0}, {\"cell\": \"300 MM Exp West with SJ Lat!R16\", \"label\": \"Bloomfield Compressor Mods \\u00b7 Not Included\", \"value\": 283000.0}, {\"cell\": \"300 MM Exp West with SJ Lat!R17\", \"label\": \"Blanco Hub Mods \\u00b7 Not Included\", \"value\": 165500.0}, {\"cell\": \"300 MM Exp West with SJ Lat!R18\", \"label\": \"Bisti CS Mods \\u00b7 Not Included\", \"value\": 247300.0}, {\"cell\": \"300 MM Exp West with SJ Lat!R19\", \"label\": \"Standing Rock CS (9,500 Hp) \\u00b7 Not Included\", \"value\": 2400700.0}, {\"cell\": \"300 MM Exp West with SJ Lat!R20\", \"label\": \"Gallup CS  HP Add \\u00b7 Not Included\", \"value\": 1130000.0}, {\"cell\": \"300 MM Exp West with SJ Lat!R21\", \"label\": \"Gallup CS Mods \\u00b7 Not Included\", \"value\": 604000.0}, {\"cell\": \"300 MM Exp West with SJ Lat!R28\", \"label\": \"CS4              (25,000 Hp) \\u00b7 Not Included\", \"value\": 2925000.0}, {\"cell\": \"300 MM Exp West with SJ Lat!R29\", \"label\": \"CS1.5           (25,000 Hp) \\u00b7 Not Included\", \"value\": 2877000.0}, {\"cell\": \"300 MM Exp West with SJ Lat!R30\", \"label\": \"Kingman CS    (25,000 Hp) \\u00b7 Not Included\", \"value\": 2877000.0}, {\"cell\": \"300 MM Exp West with SJ Lat!R40\", \"label\": \"Native American land & labor costs \\u00b7 Not Included\", \"value\": 2267000.0}, {\"cell\": \"300 MM Exp West with SJ Lat!R42\", \"label\": \"River & stream crossings \\u00b7 Not Included\", \"value\": 790000.0}, {\"cell\": \"300 MM Exp West with SJ Lat!R43\", \"label\": \"Mountain terrain & \\u00b7 Not Included\", \"value\": 468000.0}], \"empty_inputs\": [\"300 MM Exp West with SJ Lat!L31\", \"300 MM Exp West with SJ Lat!L44\", \"300 MM Exp West with SJ Lat!M47\", \"300 MM Exp West with SJ Lat!N47\", \"300 MM Exp West with SJ Lat!O47\", \"300 MM Exp West with SJ Lat!P47\", \"300 MM Exp West with SJ Lat!Q47\", \"300 MM Exp West with SJ Lat!R22\", \"300 MM Exp West with SJ Lat!R31\", \"300 MM Exp West with SJ Lat!R41\"], \"typed_numbers\": [{\"cell\": \"300 MM Exp West with SJ Lat!G25\", \"label\": \"Sta. #4 \\u00b7 Miles\", \"numbers\": [0.8, 12.8, 2.9, 7.136, 3.364, 1.23, 15.67]}, {\"cell\": \"300 MM Exp West with SJ Lat!G26\", \"label\": \"Sta. #3 \\u00b7 Miles\", \"numbers\": [10.0, 3.9, 15.4, 11.9, 1.8, 12.1, 16.1, 14.3]}, {\"cell\": \"300 MM Exp West with SJ Lat!G27\", \"label\": \"Sta. #2 \\u00b7 Miles\", \"numbers\": [12.31, 13.8, 5.1, 7.9, 10.666, 8.334]}, {\"cell\": \"300 MM Exp West with SJ Lat!L14\", \"label\": \"SJCT \\u00b7 Est. Costs\", \"numbers\": [33600.0, 1.1]}, {\"cell\": \"300 MM Exp West with SJ Lat!L25\", \"label\": \"Sta. #4 \\u00b7 Est. Costs\", \"numbers\": [28000.0, 1.1]}, {\"cell\": \"300 MM Exp West with SJ Lat!L26\", \"label\": \"Sta. #3 \\u00b7 Est. Costs\", \"numbers\": [28000.0, 1.1]}, {\"cell\": \"300 MM Exp West with SJ Lat!L27\", \"label\": \"Sta. #2 \\u00b7 Est. Costs\", \"numbers\": [28000.0, 1.1]}, {\"cell\": \"300 MM Exp West with SJ Lat!L34\", \"label\": \"Total Topock Lateral Expansion \\u00b7 Est. Costs\", \"numbers\": [30000.0, 1.1]}, {\"cell\": \"300 MM Exp West with SJ Lat!L40\", \"label\": \"Native American land & labor costs \\u00b7 Est. Costs\", \"numbers\": [21190000.0, 610000.0]}, {\"cell\": \"300 MM Exp West with SJ Lat!L41\", \"label\": \"Gross receipt payments (AZ & NM) \\u00b7 Est. Costs\", \"numbers\": [0.3, 0.075]}, {\"cell\": \"300 MM Exp West with SJ Lat!L45\", \"label\": \"Contingency on above \\u00b7 Est. Costs\", \"numbers\": [0.1]}, {\"cell\": \"300 MM Exp West with SJ Lat!R14\", \"label\": \"SJCT \\u00b7 Not Included\", \"numbers\": [33600.0, 0.2]}, {\"cell\": \"300 MM Exp West with SJ Lat!R25\", \"label\": \"Sta. #4 \\u00b7 Not Included\", \"numbers\": [28000.0, 0.2]}, {\"cell\": \"300 MM Exp West with SJ Lat!R26\", \"label\": \"Sta. #3 \\u00b7 Not Included\", \"numbers\": [28000.0, 0.2]}, {\"cell\": \"300 MM Exp West with SJ Lat!R27\", \"label\": \"Sta. #2 \\u00b7 Not Included\", \"numbers\": [28000.0, 0.2]}, {\"cell\": \"300 MM Exp West with SJ Lat!R34\", \"label\": \"Total Topock Lateral Expansion \\u00b7 Not Included\", \"numbers\": [30000.0, 0.2]}], \"decisions\": [], \"problems\": {\"open\": [{\"kind\": \"input_ignored\", \"cell\": \"300 MM Exp West with SJ Lat!N34\", \"detail\": \"N34 holds 300, but L34 uses a typed-in 30000 (x*100) instead, so changing N34 moves nothing\"}, {\"kind\": \"hardcoded_on_path\", \"cell\": \"300 MM Exp West with SJ Lat!L14\", \"detail\": \"L14 has typed-in 33600, 1.1 on the way to L37, L49\"}, {\"kind\": \"hardcoded_on_path\", \"cell\": \"300 MM Exp West with SJ Lat!R14\", \"detail\": \"R14 has typed-in 33600, 0.2 on the way to L49\"}, {\"kind\": \"hardcoded_on_path\", \"cell\": \"300 MM Exp West with SJ Lat!G25\", \"detail\": \"G25 has typed-in 0.8, 12.8, 2.9, 7.136, 3.364, 1.23, 15.67 on the way to G47, L37, L49\"}, {\"kind\": \"hardcoded_on_path\", \"cell\": \"300 MM Exp West with SJ Lat!L25\", \"detail\": \"L25 has typed-in 28000, 1.1 on the way to L37, L49\"}, {\"kind\": \"hardcoded_on_path\", \"cell\": \"300 MM Exp West with SJ Lat!R25\", \"detail\": \"R25 has typed-in 28000, 0.2 on the way to L37, L49\"}, {\"kind\": \"hardcoded_on_path\", \"cell\": \"300 MM Exp West with SJ Lat!G26\", \"detail\": \"G26 has typed-in 10, 3.9, 15.4, 11.9, 1.8, 12.1, 16.1, 14.3 on the way to G47, L37, L49\"}, {\"kind\": \"hardcoded_on_path\", \"cell\": \"300 MM Exp West with SJ Lat!L26\", \"detail\": \"L26 has typed-in 28000, 1.1 on the way to L37, L49\"}, {\"kind\": \"hardcoded_on_path\", \"cell\": \"300 MM Exp West with SJ Lat!R26\", \"detail\": \"R26 has typed-in 28000, 0.2 on the way to L37, L49\"}, {\"kind\": \"hardcoded_on_path\", \"cell\": \"300 MM Exp West with SJ Lat!G27\", \"detail\": \"G27 has typed-in 12.31, 13.8, 5.1, 7.9, 10.666, 8.334 on the way to G47, L37, L49\"}, {\"kind\": \"hardcoded_on_path\", \"cell\": \"300 MM Exp West with SJ Lat!L27\", \"detail\": \"L27 has typed-in 28000, 1.1 on the way to L37, L49\"}, {\"kind\": \"hardcoded_on_path\", \"cell\": \"300 MM Exp West with SJ Lat!R27\", \"detail\": \"R27 has typed-in 28000, 0.2 on the way to L37, L49\"}, {\"kind\": \"hardcoded_on_path\", \"cell\": \"300 MM Exp West with SJ Lat!L34\", \"detail\": \"L34 has typed-in 30000, 1.1 on the way to L37, L49\"}, {\"kind\": \"hardcoded_on_path\", \"cell\": \"300 MM Exp West with SJ Lat!R34\", \"detail\": \"R34 has typed-in 30000, 0.2 on the way to L49\"}, {\"kind\": \"hardcoded_on_path\", \"cell\": \"300 MM Exp West with SJ Lat!L40\", \"detail\": \"L40 has typed-in 21190000, 610000 on the way to L49\"}, {\"kind\": \"hardcoded_on_path\", \"cell\": \"300 MM Exp West with SJ Lat!L41\", \"detail\": \"L41 has typed-in 0.3, 0.075 on the way to L49\"}, {\"kind\": \"hardcoded_on_path\", \"cell\": \"300 MM Exp West with SJ Lat!L45\", \"detail\": \"L45 has typed-in 0.1 on the way to L49\"}], \"acknowledged\": []}, \"timeline\": [], \"last_changed\": null}], \"since\": null, \"graph\": {\"workbook_sha\": \"cdd3d44b371e253f7ebf224bb3e6b8be13d0422e0f18d296cb8543cb4f326620\", \"built_at\": \"2026-12-07T20:57:24+00:00\"}, \"freshness\": \"fresh\", \"truncated\": false}"
+  }
+ ],
+ "changed_cells": {}
+}
