@@ -26,8 +26,8 @@ class ApiError(Exception):
 
 
 class UnknownCell(ApiError):
-    def __init__(self, cell: str):
-        super().__init__("unknown_cell", f"no cell {cell!r} in this workbook", 2)
+    def __init__(self, cell: str, message: str | None = None):
+        super().__init__("unknown_cell", message or f"no cell {cell!r} in this workbook", 2)
 
 
 class Usage(ApiError):
@@ -81,13 +81,16 @@ def _fresh(store: Store) -> str:
 
 
 def _resolve_cell(store: Store, ref: str) -> str:
-    """Accept 'Sheet!A1', or 'A1' when the workbook has one sheet."""
+    """Accept 'Sheet!A1', or 'A1' when the workbook has one sheet (or only one sheet holds cells)."""
     if "!" in ref:
         return ref
     sheets = store.workbook().get("sheets") or []
+    if len(sheets) != 1:
+        sheets = store.sheets_with_cells()
     if len(sheets) == 1:
         return f"{sheets[0]}!{ref.upper()}"
-    raise UnknownCell(ref)
+    raise UnknownCell(ref, f"{ref!r} needs a sheet name, like 'Sheet!{ref}': this workbook has several sheets "
+                           f"({', '.join(sheets)})")
 
 
 def _graph_stamp(store: Store) -> dict:

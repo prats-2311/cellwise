@@ -328,6 +328,9 @@ class Store:
                           "RETURN t.key AS k, length(p) AS d", {"k": key})
         return {"upstream": {r["k"]: r["d"] for r in up}, "downstream": {r["k"]: r["d"] for r in down}}
 
+    def sheets_with_cells(self) -> list[str]:
+        return sorted(r["s"] for r in self._rows("MATCH (c:Cell) RETURN DISTINCT c.sheet AS s"))
+
     def has_cell(self, key: str) -> bool:
         return bool(self._rows("MATCH (c:Cell {key: $key}) RETURN c.key AS k", {"key": key}))
 
