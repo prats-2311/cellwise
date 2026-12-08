@@ -10,7 +10,7 @@ Before you change a number, see every total a spreadsheet cell feeds; people and
 |---|---|---|---|
 | 1. Find | Spot ignored inputs, typed-in numbers, and pattern-breaking formulas | `problems` (`risks`), `audit`, `checks` (`smells`) | `problems` |
 | 2. Understand | Trace every total a cell feeds, rank drivers, and explain provenance | `impact`, `drivers`, `report` | `impact`, `drivers`, `report` |
-| 3. Try | Preview an edit inside a rolled-back Relate transaction | `simulate` | `simulate_edit` |
+| 3. Try | Preview an edit inside a rolled-back Relate transaction; keep it as a named scenario with your reasoning, and re-run it on a later file | `simulate`, `scenario` | `simulate_edit` (`save_as`, `note`) |
 | 4. Decide | Record a person's verdict (`intentional` or `accidental`) on a cell | `decide`, `decisions` | `decide` |
 | 5. Apply | Write an edit to the workbook with backup, or stop on a protected cell | `apply` | `apply_edit` |
 | 6. Prove | Inspect edit/change history and run checked read-only Cypher | `history`, `cypher` | `checked_cypher` |
@@ -41,6 +41,8 @@ cellwise impact L14 --store data/el-paso
 cellwise drivers N32 --store data/el-paso
 cellwise report --total N32 --store data/el-paso
 cellwise simulate L29 --formula "L27*(1+I29)" --store data/el-paso
+cellwise scenario save L17 --value 550000 --name "Meter station +10%" --note "Vendor quote came in higher" --store data/el-paso
+cellwise scenario list --store data/el-paso
 cellwise decisions --store data/el-paso
 cellwise history --store data/el-paso
 cellwise reset-demo
@@ -140,6 +142,7 @@ Outside a repository checkout, create a local demo store with `cellwise reset-de
 - `(:Edit)-[:ON]->(:Cell)` and `(:Edit)-[:OVERRODE]->(:Decision)`: `:Edit` (`id`, `seq`, `tseq`, `cell`, `by`, `at`, `override_reason`, `before_formula`, `before_value`, `after_formula`, `after_value`, `totals_json`).
 - `:ChangeSet` (`id`, `tseq`, `at`, `by`, `sha_before`, `sha_after`, `cells_changed`, `cells_added`, `cells_removed`, `totals_json`, `truncated`), `(:Change)-[:PART_OF]->(:ChangeSet)`, and `(:Change)-[:ON]->(:Cell)` (`changeset`, `cell`, `before_formula`, `before_value`, `after_formula`, `after_value`).
 - `:Workbook`: `name`, `source_sha256`, `sheets`, `built_at`, `input_path`, `input_sha256`.
+- `(:Scenario)-[:TRIES]->(:Cell)`: `:Scenario` (`id`, `seq`, `name`, `note`, `by`, `at`, `cell`, `edit_value`, `edit_formula`, `totals_json`, `workbook_sha`), a saved preview; re-linked to its cell when the workbook reloads.
 - In the vault (`vault/`): `:Smell` (`name`, `title`, `order`, `query`, `text`), `:Research` (`name`, `title`, `authors`, `venue`, `year`, `url`, `text`), `:Finding` (`name`, `kind`, `cell`, `label`, `detail`, `evidence_json`, `totals`, `review`, `review_note`), and `:Workbook` (`name`, `file`, `cells`, `feeds`, `status`, `text`).
 
 ## Exit codes and JSON

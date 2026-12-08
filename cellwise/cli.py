@@ -137,6 +137,33 @@ def cmd_simulate(args) -> int:
     return EXIT_OK
 
 
+def cmd_scenario(args) -> int:
+    with api.open_store(args.store) as s:
+        if args.action == "save":
+            if not args.cell or not args.name:
+                return _fail(args.json, "usage", "scenario save needs a cell and --name", EXIT_USAGE)
+            p = api.save_scenario(s, args.cell, value=args.value, formula=args.formula, name=args.name,
+                                  note=args.note or "", by=args.by)
+            lines = [f"saved {p['id']}: {p['name']}  ({p['cell']} → {p['edit']['formula'] or p['edit']['value']})"]
+            lines += [f"  • {t['label']}  {_money(t['before'])} → {_money(t['after'])}" for t in p["totals"]]
+            lines.append("  nothing was written to the workbook")
+        elif args.action == "list":
+            p = api.scenarios(s)
+            lines = [f"{sc['id']}  {sc['at']}  {sc['name']}  ({sc['cell'].split('!')[-1]})"
+                     + ("  · workbook changed since" if sc["workbook_changed"] else "")
+                     + (f"\n    {sc['note']}" if sc["note"] else "") for sc in p["scenarios"]] or ["no saved scenarios"]
+        else:
+            if not args.cell:
+                return _fail(args.json, "usage", "scenario rerun needs the scenario id", EXIT_USAGE)
+            p = api.rerun_scenario(s, args.cell)
+            lines = [f"{p['scenario']['name']}, saved {p['scenario']['at']}"
+                     + (" (the workbook has changed since)" if p["workbook_changed"] else " (same workbook)")]
+            lines += [f"  • {t['label']}  then {_money(t['then_before'])} → {_money(t['then_after'])}   "
+                      f"now {_money(t['now_before'])} → {_money(t['now_after'])}" for t in p["totals"]]
+    _emit(args.json, p, "\n".join(lines))
+    return EXIT_OK
+
+
 def cmd_apply(args) -> int:
     with api.open_store(args.store) as s:
         payload = api.apply(
@@ -894,6 +921,7 @@ _HELP_EPILOG = """1. Find
 
 3. Try
   simulate     preview an edit: which totals move and by how much (nothing is written)
+  scenario     save a preview with your reasoning, list saved ones, or re-run one on today's file
 
 4. Decide
   decide       record a decision (intentional or accidental) on a cell
@@ -940,6 +968,20 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--limit", type=int, default=None)
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_impact)
+
+    p = sub.add_parser("scenario", description="save a preview as a named scenario with your reasoning, list them, "
+                                               "or re-run one on today's workbook (nothing is written)")
+    p.add_argument("action", choices=["save", "list", "rerun"])
+    p.add_argument("cell", nargs="?", help="save: the cell to change; rerun: the scenario id")
+    g = p.add_mutually_exclusive_group()
+    g.add_argument("--value")
+    g.add_argument("--formula")
+    p.add_argument("--name")
+    p.add_argument("--note")
+    p.add_argument("--by", default="human")
+    p.add_argument("--store", required=True)
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(fn=cmd_scenario)
 
     p = sub.add_parser("simulate", description="preview an edit: which totals move and by how much (nothing is written)")
     p.add_argument("cell")

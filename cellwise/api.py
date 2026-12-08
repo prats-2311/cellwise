@@ -178,6 +178,57 @@ def simulate(store: Store, cell: str, value=None, formula: str | None = None) ->
                     "(CLI: cellwise apply) with the same cell and value or formula."}
 
 
+def save_scenario(store: Store, cell: str, value=None, formula: str | None = None, *, name: str,
+                  note: str = "", by: str = "human") -> dict:
+    """Preview an edit and keep it as a named scenario in the graph; the workbook is never written."""
+    if (value is None) == (formula is None):
+        raise Usage("give exactly one of --value or --formula")
+    if not (name or "").strip():
+        raise Usage("a scenario needs a name")
+    status = _fresh(store)
+    try:
+        key = _resolve_cell(store, cell)
+        clean_formula = formula.lstrip("=") if formula else None
+        val = float(value) if value is not None else None
+        r = store.simulate(key, value=val, formula=clean_formula)
+        sc = store.save_scenario(key, r, value=val, formula=clean_formula, name=name.strip(), note=note or "", by=by)
+    except KeyError:
+        raise UnknownCell(cell) from None
+    except ValueError as e:
+        raise Usage(str(e)) from e
+    return {**sc, "written": False, "graph": _graph_stamp(store), "freshness": status}
+
+
+def scenarios(store: Store) -> dict:
+    status = _fresh(store)
+    now = store.workbook().get("input_sha256")
+    return {"scenarios": [{**sc, "workbook_changed": sc["workbook_sha"] != now} for sc in store.scenarios()],
+            "graph": _graph_stamp(store), "freshness": status}
+
+
+def rerun_scenario(store: Store, scenario_id: str) -> dict:
+    """The same edit on today's workbook, next to what it showed when it was saved."""
+    status = _fresh(store)
+    sc = next((x for x in store.scenarios() if x["id"] == scenario_id), None)
+    if sc is None:
+        raise Usage(f"no scenario {scenario_id!r}; list them with `cellwise scenario list`")
+    try:
+        r = store.simulate(sc["cell"], value=sc["edit"]["value"], formula=sc["edit"]["formula"])
+    except KeyError:
+        raise UnknownCell(sc["cell"]) from None
+    then = {t["key"]: t for t in sc["totals"]}
+    now = {t.key: t for t in r.totals}
+    rows = []
+    for k in sorted(set(then) | set(now)):
+        a, b = then.get(k, {}), now.get(k)
+        rows.append({"key": k, "label": (b.label if b else a.get("label")),
+                     "then_before": a.get("before"), "then_after": a.get("after"),
+                     "now_before": b.before if b else None, "now_after": b.after if b else None})
+    return {"scenario": {k: v for k, v in sc.items() if k != "totals"}, "totals": rows,
+            "workbook_changed": sc["workbook_sha"] != store.workbook().get("input_sha256"),
+            "written": False, "graph": _graph_stamp(store), "freshness": status}
+
+
 def apply(
     store: Store,
     cell: str,
@@ -379,6 +430,13 @@ def report(
     except ValueError as e:
         raise Usage(str(e)) from e
 
+    saved = store.scenarios()
+    for t in totals:
+        t["scenarios"] = [
+            {"id": sc["id"], "name": sc["name"], "note": sc["note"], "by": sc["by"], "at": sc["at"],
+             "cell": sc["cell"], "edit": sc["edit"], "before": m["before"], "after": m["after"]}
+            for sc in saved for m in sc["totals"] if m["key"] == t["key"]
+        ]
     return {
         "totals": totals,
         "since": since,

@@ -10,7 +10,7 @@ Cellwise turns the workbook into a Relate graph and gives the agent, or the pers
 
 1. **Find:** problems already in the sheet (inputs no formula reads, numbers typed into formulas, broken patterns).
 2. **Understand:** every total a cell feeds, every cell feeding a total, and a report on where a total comes from.
-3. **Try:** a preview of an edit, with every total before and after, rolled back.
+3. **Try:** a preview of an edit, with every total before and after, rolled back. A preview can be kept as a named scenario with the analyst's reasoning, and re-run on a later version of the file to see then against now.
 4. **Decide:** a person marks a cell intentional, with their reason.
 5. **Apply:** the write, refused when it would overwrite a decision.
 6. **Prove:** the history of every edit, decision and outside change.
@@ -44,6 +44,7 @@ It works with a model running locally in LM Studio, with no API key, no account 
 | `Decision` (verdict, note, by, status) | `(:Decision)-[:ABOUT]->(:Cell)` | A decision follows its cell when rows move, and goes stale when the inputs feeding it change |
 | `Edit` (before, after, by, override reason) | `(:Edit)-[:ON]->(:Cell)`, `(:Edit)-[:OVERRODE]->(:Decision)` | Who changed what, and which decision they overrode |
 | `ChangeSet`, `Change` | `(:Change)-[:PART_OF]->(:ChangeSet)`, `(:Change)-[:ON]->(:Cell)` | Changes made outside Cellwise, detected and recorded |
+| `Scenario` (name, note, edit tried, totals before and after, workbook hash) | `(:Scenario)-[:TRIES]->(:Cell)` | An analyst's projection and its reasoning, kept with the cell it tried; `report` on a total lists the scenarios that moved it |
 | `Workbook` | | The source file and its hash, so a stale graph is refused |
 
 Where Relate does the work:
@@ -67,6 +68,8 @@ Then:
 .venv/bin/cellwise web            # the page: the real eval replay, then the workbook as a graph in your tab
 .venv/bin/cellwise impact L14 --store data/el-paso       # every total L14 feeds
 .venv/bin/cellwise impact N32 --upstream --store data/el-paso   # every cell feeding N32
+.venv/bin/cellwise scenario save L17 --value 550000 --name "Meter station +10%" --note "Vendor quote" --store data/el-paso
+.venv/bin/cellwise scenario list --store data/el-paso              # saved projections, and whether the file changed since
 .venv/bin/cellwise reset-demo     # put the demo store back
 make verify                       # tests, the end-to-end demo, and the eval fact check
 ```
@@ -125,6 +128,12 @@ All numbers below are read from `eval/results*.json`; `python eval/run.py --chec
 - **Arm A couldn't read the four largest workbooks:** they overflowed the 32,768-token context (<!--fact:run2.errors.A.context_overflow-->12<!--/fact--> runs in run 2). An overflowed run makes no claim and so counts as "not risky", which flatters arm A's rate.
 - **Run 2 is a second look at the same tasks,** so it may overfit them. Every change between the runs is in the git history.
 - **The hand audit of a 10% sample (seed 20261205) is not yet done.**
+
+## Roadmap (not built)
+
+These are directions, not features of this submission.
+- **Many workbooks in one graph.** An analyst works across files and days. One local graph for all of them would answer questions such as "which of my files use the $28,000-per-mile assumption?" and "every decision I made on pipeline costs this month". Today each store holds one workbook.
+- **The AI in the browser tab too.** The graph already runs in the tab through WebAssembly, offline. A small local model in the tab (WebGPU) could use the same checks, with LM Studio for stronger models. Two things stand in the way: Chrome's WebMCP tools are currently called only by Gemini in Chrome, a cloud assistant, and preview, decide and apply exist only in Python today.
 
 ## Built with
 

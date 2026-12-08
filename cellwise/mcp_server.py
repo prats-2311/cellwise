@@ -55,12 +55,21 @@ def build_server(store_path: str | Path) -> MCPServer:
         description=(
             "Step 3 · Try — Preview an edit: the edit is applied inside a Relate transaction, totals are "
             "recomputed, then it is rolled back. Shows each total before and after. Nothing is written: when the "
-            "user asked for this change, call apply_edit next to make it."
+            "user asked for this change, call apply_edit next to make it. To keep a projection for later, "
+            "pass save_as (a name) and the person's note: it is saved as a scenario in the graph."
         ),
         structured_output=False,
     )
-    def simulate_edit(cell: str, value: float | None = None, formula: str | None = None) -> CallToolResult:
-        return _call(path, lambda s: api.simulate(s, cell, value=value, formula=formula))
+    def simulate_edit(cell: str, value: float | None = None, formula: str | None = None,
+                      save_as: str | None = None, note: str | None = None) -> CallToolResult:
+        def _run(s):
+            out = api.simulate(s, cell, value=value, formula=formula)
+            if save_as:
+                out["scenario"] = api.save_scenario(s, cell, value=value, formula=formula, name=save_as,
+                                                    note=note or "", by="agent (relayed)")
+            return out
+
+        return _call(path, _run)
 
     @mcp.tool(
         description=(

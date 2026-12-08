@@ -56,6 +56,8 @@ SCHEMA = {
     "ChangeSet": {"id", "tseq", "at", "by", "sha_before", "sha_after", "cells_added", "cells_changed",
                   "cells_removed", "totals_json", "truncated"},
     "Change": {"changeset", "cell", "before_formula", "before_value", "after_formula", "after_value"},
+    "Scenario": {"id", "seq", "name", "note", "by", "at", "cell", "edit_value", "edit_formula", "totals_json",
+                 "workbook_sha"},
 }
 
 # Directory store with the JSON codec: graph.json is readable and diffable, and read-only
@@ -314,6 +316,8 @@ class Store:
              "at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "ipath": src_rel, "isha": src_sha},
         )
         self._reanchor()
+        # saved scenarios outlive a reload: link each back to its cell by key
+        self.conn.execute("MATCH (sc:Scenario) MATCH (c:Cell {key: sc.cell}) CREATE (sc)-[:TRIES]->(c)")
 
     def workbook(self) -> dict:
         rows = self._rows("MATCH (w:Workbook) RETURN w.name AS name, w.source_sha256 AS source_sha256, "
@@ -360,6 +364,37 @@ class Store:
         for r in self._rows("MATCH (n) UNWIND labels(n) AS l UNWIND keys(n) AS k RETURN DISTINCT l, k"):
             names.setdefault(r["l"], set()).add(r["k"])
         return names
+
+    # -- saved scenarios ----------------------------------------------------------------------
+    def save_scenario(self, key: str, sim: "SimResult", *, value=None, formula: str | None = None, name: str,
+                      note: str = "", by: str = "human") -> dict:
+        """Keep a preview as a named scenario: the edit tried, every total before and after, and why."""
+        seq = (self._rows("MATCH (sc:Scenario) RETURN max(sc.seq) AS m")[0]["m"] or 0) + 1
+        row = {"id": f"sc-{uuid.uuid4().hex[:8]}", "seq": seq, "name": name, "note": note, "by": by,
+               "at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "cell": key,
+               "edit_value": None if value is None else float(value), "edit_formula": formula,
+               "totals_json": json.dumps([{"key": t.key, "label": t.label, "before": t.before, "after": t.after}
+                                          for t in sim.totals]),
+               "workbook_sha": self.workbook().get("input_sha256")}
+        self.conn.execute(
+            "MATCH (c:Cell {key: $cell}) CREATE (sc:Scenario {id: $id, seq: $seq, name: $name, note: $note, "
+            "by: $by, at: $at, cell: $cell, edit_value: $edit_value, edit_formula: $edit_formula, "
+            "totals_json: $totals_json, workbook_sha: $workbook_sha})-[:TRIES]->(c)", row)
+        return self._unpack_scenario(row)
+
+    @staticmethod
+    def _unpack_scenario(row: dict) -> dict:
+        return {"id": row["id"], "seq": row["seq"], "name": row["name"], "note": row["note"], "by": row["by"],
+                "at": row["at"], "cell": row["cell"],
+                "edit": {"value": row["edit_value"], "formula": row["edit_formula"]},
+                "totals": json.loads(row["totals_json"] or "[]"), "workbook_sha": row["workbook_sha"]}
+
+    def scenarios(self) -> list[dict]:
+        rows = self._rows("MATCH (sc:Scenario) RETURN sc.id AS id, sc.seq AS seq, sc.name AS name, sc.note AS note, "
+                          "sc.by AS by, sc.at AS at, sc.cell AS cell, sc.edit_value AS edit_value, "
+                          "sc.edit_formula AS edit_formula, sc.totals_json AS totals_json, "
+                          "sc.workbook_sha AS workbook_sha ORDER BY seq")
+        return [self._unpack_scenario(r) for r in rows]
 
     def sheets_with_cells(self) -> list[str]:
         return sorted(r["s"] for r in self._rows("MATCH (c:Cell) RETURN DISTINCT c.sheet AS s"))
