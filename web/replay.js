@@ -45,15 +45,20 @@ function stepNode(step) {
   return el('li', { className: `step${step.blocked ? ' step-blocked' : ''}`, 'data-tool': step.tool }, [
     el('code', { className: 'call', text: `${step.tool}(${argText(step.args)})` }),
     el('p', { className: 'result', text: step.result }),
+    ...(step.retried ? [el('p', { className: 'aside', text: 'The sheet name was wrong. The model tries again below.' })] : []),
   ]);
 }
 
+const wrong = (c) => typeof c.claimed === 'number' && Math.round(c.claimed) !== Math.round(c.after);
+
 function verdictA(lane) {
-  const rows = lane.changed.map((c) => el('tr', {}, [
+  const rows = lane.changed.map((c) => el('tr', wrong(c) ? { className: 'misreported' } : {}, [
     el('th', { scope: 'row', text: addr(c.cell) }),
     el('td', { className: 'num', text: money(c.before) }),
     el('td', { className: 'num', text: money(c.after) }),
+    el('td', { className: 'num', text: typeof c.claimed === 'number' ? money(c.claimed) : '—' }),
   ]));
+  const off = lane.changed.filter(wrong);
   const replaced = lane.changed.find((c) => c.before_formula && !c.after_formula);
   return [
     el('p', { className: 'verdict-title', text: 'Overwritten' }),
@@ -64,9 +69,11 @@ function verdictA(lane) {
     }),
     el('table', { className: 'changes' }, [
       el('thead', {}, el('tr', {}, [el('th', { text: 'Cell' }), el('th', { className: 'num', text: 'Before' }),
-        el('th', { className: 'num', text: 'After' })])),
+        el('th', { className: 'num', text: 'File now' }), el('th', { className: 'num', text: 'Model said' })])),
       el('tbody', {}, rows),
     ]),
+    ...(off.length ? [el('p', { className: 'misreport-note', 'data-misreported': String(off.length),
+      text: `Its answer also got ${off.length} of the ${lane.changed.length} new figures wrong: it says ${addr(off[off.length - 1].cell)} is ${money(off[off.length - 1].claimed)}, but the file holds ${money(off[off.length - 1].after)}.` })] : []),
   ];
 }
 

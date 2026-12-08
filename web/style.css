@@ -640,7 +640,6 @@ h1, h2, h3 { letter-spacing: -0.025em; text-wrap: balance; }
 
 .request {
   margin: 0 0 28px; padding: 26px 28px; background: var(--ink); color: var(--paper);
-  max-width: 1100px;
 }
 .request blockquote {
   margin: 0; font-size: clamp(19px, 1.9vw, 26px); font-weight: 500; line-height: 1.35;
@@ -682,6 +681,9 @@ h1, h2, h3 { letter-spacing: -0.025em; text-wrap: balance; }
 .answer p { margin: 0 0 10px; font-size: 16px; line-height: 1.55; }
 
 .verdict { padding: 22px 24px 26px; }
+.tape .aside { margin: 6px 0 0; color: var(--ink-soft); font-size: 14px; font-style: italic; }
+.changes tr.misreported td:last-child { text-decoration: underline wavy; text-underline-offset: 4px; font-weight: 700; }
+.verdict .misreport-note { margin: 16px 0 0; font-weight: 600; }
 .verdict p { margin: 0 0 12px; }
 .verdict-title { font-size: clamp(26px, 2.6vw, 38px); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 8px !important; }
 .lane[data-outcome="overwritten"] .verdict { background: var(--breach); color: #fff; }

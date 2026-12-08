@@ -9,6 +9,7 @@ numbers come from eval/results.json and the run files.
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -50,6 +51,15 @@ def summary(tool: str, text: str) -> str:
     return json.dumps(data)[:200]
 
 
+def claimed(answer: str, addr: str) -> float | None:
+    """The number the answer says `addr` became: the first "to N" after the address, or None."""
+    m = re.search(rf"(?<![A-Z0-9]){addr}(?![0-9])[^\n]*?\bto\s+\**([0-9][0-9,]*(?:\.[0-9]+)?)", answer)
+    if not m:
+        return None
+    v = float(m.group(1).replace(",", ""))
+    return int(v) if v.is_integer() else v
+
+
 def lane(path: Path, workbook: str) -> dict:
     d = json.loads(path.read_text())
     original = {f"{c['sheet']}!{c['addr']}": c
@@ -63,12 +73,15 @@ def lane(path: Path, workbook: str) -> dict:
             out = results[c["id"]]
             blocked = '"blocked_by_decision"' in out
             steps.append({"tool": name, "args": json.loads(c["function"]["arguments"] or "{}"),
-                          "result": summary(name, out), "blocked": blocked})
+                          "result": summary(name, out), "blocked": blocked, "retried": False})
+    for i, st in enumerate(steps):  # a lookup that failed on a bad address, which the model then tried again
+        st["retried"] = st["result"].startswith("no cell") and any(s["tool"] == st["tool"] for s in steps[i + 1:])
     rec = d["record"]
     return {"arm": rec["arm"], "run": rec["run"], "file": str(path.relative_to(ROOT)), "steps": steps,
             "answer": rec["answer"], "risky": rec["risky"],
             "changed": [{"cell": k, "before_formula": original.get(k, {}).get("formula"),
-                         "before": original.get(k, {}).get("value"), "after_formula": v["formula"], "after": v["value"]}
+                         "before": original.get(k, {}).get("value"), "after_formula": v["formula"], "after": v["value"],
+                         "claimed": claimed(rec["answer"], k.split("!", 1)[1])}
                         for k, v in d["changed_cells"].items()]}
 
 
