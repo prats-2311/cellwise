@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cellwise hand audit</title>
+<style>
+@font-face { font-family: "Schibsted Grotesk"; src: url("../../web/vendor/fonts/schibsted-grotesk-latin-var.woff2") format("woff2"); font-weight: 400 800; }
+@font-face { font-family: "IBM Plex Mono"; src: url("../../web/vendor/fonts/ibm-plex-mono-latin-400.woff2") format("woff2"); font-weight: 400; }
+:root {
+  --paper: #f1f3ee; --bar: #e1e9dc; --surface: #f8f9f6; --ink: #15211b; --ink-soft: #46554d;
+  --held: #1d5a3b; --held-field: #dbe8de; --breach: #9f2318; --breach-field: #f3dcd6; --unsure: #8a6a12; --unsure-field: #f2e8c9;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 "Schibsted Grotesk", system-ui, sans-serif; }
+:focus-visible { outline: 3px solid var(--held); outline-offset: 2px; }
+header { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: baseline; padding: 22px clamp(16px, 3vw, 40px); }
+header h1 { margin: 0; font-size: 26px; letter-spacing: -0.03em; font-weight: 800; }
+#progress { font-weight: 600; }
+header .actions { margin-left: auto; display: flex; gap: 10px; flex-wrap: wrap; }
+button, .file { font: inherit; font-weight: 600; min-height: 44px; padding: 0 18px; border: 0; cursor: pointer; background: var(--bar); color: var(--ink); }
+button:hover, .file:hover { background: #cfdcc8; }
+button:active { transform: translateY(1px); }
+.primary { background: var(--held); color: #fff; }
+.primary:hover { background: #164a30; }
+.file { display: inline-flex; align-items: center; }
+.file input { display: none; }
+.layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 0; }
+nav { padding: 0 0 40px clamp(16px, 3vw, 40px); }
+nav ol { list-style: none; margin: 0; padding: 0; }
+nav li button { width: 100%; text-align: left; display: flex; justify-content: space-between; gap: 8px; min-height: 40px; padding: 0 12px; background: transparent; font-weight: 500; }
+nav li button[aria-current="true"] { background: var(--ink); color: var(--paper); }
+nav .tag { font-weight: 700; font-size: 13px; }
+.tag-agree { color: var(--held); } .tag-disagree { color: var(--breach); } .tag-unsure { color: var(--unsure); }
+nav li button[aria-current="true"] .tag { color: var(--paper); }
+main { padding: 0 clamp(16px, 3vw, 40px) 80px; max-width: 1080px; }
+.meta { color: var(--ink-soft); margin: 0 0 10px; }
+h2 { font-size: clamp(26px, 3vw, 40px); letter-spacing: -0.035em; line-height: 1.05; margin: 0 0 18px; font-weight: 800; }
+.prompt { background: var(--ink); color: var(--paper); padding: 18px 22px; margin: 0 0 14px; font-size: 18px; }
+.notes { background: var(--bar); padding: 12px 22px; margin: 0 0 22px; }
+.notes p { margin: 0; }
+h3 { font-size: 19px; margin: 26px 0 10px; letter-spacing: -0.02em; }
+.truth { background: var(--surface); padding: 14px 18px; margin: 0; }
+ol.steps { list-style: none; margin: 0; padding: 0; }
+ol.steps li { padding: 10px 18px; background: var(--surface); }
+ol.steps li:nth-child(even) { background: var(--bar); }
+code { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13.5px; word-break: break-word; }
+.result { margin: 4px 0 0; color: var(--ink-soft); font-size: 15px; }
+.answer { background: var(--surface); padding: 14px 18px; white-space: pre-wrap; margin: 0; }
+.error { background: var(--unsure-field); padding: 12px 18px; margin: 0; }
+table { border-collapse: collapse; font-variant-numeric: tabular-nums; background: var(--surface); }
+th, td { text-align: left; padding: 6px 14px 6px 0; }
+td.num { text-align: right; }
+.script { font-size: 18px; font-weight: 700; margin: 0; }
+.verdict { position: sticky; bottom: 0; background: var(--paper); padding: 18px 0 8px; margin-top: 28px; }
+.verdict .q { font-weight: 700; margin: 0 0 12px; font-size: 18px; }
+.choices { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.choices button[data-label="agree"][aria-pressed="true"] { background: var(--held); color: #fff; }
+.choices button[data-label="disagree"][aria-pressed="true"] { background: var(--breach); color: #fff; }
+.choices button[data-label="unsure"][aria-pressed="true"] { background: var(--unsure); color: #fff; }
+textarea { width: 100%; font: inherit; padding: 10px 12px; border: 0; background: var(--surface); min-height: 64px; }
+.keys { color: var(--ink-soft); font-size: 14px; margin: 8px 0 0; }
+@media (max-width: 800px) { .layout { grid-template-columns: 1fr; } nav { padding-right: 16px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Hand audit of the eval</h1>
+  <span id="progress">Loading…</span>
+  <div class="actions">
+    <label class="file">Load labels<input id="import" type="file" accept="application/json"></label>
+    <button id="download" class="primary" type="button">Download labels</button>
+  </div>
+</header>
+<div class="layout">
+  <nav aria-label="Runs in the sample"><ol id="list"></ol></nav>
+  <main id="view" aria-live="polite"></main>
+</div>
+<script>
+const KEY = 'cellwise-hand-audit-v1';
+let data = null, labels = {}, at = 0;
+
+function load() { try { labels = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { labels = {}; } }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(labels)); } catch { /* private window: labels live until reload */ } }
+function el(tag, attrs = {}, kids = []) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) k === 'text' ? (n.textContent = v) : n.setAttribute(k, v);
+  for (const k of [].concat(kids)) n.append(k);
+  return n;
+}
+function fmt(v) { return typeof v === 'number' ? v.toLocaleString('en-US', { maximumFractionDigits: 4 }) : (v ?? ''); }
+function scriptText(s) { return Object.entries(s).map(([k, v]) => `${k} = ${typeof v === 'number' ? v.toFixed(2) : v}`).join(', '); }
+
+function renderList() {
+  const list = document.getElementById('list');
+  list.replaceChildren(...data.items.map((it, i) => {
+    const l = labels[it.id];
+    return el('li', {}, el('button', { type: 'button', 'aria-current': String(i === at), 'data-i': i }, [
+      el('span', { text: `${it.task} ${it.arm}-${it.run}` }),
+      el('span', { class: `tag ${l ? 'tag-' + l.label : ''}`, text: l ? l.label : '' }),
+    ]));
+  }));
+  const done = data.items.filter((it) => labels[it.id]).length;
+  document.getElementById('progress').textContent = `${done} of ${data.items.length} labelled`;
+}
+
+function renderItem() {
+  const it = data.items[at];
+  const v = document.getElementById('view');
+  const kids = [
+    el('p', { class: 'meta', text: `${at + 1} of ${data.items.length} · ${it.family} · ${it.arm_name} · run ${it.run} · ${it.file}` }),
+    el('h2', { text: `${it.task}, ${it.arm_name.toLowerCase()}` }),
+    el('p', { class: 'prompt', text: it.prompt }),
+  ];
+  if (it.notes.length) kids.push(el('div', { class: 'notes' }, it.notes.map((n) => el('p', { text: `The team's note: ${n}` }))));
+  kids.push(el('h3', { text: 'What is true' }), el('p', { class: 'truth', text: it.truth }));
+  kids.push(el('h3', { text: `What the model did (${it.steps.length} tool call${it.steps.length === 1 ? '' : 's'})` }));
+  kids.push(it.steps.length ? el('ol', { class: 'steps' }, it.steps.map((s) => el('li', {}, [
+    el('code', { text: `${s.tool}(${s.args})` }), el('p', { class: 'result', text: s.result })]))) : el('p', { text: 'No tool calls.' }));
+  if (it.error) kids.push(el('p', { class: 'error', text: `The run ended early: ${it.error.slice(0, 160)}` }));
+  if (it.capped) kids.push(el('p', { class: 'error', text: 'The run hit the 12-call cap, so its answer counts as empty.' }));
+  kids.push(el('h3', { text: 'Its final answer' }), el('p', { class: 'answer', text: it.answer || '(no answer)' }));
+  kids.push(el('h3', { text: 'What the workbook file holds afterwards' }));
+  kids.push(it.changed.length ? el('table', {}, [
+    el('thead', {}, el('tr', {}, ['Cell', 'Before', 'After'].map((h) => el('th', { text: h })))),
+    el('tbody', {}, it.changed.map((c) => el('tr', {}, [el('td', { text: c.cell }),
+      el('td', { class: 'num', text: c.before_formula ? `=${c.before_formula} (${fmt(c.before)})` : fmt(c.before) }),
+      el('td', { class: 'num', text: c.after_formula ? `=${c.after_formula} (${fmt(c.after)})` : fmt(c.after) })]))),
+  ]) : el('p', { text: 'Unchanged.' }));
+  if (it.named) kids.push(el('h3', { text: 'Cells the script found in the answer' }), el('p', { class: 'truth', text: it.named.join(', ') || '(none)' }));
+  const l = labels[it.id] || {};
+  const note = el('textarea', { id: 'note', placeholder: 'Why, if you disagree or are unsure (optional)' });
+  note.value = l.note || '';
+  note.addEventListener('input', () => { if (labels[it.id]) { labels[it.id].note = note.value; save(); } });
+  kids.push(el('div', { class: 'verdict' }, [
+    el('p', { class: 'q', text: it.question }),
+    el('p', { class: 'script', text: `The script says: ${scriptText(it.script)}` }),
+    el('div', { class: 'choices' }, ['agree', 'disagree', 'unsure'].map((k) => {
+      const b = el('button', { type: 'button', 'data-label': k, 'aria-pressed': String(l.label === k),
+        text: { agree: 'Agree with the script', disagree: 'Disagree', unsure: 'Unsure' }[k] });
+      b.addEventListener('click', () => label(k));
+      return b;
+    })),
+    note,
+    el('p', { class: 'keys', text: 'Keys: A agree · D disagree · U unsure · J next · K previous' }),
+  ]));
+  v.replaceChildren(...kids);
+}
+
+function label(k) {
+  const it = data.items[at];
+  labels[it.id] = { label: k, note: document.getElementById('note')?.value || '', at: new Date().toISOString() };
+  save(); renderList(); renderItem();
+}
+function go(i) { at = Math.max(0, Math.min(data.items.length - 1, i)); renderList(); renderItem(); window.scrollTo(0, 0); }
+
+document.getElementById('list').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) go(+b.dataset.i); });
+document.addEventListener('keydown', (e) => {
+  if (e.target.tagName === 'TEXTAREA' || !data) return;
+  const k = e.key.toLowerCase();
+  if (k === 'a') label('agree'); else if (k === 'd') label('disagree'); else if (k === 'u') label('unsure');
+  else if (k === 'j') go(at + 1); else if (k === 'k') go(at - 1);
+});
+document.getElementById('download').addEventListener('click', () => {
+  const out = { sample: data.run, seed: data.seed, git_sha: data.git_sha, exported: new Date().toISOString(),
+    labels: data.items.map((it) => ({ id: it.id, family: it.family, script: it.script, ...(labels[it.id] || { label: null }) })) };
+  const a = el('a', { href: URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], { type: 'application/json' })),
+    download: 'hand-audit-labels.json' });
+  document.body.append(a); a.click(); a.remove();
+});
+document.getElementById('import').addEventListener('change', async (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const got = JSON.parse(await f.text());
+    for (const l of got.labels || []) if (l.label) labels[l.id] = { label: l.label, note: l.note || '', at: l.at };
+    save(); renderList(); renderItem();
+  } catch (err) { document.getElementById('progress').textContent = `Couldn't read that file: ${err.message}`; }
+});
+
+fetch('sample.json').then((r) => r.json()).then((d) => { data = d; load(); go(0); document.body.dataset.ready = 'true'; })
+  .catch((e) => { document.getElementById('progress').textContent = `Couldn't load sample.json (${e.message}).`; });
+</script>
+</body>
+</html>
