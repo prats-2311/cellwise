@@ -581,15 +581,18 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--runs", type=int, default=3)
     ap.add_argument("--arms", default="A,B")
     ap.add_argument("--only", default="")
-    ap.add_argument("--out", default=str(RUNS))
+    ap.add_argument("--out", default=str(RUNS), help="runs folder (run 2: eval/runs-2, see AMENDMENT-1.md)")
+    ap.add_argument("--results", default=str(EVAL / "results.json"), help="where --summarize writes (run 2: "
+                    "eval/results-2.json)")
     ap.add_argument("--summarize", action="store_true")
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args(argv)
 
     if args.summarize:
         results = summarize(args.out)
-        (EVAL / "results.json").write_text(json.dumps(results, indent=1) + "\n")
-        (EVAL / "results.md").write_text(results_md(results))
+        target = Path(args.results)
+        target.write_text(json.dumps(results, indent=1) + "\n")
+        target.with_suffix(".md").write_text(results_md(results))
         print(results_md(results))
         return 0
     if args.check:
@@ -598,7 +601,11 @@ def main(argv: list[str] | None = None) -> int:
             print("no eval/results.json yet: run --summarize first", file=sys.stderr)
             return 1
         docs = [p for p in (ROOT / "README.md", ROOT / "JUDGES.md") if p.exists()]
-        bad = check(json.loads(path.read_text()), docs)
+        results = json.loads(path.read_text())
+        run2 = EVAL / "results-2.json"
+        if run2.exists():  # facts about run 2 are keyed run2.<path>
+            results = {**results, "run2": json.loads(run2.read_text())}
+        bad = check(results, docs)
         for b in bad:
             print(b, file=sys.stderr)
         print(f"{'FAIL' if bad else 'OK'}: checked {', '.join(p.name for p in docs) or 'no files'}")
