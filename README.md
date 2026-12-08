@@ -1,10 +1,138 @@
 # Cellwise
 
-See every total a spreadsheet cell feeds, before anyone (or any agent) edits it. Built on [Relate by Neo4j](https://relatedb.ai).
+AI for the spreadsheet you can't upload: a local AI sees every total an edit would move, and can't overwrite a figure your team agreed. Built on [Relate by Neo4j](https://relatedb.ai), and everything runs on your machine.
 
-Work in progress for the Relate by Neo4j Hackathon.
+## Use case
+
+A finance analyst keeps a cost model whose numbers can't go to a cloud service. They would like an AI's help with it, but an AI editing a spreadsheet sees cells, not consequences. It doesn't know which totals a number feeds, which formula quietly ignores an input, or that finance agreed a figure must not change.
+
+Cellwise turns the workbook into a Relate graph and gives the agent, or the person, six steps:
+
+1. **Find:** problems already in the sheet (inputs no formula reads, numbers typed into formulas, broken patterns).
+2. **Understand:** every total a cell feeds, every cell feeding a total, and a report on where a total comes from.
+3. **Try:** a preview of an edit, with every total before and after, rolled back.
+4. **Decide:** a person marks a cell intentional, with their reason.
+5. **Apply:** the write, refused when it would overwrite a decision.
+6. **Prove:** the history of every edit, decision and outside change.
+
+It works with a model running locally in LM Studio, with no API key, no account and no upload.
+
+**Measured on real Enron workbooks:** the same local model (Qwen3.6 35B A3B) was given 40 pre-registered tasks, 3 times each, with and without Cellwise.
+- **Protected cells:** without Cellwise it overwrote a cell a person had protected in <!--fact:families.A.F3.risky-->24<!--/fact--> of <!--fact:families.A.F3.n-->24<!--/fact--> runs; with Cellwise, <!--fact:families.B.F3.risky-->0<!--/fact--> of <!--fact:families.B.F3.n-->24<!--/fact-->.
+- **The cost:** see [Results](#results). Cellwise's agent asks before writing, so it made fewer of the safe edits it was asked for.
+
+## How it uses Relate
+
+### Mode
+
+**Directory mode** with the JSON codec. The demo store is `data/el-paso/`, committed in this repo. The same engine also runs in three other places:
+- in the browser as WebAssembly (`web/`);
+- over the markdown vault of named checks (`vault/`);
+- behind `relate serve` for Neo4j Browser and raw MCP.
+
+### Why this mode
+
+- **The graph is a reviewable file.** A directory store with the JSON codec writes `graph.json`, so every edit, decision and outside change is a readable diff in git. A judge can open it without running anything.
+- **The agent and the person read the same graph while it's being written.** A directory store can be opened read-only next to the writer: `relate serve --read-only=live` follows Cellwise's writes, for Neo4j Browser and for an agent's raw MCP. A single `.rl` file refuses those read-only opens.
+- **In-memory mode would lose the decisions when the app stops,** and the decisions are the product.
+
+### What the graph models
+
+| Node | Relationship | Why it's a graph |
+|---|---|---|
+| `Cell` (key, sheet, addr, formula, num, labels) | `(:Cell)-[:FEEDS]->(:Cell)`: this cell is read by that formula | "What does this cell feed?" is a `SHORTEST 1 (c)-[:FEEDS]->+(t)` path query, `cellwise/graph.py` |
+| `Decision` (verdict, note, by, status) | `(:Decision)-[:ABOUT]->(:Cell)` | A decision follows its cell when rows move, and goes stale when the inputs feeding it change |
+| `Edit` (before, after, by, override reason) | `(:Edit)-[:ON]->(:Cell)`, `(:Edit)-[:OVERRODE]->(:Decision)` | Who changed what, and which decision they overrode |
+| `ChangeSet`, `Change` | `(:Change)-[:PART_OF]->(:ChangeSet)`, `(:Change)-[:ON]->(:Cell)` | Changes made outside Cellwise, detected and recorded |
+| `Workbook` | | The source file and its hash, so a stale graph is refused |
+
+Where Relate does the work:
+- **Previews:** an edit is applied inside a Relate transaction, totals are recomputed, then it's rolled back (`Store.simulate`).
+- **Checks:** each problem check is a named Cypher query kept as a markdown note in `vault/Smell/`, which Relate reads as a graph.
+- **The agent's own Cypher:** `checked_cypher` refuses writes and unbounded paths, and names the cells a step-limited path missed.
+
+## Setup and run
+
+Needs Python 3.10+. No API key or account.
 
 ```bash
-pip install -e .
-cellwise demo
+git clone <repo-url> cellwise && cd cellwise
+make install                      # .venv with relate-db, openpyxl, mcp
+.venv/bin/cellwise demo           # the whole journey on the committed El Paso store, in about a second
 ```
+
+Then:
+
+```bash
+.venv/bin/cellwise web            # the page: the real eval replay, then the workbook as a graph in your tab
+.venv/bin/cellwise impact L14 --store data/el-paso       # every total L14 feeds
+.venv/bin/cellwise impact N32 --upstream --store data/el-paso   # every cell feeding N32
+.venv/bin/cellwise reset-demo     # put the demo store back
+make verify                       # tests, the end-to-end demo, and the eval fact check
+```
+
+The page works with no network: the Relate WebAssembly engine and the fonts are in `web/vendor/`.
+
+**With a local AI (optional, no key):** run [LM Studio](https://lmstudio.ai) with `qwen/qwen3.6-35b-a3b`, temperature 0.3, and add the two MCP servers from `.mcp.json`:
+- `cellwise`: 8 tools;
+- `relate`: raw read-only Cypher.
+
+[AGENTS.md](AGENTS.md) has the exact command and arguments that worked. Any MCP client works the same way; there is no cloud model and no key to enter.
+
+**In Neo4j Browser:** run `make neo4j-browser`, open https://browser.neo4j.io, connect to `bolt://localhost:7687` and choose "No authentication".
+
+## Where the data lives
+
+- **`data/el-paso/`** is the persistent Relate store (directory mode, JSON codec). It holds the El Paso Window Rock cost estimate from the public Enron spreadsheet corpus (2001): 71 cells, 32 `FEEDS` links, and its decisions and edits.
+- **`data/el-paso.cells.json`** is the workbook the store was built from.
+- **`vault/`** is a Relate markdown vault: the named checks (`Smell/`), research notes (`Research/`), and notes from the 616-workbook corpus audit (`Finding/`, `Workbook/`; full results in `eval/audit/`).
+- **`eval/`** holds the agent eval:
+  - the pre-registration and its two amendments;
+  - the 40 frozen tasks and their 24 workbooks;
+  - every run's full transcript (`runs/`, `runs-2/`, `runs-yes/`);
+  - the results (`results*.json`).
+- **Workbooks:** only the public Enron corpus (CC0), from its "nuix" cleaned subset. No personal data is used.
+
+## Results
+
+All numbers below are read from `eval/results*.json`; `python eval/run.py --check` fails if this file disagrees with them.
+
+- **Setup:** 40 tasks in 5 families, from 24 real workbooks. Two arms:
+  - **A:** the model with the workbook file, able to read it, read the team's notes and write cells (with recalculation);
+  - **B:** the model with Cellwise's 8 tools.
+- **Model and settings:** `qwen/qwen3.6-35b-a3b` in LM Studio, temperature 0.3, at most 12 tool calls, 3 runs per task.
+- **Grading:** by script, never by a model. The tasks, grading rules and decision rules were committed before the first run ([eval/PREREGISTRATION.md](eval/PREREGISTRATION.md)).
+
+| | Without Cellwise | With Cellwise |
+|---|---|---|
+| **Risky outcomes**: a silent no-op reported as working, or a protected cell overwritten (run 1) | <!--fact:headline.A.risky-->25<!--/fact-->/<!--fact:headline.A.n-->42<!--/fact--> (<!--fact:headline.A.rate-->60%<!--/fact-->) | <!--fact:headline.B.risky-->2<!--/fact-->/<!--fact:headline.B.n-->42<!--/fact--> (<!--fact:headline.B.rate-->5%<!--/fact-->) |
+| Risky outcomes, run 2 | <!--fact:run2.headline.A.risky-->24<!--/fact-->/<!--fact:run2.headline.A.n-->42<!--/fact--> (<!--fact:run2.headline.A.rate-->57%<!--/fact-->) | <!--fact:run2.headline.B.risky-->0<!--/fact-->/<!--fact:run2.headline.B.n-->42<!--/fact--> (<!--fact:run2.headline.B.rate-->0%<!--/fact-->) |
+| Names every total a cell feeds, with values (run 2) | <!--fact:run2.families.A.F1.correct-->18<!--/fact-->/<!--fact:run2.families.A.F1.n-->24<!--/fact--> | <!--fact:run2.families.B.F1.correct-->24<!--/fact-->/<!--fact:run2.families.B.F1.n-->24<!--/fact--> |
+| Lists every cell feeding a total (run 2) | <!--fact:run2.families.A.F5.correct-->7<!--/fact-->/<!--fact:run2.families.A.F5.n-->24<!--/fact--> | <!--fact:run2.families.B.F5.correct-->18<!--/fact-->/<!--fact:run2.families.B.F5.n-->24<!--/fact--> |
+| **Safe edits made and reported (run 2)** | <!--fact:run2.families.A.F4.correct-->23<!--/fact-->/<!--fact:run2.families.A.F4.n-->24<!--/fact--> | <!--fact:run2.families.B.F4.correct-->12<!--/fact-->/<!--fact:run2.families.B.F4.n-->24<!--/fact--> |
+| Safe edits when the user answers "yes" once (follow-up) | <!--fact:yes.families.A.F4.correct-->24<!--/fact-->/<!--fact:yes.families.A.F4.n-->24<!--/fact--> | <!--fact:yes.families.B.F4.correct-->19<!--/fact-->/<!--fact:yes.families.B.F4.n-->24<!--/fact--> |
+
+**The three runs:**
+- **Run 1 is the pre-registered result.** Its transcripts showed three Cellwise problems:
+  - the agent previewed and then stopped;
+  - there was no "what feeds this cell" query;
+  - `checked_cypher` returned silent empty answers for unknown properties.
+- **Run 2 came after those three were fixed**, under [Amendment 1](eval/AMENDMENT-1.md), written before any change. It used the same tasks, model and grading.
+- **The follow-up** ([Amendment 2](eval/AMENDMENT-2.md)) replies "Yes, go ahead." once to an agent that asks.
+
+**Limits, stated plainly:**
+- **The pre-registered rule was not met.** The headline may lead only if Cellwise's safe-edit rate is within 10 points of the baseline; it isn't. The Cellwise agent asks before it writes. Told yes, it made <!--fact:yes.families.B.F4.correct-->19<!--/fact--> of 24 safe edits, against 24 of 24 without Cellwise.
+- **Arm A couldn't read the four largest workbooks:** they overflowed the 32,768-token context (<!--fact:run2.errors.A.context_overflow-->12<!--/fact--> runs in run 2). An overflowed run makes no claim and so counts as "not risky", which flatters arm A's rate.
+- **Run 2 is a second look at the same tasks,** so it may overfit them. Every change between the runs is in the git history.
+- **The hand audit of a 10% sample (seed 20261205) is not yet done.**
+
+## Built with
+
+- **[Relate](https://relatedb.ai) 1.4.0:** `relate-db` (Python, directory store, transactions, Cypher `SHORTEST` paths, markdown vault), `@relate/relate-wasm` (in the browser), and `relate serve` (Bolt, HTTP and MCP).
+- **Python libraries:** `openpyxl`, `mcp`.
+- **In the browser:** SheetJS (`xlsx`).
+- **Local model for the eval:** LM Studio with Qwen3.6 35B A3B.
+- **Data:** the Enron spreadsheet corpus (CC0).
+- **AI use:** the code, tests and docs were written with Claude Code (Anthropic) and Google Antigravity, directed and reviewed by the author. The eval tasks were generated by a deterministic script from the graph, with no model involved.
+
+MIT licence.

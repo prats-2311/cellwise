@@ -1,4 +1,4 @@
-.PHONY: install test demo verify reset-demo neo4j-browser
+.PHONY: install test demo verify eval-check reset-demo neo4j-browser
 
 install:
 	[ -d .venv ] || python3 -m venv .venv && .venv/bin/pip install -e .
@@ -9,8 +9,10 @@ test:
 demo:
 	PYTHON=.venv/bin/python bash demo/run_demo.sh
 
-# eval --check will be added once the agent eval exists
-verify: test demo
+verify: test demo eval-check
+
+eval-check:
+	.venv/bin/python eval/run.py --check
 
 reset-demo:
 	.venv/bin/python -m cellwise reset-demo

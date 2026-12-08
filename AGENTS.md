@@ -154,6 +154,8 @@ Every CLI command supports `--json`. Errors in JSON mode print `{"error": {"kind
 
 ## Where the evidence lives
 
+- `eval/PREREGISTRATION.md`, `eval/AMENDMENT-1.md`, `eval/AMENDMENT-2.md`: the agent eval's rules, written before its runs.
+- `eval/results.json` (run 1), `eval/results-2.json` (run 2), `eval/results-yes.json` (follow-up), and every transcript in `eval/runs*/`; `python eval/run.py --check` checks README.md and JUDGES.md against them.
 - `eval/audit/results.json` and `eval/audit/summary.md`: corpus audit of 616 Enron workbooks.
 - `vault/Finding/`: rare findings written by `cellwise audit --write-vault`.
 - `tests/`: pytest suite covering graph queries, CLI, MCP, pre-edit hook, JS/Python parity, wheel install, and browser WebAssembly execution.

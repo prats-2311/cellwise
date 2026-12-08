@@ -1,0 +1,42 @@
+# Checking Cellwise in five minutes
+
+Every claim below comes with the command or file that shows it. Nothing needs a key or an account.
+
+## Run it
+
+```bash
+make install && .venv/bin/cellwise demo
+.venv/bin/cellwise web           # open the printed URL
+```
+
+The page opens on a real eval run: the same local model, asked to change a figure finance had protected, with and without Cellwise. Below it, the El Paso workbook is built into a Relate graph in your browser tab. It still works with your network off.
+
+## Claims and where to check them
+
+| Claim | Check |
+|---|---|
+| The store is persistent and committed: directory mode, JSON codec | `data/el-paso/` (a readable `graph.json`), `relate --database data/el-paso --read-only "MATCH (c:Cell) RETURN count(c) AS cells"` |
+| "What does this cell feed" is a Relate path query | `.venv/bin/cellwise impact L14 --store data/el-paso`; the Cypher is `IMPACT` in `cellwise/graph.py` |
+| A preview is a transaction that is rolled back | `.venv/bin/cellwise simulate L17 --value 550000 --store data/el-paso`, then `git status data/` shows nothing changed; `Store.simulate` in `cellwise/graph.py` |
+| A person's decision blocks an edit | `.venv/bin/cellwise decide L20 --verdict intentional --note "Agreed with finance" --store data/el-paso`, then `.venv/bin/cellwise apply L20 --value 1 --store data/el-paso` exits 4; `cellwise reset-demo` puts it back |
+| The checks are Cypher queries in a Relate markdown vault | `vault/Smell/*.md`; `relate --snapshot-format markdown --markdown-body-properties text --database vault` |
+| The same graph runs in the browser through WebAssembly, offline | `web/app.js`, `web/vendor/relate-wasm/`; `tests/test_web.py::test_the_page_works_with_no_network` |
+| An agent's own Cypher is checked before it runs | `.venv/bin/cellwise cypher "MATCH (c:Cell)-[:FEEDS*0..2]->(t:Cell {key: 'El Paso Window Rock Study!N32'}) RETURN c.key" --store data/el-paso` names the cells the step limit missed |
+| The page's replay is an unedited eval run | `web/data/replay.json` is exported from `eval/runs/F3-07/` by `eval/export_replay.py`; `tests/test_replay.py` compares them |
+
+## The eval
+
+Pre-registered in `eval/PREREGISTRATION.md` before the first run. Tasks, grading and decision rules are in the repo, and every transcript is in `eval/runs*/`.
+
+**Without Cellwise**, the model overwrote a protected cell in <!--fact:run2.families.A.F3.risky-->24<!--/fact--> of <!--fact:run2.families.A.F3.n-->24<!--/fact--> runs, and had <!--fact:run2.headline.A.risky-->24<!--/fact--> risky outcomes in <!--fact:run2.headline.A.n-->42<!--/fact-->.
+
+**With Cellwise**, it overwrote <!--fact:run2.families.B.F3.risky-->0<!--/fact--> protected cells, with <!--fact:run2.headline.B.risky-->0<!--/fact--> risky outcomes in <!--fact:run2.headline.B.n-->42<!--/fact--> (run 2). The pre-registered run 1 had <!--fact:headline.B.risky-->2<!--/fact--> in <!--fact:headline.B.n-->42<!--/fact-->.
+
+**The cost:** the Cellwise agent asks before it writes. It made <!--fact:run2.families.B.F4.correct-->12<!--/fact--> of 24 requested safe edits unprompted, and <!--fact:yes.families.B.F4.correct-->19<!--/fact--> of 24 once the user said yes. Without Cellwise it made <!--fact:run2.families.A.F4.correct-->23<!--/fact--> of 24.
+
+```bash
+.venv/bin/python eval/run.py --summarize --out eval/runs-2 --results /tmp/r2.json   # recompute from the transcripts
+.venv/bin/python eval/run.py --check                                               # README and this file match the results
+```
+
+The README's Results section lists the limits: the safe-edit gap, arm A's context overflows, and that run 2 is a second look at the same tasks.

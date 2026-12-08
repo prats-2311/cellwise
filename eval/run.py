@@ -613,9 +613,9 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         docs = [p for p in (ROOT / "README.md", ROOT / "JUDGES.md") if p.exists()]
         results = json.loads(path.read_text())
-        run2 = EVAL / "results-2.json"
-        if run2.exists():  # facts about run 2 are keyed run2.<path>
-            results = {**results, "run2": json.loads(run2.read_text())}
+        for key, name in (("run2", "results-2.json"), ("yes", "results-yes.json")):  # keyed run2.<path>, yes.<path>
+            if (EVAL / name).exists():
+                results = {**results, key: json.loads((EVAL / name).read_text())}
         bad = check(results, docs)
         for b in bad:
             print(b, file=sys.stderr)

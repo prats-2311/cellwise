@@ -4,6 +4,8 @@
 
 ## Docs
 
+- [README](README.md): Use case, how Cellwise uses Relate (directory mode) and why, setup, where the data lives, eval results and limits.
+- [Judges' checklist](JUDGES.md): Each claim with the command or file that shows it.
 - [Agent and Judge Guide](AGENTS.md): Six-step journey, CLI and MCP usage, local model setup, Neo4j Browser steps, Relate architecture, data model, and exit codes.
 - [Smell Vault](vault/README.md): Relate markdown vault holding named Cypher checks, research citations, and audited corpus findings.
 - [MCP Configuration](.mcp.json): Stdio server definitions for Cellwise (8 tools) and Relate (`--read-only=live`).
@@ -12,4 +14,6 @@
 
 ## Evidence
 
+- [Eval pre-registration](eval/PREREGISTRATION.md): Model, arms, 40 frozen tasks, grading and decision rules, written before the first run; amendments in eval/AMENDMENT-1.md and eval/AMENDMENT-2.md.
+- [Eval results, run 1](eval/results.md): The pre-registered run; run 2 in eval/results-2.md, the yes follow-up in eval/results-yes.md, every transcript in eval/runs*/.
 - [Enron Corpus Audit Summary](eval/audit/summary.md): Corpus audit across 616 Enron workbooks (599 ok, 309 with formulas).
