@@ -628,6 +628,8 @@ h1, h2, h3 { letter-spacing: -0.025em; text-wrap: balance; }
   font-size: clamp(42px, 7.2vw, 118px); letter-spacing: -0.045em; max-width: 21ch;
 }
 .hero-body { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 64px); align-items: end; }
+.hero-action { margin: 40px 0 0; }
+.hero-action .btn { display: inline-flex; align-items: center; text-decoration: none; font-size: 18px; min-height: 56px; padding: 0 28px; }
 .facts { margin: 0; font-size: 18px; font-weight: 600; max-width: 34ch; }
 .replay { padding-top: 0 !important; }
 .replay-intro { display: grid; gap: 28px; margin-bottom: 48px; }

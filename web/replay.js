@@ -140,6 +140,7 @@ async function main() {
     clearInterval(timer);
     show(longest);
     root.setAttribute('data-replay-done', 'true');
+    playBtn.textContent = 'Replay the run';
   }
   function play() {
     clearInterval(timer);
@@ -152,14 +153,20 @@ async function main() {
       show(i);
     }, STEP_MS);
   }
-  document.getElementById('replay-play').addEventListener('click', play);
+  const playBtn = document.getElementById('replay-play');
+  playBtn.addEventListener('click', play);
+  document.getElementById('hero-play').addEventListener('click', (e) => {
+    e.preventDefault();
+    root.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    play();
+  });
   document.getElementById('replay-all').addEventListener('click', all);
   root.setAttribute('data-replay-ready', 'true');
 
   if (reduced) all();
   else if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
-      if (entries.some((e) => e.isIntersecting)) { io.disconnect(); play(); }
+      if (entries.some((e) => e.isIntersecting)) { io.disconnect(); if (!timer && !root.hasAttribute('data-replay-done')) play(); }
     }, { threshold: 0.25 });
     io.observe(root.querySelector('.lanes'));
   } else all();
