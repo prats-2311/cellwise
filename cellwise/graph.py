@@ -43,6 +43,21 @@ WHERE f.key IN $keys AND NOT (t)-[:FEEDS]->()
 RETURN f.key AS key, collect(DISTINCT t.key) AS totals
 """
 
+# Every property Cellwise writes, per label, so a query can be checked before the first Decision or Edit exists.
+SCHEMA = {
+    "Cell": {"key", "sheet", "addr", "row", "col", "formula", "num", "text", "lits", "row_label", "col_label",
+             "sig", "msig"},
+    "Workbook": {"name", "source_sha256", "sheets", "built_at", "input_path", "input_sha256"},
+    "Decision": {"id", "seq", "verdict", "note", "by", "at", "status", "reason", "changed_upstream_json",
+                 "anchor_key", "anchor_sheet", "anchor_sig", "anchor_row_label", "anchor_col_label",
+                 "anchor_upstream"},
+    "Edit": {"id", "seq", "tseq", "cell", "by", "at", "override_reason", "before_formula", "before_value",
+             "after_formula", "after_value", "totals_json"},
+    "ChangeSet": {"id", "tseq", "at", "by", "sha_before", "sha_after", "cells_added", "cells_changed",
+                  "cells_removed", "totals_json", "truncated"},
+    "Change": {"changeset", "cell", "before_formula", "before_value", "after_formula", "after_value"},
+}
+
 # Directory store with the JSON codec: graph.json is readable and diffable, and read-only
 # opens work beside the writer (a single .rl file refuses them).
 _JSON_MANIFEST = {"codec": "json", "checkpoint_lsn": 0, "commit_ts": 0,
@@ -327,6 +342,24 @@ class Store:
         down = self._rows("MATCH p = SHORTEST 1 (c:Cell {key: $k})-[:FEEDS]->+(t:Cell) "
                           "RETURN t.key AS k, length(p) AS d", {"k": key})
         return {"upstream": {r["k"]: r["d"] for r in up}, "downstream": {r["k"]: r["d"] for r in down}}
+
+    def upstream(self, key: str, limit: int = 200) -> list[dict]:
+        """Every cell that feeds `key`, directly or indirectly, nearest first."""
+        if not self.has_cell(key):
+            raise KeyError(key)
+        rows = self._rows(
+            "MATCH p = SHORTEST 1 (u:Cell)-[:FEEDS]->+(c:Cell {key: $key}) "
+            "RETURN u.key AS key, u.num AS value, u.formula AS formula, u.row_label AS row_label, "
+            "u.col_label AS col_label, length(p) AS hops ORDER BY hops, key", {"key": key})
+        return [{"key": r["key"], "label": _label(r["row_label"], r["col_label"], r["key"]), "value": r["value"],
+                 "formula": r["formula"] or None, "hops": r["hops"]} for r in rows]
+
+    def property_names(self) -> dict[str, set[str]]:
+        """Each label's properties: everything Cellwise writes, plus anything else already in the graph."""
+        names = {label: set(props) for label, props in SCHEMA.items()}
+        for r in self._rows("MATCH (n) UNWIND labels(n) AS l UNWIND keys(n) AS k RETURN DISTINCT l, k"):
+            names.setdefault(r["l"], set()).add(r["k"])
+        return names
 
     def sheets_with_cells(self) -> list[str]:
         return sorted(r["s"] for r in self._rows("MATCH (c:Cell) RETURN DISTINCT c.sheet AS s"))

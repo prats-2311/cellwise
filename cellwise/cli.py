@@ -85,9 +85,26 @@ def _freshness_note(status: str) -> str:
     return "note: the workbook changed since the graph was built; graph rebuilt first\n" if status == "reloaded" else ""
 
 
+def _upstream_human(payload: dict) -> str:
+    c = payload["cell"]
+    lines = [f"{c['key']}  ({c['label']})  ={c['formula'] or c['value']}"]
+    if not payload["feeders"]:
+        lines.append("  no cell feeds this one: it's an input")
+    else:
+        lines.append(f"  fed by {payload['total_count']} cell(s), nearest first:")
+        for f in payload["feeders"]:
+            lines.append(f"  • {f['key'].split('!')[-1]}  {f['label']}  {_money(f['value'])}   ({f['hops']} steps)")
+    return "\n".join(lines)
+
+
 def cmd_impact(args) -> int:
+    direction = "upstream" if args.upstream else "downstream"
     with api.open_store(args.store) as s:
-        payload = api.impact(s, args.cell, limit=args.limit)
+        payload = api.impact(s, args.cell, limit=args.limit, direction=direction)
+    if direction == "upstream":
+        extra = f"\n  (showing {len(payload['feeders'])} of {payload['total_count']})" if payload["truncated"] else ""
+        _emit(args.json, payload, _freshness_note(payload["freshness"]) + _upstream_human(payload) + extra)
+        return EXIT_OK
     extra = f"\n  (showing {len(payload['totals'])} of {payload['total_count']} totals)" if payload.get("truncated") else ""
     _emit(args.json, payload, _freshness_note(payload["freshness"]) + _impact_human(payload) + extra)
     return EXIT_OK
@@ -915,9 +932,11 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_load)
 
-    p = sub.add_parser("impact", description="every final total a cell feeds, with the route")
+    p = sub.add_parser("impact", description="every final total a cell feeds, with the route "
+                                             "(--upstream: every cell that feeds it)")
     p.add_argument("cell", help="'Sheet!A1', or 'A1' for a one-sheet workbook")
     p.add_argument("--store", required=True)
+    p.add_argument("--upstream", action="store_true", help="list every cell that feeds this one instead")
     p.add_argument("--limit", type=int, default=None)
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_impact)

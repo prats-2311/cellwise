@@ -15,6 +15,7 @@ IMPACT_LIMIT = 50
 RISKS_LIMIT = 25
 REPORT_LIMIT = 10
 DRIVERS_LIMIT = 50
+UPSTREAM_LIMIT = 200
 
 
 def _call(store_path: Path, fn: Callable[[], dict]) -> CallToolResult:
@@ -39,18 +40,22 @@ def build_server(store_path: str | Path) -> MCPServer:
     @mcp.tool(
         description=(
             "Step 2 · Understand — Before editing any spreadsheet cell, call this: every final total the cell feeds, "
-            "with the route. Cells are 'Sheet!A1', or 'A1' for a one-sheet workbook. "
-            f"Returns at most {IMPACT_LIMIT} totals; `truncated` says if more exist."
+            "with the route (direction='downstream', the default). With direction='upstream': every cell that "
+            "feeds this one, directly or indirectly, with its distance in steps. Cells are 'Sheet!A1', or 'A1' "
+            f"for a one-sheet workbook. Returns at most {IMPACT_LIMIT} totals or {UPSTREAM_LIMIT} feeding cells; "
+            "`truncated` says if more exist."
         ),
         structured_output=False,
     )
-    def impact(cell: str) -> CallToolResult:
-        return _call(path, lambda s: api.impact(s, cell, limit=IMPACT_LIMIT))
+    def impact(cell: str, direction: str = "downstream") -> CallToolResult:
+        limit = UPSTREAM_LIMIT if direction == "upstream" else IMPACT_LIMIT
+        return _call(path, lambda s: api.impact(s, cell, limit=limit, direction=direction))
 
     @mcp.tool(
         description=(
-            "Step 3 · Try — Preview an edit without writing it: the edit is applied inside a Relate transaction, "
-            "totals are recomputed, then it is rolled back. Shows each total before and after."
+            "Step 3 · Try — Preview an edit: the edit is applied inside a Relate transaction, totals are "
+            "recomputed, then it is rolled back. Shows each total before and after. Nothing is written: when the "
+            "user asked for this change, call apply_edit next to make it."
         ),
         structured_output=False,
     )
@@ -71,7 +76,8 @@ def build_server(store_path: str | Path) -> MCPServer:
 
     @mcp.tool(
         description=(
-            "Step 5 · Apply — Write an edit to the workbook. Blocked when a person marked the cell intentional: "
+            "Step 5 · Apply — Make an edit the user asked for: writes the workbook and shows each total before "
+            "and after. Blocked when a person marked the cell intentional: "
             "then ask the person, and only pass override_reason if they agree."
         ),
         structured_output=False,

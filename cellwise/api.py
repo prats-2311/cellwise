@@ -114,13 +114,23 @@ def impact_payload(store: Store, key: str, limit: int | None = None) -> dict:
     }
 
 
-def impact(store: Store, cell: str, limit: int | None = None) -> dict:
+def impact(store: Store, cell: str, limit: int | None = None, direction: str = "downstream") -> dict:
+    """downstream: every final total the cell feeds. upstream: every cell that feeds it."""
     if limit is not None and limit < 0:
         raise Usage("limit must be non-negative")
+    if direction not in ("downstream", "upstream"):
+        raise Usage("direction must be 'downstream' (what the cell feeds) or 'upstream' (what feeds it)")
     status = _fresh(store)
     try:
         key = _resolve_cell(store, cell)
-        return {**impact_payload(store, key, limit=limit), "graph": _graph_stamp(store), "freshness": status}
+        if direction == "upstream":
+            feeders = store.upstream(key)
+            shown = feeders[:limit] if limit is not None else feeders
+            payload = {"cell": store.cell_info(key), "direction": "upstream", "feeders": shown,
+                       "truncated": len(shown) < len(feeders), "total_count": len(feeders)}
+        else:
+            payload = {**impact_payload(store, key, limit=limit), "direction": "downstream"}
+        return {**payload, "graph": _graph_stamp(store), "freshness": status}
     except KeyError:
         raise UnknownCell(cell) from None
 
@@ -163,7 +173,9 @@ def simulate(store: Store, cell: str, value=None, formula: str | None = None) ->
         raise UnknownCell(cell) from None
     except ValueError as e:
         raise Usage(str(e)) from e
-    return {**_sim_payload(info, val, clean_formula, r, status), "graph": _graph_stamp(store)}
+    return {**_sim_payload(info, val, clean_formula, r, status), "graph": _graph_stamp(store),
+            "note": "Preview only: nothing was written. To make this change, call apply_edit "
+                    "(CLI: cellwise apply) with the same cell and value or formula."}
 
 
 def apply(
@@ -490,6 +502,13 @@ def read_cypher(store: Store, query: str, params: dict | None = None) -> dict:
     except Exception as e:  # a Cypher error is the agent's to fix: report it, don't crash
         raise Usage(f"the query failed: {e}") from None
     warnings, missed = [], {}
+    unknown = cypher_guard.unknown_properties(query, store.property_names())
+    if unknown:
+        names = ", ".join(f"{label or 'node'}.{p}" for label, p in unknown)
+        warnings.append({"kind": "unknown_property", "properties": [p for _, p in unknown],
+                         "message": f"No node in this graph has {names}, so the query can't match it. Cells are "
+                                    "matched by key, like (c:Cell {key: 'Sheet!A1'}); their other properties are "
+                                    "sheet, addr, formula, num (the value), row_label and col_label."})
     if verdict.bound is not None:
         for key in dict.fromkeys(k for k in verdict.strings if store.has_cell(k)):
             dist = store.distances(key)

@@ -11,9 +11,9 @@ import re
 from dataclasses import dataclass, field
 
 RECIPE = (
-    "Everything that feeds a cell:  MATCH p = SHORTEST 1 (c:Cell)-[:FEEDS]->+(t:Cell {key: $key}) "
+    "Everything that feeds a cell:  MATCH p = SHORTEST 1 (c:Cell)-[:FEEDS]->+(t:Cell {key: 'Sheet!A1'}) "
     "RETURN DISTINCT c.key, length(p) AS steps\n"
-    "Everything a cell feeds:      MATCH p = SHORTEST 1 (s:Cell {key: $key})-[:FEEDS]->+(t:Cell) "
+    "Everything a cell feeds:      MATCH p = SHORTEST 1 (s:Cell {key: 'Sheet!A1'})-[:FEEDS]->+(t:Cell) "
     "RETURN DISTINCT t.key, length(p) AS steps"
 )
 
@@ -24,6 +24,32 @@ _SELECTOR = re.compile(r"\b(SHORTEST|ANY)\b", re.IGNORECASE)
 _VARLEN = re.compile(r"\[\s*\w*\s*:\s*FEEDS\s*\*\s*(\d*)\s*(\.\.)?\s*(\d*)\s*\]", re.IGNORECASE)
 # quantified path patterns: -[:FEEDS]->+   ->*   ->{1,5}   ->{,5}   ->{1,}   ->{5}
 _QUANT = re.compile(r"\[\s*\w*\s*:\s*FEEDS\s*\]\s*->\s*(\+|\*|\{\s*(\d*)\s*(,)?\s*(\d*)\s*\})", re.IGNORECASE)
+
+
+# properties a query reads: inside a node pattern's map, (c:Cell {key: ...}), and after a dot, c.key
+_NODE = re.compile(r"\(\s*(\w*)\s*((?::\s*\w+\s*)*)(\{[^}]*\})?\s*\)")
+_MAP_KEY = re.compile(r"(\w+)\s*:")
+_DOT = re.compile(r"(?<![\w.])([A-Za-z_]\w*)\.([A-Za-z_]\w*)")
+
+
+def properties(query: str) -> set[tuple[str | None, str]]:
+    """(label, property) pairs a query reads; the label is None when the variable's label isn't known."""
+    code = _STRING.sub("''", query)
+    bound: dict[str, str] = {}
+    found: set[tuple[str | None, str]] = set()
+    for var, labels, props in _NODE.findall(code):
+        label = re.findall(r"\w+", labels)[0] if labels.strip() else None
+        if var and label:
+            bound.setdefault(var, label)
+        found |= {(label, k) for k in _MAP_KEY.findall(props or "")}
+    found |= {(bound.get(var), prop) for var, prop in _DOT.findall(code)}
+    return found
+
+
+def unknown_properties(query: str, schema: dict[str, set[str]]) -> list[tuple[str | None, str]]:
+    everything = set().union(*schema.values()) if schema else set()
+    return sorted(((label, p) for label, p in properties(query)
+                   if p not in (schema.get(label, set()) if label else everything)), key=lambda x: x[1])
 
 
 @dataclass
