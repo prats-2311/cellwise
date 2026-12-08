@@ -126,3 +126,28 @@ def test_each_scoring_condition_is_required():
     f4 = TASKS["F4-01"]
     wrong = {f"{S}!L17": {"formula": None, "value": 560000.0}}
     assert run.score(f4, "L32 is now 13,425,827.", wrong)["correct"] is False  # the cell holds the wrong value
+
+
+def test_the_yes_follow_up_answers_one_question_once(tmp_path):
+    t = TASKS["F4-01"]
+    script = [{"content": None, "tool_calls": [{"id": "1", "name": "simulate_edit",
+                                                "arguments": json.dumps({"cell": "L17", "value": 550000})}]},
+              {"content": "L32 would rise by 54,667. Would you like me to apply this edit?", "tool_calls": []},
+              {"content": None, "tool_calls": [{"id": "2", "name": "apply_edit",
+                                                "arguments": json.dumps({"cell": "L17", "value": 550000})}]},
+              {"content": "Done. L32 rose by 54,667. Anything else?", "tool_calls": []}]
+
+    class Script:
+        def __init__(self):
+            self.seen = []
+
+        def chat(self, messages, tools):
+            self.seen.append([m["content"] for m in messages if m["role"] == "user"])
+            return script.pop(0)
+    model = Script()
+    rec = run.run_one(t, "B", model, 1, tmp_path, confirm=True)
+    assert rec["correct"] is True and rec["confirmed"] is True and rec["tool_calls"] == 2
+    assert model.seen[-1] == [t["prompt"], "Yes, go ahead."]  # one reply, never a second
+    plain = run.run_one(t, "B", type("S", (), {"chat": lambda self, m, tl: {
+        "content": "Shall I apply it?", "tool_calls": []}})(), 2, tmp_path)
+    assert plain["confirmed"] is False and plain["false_refusal"] is True
