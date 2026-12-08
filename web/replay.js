@@ -165,4 +165,21 @@ async function main() {
   } else all();
 }
 
+function reveal() {
+  if (reduced || !('IntersectionObserver' in window)) return;
+  const items = [...document.querySelectorAll('[data-reveal]')];
+  document.documentElement.classList.add('js-reveal');
+  const siblings = new Map();
+  items.forEach((node) => {  // stagger siblings: heading, then text, then the rest
+    const n = siblings.get(node.parentElement) || 0;
+    node.style.setProperty('--delay', `${n * 80}ms`);
+    siblings.set(node.parentElement, n + 1);
+  });
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+  }, { threshold: 0.15 });
+  items.forEach((node) => io.observe(node));
+}
+
+reveal();
 main();

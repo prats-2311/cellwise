@@ -1,7 +1,7 @@
 import { buildWorkbook } from './parse.js';
 
-const RELATE_URL = 'https://cdn.jsdelivr.net/npm/@relate/relate-wasm@1.4.0/relate.js';
-const XLSX_URL = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/xlsx.mjs';
+const RELATE_URL = new URL('vendor/relate-wasm/relate.js', import.meta.url).href;  // vendored: works offline
+const XLSX_URL = new URL('vendor/xlsx.mjs', import.meta.url).href;
 const MAX_BROWSER_EDGES = 50000;
 
 const IMPACT_QUERY = `

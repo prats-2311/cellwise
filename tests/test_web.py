@@ -113,3 +113,18 @@ def test_selecting_a_cell_scrolls_the_grid_not_the_page(server, tmp_path):
     dom = render(f"{server}/?cell=I29", tmp_path)  # I29 sits low in the sheet
     assert 'data-ready="true"' in dom and 'data-selected-visible="true"' in dom
     assert 'data-page-scroll-y="0"' in dom  # the header stays on screen
+
+
+@pytest.mark.skipif(chrome() is None, reason="needs Chrome")
+def test_the_page_works_with_no_network(server, tmp_path):
+    # every host but this machine fails to resolve: the engine, the sheet reader and the fonts are all local
+    p = subprocess.run([chrome(), "--headless=new", "--disable-gpu", "--no-first-run",
+                        f"--user-data-dir={tmp_path / 'chrome'}", "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+                        "--virtual-time-budget=30000", "--dump-dom", f"{server}/?cell=L14"],
+                       capture_output=True, text=True, timeout=120)
+    dom = p.stdout
+    assert 'data-ready="true"' in dom and "71 cells" in dom and 'data-total="N32"' in dom, dom[-1500:]
+    assert 'data-replay-ready="true"' in dom
+    for f in ("index.html", "app.js", "replay.js", "parse.js", "style.css"):
+        text = (WEB / f).read_text()
+        assert "https://cdn" not in text and "fonts.googleapis" not in text, f

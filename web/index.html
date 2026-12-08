@@ -3,11 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cellwise: an AI can't quietly rewrite the numbers your team agreed</title>
+  <title>Cellwise: AI for the spreadsheet you can't upload</title>
   <meta name="description" content="Cellwise gives AI agents a spreadsheet's dependency graph and the decisions people recorded on it, so a protected figure can't be overwritten by accident. Built on Relate by Neo4j; runs on your machine.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -23,9 +20,17 @@
   </header>
 
   <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">AI for the spreadsheet you can't upload.</h1>
+      <div class="hero-body">
+        <p class="lede">Finance models hold numbers that can't go to a cloud service, and decisions an AI has no way to see. Cellwise works with a model running on your own machine: it shows the AI every total an edit would move, and refuses changes to figures your team agreed.</p>
+        <p class="facts">No upload. No API key. No account. The graph is Relate, a database that runs inside the app itself.</p>
+      </div>
+    </section>
+
     <section id="replay" class="replay" aria-labelledby="replay-title">
       <div class="replay-intro">
-        <h1 id="replay-title">The AI rewrote a locked number.</h1>
+        <h2 id="replay-title">The AI rewrote a locked number.</h2>
         <p class="lede">One request, sent to the same local model twice. On the left it had the workbook file. On the right it had Cellwise: the sheet as a Relate graph, plus the decisions people recorded on it. Both runs are real and unedited.</p>
       </div>
 
@@ -40,20 +45,20 @@
       </div>
 
       <div class="lanes">
-        <article class="lane" data-ui data-lane="A" aria-labelledby="lane-a-title">
+        <article class="lane" data-lane="A" aria-labelledby="lane-a-title">
           <header class="lane-head">
             <h2 id="lane-a-title">Without Cellwise</h2>
             <p>The model reads and writes the workbook file.</p>
           </header>
-          <ol class="tape" aria-live="polite"></ol>
+          <ol class="tape" data-ui aria-live="polite"></ol>
           <div class="verdict" hidden></div>
         </article>
-        <article class="lane" data-ui data-lane="B" aria-labelledby="lane-b-title">
+        <article class="lane" data-lane="B" aria-labelledby="lane-b-title">
           <header class="lane-head">
             <h2 id="lane-b-title">With Cellwise</h2>
             <p>The same model, using Cellwise's tools on a Relate graph.</p>
           </header>
-          <ol class="tape" aria-live="polite"></ol>
+          <ol class="tape" data-ui aria-live="polite"></ol>
           <div class="verdict" hidden></div>
         </article>
       </div>
@@ -61,27 +66,27 @@
     </section>
 
     <section id="results" class="results" aria-labelledby="results-title">
-      <h2 id="results-title">Not one lucky run</h2>
+      <h2 id="results-title" data-reveal>Not one lucky run</h2>
       <p class="lede">The same test on 24 cells people had protected, across real Enron workbooks, three times each.</p>
       <div class="figures">
-        <div class="figure figure-bad">
+        <div class="figure figure-bad" data-reveal>
           <p class="big" id="fig-a">…</p>
           <p>times the model alone overwrote a figure the team had agreed.</p>
         </div>
-        <div class="figure figure-good">
+        <div class="figure figure-good" data-reveal>
           <p class="big" id="fig-b">…</p>
           <p id="fig-b-note">times with Cellwise.</p>
         </div>
       </div>
-      <p class="cost" id="results-cost"></p>
+      <p class="cost" id="results-cost" data-reveal></p>
     </section>
 
     <section id="workbook" class="workbook" aria-labelledby="workbook-title">
       <div class="workbook-intro">
-        <h2 id="workbook-title">Open a workbook yourself</h2>
+        <h2 id="workbook-title" data-reveal>Open a workbook yourself</h2>
         <p>This is El Paso's 2001 Window Rock pipeline estimate, from the same Enron corpus, as a Relate graph built in this tab with WebAssembly. Pick any cell to see every total it feeds and the problems on the way, or drop your own .xlsx in.</p>
       </div>
-      <p id="status" class="status" aria-live="polite">Loading the graph engine (2.4 MB)…</p>
+      <p id="status" class="status" aria-live="polite">Loading the graph engine…</p>
       <div id="example-banner" class="example-banner" hidden>
         <strong id="example-title"></strong>
         <span id="example-note"></span>
@@ -113,12 +118,12 @@
         <div id="capped-note" class="notice-banner" hidden></div>
         <div id="sheet-tabs" class="sheet-tabs" role="tablist" aria-label="Sheets" hidden></div>
 
-        <div class="workspace" data-ui>
+        <div class="workspace">
           <section class="grid-section" aria-label="Spreadsheet">
             <div class="grid-bar">
               <div id="legend" class="legend" aria-label="Problem legend"></div>
             </div>
-            <div id="grid-wrap" class="grid-wrap" tabindex="0"></div>
+            <div id="grid-wrap" class="grid-wrap" data-ui tabindex="0"></div>
           </section>
 
           <aside id="panel" class="panel" aria-label="Selected cell details">
@@ -129,20 +134,20 @@
     </section>
 
     <section class="how" aria-labelledby="how-title">
-      <h2 id="how-title">What an agent gets from Cellwise</h2>
+      <h2 id="how-title" data-reveal>What an agent gets from Cellwise</h2>
       <ol class="steps">
-        <li data-step-covered="true"><h3>Find</h3><p>Problems already in the workbook: inputs no formula reads, numbers typed into formulas, broken patterns. Each check is a named Cypher query in <code>vault/Smell</code>.</p></li>
-        <li data-step-covered="true"><h3>Understand</h3><p>Every total a cell feeds, and every cell feeding a total, from SHORTEST paths in the Relate graph. You can do this one on this page.</p></li>
-        <li><h3>Try</h3><p>A preview of the edit inside a Relate transaction that is rolled back: each total before and after. <code>cellwise simulate</code></p></li>
-        <li><h3>Decide</h3><p>A person marks a cell intentional or accidental, with their reason. The decision lives in the graph. <code>cellwise decide</code></p></li>
-        <li><h3>Apply</h3><p>The write, with a backup, refused when it would overwrite a decision unless the person agrees. <code>cellwise apply</code></p></li>
-        <li><h3>Prove</h3><p>Every edit, decision and outside change, in the graph's history. <code>cellwise history</code></p></li>
+        <li data-reveal data-step-covered="true"><h3>Find</h3><p>Problems already in the workbook: inputs no formula reads, numbers typed into formulas, broken patterns. Each check is a named Cypher query in <code>vault/Smell</code>.</p></li>
+        <li data-reveal data-step-covered="true"><h3>Understand</h3><p>Every total a cell feeds, and every cell feeding a total, from SHORTEST paths in the Relate graph. You can do this one on this page.</p></li>
+        <li data-reveal><h3>Try</h3><p>A preview of the edit inside a Relate transaction that is rolled back: each total before and after. <code>cellwise simulate</code></p></li>
+        <li data-reveal><h3>Decide</h3><p>A person marks a cell intentional or accidental, with their reason. The decision lives in the graph. <code>cellwise decide</code></p></li>
+        <li data-reveal><h3>Apply</h3><p>The write, with a backup, refused when it would overwrite a decision unless the person agrees. <code>cellwise apply</code></p></li>
+        <li data-reveal><h3>Prove</h3><p>Every edit, decision and outside change, in the graph's history. <code>cellwise history</code></p></li>
       </ol>
     </section>
   </main>
 
   <footer class="close">
-    <p class="close-mark">Cellwise</p>
+    <p class="close-mark" data-reveal>Cellwise</p>
     <p>Built on <a href="https://relatedb.ai" target="_blank" rel="noopener noreferrer">Relate by Neo4j</a>. Runs on your machine; nothing is uploaded. The eval, its pre-registration and every run file are in the <a href="https://github.com/prateek-srivastava/cellwise" target="_blank" rel="noopener noreferrer">repository</a>.</p>
   </footer>
 
