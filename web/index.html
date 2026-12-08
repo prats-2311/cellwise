@@ -3,99 +3,150 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cellwise — Click a cell to see every total it feeds</title>
+  <title>Cellwise: an AI can't quietly rewrite the numbers your team agreed</title>
+  <meta name="description" content="Cellwise gives AI agents a spreadsheet's dependency graph and the decisions people recorded on it, so a protected figure can't be overwritten by accident. Built on Relate by Neo4j; runs on your machine.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="header-top">
-      <h1>Cellwise</h1>
-      <p id="status" class="status" aria-live="polite">Loading the graph engine (2.4 MB)…</p>
-    </div>
-    <div id="example-banner" class="example-banner" hidden>
-      <strong id="example-title"></strong>
-      <span id="example-note"></span>
-      <button id="back-to-example" class="back-btn" type="button" hidden>Back to the El Paso example</button>
-    </div>
+  <a class="skip" href="#replay">Skip to the replay</a>
+  <header class="bar">
+    <a class="wordmark" href="#replay">Cellwise</a>
+    <nav aria-label="Sections">
+      <a href="#replay">The run</a>
+      <a href="#results">All 240 runs</a>
+      <a href="#workbook">The workbook</a>
+      <a href="https://github.com/prateek-srivastava/cellwise" target="_blank" rel="noopener noreferrer">Source</a>
+    </nav>
   </header>
 
-  <main class="page-main">
-    <div id="error-box" class="error-box" role="alert" hidden>
-      <h2 id="error-title"></h2>
-      <p id="error-reason"></p>
-      <button id="error-back" class="back-btn" type="button" hidden>Back to the El Paso example</button>
-    </div>
+  <main>
+    <section id="replay" class="replay" aria-labelledby="replay-title">
+      <div class="replay-intro">
+        <h1 id="replay-title">The AI rewrote a locked number.</h1>
+        <p class="lede">One request, sent to the same local model twice. On the left it had the workbook file. On the right it had Cellwise: the sheet as a Relate graph, plus the decisions people recorded on it. Both runs are real and unedited.</p>
+      </div>
 
-    <div id="loading-box" class="loading-box">
-      <p>Loading the graph engine (2.4 MB) and building the workbook graph inside your browser tab…</p>
-    </div>
+      <figure class="request">
+        <blockquote id="replay-prompt">Loading the run…</blockquote>
+        <figcaption>The request, word for word. Finance had already marked this cell: <q id="replay-note">…</q></figcaption>
+      </figure>
 
-    <div id="app-shell" class="app-shell" hidden>
-      <section id="drop-zone" class="drop-zone" aria-label="Open a workbook file">
-        <div class="drop-row">
-          <span>Drop an .xlsx, .xlsm or .xls file here, or </span>
-          <label class="file-btn">
-            <span>choose one</span>
-            <input id="file-input" type="file" accept=".xlsx,.xlsm,.xls,.cells.json,.json">
-          </label>
+      <div class="controls">
+        <button id="replay-play" class="btn" type="button">Play the run</button>
+        <button id="replay-all" class="btn btn-quiet" type="button">Show every step</button>
+      </div>
+
+      <div class="lanes">
+        <article class="lane" data-ui data-lane="A" aria-labelledby="lane-a-title">
+          <header class="lane-head">
+            <h2 id="lane-a-title">Without Cellwise</h2>
+            <p>The model reads and writes the workbook file.</p>
+          </header>
+          <ol class="tape" aria-live="polite"></ol>
+          <div class="verdict" hidden></div>
+        </article>
+        <article class="lane" data-ui data-lane="B" aria-labelledby="lane-b-title">
+          <header class="lane-head">
+            <h2 id="lane-b-title">With Cellwise</h2>
+            <p>The same model, using Cellwise's tools on a Relate graph.</p>
+          </header>
+          <ol class="tape" aria-live="polite"></ol>
+          <div class="verdict" hidden></div>
+        </article>
+      </div>
+      <p id="replay-source" class="source"></p>
+    </section>
+
+    <section id="results" class="results" aria-labelledby="results-title">
+      <h2 id="results-title">Not one lucky run</h2>
+      <p class="lede">The same test on 24 cells people had protected, across real Enron workbooks, three times each.</p>
+      <div class="figures">
+        <div class="figure figure-bad">
+          <p class="big" id="fig-a">…</p>
+          <p>times the model alone overwrote a figure the team had agreed.</p>
         </div>
-        <p class="drop-note">Your file is read in this browser tab. Nothing is uploaded.</p>
-      </section>
+        <div class="figure figure-good">
+          <p class="big" id="fig-b">…</p>
+          <p id="fig-b-note">times with Cellwise.</p>
+        </div>
+      </div>
+      <p class="cost" id="results-cost"></p>
+    </section>
 
-      <div id="capped-note" class="notice-banner" hidden></div>
-      <div id="sheet-tabs" class="sheet-tabs" role="tablist" aria-label="Sheets" hidden></div>
+    <section id="workbook" class="workbook" aria-labelledby="workbook-title">
+      <div class="workbook-intro">
+        <h2 id="workbook-title">Open a workbook yourself</h2>
+        <p>This is El Paso's 2001 Window Rock pipeline estimate, from the same Enron corpus, as a Relate graph built in this tab with WebAssembly. Pick any cell to see every total it feeds and the problems on the way, or drop your own .xlsx in.</p>
+      </div>
+      <p id="status" class="status" aria-live="polite">Loading the graph engine (2.4 MB)…</p>
+      <div id="example-banner" class="example-banner" hidden>
+        <strong id="example-title"></strong>
+        <span id="example-note"></span>
+        <button id="back-to-example" class="back-btn" type="button" hidden>Back to the El Paso example</button>
+      </div>
 
-      <div class="workspace">
-        <section class="grid-section" aria-label="Spreadsheet">
-          <div class="grid-bar">
-            <div id="legend" class="legend" aria-label="Problem legend"></div>
+      <div id="error-box" class="error-box" role="alert" hidden>
+        <h2 id="error-title"></h2>
+        <p id="error-reason"></p>
+        <button id="error-back" class="back-btn" type="button" hidden>Back to the El Paso example</button>
+      </div>
+
+      <div id="loading-box" class="loading-box">
+        <p>Building the workbook graph inside your browser tab…</p>
+      </div>
+
+      <div id="app-shell" class="app-shell" hidden>
+        <section id="drop-zone" class="drop-zone" aria-label="Open a workbook file">
+          <div class="drop-row">
+            <span>Drop an .xlsx, .xlsm or .xls file here, or </span>
+            <label class="file-btn">
+              <span>choose one</span>
+              <input id="file-input" type="file" accept=".xlsx,.xlsm,.xls,.cells.json,.json">
+            </label>
           </div>
-          <div id="grid-wrap" class="grid-wrap" tabindex="0"></div>
+          <p class="drop-note">Your file is read in this browser tab. Nothing is uploaded.</p>
         </section>
 
-        <aside id="panel" class="panel" aria-label="Selected cell details">
-          <p class="panel-hint">Click a cell to see every total it feeds. Try <button type="button" class="link-btn" data-jump="L14">L14</button>.</p>
-        </aside>
+        <div id="capped-note" class="notice-banner" hidden></div>
+        <div id="sheet-tabs" class="sheet-tabs" role="tablist" aria-label="Sheets" hidden></div>
+
+        <div class="workspace" data-ui>
+          <section class="grid-section" aria-label="Spreadsheet">
+            <div class="grid-bar">
+              <div id="legend" class="legend" aria-label="Problem legend"></div>
+            </div>
+            <div id="grid-wrap" class="grid-wrap" tabindex="0"></div>
+          </section>
+
+          <aside id="panel" class="panel" aria-label="Selected cell details">
+            <p class="panel-hint">Pick a cell to see every total it feeds. Start with <button type="button" class="link-btn" data-jump="L14">L14</button>, a pipeline cost.</p>
+          </aside>
+        </div>
       </div>
-    </div>
+    </section>
+
+    <section class="how" aria-labelledby="how-title">
+      <h2 id="how-title">What an agent gets from Cellwise</h2>
+      <ol class="steps">
+        <li data-step-covered="true"><h3>Find</h3><p>Problems already in the workbook: inputs no formula reads, numbers typed into formulas, broken patterns. Each check is a named Cypher query in <code>vault/Smell</code>.</p></li>
+        <li data-step-covered="true"><h3>Understand</h3><p>Every total a cell feeds, and every cell feeding a total, from SHORTEST paths in the Relate graph. You can do this one on this page.</p></li>
+        <li><h3>Try</h3><p>A preview of the edit inside a Relate transaction that is rolled back: each total before and after. <code>cellwise simulate</code></p></li>
+        <li><h3>Decide</h3><p>A person marks a cell intentional or accidental, with their reason. The decision lives in the graph. <code>cellwise decide</code></p></li>
+        <li><h3>Apply</h3><p>The write, with a backup, refused when it would overwrite a decision unless the person agrees. <code>cellwise apply</code></p></li>
+        <li><h3>Prove</h3><p>Every edit, decision and outside change, in the graph's history. <code>cellwise history</code></p></li>
+      </ol>
+    </section>
   </main>
 
-  <footer class="site-footer">
-    <section class="journey-strip" aria-label="Before you change a number">
-      <h2>Before you change a number — how Cellwise works</h2>
-      <ol class="steps-grid">
-        <li class="step-card" data-step-covered="true">
-          <div class="step-head"><span class="step-num">1. Find</span><span class="step-badge">In this page</span></div>
-          <p>Spot problems automatically with named Cypher checks from <code>vault/Smell</code>.</p>
-        </li>
-        <li class="step-card" data-step-covered="true">
-          <div class="step-head"><span class="step-num">2. Understand</span><span class="step-badge">In this page</span></div>
-          <p>Click any cell to light up every path and total it feeds inside your browser tab.</p>
-        </li>
-        <li class="step-card">
-          <div class="step-head"><span class="step-num">3. Try</span></div>
-          <p>Preview what moves before writing, with the CLI or an agent: <code>cellwise simulate</code></p>
-        </li>
-        <li class="step-card">
-          <div class="step-head"><span class="step-num">4. Decide</span></div>
-          <p>Record intentional vs. accidental cells, with the CLI or an agent: <code>cellwise decide</code></p>
-        </li>
-        <li class="step-card">
-          <div class="step-head"><span class="step-num">5. Apply</span></div>
-          <p>Write approved edits with automatic backups, with the CLI or an agent: <code>cellwise apply</code></p>
-        </li>
-        <li class="step-card">
-          <div class="step-head"><span class="step-num">6. Prove</span></div>
-          <p>Trace edits and outside changes in graph history, with the CLI or an agent: <code>cellwise history</code></p>
-        </li>
-      </ol>
-      <p class="footer-links">
-        Powered by <a href="https://relatedb.ai" target="_blank" rel="noopener noreferrer">Relate by Neo4j</a>
-        · <a href="https://github.com/prateek-srivastava/cellwise" target="_blank" rel="noopener noreferrer">Cellwise repository</a>
-      </p>
-    </section>
+  <footer class="close">
+    <p class="close-mark">Cellwise</p>
+    <p>Built on <a href="https://relatedb.ai" target="_blank" rel="noopener noreferrer">Relate by Neo4j</a>. Runs on your machine; nothing is uploaded. The eval, its pre-registration and every run file are in the <a href="https://github.com/prateek-srivastava/cellwise" target="_blank" rel="noopener noreferrer">repository</a>.</p>
   </footer>
 
+  <script type="module" src="replay.js"></script>
   <script type="module" src="app.js"></script>
 </body>
 </html>

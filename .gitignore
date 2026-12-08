@@ -22,3 +22,4 @@ vault/**/index.md
 web/data/_test_*
 build/
 dist/
+.taste-skill/

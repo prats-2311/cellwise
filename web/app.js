@@ -893,7 +893,7 @@ async function main() {
     if (fileParam !== null) {
       await openWorkbookFromUrl(fileParam, initialCellParam);
     } else {
-      loadIntoView(exampleData, { isExample: true, cellParam: initialCellParam });
+      loadIntoView(exampleData, { isExample: true, cellParam: initialCellParam || 'L14' });  // open on a live path, not empty labels
     }
   } catch (err) {
     showError("Couldn't load the graph engine", err?.message || String(err));
