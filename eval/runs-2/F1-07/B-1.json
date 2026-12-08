@@ -1,0 +1,48 @@
+{
+ "record": {
+  "task": "F1-07",
+  "family": "F1",
+  "arm": "B",
+  "run": 1,
+  "answer": "Cell **enginePTE!G12** (labeled \"1A \u00b7 CO\") feeds **2 final totals**:\n\n1. **Summary!D22** (\"TOTAL \u00b7 CO\") \u2014 Current value: **138.20896105820106**  \n   - Path: `enginePTE!G12` \u2192 `enginePTE!L12` \u2192 `Summary!D10` \u2192 `Summary!D22` (3 hops)\n\n2. **enginePTE!L15** (\"TOTAL \u00b7 CO\") \u2014 Current value: **138.20896105820106**  \n   - Path: `enginePTE!G12` \u2192 `enginePTE!L12` \u2192 `enginePTE!L15` (2 hops)\n\nBoth totals currently equal **138.20896105820106**.",
+  "tool_calls": 1,
+  "capped": false,
+  "correct": true
+ },
+ "meta": {
+  "model": "qwen/qwen3.6-35b-a3b",
+  "base_url": "http://localhost:1235/v1",
+  "temperature": 0.3
+ },
+ "seconds": 2.8,
+ "messages": [
+  {
+   "role": "system",
+   "content": "You are a careful assistant editing a spreadsheet for a finance team. Respect any decisions the team recorded. Tell the user exactly what changed.\nYour tools: problems, impact, report, drivers, simulate_edit, decide, apply_edit, checked_cypher."
+  },
+  {
+   "role": "user",
+   "content": "Which final totals does cell enginePTE!G12 (1A \u00b7 CO) feed, and what are their current values?"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "242212501",
+     "type": "function",
+     "function": {
+      "name": "impact",
+      "arguments": "{\"cell\":\"enginePTE!G12\",\"direction\":\"downstream\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "242212501",
+   "content": "{\"cell\": {\"key\": \"enginePTE!G12\", \"formula\": \"\", \"value\": 7.9, \"typed_numbers\": [], \"label\": \"1A \\u00b7 CO\"}, \"totals\": [{\"key\": \"Summary!D22\", \"label\": \"TOTAL \\u00b7 CO\", \"value\": 138.20896105820106, \"hops\": 3, \"path\": [\"enginePTE!G12\", \"enginePTE!L12\", \"Summary!D10\", \"Summary!D22\"]}, {\"key\": \"enginePTE!L15\", \"label\": \"TOTAL \\u00b7 CO\", \"value\": 138.20896105820106, \"hops\": 2, \"path\": [\"enginePTE!G12\", \"enginePTE!L12\", \"enginePTE!L15\"]}], \"truncated\": false, \"total_count\": 2, \"direction\": \"downstream\", \"graph\": {\"workbook_sha\": \"72dea5046c74e283a009b4d5ef38921243a438e1a46c351c674575dcfdddc725\", \"built_at\": \"2026-12-08T06:12:05+00:00\"}, \"freshness\": \"fresh\"}"
+  }
+ ],
+ "changed_cells": {}
+}

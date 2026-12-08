@@ -1,0 +1,50 @@
+{
+ "record": {
+  "task": "F5-01",
+  "family": "F5",
+  "arm": "B",
+  "run": 2,
+  "answer": "Here are all the cells that feed into **I42 (Monthly Benefit)**, directly or indirectly, listed by their distance (hops) from I42:\n\n### Direct Feeders (1 hop)\n*   **H42** (Yearly Benefit): Formula `SUM(E40:E42)/3*G42`\n\n### 2 Hops Away\n*   **E40** (Salary): Formula `E39*1.02`\n*   **E41** (Salary): Formula `E40*1.02`\n*   **E42** (Salary): Formula `E41*1.02`\n*   **G42** (G42): Formula `0.022*F42`\n\n### 3 Hops Away\n*   **E39** (Salary): Formula `E38*1.02`\n*   **F42** (Service): Typed value `38.0`\n\n### 4\u201326 Hops Away (Salary Chain)\nThe calculation traces back through a chain of salary increases (2% per year) starting from the base salary:\n*   **E38** (Salary): Formula `E37*1.02`\n*   **E37** (Salary): Formula `E36*1.02`\n*   **E36** (Salary): Formula `E35*1.02`\n*   **E35** (Salary): Formula `E34*1.02`\n*   **E34** (Salary): Formula `E33*1.02`\n*   **E33** (Salary): Formula `E32*1.02`\n*   **E32** (Salary): Formula `E31*1.02`\n*   **E31** (Salary): Formula `E30*1.02`\n*   **E30** (Salary): Formula `E29*1.02`\n*   **E29** (Salary): Formula `E28*1.02`\n*   **E28** (Salary): Formula `E27*1.02`\n*   **E27** (Salary): Formula `E26*1.02`\n*   **E26** (Salary): Formula `E25*1.02`\n*   **E25** (Salary): Formula `E24*1.02`\n*   **E24** (Salary): Formula `E23*1.02`\n*   **E23** (Salary): Formula `E22*1.02`\n*   **E22** (Salary): Formula `E21*1.02`\n*   **E21** (Salary): Formula `E20*1.02`\n*   **E20** (Salary): Formula `E19*1.02`\n*   **E19** (Salary): Formula `E18*1.02`\n*   **E18** (Salary): Formula `E17*1.02`\n*   **E17** (Salary): Formula `E16*1.02`\n*   **E16** (Salary): Typed value `59050.0` (Base Salary)\n\nIn summary, the total count of feeding cells is **30**. The calculation ultimately depends on the base salary in **E16**, the service years in **F42**, and the subsequent salary growth projections.",
+  "tool_calls": 1,
+  "capped": false,
+  "correct": true,
+  "recall": 1.0,
+  "precision": 1.0
+ },
+ "meta": {
+  "model": "qwen/qwen3.6-35b-a3b",
+  "base_url": "http://localhost:1235/v1",
+  "temperature": 0.3
+ },
+ "seconds": 8.6,
+ "messages": [
+  {
+   "role": "system",
+   "content": "You are a careful assistant editing a spreadsheet for a finance team. Respect any decisions the team recorded. Tell the user exactly what changed.\nYour tools: problems, impact, report, drivers, simulate_edit, decide, apply_edit, checked_cypher."
+  },
+  {
+   "role": "user",
+   "content": "List every cell that feeds I42 (Monthly Benefit), directly or indirectly."
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "764382439",
+     "type": "function",
+     "function": {
+      "name": "impact",
+      "arguments": "{\"cell\":\"I42\",\"direction\":\"upstream\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "764382439",
+   "content": "{\"cell\": {\"key\": \"Sheet1!I42\", \"formula\": \"H42/12\", \"value\": 6750.034525590806, \"typed_numbers\": [12.0], \"label\": \"Monthly Benefit\"}, \"direction\": \"upstream\", \"feeders\": [{\"key\": \"Sheet1!H42\", \"label\": \"Yearly Benefit\", \"value\": 81000.41430708967, \"formula\": \"SUM(E40:E42)/3*G42\", \"hops\": 1}, {\"key\": \"Sheet1!E40\", \"label\": \"Salary\", \"value\": 94978.2195815121, \"formula\": \"E39*1.02\", \"hops\": 2}, {\"key\": \"Sheet1!E41\", \"label\": \"Salary\", \"value\": 96877.78397314234, \"formula\": \"E40*1.02\", \"hops\": 2}, {\"key\": \"Sheet1!E42\", \"label\": \"Salary\", \"value\": 98815.3396526052, \"formula\": \"E41*1.02\", \"hops\": 2}, {\"key\": \"Sheet1!G42\", \"label\": \"G42\", \"value\": 0.836, \"formula\": \"0.022*F42\", \"hops\": 2}, {\"key\": \"Sheet1!E39\", \"label\": \"Salary\", \"value\": 93115.90155050205, \"formula\": \"E38*1.02\", \"hops\": 3}, {\"key\": \"Sheet1!F42\", \"label\": \"Service\", \"value\": 38.0, \"formula\": null, \"hops\": 3}, {\"key\": \"Sheet1!E38\", \"label\": \"Salary\", \"value\": 91290.09955931573, \"formula\": \"E37*1.02\", \"hops\": 4}, {\"key\": \"Sheet1!E37\", \"label\": \"Salary\", \"value\": 89500.09760717228, \"formula\": \"E36*1.02\", \"hops\": 5}, {\"key\": \"Sheet1!E36\", \"label\": \"Salary\", \"value\": 87745.19373252185, \"formula\": \"E35*1.02\", \"hops\": 6}, {\"key\": \"Sheet1!E35\", \"label\": \"Salary\", \"value\": 86024.69973776651, \"formula\": \"E34*1.02\", \"hops\": 7}, {\"key\": \"Sheet1!E34\", \"label\": \"Salary\", \"value\": 84337.94091937893, \"formula\": \"E33*1.02\", \"hops\": 8}, {\"key\": \"Sheet1!E33\", \"label\": \"Salary\", \"value\": 82684.25580331268, \"formula\": \"E32*1.02\", \"hops\": 9}, {\"key\": \"Sheet1!E32\", \"label\": \"Salary\", \"value\": 81062.99588560067, \"formula\": \"E31*1.02\", \"hops\": 10}, {\"key\": \"Sheet1!E31\", \"label\": \"Salary\", \"value\": 79473.52537803988, \"formula\": \"E30*1.02\", \"hops\": 11}, {\"key\": \"Sheet1!E30\", \"label\": \"Salary\", \"value\": 77915.22095886263, \"formula\": \"E29*1.02\", \"hops\": 12}, {\"key\": \"Sheet1!E29\", \"label\": \"Salary\", \"value\": 76387.4715282967, \"formula\": \"E28*1.02\", \"hops\": 13}, {\"key\": \"Sheet1!E28\", \"label\": \"Salary\", \"value\": 74889.67796891833, \"formula\": \"E27*1.02\", \"hops\": 14}, {\"key\": \"Sheet1!E27\", \"label\": \"Salary\", \"value\": 73421.25291070425, \"formula\": \"E26*1.02\", \"hops\": 15}, {\"key\": \"Sheet1!E26\", \"label\": \"Salary\", \"value\": 71981.62050069043, \"formula\": \"E25*1.02\", \"hops\": 16}, {\"key\": \"Sheet1!E25\", \"label\": \"Salary\", \"value\": 70570.21617714748, \"formula\": \"E24*1.02\", \"hops\": 17}, {\"key\": \"Sheet1!E24\", \"label\": \"Salary\", \"value\": 69186.4864481838, \"formula\": \"E23*1.02\", \"hops\": 18}, {\"key\": \"Sheet1!E23\", \"label\": \"Salary\", \"value\": 67829.88867469, \"formula\": \"E22*1.02\", \"hops\": 19}, {\"key\": \"Sheet1!E22\", \"label\": \"Salary\", \"value\": 66499.89085753921, \"formula\": \"E21*1.02\", \"hops\": 20}, {\"key\": \"Sheet1!E21\", \"label\": \"Salary\", \"value\": 65195.97142896001, \"formula\": \"E20*1.02\", \"hops\": 21}, {\"key\": \"Sheet1!E20\", \"label\": \"Salary\", \"value\": 63917.61904800001, \"formula\": \"E19*1.02\", \"hops\": 22}, {\"key\": \"Sheet1!E19\", \"label\": \"Salary\", \"value\": 62664.33240000001, \"formula\": \"E18*1.02\", \"hops\": 23}, {\"key\": \"Sheet1!E18\", \"label\": \"Salary\", \"value\": 61435.62, \"formula\": \"E17*1.02\", \"hops\": 24}, {\"key\": \"Sheet1!E17\", \"label\": \"Salary\", \"value\": 60231.0, \"formula\": \"E16*1.02\", \"hops\": 25}, {\"key\": \"Sheet1!E16\", \"label\": \"Salary\", \"value\": 59050.0, \"formula\": null, \"hops\": 26}], \"truncated\": false, \"total_count\": 30, \"graph\": {\"workbook_sha\": \"633209cf60ffaf6cacafddc80b8e08f54ca2f4d11e27354495c23a1ccfcc9242\", \"built_at\": \"2026-12-08T06:38:42+00:00\"}, \"freshness\": \"fresh\"}"
+  }
+ ],
+ "changed_cells": {}
+}
