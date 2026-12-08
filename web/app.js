@@ -261,6 +261,12 @@ async function main() {
   const initialCellParam = params.get('cell');
   const fileParam = params.get('file');
 
+  // The real-sheet section starts folded; a link to it, or a cell or file in the URL, opens it.
+  const fold = document.getElementById('workbook-open');
+  const openFold = () => { if (fold) fold.open = true; };
+  if (initialCellParam !== null || fileParam !== null || params.has('data') || location.hash === '#workbook') openFold();
+  window.addEventListener('hashchange', () => { if (location.hash === '#workbook') openFold(); });
+
   if (fileParam !== null) {
     try {
       validateRelativeFileUrl(fileParam);

@@ -124,7 +124,52 @@ def test_the_page_works_with_no_network(server, tmp_path):
                        capture_output=True, text=True, timeout=120)
     dom = p.stdout
     assert 'data-ready="true"' in dom and "71 cells" in dom and 'data-total="N32"' in dom, dom[-1500:]
-    assert 'data-replay-ready="true"' in dom
-    for f in ("index.html", "app.js", "replay.js", "parse.js", "style.css"):
+    assert 'data-replay-ready="true"' in dom and 'data-try-ready="true"' in dom
+    for f in ("index.html", "app.js", "replay.js", "try.js", "parse.js", "style.css"):
         text = (WEB / f).read_text()
         assert "https://cdn" not in text and "fonts.googleapis" not in text, f
+
+
+# The guided "try it" budget: a sample budget built into Relate in the tab. `?try=` scripts the clicks.
+def try_dom(server, tmp_path, script):
+    dom = render(f"{server}/?try={script}", tmp_path)
+    assert 'data-try-ready="true"' in dom, dom[-1500:]
+    return dom
+
+
+def row(dom, key):
+    import re
+    m = re.search(rf'<tr[^>]*data-key="{key}"[^>]*>.*?</tr>', dom, re.S)
+    assert m, key
+    return m.group(0)
+
+
+@needs_browser
+def test_clicking_a_line_lights_every_total_it_moves(server, tmp_path):
+    dom = try_dom(server, tmp_path, "select:pipe")
+    for k in ("sub", "cont", "total"):
+        assert 'data-on-path="true"' in row(dom, k), k
+    assert 'data-on-path="true"' not in row(dom, "meter")
+    assert 'data-step-done="1"' in dom
+
+
+@needs_browser
+def test_a_safe_request_is_previewed_then_made(server, tmp_path):
+    dom = try_dom(server, tmp_path, "ask:pipe10")
+    assert 'data-outcome="applied"' in dom and "19,910,000" in row(dom, "total")
+    assert "18,590,000 → 19,910,000" in dom  # the preview, before the write
+
+
+@needs_browser
+def test_a_locked_figure_is_refused_with_the_reason_and_nothing_changes(server, tmp_path):
+    dom = try_dom(server, tmp_path, "lock:rate,ask:rate15")
+    assert 'data-outcome="blocked"' in dom and "Agreed with finance" in dom
+    assert "18,590,000" in row(dom, "total") and "10%" in row(dom, "rate")
+    assert 'data-locked="true"' in row(dom, "rate") and 'data-decisions="1"' in dom
+    assert "19,435,000" in dom  # what an AI editing the file would have made the total
+
+
+@needs_browser
+def test_without_a_lock_the_same_request_goes_through(server, tmp_path):
+    dom = try_dom(server, tmp_path, "ask:rate15")
+    assert 'data-outcome="applied"' in dom and "19,435,000" in row(dom, "total")

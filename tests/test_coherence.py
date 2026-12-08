@@ -119,8 +119,9 @@ def test_the_page_tells_the_same_journey(served, tmp_path):
     assert 'data-ready="true"' in dom
     text = text_of(dom)
     assert not BANNED.search(readable(text)), BANNED.search(readable(text))
-    pos = [text.find(step) for step in STEPS]
-    assert -1 not in pos and pos == sorted(pos)
+    start = text.find("What an agent gets from Cellwise")  # the steps list; "Try it" also names the sample budget
+    pos = [text.find(step, start) for step in STEPS]
+    assert start != -1 and -1 not in pos and pos == sorted(pos)
     assert dom.count('data-step-covered="true"') == 2
 
 

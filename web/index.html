@@ -10,28 +10,71 @@
 <body>
   <a class="skip" href="#replay">Skip to the replay</a>
   <header class="bar">
-    <a class="wordmark" href="#replay">Cellwise</a>
+    <a class="wordmark" href="#top">Cellwise</a>
     <nav aria-label="Sections">
-      <a href="#replay">The run</a>
+      <a href="#try">Try it</a>
+      <a href="#replay">A real run</a>
       <a href="#results">All 240 runs</a>
-      <a href="#workbook">The workbook</a>
+      <a href="#workbook">Your own file</a>
       <a href="https://github.com/prateek-srivastava/cellwise" target="_blank" rel="noopener noreferrer">Source</a>
     </nav>
   </header>
 
   <main>
-    <section class="hero" aria-labelledby="hero-title">
+    <section class="hero" id="top" aria-labelledby="hero-title">
       <h1 id="hero-title">AI for the spreadsheet you can't upload.</h1>
       <div class="hero-body">
-        <p class="lede">Finance models hold numbers that can't go to a cloud service, and decisions an AI has no way to see. Cellwise works with a model running on your own machine: it shows the AI every total an edit would move, and refuses changes to figures your team agreed.</p>
-        <p class="facts">No upload. No API key. No account. The graph is Relate, a database that runs inside the app itself.</p>
+        <ol class="problems">
+          <li><strong>The file can't leave your laptop.</strong> Budgets and deal models hold numbers you may not send to a cloud AI.</li>
+          <li><strong>The AI can't see what your team agreed.</strong> A spreadsheet has nowhere to say “finance signed this off”.</li>
+          <li><strong>One edit moves totals nobody checked.</strong> A single cost feeds subtotals and totals the AI never looks at.</li>
+        </ol>
+        <p class="lede">Cellwise works with a model on your own machine. It turns the sheet into a graph, shows the AI every total an edit would move, and refuses changes to figures people locked, with their reason.</p>
       </div>
-      <p class="hero-action"><a id="hero-play" class="btn" href="#replay">Watch the AI try it</a></p>
+      <p class="hero-action">
+        <a class="btn" href="#try">Try it yourself</a>
+        <a id="hero-play" class="btn btn-quiet" href="#replay">Watch a real AI run</a>
+      </p>
+    </section>
+
+    <section id="try" class="try" aria-labelledby="try-title">
+      <div class="try-intro">
+        <h2 id="try-title" data-reveal>You're the analyst</h2>
+        <p class="lede">A small sample budget, made up for this page, built into a Relate graph inside this tab. Three steps.</p>
+      </div>
+      <ol class="try-steps">
+        <li data-current><span class="n">1</span><div><h3>See what a number moves</h3><p>Click a line. Relate follows the formulas to every total it changes.</p></div></li>
+        <li><span class="n">2</span><div><h3>Lock a figure your team agreed</h3><p>Lock the contingency rate and say why, the way finance signs it off.</p></div></li>
+        <li><span class="n">3</span><div><h3>Ask the AI for a change</h3><p>Safe edits are previewed, then made. The locked figure is refused, with your reason.</p></div></li>
+      </ol>
+      <div class="try-grid">
+        <div class="try-budget">
+          <table class="budget" data-ui>
+            <caption class="sr-only">Sample project budget</caption>
+            <thead><tr><th scope="col">Line</th><th scope="col" class="amount">Amount</th><th scope="col"><span class="sr-only">Lock</span></th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <div class="asks">
+            <p class="asks-label">Send the AI a request</p>
+            <div class="asks-row">
+              <button type="button" class="ask" data-ask="pipe10">Raise the pipeline cost by 10%</button>
+              <button type="button" class="ask" data-ask="rate15">Set the contingency rate to 15%</button>
+            </div>
+            <p class="asks-note">No model runs on this page. These are the checks Cellwise runs on every edit a model asks for; a real model's runs are further down.</p>
+          </div>
+          <button id="try-reset" type="button" class="btn btn-quiet">Start over</button>
+        </div>
+        <aside class="try-log" data-ui data-empty aria-live="polite" aria-label="What Cellwise did">
+          <p class="try-log-title">What Cellwise did</p>
+          <p class="try-log-empty">Click a line in the budget to start.</p>
+          <ol></ol>
+        </aside>
+      </div>
     </section>
 
     <section id="replay" class="replay" aria-labelledby="replay-title">
       <div class="replay-intro">
-        <h2 id="replay-title">The AI rewrote a locked number.</h2>
+        <h2 id="replay-title">Now a real model, on a real sheet</h2>
         <p class="lede">One request, sent to the same local model twice. On the left it had the workbook file. On the right it had Cellwise: the sheet as a Relate graph, plus the decisions people recorded on it. Both runs are real and unedited.</p>
       </div>
 
@@ -83,10 +126,13 @@
     </section>
 
     <section id="workbook" class="workbook" aria-labelledby="workbook-title">
+      <details id="workbook-open" class="workbook-fold">
+      <summary>
       <div class="workbook-intro">
-        <h2 id="workbook-title" data-reveal>Open a workbook yourself</h2>
-        <p>This is El Paso's 2001 Window Rock pipeline estimate, from the same Enron corpus, as a Relate graph built in this tab with WebAssembly. Pick any cell to see every total it feeds and the problems on the way, or drop your own .xlsx in.</p>
+        <h2 id="workbook-title">Try a real sheet, or your own</h2>
+        <p>Open El Paso's 2001 pipeline estimate from the Enron corpus, or drop in your own .xlsx. It's read and graphed in this tab; nothing is uploaded.</p>
       </div>
+      </summary>
       <p id="status" class="status" aria-live="polite">Loading the graph engine…</p>
       <div id="example-banner" class="example-banner" hidden>
         <strong id="example-title"></strong>
@@ -132,6 +178,7 @@
           </aside>
         </div>
       </div>
+      </details>
     </section>
 
     <section class="how" aria-labelledby="how-title">
@@ -152,6 +199,7 @@
     <p>Built on <a href="https://relatedb.ai" target="_blank" rel="noopener noreferrer">Relate by Neo4j</a>. Runs on your machine; nothing is uploaded. The eval, its pre-registration and every run file are in the <a href="https://github.com/prateek-srivastava/cellwise" target="_blank" rel="noopener noreferrer">repository</a>.</p>
   </footer>
 
+  <script type="module" src="try.js"></script>
   <script type="module" src="replay.js"></script>
   <script type="module" src="app.js"></script>
 </body>

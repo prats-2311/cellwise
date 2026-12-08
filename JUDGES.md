@@ -9,7 +9,7 @@ make install && .venv/bin/cellwise demo
 .venv/bin/cellwise web           # open the printed URL
 ```
 
-The page opens on a real eval run: the same local model, asked to change a figure finance had protected, with and without Cellwise. Below it, the El Paso workbook is built into a Relate graph in your browser tab. It still works with your network off.
+The page opens with a small sample budget built into a Relate graph in your tab: click a line to see what it moves, lock a figure with a reason, then send an edit request and watch it previewed, made or refused. No model runs there. Below it is a real eval run: the same local model, asked to change a figure finance had protected, with and without Cellwise. At the bottom you can open the El Paso workbook or your own .xlsx. It all works with your network off.
 
 ## Claims and where to check them
 
@@ -20,7 +20,7 @@ The page opens on a real eval run: the same local model, asked to change a figur
 | A preview is a transaction that is rolled back | `.venv/bin/cellwise simulate L17 --value 550000 --store data/el-paso`, then `git status data/` shows nothing changed; `Store.simulate` in `cellwise/graph.py` |
 | A person's decision blocks an edit | `.venv/bin/cellwise decide L20 --verdict intentional --note "Agreed with finance" --store data/el-paso`, then `.venv/bin/cellwise apply L20 --value 1 --store data/el-paso` exits 4; `cellwise reset-demo` puts it back |
 | The checks are Cypher queries in a Relate markdown vault | `vault/Smell/*.md`; `relate --snapshot-format markdown --markdown-body-properties text --database vault` |
-| The same graph runs in the browser through WebAssembly, offline | `web/app.js`, `web/vendor/relate-wasm/`; `tests/test_web.py::test_the_page_works_with_no_network` |
+| The same graph runs in the browser through WebAssembly, offline | `web/app.js`, `web/try.js`, `web/vendor/relate-wasm/`; `tests/test_web.py::test_the_page_works_with_no_network` |
 | An agent's own Cypher is checked before it runs | `.venv/bin/cellwise cypher "MATCH (c:Cell)-[:FEEDS*0..2]->(t:Cell {key: 'El Paso Window Rock Study!N32'}) RETURN c.key" --store data/el-paso` names the cells the step limit missed |
 | The page's replay is an unedited eval run | `web/data/replay.json` is exported from `eval/runs/F3-07/` by `eval/export_replay.py`; `tests/test_replay.py` compares them |
 
