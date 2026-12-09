@@ -283,3 +283,29 @@ def test_the_nav_marks_the_section_you_are_in(server, tmp_path):
     expr = ("(() => { const a = document.querySelector('.bar nav a[aria-current]'); if (!window.__s) { window.__s = 1;"
             " document.querySelector('#results').scrollIntoView(); return ''; } return a && a.getAttribute('href'); })()")
     assert poll(server, "", expr, tmp_path / "p") == "#results"
+
+
+@needs_browser
+def test_after_an_answer_each_file_shows_how_many_of_its_cells_are_in_it(server, tmp_path):
+    import re
+    dom = map_dom(server, tmp_path, "ask:versions")  # only the two El Paso copies hold answers
+    counts = dict(re.findall(r'class="book-node[^"]*"[^>]*data-book="([^"]+)"[^>]*data-hit-count="(\d+)"', dom))
+    assert counts.get("el-paso-a", "0") != "0" and counts.get("el-paso-b", "0") != "0", counts
+    assert counts.get("sun-devil", "0") == "0" and counts.get("mainline-expansion", "0") == "0", counts
+
+
+@needs_browser
+def test_answers_name_files_briefly_and_put_the_question_on_top(server, tmp_path):
+    dom = map_dom(server, tmp_path, "ask:shared")
+    import re
+    t = re.sub(r'title="[^"]*"', "", answer(dom))  # hover text may carry the full name; the visible text is short
+    assert "files count" not in t and "Sun Devil" in t and "downstream of Station 2" not in t
+    assert '<details class="questions-fold"' in dom and '<details class="questions-fold" open' not in dom
+    assert 'class="answer-q"' in dom and "Which line items show up in more than one file?" in dom
+
+
+@needs_browser
+def test_cryptic_labels_are_explained_in_plain_words(server, tmp_path):
+    dom = map_dom(server, tmp_path, "book:el-paso-a,select:L14")
+    assert "Sta. = station" in dom and "estimated cost" in dom  # hover text on the map, and the cell pane
+    assert 'class="plain"' in dom

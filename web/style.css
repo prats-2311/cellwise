@@ -786,7 +786,16 @@ h1, h2, h3 { letter-spacing: -0.025em; text-wrap: balance; }
 .search-input:disabled { background: var(--paper); }
 .search-form .btn { min-height: 42px; padding: 0 16px; }
 .search-form .btn:disabled { background: var(--border-strong); cursor: default; }
-.book-node[data-hit] rect { fill: var(--held); }
+[data-hit-count] .hit-badge { display: none; }
+.book-node:not([data-hit-count="0"]) .hit-badge { display: inline; }
+.book-node .hit-badge rect, .book-node:hover .hit-badge rect, .book-node:focus .hit-badge rect { fill: var(--held-field); stroke: var(--held); stroke-width: 1.5; }
+.book-node .hit-badge text { fill: var(--held); font-size: 13.5px; font-weight: 700; }
+.questions-fold > summary { cursor: pointer; font-weight: 700; font-size: 14px; margin-bottom: 8px; color: var(--held); }
+.questions-fold:not([open]) { margin-bottom: 4px; }
+.answer-q { margin: 0 0 4px; font-weight: 800; font-size: 17px; line-height: 1.3; }
+.plain { margin: 2px 0 8px; font-size: 14px; color: var(--ink-soft); line-height: 1.45; }
+.plain b { color: var(--ink); }
+.explained { text-decoration: underline dotted var(--border-strong); text-underline-offset: 3px; cursor: help; }
 .map-drop[data-over] { background: var(--held-field); outline-color: var(--held); }
 .map-drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .map-drop:focus-within { outline-color: var(--ink); }

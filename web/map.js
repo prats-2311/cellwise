@@ -88,8 +88,8 @@ ORDER BY line_item` },
     cypher: `MATCH (c:Cell)-[:IS]->(i:Item)
 WITH i, collect(DISTINCT c.file) AS files, collect(c.key) AS cells
 WHERE size(files) > 1
-RETURN i.name AS line_item, size(files) AS files_count, files, cells
-ORDER BY files_count DESC, line_item LIMIT 30` },
+RETURN i.name AS line_item, files, cells
+ORDER BY size(files) DESC, line_item LIMIT 30` },
   { id: 'feeds', text: 'What feeds the selected total?', needs: 'cell',
     why: 'Walks FEEDS backwards from the cell, any number of steps.',
     cypher: `MATCH (s:Cell)-[:FEEDS*1..30]->(t:Cell {key: $key})
@@ -156,6 +156,33 @@ const short = (n) => {
 };
 const full = (n) => (typeof n === 'number' ? n.toLocaleString('en-US', { maximumFractionDigits: 4 }) : n ?? '');
 const clip = (s, n) => (s && s.length > n ? `${s.slice(0, n - 1)}…` : s || '');
+// The Enron estimates' shorthand, in plain words: shown when you hover a box or a line, and under a
+// selected number.
+const GLOSSARY = [
+  [/\bSta\./, 'Sta. = station, a point along the pipeline'],
+  [/Est\. Costs?/, 'Est. Costs = estimated cost, in dollars'],
+  [/Int\., O\/H/, 'Int., O/H = interest and overhead'],
+  [/\bIncl\./, 'Incl. = including'],
+  [/\bExcl\./, 'Excl. = excluding'],
+  [/MMcf\/d/i, 'MMcf/d = million cubic feet of gas a day'],
+  [/Size \("\)/, 'Size (") = pipe diameter, in inches'],
+  [/\bMiles\b/, 'Miles = length of pipe'],
+  [/\bCS\b/, 'CS = compressor station, which pushes the gas along'],
+  [/\bHp\b/i, 'Hp = horsepower of the compressors'],
+  [/M\/L\b/, 'M/L = mainline, the main pipe'],
+  [/Vol\. Incr\./, 'Vol. Incr. = added volume'],
+  [/Total Vol\./, 'Total Vol. = total volume'],
+  [/psig/i, 'psig = pressure, in pounds per square inch'],
+  [/\bMods\b/, 'Mods = changes to existing equipment'],
+  [/Not Included/, 'Not Included = costs kept outside the estimate\'s total'],
+  [/Cost Range/, 'Cost Range = the low and high ends of the estimate'],
+  [/Measurement Facility/, 'Measurement Facility = a meter station that measures the gas'],
+  [/\bTW\b/, 'TW = Transwestern, the pipeline company'],
+  [/Bloomfield|\bBLFD\b/i, 'Bloomfield = a gas hub in New Mexico'],
+  [/San Juan|\bSJ\b/, 'San Juan = the gas basin the pipeline starts in'],
+  [/Sub Total/i, 'Sub Total = a total before interest and overhead'],
+];
+const explain = (text) => (text ? GLOSSARY.filter(([re]) => re.test(text)).map(([, words]) => words).join(' · ') : '');
 const bare = (name) => name.replace(/[\d.,#()\s-]+/g, ' ').trim().toLowerCase();  // a name without its numbers
 const itemName = (c) => [c.row_label, c.col_label].filter(Boolean).join(' · ').replace(/\s+/g, ' ').trim();
 
@@ -335,7 +362,7 @@ async function main() {
       .map((r) => ({ line_item: r.line_item, found_by: r.by, similarity: r.score === null ? '' : Math.round((2 * r.score - 1) * 100) / 100, cells: r.cells }));
     askBox.list.querySelectorAll('.question').forEach((b) => b.removeAttribute('aria-pressed'));
     askBox.editor.value = `// by meaning ($v is your words, embedded in this tab)\n${Q.byMeaning}\n\n// by words\n${Q.byWords}`;
-    showAnswer({ why: `Hybrid search: the vector index finds lines that mean "${text}", the full-text index finds lines that use its words, and both lists are fused. Each hit is followed through the graph to its cells.` }, rows);
+    showAnswer({ text: `Search: “${text.trim()}”`, why: `Hybrid search: the vector index finds lines that mean "${text}", the full-text index finds lines that use its words, and both lists are fused. Each hit is followed through the graph to its cells.` }, rows);
     root.setAttribute('data-searched', text);
   }
 
@@ -460,6 +487,8 @@ async function main() {
         ...lines.slice(0, 2).map((t, i) => svg('text', { x: 16, y: 27 + i * 19, class: 'book-title' }, t)),
         svg('text', { x: 16, y: BH - 14, class: 'book-meta' },
           `${b.cells} cells · ${b.edges} links` + (c.probs ? ` · ${c.probs} problems` : '') + (c.locks ? ` · ${c.locks} locked` : '')),
+        svg('g', { class: 'hit-badge', transform: `translate(${BW - 128},-15)` }, [svg('rect', { width: 128, height: 28 }),
+          svg('text', { x: 64, y: 19, 'text-anchor': 'middle' }, '')]),
       ]);
       node.addEventListener('click', () => showFlow(b.id));
       node.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showFlow(b.id); } });
@@ -473,6 +502,7 @@ async function main() {
     const vw = Math.max(...xs) - Math.min(...xs) + BW + 40, vh = Math.max(...ys) - Math.min(...ys) + BH + 40;
     ui.canvas.replaceChildren(svg('svg', { viewBox: `${vx} ${vy} ${vw} ${vh}`, class: 'map-svg folder-svg', role: 'img',
       'aria-label': 'The files, and the line items each pair of files shares' }, [linkG, bookG, labelG]));
+    markHits(state.hits || []);
     renderFiles();
     renderSchema();
     showCell(null);
@@ -488,7 +518,7 @@ async function main() {
     tab('ask');
     askBox.list.querySelectorAll('.question').forEach((x) => x.removeAttribute('aria-pressed'));
     askBox.editor.value = cypher;
-    showAnswer({ why: `The line items ${title(a)} and ${title(b)} both carry, matched through shared Item nodes, with each file's value.` },
+    showAnswer({ text: `Lines in both ${title(a)} and ${title(b)}`, why: `The line items ${title(a)} and ${title(b)} both carry, matched through shared Item nodes, with each file's value.` },
       run(Q.pair, { a, b }));
   }
 
@@ -576,6 +606,7 @@ async function main() {
         'data-kind': kind, 'data-on-path': 'false', ...(problem ? { 'data-problem': 'true' } : {}),
         ...(locked.has(k) ? { 'data-locked': 'true' } : {}), tabindex: '0', role: 'button',
         'aria-label': `${addrOf(k)} ${c.row_label || ''} ${full(c.num)}` }, [
+        svg('title', {}, [itemName(c) || addrOf(k), explain(itemName(c))].filter(Boolean).join('\n')),
         svg('rect', { width: NW, height: NH }),
         svg('text', { x: 10, y: 16, class: 'n-label' }, label),
         svg('text', { x: 10, y: 32, class: 'n-value' }, `${addrOf(k)}  ${short(c.num) || clip(c.text, 14)}`),
@@ -654,6 +685,7 @@ async function main() {
     ui.cellPane.replaceChildren(
       el('p', { className: 'cell-where', text: `${c.sheet_name || c.sheet.split('::')[1]} · ${addrOf(key)}` }),
       el('h3', { className: 'cell-name', text: itemName(c) || addrOf(key) }),
+      explain(itemName(c)) ? el('p', { className: 'plain' }, [el('b', { text: 'In plain words: ' }), explain(itemName(c))]) : null,
       el('p', { className: 'cell-value', text: full(c.num) || c.text || '' }),
       c.formula ? el('p', {}, el('code', { text: `=${c.formula}` })) : null,
       el('div', { className: 'rel-block' }, [
@@ -692,6 +724,8 @@ async function main() {
       b.addEventListener('click', () => ask(q.id));
       return b;
     }));
+    askBox.foldLabel = el('summary', { text: 'Questions to ask the graph' });
+    askBox.fold = el('details', { className: 'questions-fold', open: '' }, [askBox.foldLabel, askBox.list]);
     askBox.editor = el('textarea', { className: 'cypher-editor', rows: '6', spellcheck: 'false', 'aria-label': 'Cypher query' });
     askBox.editor.value = 'MATCH (w:Workbook)-[:HAS]->(s:Sheet)\nRETURN w.title AS file, collect(s.name) AS sheets';
     const runBtn = el('button', { type: 'button', className: 'btn', text: 'Run' });
@@ -706,7 +740,7 @@ async function main() {
     askBox.searchBtn = el('button', { type: 'submit', className: 'btn', disabled: '', text: 'Search' });
     const form = el('form', { className: 'search-form' }, [askBox.searchInput, askBox.searchBtn]);
     form.addEventListener('submit', (e) => { e.preventDefault(); search(askBox.searchInput.value); });
-    ui.askPane.replaceChildren(form, askBox.list, askBox.out, askBox.details);
+    ui.askPane.replaceChildren(form, askBox.fold, askBox.out, askBox.details);
   }
 
   function ask(id) {
@@ -757,7 +791,13 @@ async function main() {
     const keysIn = (v) => [].concat(v).filter((x) => typeof x === 'string' && state.cellMap.has(x));
     const hit = [...new Set(rows.flatMap((r) => Object.values(r).flatMap(keysIn)))];
     const cols = rows.length ? Object.keys(rows[0]) : [];
-    const fmtCell = (v) => {
+    const byTitle = new Map(state.books.map((b) => [b.title, b.short]));
+    const fmtCell = (v, col) => {
+      if (Array.isArray(v) && v.every((x) => byTitle.has(x))) return v.map((x) => byTitle.get(x)).join(', ');
+      if (typeof v === 'string' && byTitle.has(v)) return byTitle.get(v);
+      if (typeof v === 'string' && (col === 'line_item' || col === 'reads_like') && explain(v)) {
+        return el('span', { className: 'explained', title: explain(v) }, v);
+      }
       if (Array.isArray(v)) return el('span', {}, v.slice(0, 8).flatMap((x, i) => [i ? ', ' : '', fmtCell(x)]).concat(v.length > 8 ? [` +${v.length - 8}`] : []));
       if (typeof v === 'string' && state.cellMap.has(v)) {
         const book = state.books.find((x) => x.id === v.slice(0, v.indexOf('::')));
@@ -771,22 +811,36 @@ async function main() {
       if (typeof v === 'boolean') return v ? 'yes' : 'no';
       return v ?? '';
     };
+    askBox.fold.open = false;
+    askBox.foldLabel.textContent = `More questions (${QUESTIONS.length})`;
     askBox.out.replaceChildren(
+      ...(q.text ? [el('p', { className: 'answer-q', text: q.text })] : []),
       el('p', { className: 'answer-head' }, [el('b', { text: `${rows.length} row${rows.length === 1 ? '' : 's'}` }),
         hit.length ? ` · ${hit.length} cell${hit.length > 1 ? 's' : ''} lit on the map` : '']),
       ...(q.why ? [el('p', { className: 'pane-small', text: q.why })] : []),
       rows.length ? el('div', { className: 'answer-scroll' }, el('table', { className: 'answer-table', 'data-rows': String(rows.length) }, [
         el('thead', {}, el('tr', {}, cols.map((c) => el('th', { text: c.replace(/_/g, ' ') })))),
-        el('tbody', {}, rows.slice(0, 200).map((r) => el('tr', {}, cols.map((c) => el('td', {}, fmtCell(r[c])))))),
+        el('tbody', {}, rows.slice(0, 200).map((r) => el('tr', {}, cols.map((c) => el('td', {}, fmtCell(r[c], c)))))),
       ])) : el('p', { className: 'pane-empty', text: 'No rows.' }),
     );
     const hitBooks = new Set(hit.map((k) => k.slice(0, k.indexOf('::'))));
-    ui.canvas.querySelectorAll('.book-node').forEach((n) => n.toggleAttribute('data-hit', hitBooks.has(n.dataset.book)));
+    markHits(hit);
     if (hit.length) {
       const books = hitBooks;
       if (books.size === 1 && state.active !== [...books][0]) showFlow([...books][0]);
       if (state.active) light(hit.filter((k) => k.startsWith(`${state.active}::`)), state.selected);
     }
+  }
+
+  function markHits(hit) {  // on the folder view: how many of the answer's cells each file holds
+    state.hits = hit;
+    const per = new Map();
+    for (const k of hit) { const b = k.slice(0, k.indexOf('::')); per.set(b, (per.get(b) || 0) + 1); }
+    ui.canvas.querySelectorAll('.book-node').forEach((n) => {
+      const count = per.get(n.dataset.book) || 0;
+      n.setAttribute('data-hit-count', String(count));
+      n.querySelector('.hit-badge text').textContent = count ? `${count} in the answer` : '';
+    });
   }
 
   function tab(name) {
@@ -843,6 +897,9 @@ async function main() {
     state.answer = null;
     askBox.out.replaceChildren();
     askBox.list.querySelectorAll('.question').forEach((b) => b.removeAttribute('aria-pressed'));
+    askBox.fold.open = true;
+    askBox.foldLabel.textContent = 'Questions to ask the graph';
+    markHits([]);
   }
 
   window.addEventListener('popstate', async () => {
