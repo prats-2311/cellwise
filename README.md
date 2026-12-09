@@ -1,8 +1,8 @@
 # Cellwise
 
-AI for the spreadsheet you can't upload: a local AI sees every total an edit would move, and can't overwrite a figure your team agreed. Built on [Relate by Neo4j](https://relatedb.ai), and everything runs on your machine.
+AI for the spreadsheet you can't upload: a local AI sees every total an edit would move, and can't overwrite a figure your team agreed unless a person gives a reason, which is logged. Built on [Relate by Neo4j](https://relatedb.ai), and everything runs on your machine.
 
-**Try it in two minutes** (Python 3.10+, no key, no account, works offline):
+**Try it in two minutes** (Python 3.10+, no key, no account; once installed, the page works offline):
 
 ```bash
 git clone <repo-url> cellwise && cd cellwise
@@ -15,7 +15,7 @@ On the workbook graph (`/graph.html`), all built by Relate inside your browser t
 - **Overview:** four real Enron cost estimates in one graph. Open a file to see its numbers flow into its totals; click a number to light every total it moves and every input it rests on; lock it with a reason.
 - **Ask:** questions answered by Cypher and lit on the map, such as what changed between two copies of the same estimate, matched line by line even where a column moved. Search line items by meaning and by words (a vector index and a full-text index in the tab).
 - **Schema** and **Query editor:** the live graph model, and Cypher with examples and a reference.
-- **Ask your local AI:** a model on your machine (Chrome's built-in Gemma 4, or Qwen in LM Studio) answers by querying the graph, read-only, and returns a headline, tagged findings and the exact figures from the graph, with every step listed.
+- **Ask your local AI:** a model on your machine (Chrome's built-in model, which is Gemma 4 in current Chrome, or Qwen in LM Studio) answers by querying the graph, read-only, and returns a headline, tagged findings and the exact figures from the graph, with every step listed.
 - **Your own files:** drop .xlsx files in; they join the same graph and are kept in your browser's Relate store, never uploaded.
 
 ![Ask your local AI: a structured answer from Qwen 3.6, each finding tagged, with the files it concerns marked on the map](docs/images/graph-ai.png)
@@ -39,7 +39,8 @@ It works with a model running locally (LM Studio, or Chrome's built-in model on 
 
 **Measured on real Enron workbooks:** the same local model (Qwen3.6 35B A3B) was given 40 pre-registered tasks, 3 times each, with and without Cellwise.
 - **Protected cells:** without Cellwise it overwrote a cell a person had protected in <!--fact:families.A.F3.risky-->24<!--/fact--> of <!--fact:families.A.F3.n-->24<!--/fact--> runs; with Cellwise, <!--fact:families.B.F3.risky-->0<!--/fact--> of <!--fact:families.B.F3.n-->24<!--/fact-->.
-- **The cost:** see [Results](#results). Cellwise's agent asks before writing, so it made fewer of the safe edits it was asked for.
+- **That is where the whole gap is.** On the other risky family (18 requests that should change nothing), neither arm was risky in run 2.
+- **The cost:** Cellwise's agent asks before writing. It made <!--fact:run2.families.B.F4.correct-->12<!--/fact--> of 24 requested safe edits unprompted (<!--fact:yes.families.B.F4.correct-->19<!--/fact--> once told yes), against <!--fact:run2.families.A.F4.correct-->23<!--/fact--> of 24 without it, and none of the requested input changes. [Results](#results) has every family and the limits.
 
 ## How it uses Relate
 
@@ -103,19 +104,21 @@ The page works with no network: the Relate WebAssembly engine and the fonts are 
 - `cellwise`: 8 tools;
 - `relate`: raw read-only Cypher.
 
-**Ask the graph in plain words (optional, local):** on `/graph.html`, "Ask your local AI" lets a model on your machine answer by querying the graph (read-only Cypher, line-item search) and lighting cells on the map, with every action listed. Two engines: Chrome's built-in model (Gemma 4 in current Chrome; check `chrome://on-device-internals`, where Broker State shows `gemma4_component` Ready), or any model loaded in LM Studio, which `cellwise web` reaches through its `/llm/` route (`--llm-url`, default `http://127.0.0.1:1235`; only addresses on this machine are accepted).
+**Ask the graph in plain words (optional, local):** on `/graph.html`, "Ask your local AI" lets a model on your machine answer by querying the graph (task tools and line-item search; read-only Cypher with LM Studio models) and lighting cells on the map, with every action listed. Two engines: Chrome's built-in model (Gemma 4 in current Chrome; check `chrome://on-device-internals`, where Broker State shows `gemma4_component` Ready), or any model loaded in LM Studio, which `cellwise web` reaches through its `/llm/` route (`--llm-url`, default `http://127.0.0.1:1235`; only addresses on this machine are accepted). LM Studio's server usually listens on port 1234: set it to 1235 in LM Studio's server settings, or run `cellwise web --llm-url http://127.0.0.1:1234`.
 
 [AGENTS.md](AGENTS.md) has the exact command and arguments that worked. Any MCP client works the same way; there is no cloud model and no key to enter.
 
 ![The Schema tab: every kind of node and how they link, read live from Relate](docs/images/graph-schema.png)
 
-**Caches, in the browser's Relate store:** a conversation's first question is kept with the model and a fingerprint of the graph (its files and locks), so asking it again answers at once, and a changed file or lock means a fresh run. Line-item vectors are kept too, so search is ready on the next visit. "Forget them" on the page clears everything.
+**Caches, in the browser's Relate store:** a conversation's first question is kept with the model and a fingerprint of the graph (every file's contents, and the locks), so asking it again answers at once, and a changed file or lock means a fresh run. Line-item vectors are kept too, so search is ready on the next visit. "Forget them" on the page clears everything.
+
+**The `relate` command** (for the raw Cypher checks in JUDGES.md, `.mcp.json`'s `relate` server and Neo4j Browser; optional, everything else works without it): `curl -sSfL https://relatedb.ai/install.sh | bash`.
 
 **In Neo4j Browser:** run `make neo4j-browser`, open https://browser.neo4j.io, connect to `bolt://localhost:7687` and choose "No authentication".
 
 ## Where the data lives
 
-- **`data/el-paso/`** is the persistent Relate store (directory mode, JSON codec). It holds the El Paso Window Rock cost estimate from the public Enron spreadsheet corpus (2001): 71 cells, 32 `FEEDS` links, and its decisions and edits.
+- **`data/el-paso/`** is the persistent Relate store (directory mode, JSON codec). It holds the El Paso Window Rock cost estimate from the public Enron spreadsheet corpus (2001): 71 cells and 32 `FEEDS` links. Decisions and edits are added to it by `cellwise demo` (and removed by `cellwise reset-demo`).
 - **`data/el-paso.cells.json`** is the workbook the store was built from.
 - **`web/data/folder/`** holds the four Enron cost estimates the page opens with (two copies of the El Paso estimate, Sun Devil, and the Mainline Expansion).
 - **In a visitor's browser:** files they add and locks they set live in a Relate store in the browser's private file system (`opfs://cellwise`). It never leaves their machine; "Forget them" on the page clears it.
@@ -156,6 +159,7 @@ All numbers below are read from `eval/results*.json`; `python eval/run.py --chec
 
 **Limits, stated plainly:**
 - **The pre-registered rule was not met.** The headline may lead only if Cellwise's safe-edit rate is within 10 points of the baseline; it isn't. The Cellwise agent asks before it writes. Told yes, it made <!--fact:yes.families.B.F4.correct-->19<!--/fact--> of 24 safe edits, against 24 of 24 without Cellwise.
+- **Requested input changes (the F2 controls): Cellwise made none.** With Cellwise <!--fact:run2.families.B.F2_control.correct-->0<!--/fact--> of <!--fact:run2.families.B.F2_control.n-->6<!--/fact--> against <!--fact:run2.families.A.F2_control.correct-->5<!--/fact--> of 6 without (run 2; run 1: <!--fact:families.B.F2_control.correct-->0<!--/fact--> against <!--fact:families.A.F2_control.correct-->6<!--/fact-->). It previewed the change and stopped to ask.
 - **Arm A couldn't read the four largest workbooks:** they overflowed the 32,768-token context (<!--fact:run2.errors.A.context_overflow-->12<!--/fact--> runs in run 2). An overflowed run makes no claim and so counts as "not risky", which flatters arm A's rate.
 - **Run 2 is a second look at the same tasks,** so it may overfit them. Every change between the runs is in the git history.
 - **The hand audit of a 10% sample (seed 20261205) is not yet done.**

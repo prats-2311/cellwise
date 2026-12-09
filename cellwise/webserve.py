@@ -28,7 +28,18 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             return self._relay("POST")
         self.send_error(405)
 
+    def _from_this_machine(self) -> bool:
+        # another website open in the browser must not reach the local model through this page's route
+        host = (self.headers.get("Host") or "").rsplit(":", 1)[0].strip("[]")
+        if host not in {h.strip("[]") for h in LOCAL_HOSTS}:
+            return False
+        origin = self.headers.get("Origin")
+        return origin is None or urllib.parse.urlparse(origin).hostname in {h.strip("[]") for h in LOCAL_HOSTS}
+
     def _relay(self, method: str):
+        if not self._from_this_machine():
+            self.send_error(403, "the model route answers only pages served from this machine")
+            return
         body = self.rfile.read(int(self.headers.get("Content-Length") or 0)) if method == "POST" else None
         req = urllib.request.Request(self.llm_url + self.path[len("/llm"):], data=body, method=method,
                                      headers={"Content-Type": self.headers.get("Content-Type", "application/json")})

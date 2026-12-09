@@ -25,6 +25,8 @@ Then `.venv/bin/cellwise reset-demo` puts the demo store back; `git status` is c
 
 ## Claims and where to check them
 
+The checks that start with `relate` need the Relate command: `curl -sSfL https://relatedb.ai/install.sh | bash`. The rest need only `make install`.
+
 | Claim | Check |
 |---|---|
 | The store is persistent and committed: directory mode, JSON codec | `data/el-paso/` (a readable `graph.json`), `relate --database data/el-paso --read-only "MATCH (c:Cell) RETURN count(c) AS cells"` |

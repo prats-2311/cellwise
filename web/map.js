@@ -280,7 +280,9 @@ async function main() {
       for (const [q, params] of statements) store.write(q, params);
     }
     for (const c of cells) state.cellMap.set(c.key, c);
-    state.books.push({ id: bid, title, short: short || clip(title.replace(/\.(xlsx|xlsm|xls|json)$/i, '').replace(/\.cells$/, ''), 14), cells: cells.length, edges: edges.length, sheets, saved: persist || !!id?.startsWith('f') });
+    let fp = 2166136261;  // FNV-1a over every cell's address, formula and value: the file's content fingerprint
+    for (const c of cells) for (const ch of `${c.key}|${c.formula ?? ''}|${c.num ?? ''}|${c.text ?? ''};`) { fp ^= ch.charCodeAt(0); fp = Math.imul(fp, 16777619) >>> 0; }
+    state.books.push({ id: bid, fp, title, short: short || clip(title.replace(/\.(xlsx|xlsm|xls|json)$/i, '').replace(/\.cells$/, ''), 14), cells: cells.length, edges: edges.length, sheets, saved: persist || !!id?.startsWith('f') });
     nextId = Math.max(nextId, Number(/^f(\d+)$/.exec(bid)?.[1] || 0));
   }
 
@@ -773,7 +775,7 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
   // ---- the answer cache: first questions, keyed by model, question and the graph they were asked of ----
   const answers = new Map();  // when the saved store is off
   async function cacheKey(question) {
-    const sig = JSON.stringify([state.books.map((b) => [b.id, b.cells, b.edges]),
+    const sig = JSON.stringify([state.books.map((b) => [b.id, b.fp, b.edges]),
       run('MATCH (d:Decision)-[:ABOUT]->(c:Cell) RETURN c.key AS k, d.note AS n ORDER BY k')]);
     const text = `${ai.choice}|${question.trim().toLowerCase().replace(/\s+/g, ' ')}|${sig}`;
     const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));

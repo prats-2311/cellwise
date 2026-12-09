@@ -67,3 +67,18 @@ def test_no_model_server_is_a_clear_502_not_a_hang(tmp_path):
 def test_only_a_model_server_on_this_machine_is_allowed(tmp_path):
     with pytest.raises(ValueError):
         make_server(tmp_path, 0, llm_url="https://api.example.com")
+
+
+def test_another_website_cannot_use_the_model_route(tmp_path, llm):
+    web = serve(make_server(tmp_path, 0, llm_url=llm))
+    def post(headers):
+        req = urllib.request.Request(f"{web}/llm/v1/chat/completions", method="POST",
+                                     data=json.dumps({"messages": [{"role": "user", "content": "x"}]}).encode(),
+                                     headers={"Content-Type": "application/json", **headers})
+        return urllib.request.urlopen(req)
+    assert post({}).status == 200  # the page itself, same origin
+    assert post({"Origin": web}).status == 200
+    for bad in ({"Origin": "https://evil.example"}, {"Host": "evil.example"}):
+        with pytest.raises(urllib.error.HTTPError) as e:
+            post(bad)
+        assert e.value.code == 403
