@@ -334,6 +334,7 @@ def test_cryptic_labels_are_explained_in_plain_words(server, tmp_path):
 class ScriptedModel(http.server.BaseHTTPRequestHandler):
     """A stand-in for LM Studio: one read query, one map highlight, then the answer."""
     seen_tools = []
+    calls = 0
 
     def log_message(self, *a):
         pass
@@ -342,6 +343,7 @@ class ScriptedModel(http.server.BaseHTTPRequestHandler):
         self._send({"data": [{"id": "qwen/qwen3.6-35b-a3b"}, {"id": "text-embedding-nomic"}]})
 
     def do_POST(self):
+        ScriptedModel.calls += 1
         body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         if body.get("tools"):
             ScriptedModel.seen_tools = [t["function"]["name"] for t in body["tools"]]
@@ -532,3 +534,26 @@ def test_bare_addresses_from_the_tool_become_chips_and_quotes_are_dropped(ai_ser
     out = json.loads(poll(ai_server, "ai:Show me the bare moves", expr, tmp_path / "p"))
     assert out["cells"] == ["El Paso AP17", "El Paso BR17"]
     assert out["headline"] == "It moved El Paso AL32 along."  # no stray quote marks around the chip
+
+
+@needs_node
+def test_a_first_question_asked_again_comes_from_the_cache_until_the_graph_changes(ai_server, tmp_path):
+    profile = tmp_path / "p"
+    done = "(m => m.dataset.aiTurns === '1' && (document.querySelector('.ai-msg.bot').dataset.cached || 'fresh'))(document.querySelector('#map'))"
+    assert poll(ai_server, "ai:How many files are there?", done, profile) == "fresh"
+    calls = ScriptedModel.calls
+    label = ("(m => m.dataset.aiTurns === '1' && JSON.stringify({cached: !!document.querySelector('.ai-msg.bot').dataset.cached,"
+             " label: document.querySelector('.ai-trace-label').textContent, headline: document.querySelector('.ans-headline').innerText}))(document.querySelector('#map'))")
+    again = json.loads(poll(ai_server, "ai:how many  files are there?", label, profile))  # same question, other spacing and case
+    assert again["cached"] and again["label"].startswith("Saved answer · from") and again["headline"] == "There are 4 files."
+    assert ScriptedModel.calls == calls  # the model was not asked at all
+    assert poll(ai_server, "book:el-paso-a,lock:L20,ai:How many files are there?", done, profile) == "fresh"  # a lock changes the graph
+    assert ScriptedModel.calls > calls
+
+
+@needs_node
+def test_line_item_vectors_are_kept_for_the_next_visit(server, tmp_path):
+    profile = tmp_path / "p"
+    ready = "(m => m.dataset.search === 'ready' && (m.dataset.vectorsRestored || '0'))(document.querySelector('#map'))"
+    assert poll(server, "", ready, profile) == "0"
+    assert poll(server, "", ready, profile) == "181"

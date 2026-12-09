@@ -347,19 +347,44 @@ async function main() {
   }
 
   // ---- search by meaning: line items embedded in this tab ----------------------------------------------
+  const EMBED_MODEL = 'all-MiniLM-L6-v2';
+  function buildIndexes() {
+    for (const ix of ['item_vec', 'item_text']) { try { run(`DROP INDEX ${ix} IF EXISTS`); } catch { /* first time */ } }
+    run(Q.vecIndex);
+    run(Q.textIndex);
+  }
+  // vectors saved on an earlier visit: no model needed to put them back
+  async function restoreVectors() {
+    const todo = run(Q.todoItems);
+    if (!todo.length || !store.ok) return 0;
+    let rows = [];
+    try { rows = await store.run('MATCH (e:Embedding {model: $m}) WHERE e.name IN $names RETURN e.name AS name, e.v AS v', { m: EMBED_MODEL, names: todo.map((r) => r.name) }); } catch { rows = []; }
+    rows = rows.filter((r) => Array.isArray(r.v) && r.v.length === DIMS);
+    if (rows.length) { run(Q.setVectors, { rows }); buildIndexes(); }
+    state.vectorsRestored = (state.vectorsRestored || 0) + rows.length;
+    root.setAttribute('data-vectors-restored', String(state.vectorsRestored));
+    return rows.length;
+  }
   async function embedItems() {
     const todo = run(Q.todoItems);
     if (!todo.length || !state.embed) return;
     const vectors = await state.embed(todo.map((r) => r.name));
-    run(Q.setVectors, { rows: todo.map((r, i) => ({ name: r.name, v: vectors[i] })) });
-    for (const ix of ['item_vec', 'item_text']) { try { run(`DROP INDEX ${ix} IF EXISTS`); } catch { /* first time */ } }
-    run(Q.vecIndex);
-    run(Q.textIndex);
+    const rows = todo.map((r, i) => ({ name: r.name, v: vectors[i] }));
+    run(Q.setVectors, { rows });
+    buildIndexes();
+    if (store.ok) {  // keep them for the next visit; finished before search is called ready
+      for (let i = 0; i < rows.length; i += 100) {
+        try { await store.run('UNWIND $rows AS r MERGE (e:Embedding {name: r.name, model: $m}) SET e.v = r.v', { m: EMBED_MODEL, rows: rows.slice(i, i + 100) }); }
+        catch (e) { console.warn('[cellwise] could not keep vectors', e.message); break; }
+      }
+    }
+    state.vectorsComputed = (state.vectorsComputed || 0) + rows.length;
   }
 
   async function enableSearch() {
     root.setAttribute('data-search', 'loading');
     try {
+      await restoreVectors();
       state.embed = await loadEmbedder();
       await embedItems();
       root.setAttribute('data-search', 'ready');
@@ -745,10 +770,36 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
     root.removeAttribute('data-ai');
   }
 
-  async function askLocal(question) {
+  // ---- the answer cache: first questions, keyed by model, question and the graph they were asked of ----
+  const answers = new Map();  // when the saved store is off
+  async function cacheKey(question) {
+    const sig = JSON.stringify([state.books.map((b) => [b.id, b.cells, b.edges]),
+      run('MATCH (d:Decision)-[:ABOUT]->(c:Cell) RETURN c.key AS k, d.note AS n ORDER BY k')]);
+    const text = `${ai.choice}|${question.trim().toLowerCase().replace(/\s+/g, ' ')}|${sig}`;
+    const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+    return [...new Uint8Array(hash)].map((b) => b.toString(16).padStart(2, '0')).join('');
+  }
+  async function cacheGet(key) {
+    if (!store.ok) return answers.get(key) || null;
+    try { const r = (await store.run('MATCH (a:Answer {key: $key}) RETURN a.payload AS payload', { key }))[0]; return r ? JSON.parse(r.payload) : null; } catch { return null; }
+  }
+  function cachePut(key, payload) {
+    if (!store.ok) { answers.set(key, payload); return; }
+    store.write('MERGE (a:Answer {key: $key}) SET a.payload = $payload, a.question = $q, a.model = $m, a.at = $at',
+      { key, payload: JSON.stringify(payload), q: payload.question, m: payload.model, at: payload.at });
+  }
+  const ago = (iso) => {
+    const s2 = Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000);
+    return s2 < 90 ? 'just now' : s2 < 5400 ? `${Math.round(s2 / 60)} minutes ago` : s2 < 129600 ? `${Math.round(s2 / 3600)} hours ago` : `${Math.round(s2 / 86400)} days ago`;
+  };
+
+  async function askLocal(question, { fresh = false } = {}) {
     if (!question.trim()) return;
     await openAI();
     if (!ai.choice) return;
+    const cacheable = !ai.history.length && !ai.summary && !ai.chromeSession;
+    const key = cacheable ? await cacheKey(question) : null;
+    const hit = key && !fresh ? await cacheGet(key) : null;
     const log = ai.panel.querySelector('.ai-log');
     const scroll = ai.panel.querySelector('.ai-scroll');
     ai.panel.querySelector('.ai-empty').hidden = true;
@@ -763,9 +814,11 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
     let n = 0;
     const lit = [];
     let lastData = null;
+    const stepLog = [];
     ai.lastShown = '';
     const onStep = (s) => {
       n += 1;
+      stepLog.push({ tool: s.tool, label: s.label, args: s.args, result: s.result });
       if (DATA_TOOLS.includes(s.tool) && !s.result?.error && Object.keys(s.result || {}).some((k) => k !== 'note')) lastData = s;  // a repeat's note is not data
       if (s.tool === 'show_on_map') lit.push(...asList(s.args?.cells).map((k) => resolveCell(k)).filter(Boolean));
       const meta = s.result?.error ? 'retried' : s.result?.total !== undefined ? `${s.result.total} row${s.result.total === 1 ? '' : 's'}`
@@ -779,8 +832,14 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
       scroll.scrollTop = scroll.scrollHeight;
     };
     try {
+      if (hit) {  // asked before, of this same graph: show the saved answer
+        hit.steps.forEach(onStep);
+        if (lit.length) showHits([...new Set(lit)]);
+        ai.summary = `Q: ${question}\nA: ${hit.answer}`;  // so a follow-up still has the context
+        turn.setAttribute('data-cached', hit.at);
+      }
       const tools = toolsFor(ai.choice);
-      const { answer, messages, session, stopped } = ai.choice === 'chrome'
+      const { answer, messages, session, stopped } = hit ? { answer: hit.answer } : ai.choice === 'chrome'
         ? await askChrome({ question, tools, context: aiContext(), session: ai.chromeSession, onStep, onProgress: (p) => { label.textContent = `Chrome is getting its model ready · ${Math.round(p * 100)}%`; } })
         : await askAI({ question, model: ai.choice.replace(/^lmstudio:/, ''), tools, history: ai.history, context: aiContext(), onStep });
       if (messages) ai.history = messages.slice(-24);
@@ -804,12 +863,16 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
         return;
       }
       label.textContent = 'Organising the answer';
-      let sa = null;
-      try {
-        sa = ai.choice === 'chrome' ? await structureChrome({ question, answer: clean(answer || '') })
-          : await structureLM({ model: ai.choice.replace(/^lmstudio:/, ''), question, answer: clean(answer || '') });
-      } catch { sa = null; }
-      label.textContent = n ? `Explored the graph · ${n} step${n > 1 ? 's' : ''}` : 'Answered without exploring';
+      let sa = hit ? hit.sa : null;
+      if (!hit) {
+        try {
+          sa = ai.choice === 'chrome' ? await structureChrome({ question, answer: clean(answer || '') })
+            : await structureLM({ model: ai.choice.replace(/^lmstudio:/, ''), question, answer: clean(answer || '') });
+        } catch { sa = null; }
+        if (key) cachePut(key, { question, model: ai.choice, at: new Date().toISOString(), answer, sa, steps: stepLog.map((x) => ({ ...x, result: JSON.parse(JSON.stringify(x.result ?? null)) })) });
+      }
+      label.textContent = hit ? `Saved answer · from ${ago(hit.at)} · ${n} step${n === 1 ? '' : 's'}`
+        : n ? `Explored the graph · ${n} step${n > 1 ? 's' : ''}` : 'Answered without exploring';
       const refs = [];
       const named = [];
       richText(answer || '', named);  // the cells the model's own answer names
@@ -840,8 +903,8 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
         try { await navigator.clipboard.writeText(plain); copy.textContent = 'Copied'; } catch { copy.textContent = 'Copy failed'; }
         setTimeout(() => { copy.textContent = 'Copy'; }, 1800);
       });
-      const again = el('button', { type: 'button', className: 'ai-act', title: 'Ask the same question again', text: 'Ask again' });
-      again.addEventListener('click', () => askLocal(question));
+      const again = el('button', { type: 'button', className: 'ai-act', title: 'Run the question again, fresh', text: hit ? 'Ask fresh' : 'Ask again' });
+      again.addEventListener('click', () => { if (hit) newChatKeepLog(); askLocal(question, { fresh: true }); });
       turn.append(el('div', { className: 'ai-acts' }, [copy, again]));
       turn.setAttribute('data-state', 'done');
       turn.setAttribute('data-engine', ai.choice === 'chrome' ? 'chrome' : 'lmstudio');
@@ -897,6 +960,12 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
     ai.chromeSession?.destroy?.();
     ai.chromeSession = null;
     sayLocal(`Compacted ${turns.length} messages. The model keeps the questions and answers, not the steps.`);
+  }
+  function newChatKeepLog() {  // a fresh run of a saved first question: start the model's context over
+    ai.history = [];
+    ai.summary = '';
+    ai.chromeSession?.destroy?.();
+    ai.chromeSession = null;
   }
   function newChat() {
     ai.history = [];
@@ -999,6 +1068,7 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
     try {
       for (const file of files) addBook(await parseWorkbookBuffer(file.name, await file.arrayBuffer()), { title: file.name, persist: store.ok });
       recheck();
+      await restoreVectors();
       await embedItems();
       renderSaved();
       ui.status.textContent = `Added ${files.length} file${files.length > 1 ? 's' : ''}. Nothing left this tab.`;
@@ -1648,7 +1718,8 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
         engine('Relate graph in this tab', true, `WebAssembly. ${run('MATCH (n) RETURN count(n) AS n')[0].n.toLocaleString('en-US')} nodes, ${run('MATCH ()-[r]->() RETURN count(r) AS n')[0].n.toLocaleString('en-US')} relationships.`),
         engine('Saved store', store.ok, store.ok ? 'Relate on the browser\'s private file system (opfs://cellwise), in a worker. Files you add and numbers you lock live here.' : `Not available here (${store.reason}).`),
         engine('Language model', search === 'ready', search === 'ready' ? 'all-MiniLM-L6-v2, running in this tab. No text leaves the machine.' : search === 'loading' ? 'Loading in this tab…' : 'Off.'),
-        engine('Vector index', vecs > 0, `item_vec: ${vecs.toLocaleString('en-US')} line items, 384 dimensions, cosine.`),
+        engine('Vector index', vecs > 0, `item_vec: ${vecs.toLocaleString('en-US')} line items, 384 dimensions, cosine.${state.vectorsRestored ? ` ${state.vectorsRestored.toLocaleString('en-US')} restored from this browser, ${(state.vectorsComputed || 0).toLocaleString('en-US')} computed now.` : ''}`),
+        engine('Answer cache', store.ok, store.ok ? 'First questions are kept in this browser with the graph they were asked of; a change to the files or a lock means a fresh run.' : 'Off, without the saved store.'),
         engine('Full-text index', vecs > 0, 'item_text: line item names.'),
       ]),
       forget);

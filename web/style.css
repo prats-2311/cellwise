@@ -1248,3 +1248,4 @@ body.graph-app[data-ai-open] .map-side { display: none; }
 .ai-stopped b { font-size: 14.5px; }
 .ai-stopped p { margin: 4px 0 10px; font-size: 14px; color: var(--ink-soft); }
 .ai-stopped .btn { min-height: 36px; padding: 0 14px; font-size: 14px; border-radius: 8px; }
+.ai-msg.bot[data-cached] .ai-trace { background: #e7eef8; color: #2d4f7c; }
