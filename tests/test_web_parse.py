@@ -15,8 +15,7 @@ WEB = ROOT / "web"
 NODE = shutil.which("node")
 XLS = ROOT / "data" / "enron-sample" / "el-paso-window-rock-2001.xls"
 
-needs_node = pytest.mark.skipif(NODE is None or not (ROOT / "node_modules" / "xlsx").exists(),
-                                reason="needs node and node_modules/xlsx")
+needs_node = pytest.mark.skipif(NODE is None, reason="needs node")  # xlsx is the page's vendored copy
 
 
 def js_build(path):

@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import XLSX from 'xlsx';
+import * as XLSX from '../../web/vendor/xlsx.mjs';  // the copy the page itself uses
 import { buildWorkbook } from '../../web/parse.js';
 
 const [src] = process.argv.slice(2);
