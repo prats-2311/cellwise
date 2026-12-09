@@ -128,7 +128,7 @@ The page works with no network: the Relate WebAssembly engine and the fonts are 
   - the 40 frozen tasks and their 24 workbooks;
   - every run's full transcript (`runs/`, `runs-2/`, `runs-yes/`);
   - the results (`results*.json`).
-- **Workbooks:** only the public Enron corpus (CC0), from its "nuix" cleaned subset. No personal data is used.
+- **Workbooks:** only the public Enron corpus (CC0), from its "nuix" cleaned subset. File names keep the corpus's own mailbox names; a phone and a pager number found in one workbook were redacted ([eval/REDACTIONS.md](eval/REDACTIONS.md)).
 
 ## Results
 
