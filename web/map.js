@@ -177,7 +177,26 @@ async function main() {
     askPane: root.querySelector('[data-pane="ask"]'),
     status: root.querySelector('.map-status'),
   };
-  const state = { books: [], active: null, selected: null, smells: [], problems: new Map(), cellMap: new Map(), lit: new Set() };
+  const initialScript = new URLSearchParams(location.search).get('map');  // read before any view writes the URL
+  const state = { answer: null, restoring: true, books: [], active: null, selected: null, smells: [], problems: new Map(), cellMap: new Map(), lit: new Set() };
+
+  // ---- the address bar: every view is a URL, so refresh, Back and a shared link all land here ----------
+  function scriptNow() {
+    const parts = [];
+    if (state.active) parts.push(`book:${state.active}`);
+    if (state.selected) parts.push(`select:${addrOf(state.selected)}`);
+    if (state.answer) parts.push(state.answer);
+    return parts.join(',');
+  }
+  function syncUrl(push) {
+    if (state.restoring) return;
+    const params = new URLSearchParams(location.search);
+    const script = scriptNow();
+    if ((params.get('map') || '') === script) return;
+    if (script) params.set('map', script); else params.delete('map');
+    const qs = params.toString();
+    history[push ? 'pushState' : 'replaceState']({ map: script }, '', `${location.pathname}${qs ? `?${qs}` : ''}#map`);
+  }
 
   // ---- loading ---------------------------------------------------------------------------------
   let nextId = 0;
@@ -298,6 +317,8 @@ async function main() {
   async function search(text) {
     if (!state.embed || !text.trim()) return;
     tab('ask');
+    state.answer = `search:${text.trim()}`;
+    syncUrl(false);
     const [v] = await state.embed([text]);
     const words = text.replace(/[^\p{L}\p{N}\s]/gu, ' ').trim();
     const meaning = run(Q.byMeaning, { v }).filter((r) => r.score >= 0.65);
@@ -455,9 +476,13 @@ async function main() {
     renderFiles();
     renderSchema();
     showCell(null);
+    syncUrl(true);
   }
 
   function askPair(a, b) {
+    if (!state.books.some((x) => x.id === a) || !state.books.some((x) => x.id === b)) return;
+    state.answer = `pair:${a}|${b}`;
+    syncUrl(false);
     const title = (id) => state.books.find((x) => x.id === id)?.title || id;
     const cypher = Q.pair.replace('$a', `'${a}'`).replace('$b', `'${b}'`);
     tab('ask');
@@ -568,6 +593,7 @@ async function main() {
     renderFiles();
     renderSchema();
     showCell(null);
+    syncUrl(true);
   }
 
   function light(keys, focus = null) {
@@ -593,6 +619,7 @@ async function main() {
     node?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
     showCell(key, { totals: down.filter((r) => r.total).map((r) => r.key), inputs: up.filter((r) => r.input).map((r) => r.key) });
     tab('cell');
+    syncUrl(true);
   }
 
   function cellLink(k) {
@@ -684,7 +711,10 @@ async function main() {
 
   function ask(id) {
     const q = QUESTIONS.find((x) => x.id === id);
+    if (!q) return;
     tab('ask');
+    state.answer = `ask:${id}`;
+    syncUrl(false);
     askBox.list.querySelectorAll('.question').forEach((b) => b.toggleAttribute('aria-pressed', b.dataset.q === id));
     if (q.needs === 'vectors' && root.getAttribute('data-search') !== 'ready') {
       askBox.out.replaceChildren(el('p', { className: 'pane-empty', text: 'The language model is still loading in this tab. Ask again in a moment.' }));
@@ -713,6 +743,8 @@ async function main() {
 
   function runCypher(text) {
     tab('ask');
+    state.answer = `cypher:${text}`;
+    syncUrl(false);
     askBox.editor.value = text;
     try {
       showAnswer({ text: 'Your query' }, run(text, state.selected ? { key: state.selected } : null));
@@ -781,24 +813,51 @@ async function main() {
   tab('ask');
   ui.status.textContent = `${state.books.length} files, ${run('MATCH (c:Cell) RETURN count(c) AS n')[0].n.toLocaleString('en-US')} cells, built into Relate in this tab. Nothing uploaded.`;
   renderSaved();
-  root.setAttribute('data-map-ready', 'true');
   const searchReady = enableSearch();
 
-  const script = new URLSearchParams(location.search).get('map');
-  for (const step of (script || '').split(/,(?=(?:book|select|lock|ask|pair|cypher|search|add):)/).filter(Boolean)) {
-    const i = step.indexOf(':');
-    const verb = step.slice(0, i), arg = step.slice(i + 1);
-    const inActive = (addr) => [...state.cellMap.keys()].find((k) => k.startsWith(`${state.active}::`) && addrOf(k) === addr);
-    if (verb === 'add') {
-      const buf = await fetch(arg).then((r) => r.arrayBuffer());
-      await addFiles([{ name: arg.split('/').pop(), arrayBuffer: async () => buf }]);
-    } else if (verb === 'search') { await searchReady; await search(arg); } else if (verb === 'ask' && arg === 'alike') { await searchReady; ask(arg); } else if (verb === 'book') showFlow(arg);
-    else if (verb === 'select' && inActive(arg)) select(inActive(arg));
-    else if (verb === 'lock' && inActive(arg)) lock(inActive(arg));
-    else if (verb === 'ask') ask(arg);
-    else if (verb === 'pair') askPair(...arg.split('|'));
-    else if (verb === 'cypher') runCypher(arg);
+  async function applyScript(script) {
+    state.restoring = true;
+    try {
+      for (const step of (script || '').split(/,(?=(?:book|select|lock|ask|pair|cypher|search|add):)/).filter(Boolean)) {
+        const i = step.indexOf(':');
+        const verb = step.slice(0, i), arg = step.slice(i + 1);
+        const inActive = (addr) => [...state.cellMap.keys()].find((k) => k.startsWith(`${state.active}::`) && addrOf(k) === addr);
+        if (verb === 'add') {
+          const buf = await fetch(arg).then((r) => r.arrayBuffer());
+          await addFiles([{ name: arg.split('/').pop(), arrayBuffer: async () => buf }]);
+        } else if (verb === 'search') { await searchReady; await search(arg); }
+        else if (verb === 'ask' && arg === 'alike') { await searchReady; ask(arg); }
+        else if (verb === 'book') showFlow(arg);
+        else if (verb === 'select' && inActive(arg)) select(inActive(arg));
+        else if (verb === 'lock' && inActive(arg)) lock(inActive(arg));
+        else if (verb === 'ask') ask(arg);
+        else if (verb === 'pair') askPair(...arg.split('|'));
+        else if (verb === 'cypher') runCypher(arg);
+      }
+    } finally {
+      state.restoring = false;
+    }
   }
+
+  function clearAnswer() {
+    state.answer = null;
+    askBox.out.replaceChildren();
+    askBox.list.querySelectorAll('.question').forEach((b) => b.removeAttribute('aria-pressed'));
+  }
+
+  window.addEventListener('popstate', async () => {
+    const script = new URLSearchParams(location.search).get('map') || '';
+    if (script === scriptNow()) return;  // only the section anchor changed
+    state.restoring = true;
+    clearAnswer();
+    showFolder();
+    await applyScript(script);
+    root.setAttribute('data-restored', script);
+  });
+
+  await applyScript(initialScript);
+  history.replaceState({ map: scriptNow() }, '', location.href);
+  root.setAttribute('data-map-ready', 'true');
 }
 
 main().catch((e) => {

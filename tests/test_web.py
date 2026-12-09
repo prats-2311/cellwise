@@ -125,7 +125,7 @@ def test_the_page_works_with_no_network(server, tmp_path):
     dom = p.stdout
     assert 'data-ready="true"' in dom and "71 cells" in dom and 'data-total="N32"' in dom, dom[-1500:]
     assert 'data-replay-ready="true"' in dom and 'data-map-ready="true"' in dom
-    for f in ("index.html", "app.js", "replay.js", "map.js", "engine.js", "embed.js", "store-worker.js", "parse.js", "style.css"):
+    for f in ("index.html", "app.js", "replay.js", "map.js", "nav.js", "engine.js", "embed.js", "store-worker.js", "parse.js", "style.css"):
         text = (WEB / f).read_text()
         assert "https://cdn" not in text and "fonts.googleapis" not in text, f
 
@@ -248,3 +248,38 @@ def test_lines_that_mean_the_same_under_different_names_are_found_across_files(s
     table = "document.querySelector('.question[aria-pressed]') && document.querySelector('.answer-table')?.innerText"
     out = poll(server, "ask:alike", table, tmp_path / "p")
     assert out and "reads like" in out.lower(), out[:800]
+
+
+CLICK = "(el => el && el.dispatchEvent(new MouseEvent('click', {bubbles: true})))"
+
+
+@needs_node
+def test_every_click_is_in_the_url_so_a_refresh_and_back_keep_your_place(server, tmp_path):
+    # click a file, then a number: the address bar records both
+    clicks = (f"(m => {{ if (!m.dataset.mapReady) return ''; if (!window.__done) {{ window.__done = 1;"
+              f" {CLICK}(document.querySelector('.book-node[data-book=\"sun-devil\"]'));"
+              f" {CLICK}(document.querySelector('.node[data-addr=\"L46\"]')); }}"
+              f" return decodeURIComponent(location.search + location.hash); }})(document.querySelector('#map'))")
+    url = poll(server, "", clicks, tmp_path / "p")
+    assert "book:sun-devil" in url and "select:L46" in url, url
+    # the same address, opened fresh, lands on the same file and number
+    from urllib.parse import quote
+    script = url.split("map=", 1)[1].split("#")[0]
+    back = poll(server, script, f"{READY} && JSON.stringify([document.querySelector('#map').dataset.view,"
+                " document.querySelector('.node[data-selected]')?.dataset.addr])", tmp_path / "p2")
+    assert back == '["flow","L46"]', back
+    # in the same tab, Back steps to the file without the number, then to the folder
+    book, l46 = "document.querySelector('.book-node[data-book=sun-devil]')", "document.querySelector('.node[data-addr=L46]')"
+    steps = ("(m => { if (!m.dataset.mapReady) return ''; const w = window; w.__n = (w.__n || 0) + 1;"
+             f" if (w.__n === 1) {{ {CLICK}({book}); {CLICK}({l46}); history.back(); return ''; }}"
+             " if (w.__n === 3) { w.__first = JSON.stringify([m.dataset.view, !!document.querySelector('.node[data-selected]')]);"
+             " history.back(); return ''; }"
+             " if (w.__n === 5) return w.__first + ' ' + JSON.stringify([m.dataset.view]); return ''; })(document.querySelector('#map'))")
+    assert poll(server, "", steps, tmp_path / "p3") == '["flow",false] ["folder"]'
+
+
+@needs_node
+def test_the_nav_marks_the_section_you_are_in(server, tmp_path):
+    expr = ("(() => { const a = document.querySelector('.bar nav a[aria-current]'); if (!window.__s) { window.__s = 1;"
+            " document.querySelector('#results').scrollIntoView(); return ''; } return a && a.getAttribute('href'); })()")
+    assert poll(server, "", expr, tmp_path / "p") == "#results"

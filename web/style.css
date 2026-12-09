@@ -603,6 +603,7 @@ html { scroll-behavior: smooth; }
   padding: 6px 0; border-bottom: 2px solid transparent; transition: border-color 160ms ease;
 }
 .bar nav a:hover { border-bottom-color: var(--ink); }
+.bar nav a[aria-current] { border-bottom-color: var(--held); color: var(--held); font-weight: 700; }
 
 main > section { max-width: 1440px; margin: 0 auto; padding: 0 var(--margin); }
 
