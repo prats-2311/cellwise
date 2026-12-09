@@ -1199,3 +1199,12 @@ body[data-ai-open] .map.app { margin-right: 452px; }
 body[data-ai-open] .graph-app .map-shell, body.graph-app[data-ai-open] .map-shell { grid-template-columns: 240px minmax(0, 1fr); }
 body.graph-app[data-ai-open] .map-side { display: none; }
 .ai-input { overflow: hidden; min-height: 26px; }
+.ai-composer { position: relative; }
+.ai-slash { position: absolute; left: 0; right: 0; bottom: calc(100% + 8px); padding: 6px; background: #fff; border-radius: 12px;
+  box-shadow: 0 0 0 1px rgba(21, 33, 27, 0.08), 0 12px 32px rgba(21, 33, 27, 0.16); display: grid; gap: 2px; z-index: 6; }
+.ai-slash[hidden] { display: none; }
+.ai-slash-item { display: grid; gap: 1px; text-align: left; font: inherit; border: 0; border-radius: 8px; background: transparent; padding: 8px 10px; cursor: pointer; color: var(--ink); }
+.ai-slash-item b { font-family: var(--code-face); font-size: 13px; font-weight: 600; }
+.ai-slash-item span { font-size: 12.5px; color: var(--ink-soft); }
+.ai-slash-item[aria-selected="true"], .ai-slash-item:hover { background: var(--held-field); }
+.ai-msg.bot.note p { margin: 0; font-size: 14px; color: var(--ink-soft); }

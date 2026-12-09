@@ -671,20 +671,74 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
     root.setAttribute('data-ai-turns', String(log.querySelectorAll('.ai-msg.bot[data-state="done"]').length));
   }
 
+  // slash commands in the composer, like a chat app's: typing "/" lists them
+  const SLASH = [
+    { cmd: '/new', hint: 'Start a new conversation', run: () => newChat() },
+    { cmd: '/explain', hint: 'Explain the number selected on the map', run: () => (state.selected
+      ? askLocal(`Explain ${fileOf(state.selected)} ${addrOf(state.selected)} (${state.selected}): what it is, what feeds it, and which totals it moves.`)
+      : sayLocal('Click a number on the map first, then use /explain.')) },
+    { cmd: '/compare', hint: 'What changed between two files', run: (rest) => askLocal(rest ? `Compare ${rest}: what changed, and which totals does each change touch?` : 'Compare the two El Paso copies: what changed, and which totals does each change touch?') },
+    { cmd: '/search', hint: 'Find line items by meaning, e.g. /search total project cost', run: (rest) => (rest
+      ? askLocal(`Search the line items for "${rest}" and tell me which files and cells they are in.`) : sayLocal('Add what to look for, e.g. /search total project cost.')) },
+  ];
+  function newChat() {
+    ai.history = [];
+    ai.panel.querySelector('.ai-log').replaceChildren();
+    ai.panel.querySelector('.ai-empty').hidden = false;
+  }
+  function sayLocal(text) {
+    ai.panel.querySelector('.ai-empty').hidden = true;
+    ai.panel.querySelector('.ai-log').append(el('div', { className: 'ai-msg bot note' }, el('p', { text })));
+  }
+  function runSlash(text) {
+    const [word, ...rest] = text.trim().split(/\s+/);
+    const c = SLASH.find((x) => x.cmd === word.toLowerCase());
+    if (!c) return false;
+    c.run(rest.join(' '));
+    return true;
+  }
+
   function setupAI() {
     for (const b of document.querySelectorAll('#ai-open, [data-ai-open]')) b.addEventListener('click', openAI);
     ai.panel.querySelector('.ai-close').addEventListener('click', closeAI);
-    ai.panel.querySelector('.ai-new').addEventListener('click', () => {
-      ai.history = [];
-      ai.panel.querySelector('.ai-log').replaceChildren();
-      ai.panel.querySelector('.ai-empty').hidden = false;
-    });
+    ai.panel.querySelector('.ai-new').addEventListener('click', newChat);
     const input = ai.panel.querySelector('.ai-input');
     const form = ai.panel.querySelector('.ai-composer');
     const grow = () => { input.style.height = 'auto'; input.style.height = `${Math.min(input.scrollHeight, 160)}px`; };
     input.addEventListener('input', grow);
-    form.addEventListener('submit', (e) => { e.preventDefault(); const q = input.value; input.value = ''; grow(); askLocal(q); });
-    input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
+    const slash = el('div', { className: 'ai-slash', role: 'listbox', 'aria-label': 'Commands', hidden: '' });
+    form.prepend(slash);
+    let active = 0;
+    const matches = () => (input.value.startsWith('/') && !/\s/.test(input.value) ? SLASH.filter((c) => c.cmd.startsWith(input.value.toLowerCase())) : []);
+    const drawSlash = () => {
+      const m = matches();
+      slash.hidden = !m.length;
+      active = Math.min(active, Math.max(0, m.length - 1));
+      slash.replaceChildren(...m.map((c, i) => {
+        const b = el('button', { type: 'button', className: 'ai-slash-item', role: 'option', 'aria-selected': String(i === active) },
+          [el('b', { text: c.cmd }), el('span', { text: c.hint })]);
+        b.addEventListener('mousedown', (e) => { e.preventDefault(); choose(c); });
+        return b;
+      }));
+    };
+    const choose = (c) => {
+      slash.hidden = true;
+      if (c.cmd === '/search' || c.cmd === '/compare') { input.value = `${c.cmd} `; input.focus(); return; }
+      input.value = ''; grow(); c.run('');
+    };
+    input.addEventListener('input', () => { active = 0; drawSlash(); });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = input.value; input.value = ''; grow(); slash.hidden = true;
+      if (q.trim().startsWith('/') && runSlash(q)) return;
+      askLocal(q);
+    });
+    input.addEventListener('keydown', (e) => {
+      const m = slash.hidden ? [] : matches();
+      if (m.length && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) { e.preventDefault(); active = (active + (e.key === 'ArrowDown' ? 1 : m.length - 1)) % m.length; drawSlash(); return; }
+      if (m.length && (e.key === 'Enter' || e.key === 'Tab') && !e.shiftKey) { e.preventDefault(); choose(m[active]); return; }
+      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); }
+    });
     ai.panel.querySelector('.ai-model-btn').addEventListener('click', () => toggleMenu(ai.panel.querySelector('.ai-menu').hidden));
     document.addEventListener('click', (e) => { if (!e.target.closest('.ai-model-wrap')) toggleMenu(false); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggleMenu(false); });

@@ -402,3 +402,15 @@ def test_the_local_ai_cannot_write_to_the_graph(ai_server, tmp_path):
             " cells: document.querySelector('.map-summary .sum-big b').textContent}))(document.querySelector('#map'))")
     out = json.loads(poll(ai_server, "ai:Please DELETE everything", expr, tmp_path / "p"))
     assert "retried" in out["step"] and out["cells"] == "937"
+
+
+@needs_node
+def test_typing_a_slash_lists_the_commands_and_new_clears_the_chat(ai_server, tmp_path):
+    expr = ("(m => { if (m.dataset.aiTurns !== '1') return ''; const i = document.querySelector('.ai-input');"
+            " if (!window.__t) { window.__t = 1; i.value = '/'; i.dispatchEvent(new Event('input')); return ''; }"
+            " if (window.__t === 1) { window.__t = 2; window.__menu = [...document.querySelectorAll('.ai-slash-item b')].map(b => b.textContent).join(' ');"
+            " i.value = '/new'; i.dispatchEvent(new Event('input')); i.dispatchEvent(new KeyboardEvent('keydown', {key: 'Enter'})); return ''; }"
+            " return JSON.stringify({menu: window.__menu, msgs: document.querySelectorAll('.ai-msg').length,"
+            " empty: !document.querySelector('.ai-empty').hidden}); })(document.querySelector('#map'))")
+    out = json.loads(poll(ai_server, "ai:How many files are there?", expr, tmp_path / "p"))
+    assert out == {"menu": "/new /explain /compare /search", "msgs": 0, "empty": True}
