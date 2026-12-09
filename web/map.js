@@ -417,6 +417,13 @@ async function main() {
     const pool = [...state.cellMap.keys()].filter((k) => addrOf(k) === addr && (!books.length || books.some((b) => k.startsWith(`${b.id}::`))));
     return pool[0] || null;
   };
+  // models pass lists loosely: an array, a JSON string, or "a, b"
+  const asList = (v) => {
+    if (Array.isArray(v)) return v.map(String);
+    if (typeof v !== 'string' || !v.trim()) return [];
+    try { const j = JSON.parse(v); if (Array.isArray(j)) return j.map(String); } catch { /* not JSON */ }
+    return v.split(/\s*[,;\n]\s*/).filter(Boolean);
+  };
   const fileOf = (key) => state.books.find((b) => key.startsWith(`${b.id}::`))?.short || '';
   const describe = (key) => { const c = state.cellMap.get(key); return { cell: key, where: `${fileOf(key)} ${addrOf(key)}`, line: itemName(c), value: c?.num ?? c?.text ?? null, formula: c?.formula || null }; };
   const AI_TOOLS = {
@@ -507,14 +514,15 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
     show_on_map: {
       description: 'Light these cells on the map for the person. Pass cell keys.',
       parameters: { type: 'object', properties: { cells: { type: 'array', items: { type: 'string' } } }, required: ['cells'] },
-      label: (a) => `Lit ${(a.cells || []).length} cell${(a.cells || []).length === 1 ? '' : 's'} on the map`,
-      run: async ({ cells }) => {
-        const keys = (cells || []).filter((k) => state.cellMap.has(k));
+      label: (a) => `Lit ${asList(a.cells).length} cell${asList(a.cells).length === 1 ? '' : 's'} on the map`,
+      run: async ({ cells: raw }) => {
+        const cells = asList(raw);
+        const keys = [...new Set(cells.map((k) => resolveCell(k)).filter(Boolean))];
         const sig = [...keys].sort().join('|');
         if (sig && sig === ai.lastShown) return { shown: keys.length, note: 'Already on the map. Do not call show_on_map again; write your answer now.' };
         ai.lastShown = sig;
         if (keys.length) showHits(keys);
-        return { shown: keys.length, unknown: (cells || []).length - keys.length, note: 'Shown. Now write your answer.' };
+        return { shown: keys.length, unknown: cells.length - keys.length, note: 'Shown. Now write your answer.' };
       },
     },
   };
@@ -620,13 +628,16 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
   }
 
   const KIND_LABEL = { changed: 'Changed', moved: 'Moved', agrees: 'Agrees', differs: 'Differs', risk: 'Risk', note: 'Note' };
-  function structuredAnswer(sa, refs) {
+  function structuredAnswer(sa, refs, allowed = null) {
     const parts = [el('p', { className: 'ans-headline' }, richInline(sa.headline, refs))];
     if (sa.findings?.length) {
       parts.push(el('ul', { className: 'ans-findings' }, sa.findings.slice(0, 8).map((f) => el('li', { className: `finding kind-${f.kind}` }, [
         el('div', { className: 'finding-top' }, [el('span', { className: `tag tag-${f.kind}`, text: KIND_LABEL[f.kind] || 'Note' }), el('b', {}, richInline(f.title || '', refs))]),
         ...(f.detail ? [el('p', {}, richInline(f.detail, refs))] : []),
-        ...(f.cells?.length ? [el('div', { className: 'finding-cells' }, f.cells.slice(0, 8).flatMap((c) => richInline(c, refs)))] : []),
+        ...((() => {  // a finding shows only cells the answer or the tools really named
+          const keep = asList(f.cells).filter((c) => { const k = resolveCell(c); return k && (!allowed || allowed.has(k)); }).slice(0, 8);
+          return keep.length ? [el('div', { className: 'finding-cells' }, keep.flatMap((c) => richInline(c, refs)))] : [];
+        })()),
       ]))));
     }
     if (sa.conclusion) parts.push(el('div', { className: 'ans-conclusion' }, [el('b', { text: 'Conclusion' }), el('p', {}, richInline(sa.conclusion, refs))]));
@@ -722,7 +733,7 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
     const onStep = (s) => {
       n += 1;
       if (DATA_TOOLS.includes(s.tool) && !s.result?.error) lastData = s;
-      if (s.tool === 'show_on_map') lit.push(...(s.args.cells || []).filter((k) => state.cellMap.has(k)));
+      if (s.tool === 'show_on_map') lit.push(...asList(s.args?.cells).map((k) => resolveCell(k)).filter(Boolean));
       const meta = s.result?.error ? 'retried' : s.result?.total !== undefined ? `${s.result.total} row${s.result.total === 1 ? '' : 's'}`
         : s.result?.rows ? `${s.result.rows.length} found` : s.result?.shown !== undefined ? `${s.result.shown} lit` : '';
       const text = s.tool === 'read_cypher' ? (s.args.query || '').replace(/\s+/g, ' ') : s.label;
@@ -747,7 +758,11 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
       } catch { sa = null; }
       label.textContent = n ? `Explored the graph · ${n} step${n > 1 ? 's' : ''}` : 'Answered without exploring';
       const refs = [];
-      turn.append(el('div', { className: `ai-answer${sa ? ' structured' : ''}` }, sa ? structuredAnswer(sa, refs) : richText(answer || '(no answer)', refs)));
+      const named = [];
+      richText(answer || '', named);  // the cells the model's own answer names
+      const fromTools = JSON.stringify(lastData?.result || {}).match(/[\w.-]+::[^"!]*![A-Z]{1,3}\d+/g) || [];
+      const allowed = new Set([...named, ...lit, ...fromTools.filter((k) => state.cellMap.has(k))]);
+      turn.append(el('div', { className: `ai-answer${sa ? ' structured' : ''}` }, sa ? structuredAnswer(sa, refs, allowed) : richText(answer || '(no answer)', refs)));
       const ev = evidence(lastData);
       if (ev) turn.append(ev);
       if (!lit.length && refs.length) { lit.push(...refs); showHits([...new Set(refs)]); }  // it named cells but didn't light them

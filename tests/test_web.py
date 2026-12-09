@@ -351,7 +351,7 @@ class ScriptedModel(http.server.BaseHTTPRequestHandler):
             refs = [r for r in ("El Paso A L32", "El Paso B N32", "El Paso A L322", "Sun Devil L46") if r in ans]
             self._send({"choices": [{"message": {"role": "assistant", "content": json.dumps({
                 "headline": ans.replace("**", "").split(". ")[0].rstrip(".") + ".",
-                "findings": [{"kind": "note", "title": "Cells named", "detail": "From the graph.", "cells": refs}] if refs else [],
+                "findings": [{"kind": "note", "title": "Cells named", "detail": "From the graph.", "cells": refs + ["Mainline L49"]}] if refs else [],
                 "conclusion": "Checked against the graph.", "caveats": [], "next_questions": ["What feeds Sun Devil L46?"]})}}]})
             return
         done = sum(1 for m in body["messages"] if m["role"] == "tool")
@@ -368,7 +368,7 @@ class ScriptedModel(http.server.BaseHTTPRequestHandler):
         elif done == 0:
             msg = call("read_cypher", {"query": "MATCH (w:Workbook) RETURN count(w) AS files"})
         elif done == 1:
-            msg = call("show_on_map", {"cells": ["sun-devil::Downstream of Station #2!L46"]})
+            msg = call("show_on_map", {"cells": "sun-devil::Downstream of Station #2!L46"})  # a string, as real models send
         else:
             msg = {"role": "assistant", "content": "<think>ok</think>There are **4** files. The biggest total is Sun Devil L46."}
         self._send({"choices": [{"message": msg}]})
@@ -447,7 +447,7 @@ def test_an_answer_can_be_copied_as_plain_text(ai_server, tmp_path):
             " return JSON.stringify({copied: window.__copied, label: b.textContent}); })(document.querySelector('#map'))")
     out = json.loads(poll(ai_server, "ai:How many files are there?", expr, tmp_path / "p"))
     assert out["label"] == "Copied" and out["copied"].startswith("There are 4 files.")
-    assert "Note: Cells named. From the graph. (Sun Devil L46)" in out["copied"] and "Conclusion: Checked against the graph." in out["copied"]
+    assert "Note: Cells named. From the graph." in out["copied"] and "Conclusion: Checked against the graph." in out["copied"]
 
 
 @needs_node
@@ -468,6 +468,10 @@ def test_answers_come_structured_with_exact_figures_from_the_tool(ai_server, tmp
     assert out["headline"] == "There are 4 files." and out["tags"] == ["Note"] and out["conclusion"]
     assert out["evidence"].startswith("Exact figures from the graph") and "1 row" in out["evidence"]  # the read query's rows
     assert out["next"] == ["What feeds Sun Devil L46?"]
+    cells = json.loads(poll(ai_server, "ai:How many files are there?",
+                            "(m => m.dataset.aiTurns === '1' && JSON.stringify([...document.querySelectorAll('.finding-cells .cell-chip')].map(c => c.textContent)))"
+                            "(document.querySelector('#map'))", tmp_path / "p2"))
+    assert cells == ["Sun DevilL46"]  # the restructuring step added Mainline L49; nothing named it, so it is not shown
 
 
 @needs_node

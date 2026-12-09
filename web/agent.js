@@ -59,7 +59,7 @@ export async function ask({ question, model, tools, history = [], context = '', 
       } catch (e) {
         result = { error: e.message };
       }
-      onStep({ tool: call.function?.name, label: tool?.label?.(args) || call.function?.name, args, result });
+      try { onStep({ tool: call.function?.name, label: tool?.label?.(args) || call.function?.name, args, result }); } catch (e) { console.warn('[cellwise ai] step display', e); }
       messages.push({ role: 'tool', tool_call_id: call.id, content: JSON.stringify(result).slice(0, 12000) });
     }
   }
@@ -129,7 +129,7 @@ export async function askChrome({ question, tools, context = '', session: existi
       const tool = tools[parsed.tool];
       let result;
       try { result = tool ? await tool.run(parsed.args) : { error: `no tool called ${parsed.tool}` }; } catch (e) { result = { error: e.message }; }
-      onStep({ tool: parsed.tool, label: tool?.label?.(parsed.args) || parsed.tool, args: parsed.args, result });
+      try { onStep({ tool: parsed.tool, label: tool?.label?.(parsed.args) || parsed.tool, args: parsed.args, result }); } catch (e) { console.warn('[cellwise ai] step display', e); }
       reply = await say(`Tool result: ${JSON.stringify(result).slice(0, 3000)}`);
     }
     return { answer: 'I stopped after six steps without a final answer. Try a narrower question, or a larger model in LM Studio.', session };
@@ -155,7 +155,7 @@ export const ANSWER_SCHEMA = {
 };
 const FORMAT = (question, answer) => `Restructure this answer for an analyst, as JSON. Keep every fact and number exactly as written; add nothing.
 headline: the direct answer in one sentence. findings: up to 6 points, each with kind (changed, moved, agrees, differs, risk or note),
-a short title, a one-sentence detail, and the cells it is about written as "<file> <address>" (e.g. "Sun Devil L46").
+a short title, a one-sentence detail, and cells: only the cells this answer itself names for that point, copied exactly; use [] when it names none.
 conclusion: what it means, in one or two sentences. caveats: anything uncertain. next_questions: two short follow-up questions.
 
 Question: ${question}
