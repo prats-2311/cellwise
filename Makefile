@@ -4,6 +4,7 @@ install:
 	[ -d .venv ] || python3 -m venv .venv && .venv/bin/pip install -e .
 
 test:
+	@[ -x .venv/bin/pytest ] || .venv/bin/pip install -q -e '.[dev]'
 	.venv/bin/pytest -q
 
 demo:
