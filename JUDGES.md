@@ -6,7 +6,7 @@ Every claim below comes with the command or file that shows it. Nothing needs a 
 
 ```bash
 make install && .venv/bin/cellwise demo
-.venv/bin/cellwise web           # open the printed URL
+.venv/bin/cellwise web           # open the "workbook graph" address it prints (/graph.html)
 ```
 
 `/graph.html` is the workbook graph, a full-screen page with Overview, Schema, Query editor and Status tabs. It opens on a map: four real Enron cost estimates built into one Relate graph in your tab (`(:Workbook)-[:HAS]->(:Sheet)-[:HAS]->(:Cell)-[:FEEDS]->(:Cell)`, plus `(:Cell)-[:IS]->(:Item)` where files share a line item). Open a file to see its numbers flow into its totals, click one to light its path, lock it with a reason, or ask the graph a question; every answer shows its Cypher, which you can edit. Drop your own .xlsx files in the same way. Below it is a real eval run: the same local model, asked to change a figure finance had protected, with and without Cellwise. It all works with your network off.

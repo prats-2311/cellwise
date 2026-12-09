@@ -679,6 +679,7 @@ def cmd_web(args) -> int:
         raise Usage(str(e)) from e
     url = f"http://127.0.0.1:{httpd.server_address[1]}/"
     print(url, flush=True)
+    print(f"workbook graph: {url}graph.html   (Ctrl+C to stop)", flush=True)
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:

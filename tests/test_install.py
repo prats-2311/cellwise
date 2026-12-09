@@ -84,6 +84,11 @@ def test_the_page_is_served_from_a_regular_install(installed):
         assert "Cellwise" in html
         data = json.loads(urllib.request.urlopen(url + "data/el-paso.json", timeout=2).read())
         assert len(data["cells"]) == 71
+        assert proc.stdout.readline().strip().startswith(f"workbook graph: {url}graph.html")
+        graph = urllib.request.urlopen(url + "graph.html", timeout=2).read().decode()
+        assert "Workbook graph" in graph and 'src="map.js"' in graph
+        folder = json.loads(urllib.request.urlopen(url + "data/folder/index.json", timeout=2).read())
+        assert len(folder["files"]) == 4
     finally:
         proc.terminate()
         proc.wait(timeout=10)

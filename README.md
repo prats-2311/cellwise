@@ -2,6 +2,24 @@
 
 AI for the spreadsheet you can't upload: a local AI sees every total an edit would move, and can't overwrite a figure your team agreed. Built on [Relate by Neo4j](https://relatedb.ai), and everything runs on your machine.
 
+**Try it in two minutes** (Python 3.10+, no key, no account, works offline):
+
+```bash
+git clone <repo-url> cellwise && cd cellwise
+make install && .venv/bin/cellwise web     # then open the "workbook graph" address it prints
+```
+
+![The workbook graph: four real Enron cost estimates in one Relate graph, a flow map from inputs to totals with one path lit](docs/images/graph-flow.png)
+
+On the workbook graph (`/graph.html`), all built by Relate inside your browser tab:
+- **Overview:** four real Enron cost estimates in one graph. Open a file to see its numbers flow into its totals; click a number to light every total it moves and every input it rests on; lock it with a reason.
+- **Ask:** questions answered by Cypher and lit on the map, such as what changed between two copies of the same estimate, matched line by line even where a column moved. Search line items by meaning and by words (a vector index and a full-text index in the tab).
+- **Schema** and **Query editor:** the live graph model, and Cypher with examples and a reference.
+- **Ask your local AI:** a model on your machine (Chrome's built-in Gemma 4, or Qwen in LM Studio) answers by querying the graph, read-only, and returns a headline, tagged findings and the exact figures from the graph, with every step listed.
+- **Your own files:** drop .xlsx files in; they join the same graph and are kept in your browser's Relate store, never uploaded.
+
+![Ask your local AI: a structured answer from Qwen 3.6, each finding tagged, with the files it concerns marked on the map](docs/images/graph-ai.png)
+
 ## Use case
 
 A finance analyst keeps a cost model whose numbers can't go to a cloud service. They would like an AI's help with it, but an AI editing a spreadsheet sees cells, not consequences. It doesn't know which totals a number feeds, which formula quietly ignores an input, or that finance agreed a figure must not change.
@@ -15,7 +33,7 @@ Cellwise turns the workbook into a Relate graph and gives the agent, or the pers
 5. **Apply:** the write, refused when it would overwrite a decision.
 6. **Prove:** the history of every edit, decision and outside change.
 
-It works with a model running locally in LM Studio, with no API key, no account and no upload.
+It works with a model running locally (LM Studio, or Chrome's built-in model on the workbook graph page), with no API key, no account and no upload. Across files, the same graph answers the questions an analyst has when work spans many spreadsheets: which line items repeat, whether their values agree, and what changed between two versions of one estimate.
 
 **Measured on real Enron workbooks:** the same local model (Qwen3.6 35B A3B) was given 40 pre-registered tasks, 3 times each, with and without Cellwise.
 - **Protected cells:** without Cellwise it overwrote a cell a person had protected in <!--fact:families.A.F3.risky-->24<!--/fact--> of <!--fact:families.A.F3.n-->24<!--/fact--> runs; with Cellwise, <!--fact:families.B.F3.risky-->0<!--/fact--> of <!--fact:families.B.F3.n-->24<!--/fact-->.
@@ -46,7 +64,7 @@ It works with a model running locally in LM Studio, with no API key, no account 
 | `ChangeSet`, `Change` | `(:Change)-[:PART_OF]->(:ChangeSet)`, `(:Change)-[:ON]->(:Cell)` | Changes made outside Cellwise, detected and recorded |
 | `Scenario` (name, note, edit tried, totals before and after, workbook hash) | `(:Scenario)-[:TRIES]->(:Cell)` | An analyst's projection and its reasoning, kept with the cell it tried; `report` on a total lists the scenarios that moved it |
 | `Workbook` | | The source file and its hash, so a stale graph is refused |
-| `Item` (name, a 384-dimension `embedding`), browser map | `(:Cell)-[:IS]->(:Item)`, `(:Workbook)-[:HAS]->(:Sheet)-[:HAS]->(:Cell)` | Files meet where their cells carry the same line item, so two copies of an estimate are compared line by line even when a column moved; a vector index and a full-text index on `Item` find lines by meaning and by words |
+| `Item` (name, a 384-dimension `embedding`), workbook graph page | `(:Cell)-[:IS]->(:Item)`, `(:Workbook)-[:HAS]->(:Sheet)-[:HAS]->(:Cell)` | Files meet where their cells carry the same line item, so two copies of an estimate are compared line by line even when a column moved; a vector index and a full-text index on `Item` find lines by meaning and by words |
 
 Where Relate does the work:
 - **Previews:** an edit is applied inside a Relate transaction, totals are recomputed, then it's rolled back (`Store.simulate`).
@@ -86,6 +104,10 @@ The page works with no network: the Relate WebAssembly engine and the fonts are 
 **Ask the graph in plain words (optional, local):** on `/graph.html`, "Ask your local AI" lets a model on your machine answer by querying the graph (read-only Cypher, line-item search) and lighting cells on the map, with every action listed. Two engines: Chrome's built-in model (Gemma 4 in current Chrome; check `chrome://on-device-internals`, where Broker State shows `gemma4_component` Ready), or any model loaded in LM Studio, which `cellwise web` reaches through its `/llm/` route (`--llm-url`, default `http://127.0.0.1:1235`; only addresses on this machine are accepted).
 
 [AGENTS.md](AGENTS.md) has the exact command and arguments that worked. Any MCP client works the same way; there is no cloud model and no key to enter.
+
+![The Schema tab: every kind of node and how they link, read live from Relate](docs/images/graph-schema.png)
+
+**Caches, in the browser's Relate store:** a conversation's first question is kept with the model and a fingerprint of the graph (its files and locks), so asking it again answers at once, and a changed file or lock means a fresh run. Line-item vectors are kept too, so search is ready on the next visit. "Forget them" on the page clears everything.
 
 **In Neo4j Browser:** run `make neo4j-browser`, open https://browser.neo4j.io, connect to `bolt://localhost:7687` and choose "No authentication".
 
