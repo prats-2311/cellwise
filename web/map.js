@@ -1403,7 +1403,14 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
       form.addEventListener('submit', (e) => { e.preventDefault(); lock(key, input.value.trim() || DEFAULT_NOTE); });
       lockBox.append(form);
     }
-    ui.cellPane.replaceChildren(
+    const inputLinks = (inputs) => {
+      const box = el('div', { className: 'cell-links' }, inputs.slice(0, 12).map(cellLink));
+      if (inputs.length <= 12) return box;
+      const more = el('button', { type: 'button', className: 'link-btn', text: `Show all ${inputs.length}` });
+      more.addEventListener('click', () => { box.replaceChildren(...inputs.map(cellLink)); more.remove(); });
+      return el('div', {}, [box, more]);
+    };
+    ui.cellPane.replaceChildren(...[
       el('p', { className: 'cell-where', text: `${c.sheet_name || c.sheet.split('::')[1]} · ${addrOf(key)}` }),
       el('h3', { className: 'cell-name', text: itemName(c) || addrOf(key) }),
       explain(itemName(c)) ? el('p', { className: 'plain' }, [el('b', { text: 'In plain words: ' }), explain(itemName(c))]) : null,
@@ -1415,14 +1422,14 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
       ]),
       rel.inputs?.length ? el('div', { className: 'rel-block' }, [
         el('h4', { text: `Rests on ${rel.inputs.length} input${rel.inputs.length > 1 ? 's' : ''}` }),
-        el('div', { className: 'cell-links' }, rel.inputs.slice(0, 12).map(cellLink)),
+        inputLinks(rel.inputs),
       ]) : null,
       probs.length ? el('div', { className: 'rel-block problems-block' }, [el('h4', { text: 'Problems' }),
         ...probs.map((p) => el('p', {}, [el('b', { text: `${p.title}. ` }), p.detail]))]) : null,
       lockBox,
       el('details', { className: 'cypher' }, [el('summary', { text: 'The Relate queries' }),
         el('pre', {}, el('code', { text: `${Q.down}\n\n${Q.up}` }))]),
-    );
+    ].filter(Boolean));  // replaceChildren would print a null as the word "null"
   }
 
   function lock(key, note = DEFAULT_NOTE) {

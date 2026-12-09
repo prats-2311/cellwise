@@ -205,6 +205,15 @@ def test_clicking_a_number_lights_every_total_it_moves(server, tmp_path):
 
 
 @needs_browser
+def test_a_big_total_lists_all_its_inputs_and_no_stray_text(server, tmp_path):
+    import re
+    dom = map_dom(server, tmp_path, "book:sun-devil,select:L46")
+    pane = re.search(r'data-pane="cell".*?</div>\s*</aside>', dom, re.S).group(0)
+    assert "Rests on 44 inputs" in pane and "Show all 44" in pane
+    assert not re.search(r">\s*null\s*<", pane)  # an empty block once rendered as the word "null"
+
+
+@needs_browser
 def test_the_two_copies_of_one_estimate_are_compared_by_line_item_not_address(server, tmp_path):
     t = answer(map_dom(server, tmp_path, "ask:versions"))
     assert "P20" in t and "R20" in t  # the same line item, moved one column over
