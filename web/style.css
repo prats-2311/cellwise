@@ -777,6 +777,15 @@ h1, h2, h3 { letter-spacing: -0.025em; text-wrap: balance; }
 .file-title { font-weight: 700; font-size: 15px; line-height: 1.25; }
 .file-meta { font-size: 13px; opacity: 0.8; }
 .map-drop { display: block; padding: 12px; background: var(--paper); font-size: 14px; line-height: 1.4; cursor: pointer; outline: 2px dashed var(--border-strong); outline-offset: -2px; }
+.map-saved p { margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--ink-soft); }
+.map-saved b { color: var(--held); }
+.map-saved .link-btn { font: inherit; color: var(--held); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.search-form { display: flex; gap: 8px; margin-bottom: 12px; }
+.search-input { flex: 1; min-width: 0; font: inherit; font-size: 15px; padding: 9px 12px; border: 1.5px solid var(--border-strong); background: #fff; color: var(--ink); }
+.search-input:disabled { background: var(--paper); }
+.search-form .btn { min-height: 42px; padding: 0 16px; }
+.search-form .btn:disabled { background: var(--border-strong); cursor: default; }
+.book-node[data-hit] rect { fill: var(--held); }
 .map-drop[data-over] { background: var(--held-field); outline-color: var(--held); }
 .map-drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .map-drop:focus-within { outline-color: var(--ink); }
@@ -866,6 +875,8 @@ h1, h2, h3 { letter-spacing: -0.025em; text-wrap: balance; }
 .cell-chip, .cell-link { font: inherit; cursor: pointer; border: 0; }
 .cell-chip { font-weight: 700; padding: 1px 6px; background: var(--held-field); color: var(--held); }
 .cell-chip:hover { background: var(--held); color: #fff; }
+.cell-chip small { font-size: 11px; font-weight: 600; margin-right: 4px; opacity: 0.8; }
+.cell-chip { white-space: nowrap; margin: 1px 0; display: inline-block; }
 .error { color: var(--breach); font-weight: 600; }
 .cell-where { margin: 0; font-size: 13.5px; color: var(--ink-soft); }
 .cell-name { margin: 4px 0 2px; font-size: 20px; line-height: 1.2; }

@@ -125,7 +125,7 @@ def test_the_page_works_with_no_network(server, tmp_path):
     dom = p.stdout
     assert 'data-ready="true"' in dom and "71 cells" in dom and 'data-total="N32"' in dom, dom[-1500:]
     assert 'data-replay-ready="true"' in dom and 'data-map-ready="true"' in dom
-    for f in ("index.html", "app.js", "replay.js", "map.js", "engine.js", "parse.js", "style.css"):
+    for f in ("index.html", "app.js", "replay.js", "map.js", "engine.js", "embed.js", "store-worker.js", "parse.js", "style.css"):
         text = (WEB / f).read_text()
         assert "https://cdn" not in text and "fonts.googleapis" not in text, f
 
@@ -202,3 +202,49 @@ def test_a_lock_is_a_decision_in_the_graph_with_what_it_protects(server, tmp_pat
 def test_any_cypher_runs_against_the_graph(server, tmp_path):
     t = answer(map_dom(server, tmp_path, "cypher:MATCH (w:Workbook) RETURN count(w) AS files"))
     assert ">4<" in t
+
+
+# Saving and search need real time (a worker opening storage, a language model loading), so these drive
+# Chrome over the DevTools protocol with tests/cdp.mjs instead of --dump-dom.
+def poll(server, script, expr, profile, secs=150, offline=False):
+    from urllib.parse import quote
+    env = {**os.environ, **({"EXTRA_CHROME_ARGS": json.dumps(["--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"])} if offline else {})}
+    p = subprocess.run(["node", str(ROOT / "tests" / "cdp.mjs"), f"{server}/?map={quote(script)}", expr, str(secs), str(profile)],
+                       capture_output=True, text=True, timeout=secs + 60, env=env)
+    return p.stdout.strip()
+
+
+needs_node = pytest.mark.skipif(chrome() is None or shutil.which("node") is None, reason="needs Chrome and node")
+READY = "document.querySelector('#map')?.dataset.mapReady"
+
+
+@needs_node
+def test_a_lock_is_still_there_after_the_page_is_closed_and_reopened(server, tmp_path):
+    profile = tmp_path / "profile"
+    saved = "(m => m.dataset.saved === '0 1' && m.dataset.saved)(document.querySelector('#map'))"
+    assert poll(server, "book:el-paso-a,lock:L20", saved, profile) == "0 1"
+    again = poll(server, "book:el-paso-a", f"{READY} && document.querySelector('.node[data-addr=\"L20\"]').dataset.locked", profile)
+    assert again == "true"
+
+
+@needs_node
+def test_an_added_file_is_still_in_the_graph_after_the_page_is_reopened(server, tmp_path):
+    profile = tmp_path / "profile"
+    books = "(m => m.dataset.saved === '1 0' && m.dataset.books)(document.querySelector('#map'))"
+    assert poll(server, "add:data/folder/sun-devil.cells.json", books, profile) == "5"
+    assert poll(server, "", f"{READY} && document.querySelector('#map').dataset.books", profile) == "5"
+
+
+@needs_node
+def test_hybrid_search_finds_line_items_by_meaning_and_lights_their_cells(server, tmp_path):
+    table = ("(m => m.dataset.searched && document.querySelector('.answer-table')?.innerText)"
+             "(document.querySelector('#map'))")
+    out = poll(server, "search:overall project cost including overheads", table, tmp_path / "p", offline=True)
+    assert "Total Project" in out and "meaning" in out, out[:800]  # with every host but this machine unreachable
+
+
+@needs_node
+def test_lines_that_mean_the_same_under_different_names_are_found_across_files(server, tmp_path):
+    table = "document.querySelector('.question[aria-pressed]') && document.querySelector('.answer-table')?.innerText"
+    out = poll(server, "ask:alike", table, tmp_path / "p")
+    assert out and "reads like" in out.lower(), out[:800]

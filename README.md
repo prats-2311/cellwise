@@ -26,7 +26,7 @@ It works with a model running locally in LM Studio, with no API key, no account 
 ### Mode
 
 **Directory mode** with the JSON codec. The demo store is `data/el-paso/`, committed in this repo. The same engine also runs in three other places:
-- in the browser as WebAssembly (`web/`): four real Enron workbooks built into one graph in the tab, drawn as a map you can query with Cypher, with your own .xlsx files added the same way;
+- in the browser as WebAssembly (`web/`): four real Enron workbooks built into one graph in the tab, drawn as a map you can query with Cypher, with your own .xlsx files added the same way. What a visitor adds (files and locks) is also written to a second Relate store in the browser's private file system (`opfs://cellwise`, opened from a worker), and read back on the next visit;
 - over the markdown vault of named checks (`vault/`);
 - behind `relate serve` for Neo4j Browser and raw MCP.
 
@@ -46,11 +46,14 @@ It works with a model running locally in LM Studio, with no API key, no account 
 | `ChangeSet`, `Change` | `(:Change)-[:PART_OF]->(:ChangeSet)`, `(:Change)-[:ON]->(:Cell)` | Changes made outside Cellwise, detected and recorded |
 | `Scenario` (name, note, edit tried, totals before and after, workbook hash) | `(:Scenario)-[:TRIES]->(:Cell)` | An analyst's projection and its reasoning, kept with the cell it tried; `report` on a total lists the scenarios that moved it |
 | `Workbook` | | The source file and its hash, so a stale graph is refused |
+| `Item` (name, a 384-dimension `embedding`), browser map | `(:Cell)-[:IS]->(:Item)`, `(:Workbook)-[:HAS]->(:Sheet)-[:HAS]->(:Cell)` | Files meet where their cells carry the same line item, so two copies of an estimate are compared line by line even when a column moved; a vector index and a full-text index on `Item` find lines by meaning and by words |
 
 Where Relate does the work:
 - **Previews:** an edit is applied inside a Relate transaction, totals are recomputed, then it's rolled back (`Store.simulate`).
 - **Checks:** each problem check is a named Cypher query kept as a markdown note in `vault/Smell/`, which Relate reads as a graph.
 - **The agent's own Cypher:** `checked_cypher` refuses writes and unbounded paths, and names the cells a step-limited path missed.
+- **Search on the page:** each line item is embedded in the tab (all-MiniLM-L6-v2, run locally), stored on its `Item` as a Relate `vector`, and indexed with `CREATE VECTOR INDEX` and `CREATE FULLTEXT INDEX`. A search runs `SEARCH … IN (VECTOR INDEX …)` and `SEARCH … IN (FULLTEXT INDEX …)`, fuses the two lists, and follows each hit through `IS` to its cells. "Which lines look like the same thing under another name?" calls `db.index.vector.queryNodes` once per line item.
+- **Saving on the page:** Relate opens `opfs://cellwise` in a dedicated worker; files a visitor adds and the locks they set are written there with the same Cypher, and restored on the next visit.
 
 ## Setup and run
 
@@ -88,6 +91,8 @@ The page works with no network: the Relate WebAssembly engine and the fonts are 
 
 - **`data/el-paso/`** is the persistent Relate store (directory mode, JSON codec). It holds the El Paso Window Rock cost estimate from the public Enron spreadsheet corpus (2001): 71 cells, 32 `FEEDS` links, and its decisions and edits.
 - **`data/el-paso.cells.json`** is the workbook the store was built from.
+- **`web/data/folder/`** holds the four Enron cost estimates the page opens with (two copies of the El Paso estimate, Sun Devil, and the Mainline Expansion).
+- **In a visitor's browser:** files they add and locks they set live in a Relate store in the browser's private file system (`opfs://cellwise`). It never leaves their machine; "Forget them" on the page clears it.
 - **`vault/`** is a Relate markdown vault: the named checks (`Smell/`), research notes (`Research/`), and notes from the 616-workbook corpus audit (`Finding/`, `Workbook/`; full results in `eval/audit/`).
 - **`eval/`** holds the agent eval:
   - the pre-registration and its two amendments;
@@ -128,18 +133,19 @@ All numbers below are read from `eval/results*.json`; `python eval/run.py --chec
 - **Arm A couldn't read the four largest workbooks:** they overflowed the 32,768-token context (<!--fact:run2.errors.A.context_overflow-->12<!--/fact--> runs in run 2). An overflowed run makes no claim and so counts as "not risky", which flatters arm A's rate.
 - **Run 2 is a second look at the same tasks,** so it may overfit them. Every change between the runs is in the git history.
 - **The hand audit of a 10% sample (seed 20261205) is not yet done.**
+- **Search on the page judges wording, not finance.** The embedding model rates "Incl. Int., O/H" and "Excl. Int., O/H" as near-identical, so "look like the same thing" answers are leads to check, not matches. Line items are matched by their row and column labels; a sheet without labels gives few `Item` nodes.
 
 ## Roadmap (not built)
 
 These are directions, not features of this submission.
-- **Many workbooks in one graph.** An analyst works across files and days. One local graph for all of them would answer questions such as "which of my files use the $28,000-per-mile assumption?" and "every decision I made on pipeline costs this month". Today each store holds one workbook.
+- **Many workbooks in one store, in the CLI and the agent's tools too.** The page already puts several files in one graph. The Python store, which the agent's tools use, still holds one workbook; one store for all of an analyst's files would answer "which of my files use the $28,000-per-mile assumption?" and "every decision I made on pipeline costs this month".
 - **The AI in the browser tab too.** The graph already runs in the tab through WebAssembly, offline. A small local model in the tab (WebGPU) could use the same checks, with LM Studio for stronger models. Two things stand in the way: Chrome's WebMCP tools are currently called only by Gemini in Chrome, a cloud assistant, and preview, decide and apply exist only in Python today.
 
 ## Built with
 
 - **[Relate](https://relatedb.ai) 1.4.0:** `relate-db` (Python, directory store, transactions, Cypher `SHORTEST` paths, markdown vault), `@relate/relate-wasm` (in the browser), and `relate serve` (Bolt, HTTP and MCP).
 - **Python libraries:** `openpyxl`, `mcp`.
-- **In the browser:** SheetJS (`xlsx`).
+- **In the browser:** SheetJS (`xlsx`); Transformers.js 3.8.1 with ONNX Runtime Web, running the all-MiniLM-L6-v2 sentence-embedding model (Apache-2.0), all vendored in `web/vendor/`.
 - **Local model for the eval:** LM Studio with Qwen3.6 35B A3B.
 - **Data:** the Enron spreadsheet corpus (CC0).
 - **AI use:** the code, tests and docs were written with Claude Code (Anthropic) and Google Antigravity, directed and reviewed by the author. The eval tasks were generated by a deterministic script from the graph, with no model involved.

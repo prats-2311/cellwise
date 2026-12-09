@@ -2,9 +2,25 @@
  "title": "One pipeline team's cost estimates",
  "note": "Four real workbooks from the public Enron spreadsheet corpus (2001–02): Transwestern's estimates of facility costs for three projects, and two copies of the same El Paso estimate found in two mailboxes.",
  "files": [
-  {"file": "el-paso-a.cells.json", "title": "El Paso Window Rock, copy A"},
-  {"file": "el-paso-b.cells.json", "title": "El Paso Window Rock, copy B"},
-  {"file": "sun-devil.cells.json", "title": "Sun Devil, downstream of Station 2"},
-  {"file": "mainline-expansion.cells.json", "title": "Mainline Expansion, four cases"}
+  {
+   "file": "el-paso-a.cells.json",
+   "title": "El Paso Window Rock, copy A",
+   "short": "El Paso A"
+  },
+  {
+   "file": "el-paso-b.cells.json",
+   "title": "El Paso Window Rock, copy B",
+   "short": "El Paso B"
+  },
+  {
+   "file": "sun-devil.cells.json",
+   "title": "Sun Devil, downstream of Station 2",
+   "short": "Sun Devil"
+  },
+  {
+   "file": "mainline-expansion.cells.json",
+   "title": "Mainline Expansion, four cases",
+   "short": "Mainline"
+  }
  ]
 }

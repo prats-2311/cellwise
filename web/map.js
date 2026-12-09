@@ -2,9 +2,14 @@
 // Graph: (:Workbook)-[:HAS]->(:Sheet)-[:HAS]->(:Cell)-[:FEEDS]->(:Cell), (:Cell)-[:IS]->(:Item) for each
 // labelled line item (so two files meet where they carry the same line), and (:Decision)-[:ABOUT]->(:Cell)
 // for every figure a person locks. Everything shown is read back from the graph with Cypher.
-// `?map=book:sun-devil,select:L14,lock:L20,ask:locks,cypher:<query>` scripts the clicks (the tests use it).
+// What a person adds (their files and their locks) is mirrored into a second Relate store kept in the
+// browser's private file system (OPFS) and read back on the next visit. Every line item is also embedded
+// in the tab, so the Ask panel can search by meaning (vector index) and by words (full-text index).
+// `?map=book:sun-devil,select:L14,lock:L20,ask:locks,cypher:<query>,search:<text>,add:<url>` scripts the
+// clicks (the tests use it).
 
-import { exec, buildGraph, runSmells, parseWorkbookBuffer } from './engine.js';
+import { exec, buildGraph, runSmells, parseWorkbookBuffer, CREATE_CELLS, CREATE_EDGES } from './engine.js';
+import { loadEmbedder, DIMS } from './embed.js';
 
 const RELATE_URL = new URL('vendor/relate-wasm/relate.js', import.meta.url).href;
 const FOLDER = 'data/folder/';
@@ -15,7 +20,7 @@ const MAX_FLOW_NODES = 1500;
 const Q = {
   book: 'CREATE (:Workbook {id: $id, title: $title, file: $file})',
   sheets: `UNWIND $rows AS r MATCH (w:Workbook {id: $id})
-CREATE (w)-[:HAS]->(:Sheet {key: r.key, name: r.name, book: $id})`,
+CREATE (w)-[:HAS]->(:Sheet {key: r.key, name: r.name, book: $id, idx: r.idx})`,
   cellsOf: `UNWIND $rows AS r MATCH (s:Sheet {key: r.sheet}), (c:Cell {key: r.key})
 SET c.book = $id, c.file = $title, c.sheet_name = s.name
 CREATE (s)-[:HAS]->(c)`,
@@ -40,7 +45,30 @@ RETURN DISTINCT t.key AS key, NOT (t)-[:FEEDS]->() AS total`,
   up: `MATCH (c:Cell {key: $key})<-[:FEEDS*1..30]-(s:Cell)
 RETURN DISTINCT s.key AS key, NOT ()-[:FEEDS]->(s) AS input`,
   decide: `MATCH (c:Cell {key: $key})
-CREATE (:Decision {verdict: 'intentional', note: $note, by: 'you', at: $at})-[:ABOUT]->(c)`,
+CREATE (:Decision {cell: $key, verdict: 'intentional', note: $note, by: 'you', at: $at})-[:ABOUT]->(c)`,
+  saveDecision: `CREATE (d:Decision {cell: $key, verdict: 'intentional', note: $note, by: 'you', at: $at})
+WITH d OPTIONAL MATCH (c:Cell {key: $key})
+FOREACH (_ IN CASE WHEN c IS NULL THEN [] ELSE [1] END | CREATE (d)-[:ABOUT]->(c))`,
+  savedBooks: 'MATCH (w:Workbook) RETURN w.id AS id, w.title AS title, w.file AS file ORDER BY w.id',
+  savedSheets: 'MATCH (s:Sheet {book: $id}) RETURN s.name AS name ORDER BY s.idx',
+  savedCells: `MATCH (c:Cell {book: $id})
+RETURN c.key AS key, c.sheet AS sheet, c.addr AS addr, c.row AS row, c.col AS col, c.formula AS formula,
+       c.num AS num, c.text AS text, c.lits AS lits, c.row_label AS row_label, c.col_label AS col_label,
+       c.sig AS sig, c.msig AS msig`,
+  savedEdges: 'MATCH (a:Cell {book: $id})-[:FEEDS]->(b:Cell) RETURN a.key AS src, b.key AS dst',
+  savedLocks: 'MATCH (d:Decision) RETURN d.cell AS key, d.note AS note, d.at AS at ORDER BY d.at',
+  todoItems: 'MATCH (i:Item) WHERE i.embedding IS NULL RETURN i.name AS name',
+  setVectors: `UNWIND $rows AS r MATCH (i:Item {name: r.name}) SET i.embedding = vector(r.v, ${DIMS}, FLOAT32)`,
+  vecIndex: `CREATE VECTOR INDEX item_vec IF NOT EXISTS FOR (i:Item) ON (i.embedding)
+OPTIONS {indexConfig: {\`vector.dimensions\`: ${DIMS}, \`vector.similarity_function\`: 'cosine'}}`,
+  textIndex: 'CREATE FULLTEXT INDEX item_text IF NOT EXISTS FOR (i:Item) ON EACH [i.name]',
+  byMeaning: `MATCH (i:Item) SEARCH i IN (VECTOR INDEX item_vec FOR vector($v, ${DIMS}, FLOAT32) LIMIT 12)
+MATCH (c:Cell)-[:IS]->(i)
+RETURN i.name AS line_item, vector.similarity.cosine(i.embedding, vector($v, ${DIMS}, FLOAT32)) AS score,
+       collect(DISTINCT c.file) AS files, collect(c.key) AS cells`,
+  byWords: `MATCH (i:Item) SEARCH i IN (FULLTEXT INDEX item_text FOR $text LIMIT 12)
+MATCH (c:Cell)-[:IS]->(i)
+RETURN i.name AS line_item, collect(DISTINCT c.file) AS files, collect(c.key) AS cells`,
   decision: 'MATCH (d:Decision)-[:ABOUT]->(c:Cell {key: $key}) RETURN d.note AS note',
   locked: 'MATCH (:Decision)-[:ABOUT]->(c:Cell) RETURN DISTINCT c.key AS key',
 };
@@ -81,6 +109,19 @@ RETURN t.key AS total, t.file AS file, t.row_label AS line, count(DISTINCT i) AS
 ORDER BY inputs DESC LIMIT 12` },
   { id: 'typed', text: 'Where are numbers typed into formulas?',
     why: 'The vault check behind this lives in vault/Smell/hardcoded-on-path.md.', smell: 'hardcoded_on_path' },
+  { id: 'alike', text: 'Which lines in different files look like the same thing under another name?', needs: 'vectors',
+    why: 'Each line item\'s nearest neighbours in the vector index, kept when they sit in different files. Pairs whose names differ only by a number (Sta. #1 and Sta. #2) are left out: those are different rows.',
+    keep: (r) => bare(r.line_item) !== bare(r.reads_like), limit: 25,
+    cypher: `MATCH (a:Item)<-[:IS]-(ca:Cell)
+WITH a, collect(DISTINCT ca.book) AS a_files
+CALL db.index.vector.queryNodes('item_vec', 4, a.embedding) YIELD node AS b, score
+WITH a, a_files, b, score
+WHERE b <> a AND a.name < b.name AND score > 0.9
+MATCH (b)<-[:IS]-(cb:Cell)
+WITH a, b, score, a_files, collect(DISTINCT cb.book) AS b_files, collect(DISTINCT cb.key) AS b_cells
+WHERE any(f IN b_files WHERE NOT f IN a_files)
+RETURN a.name AS line_item, b.name AS reads_like, round(score * 1000) / 1000 AS similarity, b_cells AS cells
+ORDER BY similarity DESC LIMIT 200` },
   { id: 'locks', text: 'What did people lock, and what does it protect?',
     why: 'Each lock is a Decision node; FEEDS shows every total it holds steady.',
     cypher: `MATCH (d:Decision)-[:ABOUT]->(c:Cell)
@@ -115,6 +156,7 @@ const short = (n) => {
 };
 const full = (n) => (typeof n === 'number' ? n.toLocaleString('en-US', { maximumFractionDigits: 4 }) : n ?? '');
 const clip = (s, n) => (s && s.length > n ? `${s.slice(0, n - 1)}…` : s || '');
+const bare = (name) => name.replace(/[\d.,#()\s-]+/g, ' ').trim().toLowerCase();  // a name without its numbers
 const itemName = (c) => [c.row_label, c.col_label].filter(Boolean).join(' · ').replace(/\s+/g, ' ').trim();
 
 async function main() {
@@ -139,21 +181,141 @@ async function main() {
 
   // ---- loading ---------------------------------------------------------------------------------
   let nextId = 0;
-  function addBook(wb, { id, title }) {
+  function addBook(wb, { id, title, short = null, persist = false }) {
     const bid = id || `f${++nextId}`;
     const p = `${bid}::`;
     const cells = wb.cells.map((c) => ({ ...c, key: p + c.key, sheet: p + c.sheet }));
     const edges = wb.edges.map((e) => ({ src: p + e.src, dst: p + e.dst }));
     buildGraph(db, cells, edges);
     const sheets = wb.workbook?.sheets?.length ? wb.workbook.sheets : [...new Set(wb.cells.map((c) => c.sheet))];
-    run(Q.book, { id: bid, title, file: wb.workbook?.name || title });
-    run(Q.sheets, { id: bid, rows: sheets.map((name) => ({ key: p + name, name })) });
-    run(Q.cellsOf, { id: bid, title, rows: cells.map((c) => ({ key: c.key, sheet: c.sheet })) });
-    const items = cells.filter((c) => c.row_label && (c.num !== null || (c.text && c.col_label)) && itemName(c))
-      .map((c) => ({ key: c.key, item: itemName(c) }));
-    run(Q.items, { rows: items });
+    const statements = [
+      [Q.book, { id: bid, title, file: wb.workbook?.name || title }],
+      [Q.sheets, { id: bid, rows: sheets.map((name, idx) => ({ key: p + name, name, idx })) }],
+      [Q.cellsOf, { id: bid, title, rows: cells.map((c) => ({ key: c.key, sheet: c.sheet })) }],
+      [Q.items, { rows: cells.filter((c) => c.row_label && (c.num !== null || (c.text && c.col_label)) && itemName(c))
+        .map((c) => ({ key: c.key, item: itemName(c) })) }],
+    ];
+    for (const [q, params] of statements) run(q, params);
+    if (persist) {  // the same graph, written to the saved store
+      for (let i = 0; i < cells.length; i += 2000) store.write(CREATE_CELLS, { rows: cells.slice(i, i + 2000) });
+      store.write('CREATE INDEX cell_key IF NOT EXISTS FOR (c:Cell) ON (c.key)');
+      for (let i = 0; i < edges.length; i += 2000) store.write(CREATE_EDGES, { rows: edges.slice(i, i + 2000) });
+      for (const [q, params] of statements) store.write(q, params);
+    }
     for (const c of cells) state.cellMap.set(c.key, c);
-    state.books.push({ id: bid, title, cells: cells.length, edges: edges.length, sheets });
+    state.books.push({ id: bid, title, short: short || clip(title.replace(/\.(xlsx|xlsm|xls|json)$/i, '').replace(/\.cells$/, ''), 14), cells: cells.length, edges: edges.length, sheets, saved: persist || !!id?.startsWith('f') });
+    nextId = Math.max(nextId, Number(/^f(\d+)$/.exec(bid)?.[1] || 0));
+  }
+
+  // ---- the saved store: Relate on OPFS, in a worker --------------------------------------------------
+  const store = (() => {
+    let worker = null, seq = 0, broken = null;
+    const waiting = new Map();
+    try {
+      worker = new Worker(new URL('store-worker.js', import.meta.url), { type: 'module' });
+      worker.addEventListener('message', (e) => { const w = waiting.get(e.data.id); if (w) { waiting.delete(e.data.id); w(e.data); } });
+      worker.addEventListener('error', (e) => {
+        broken = e.message || 'the storage worker failed';
+        for (const w of waiting.values()) w({ error: broken, fatal: true });
+        waiting.clear();
+      });
+    } catch (e) { broken = e.message; }
+    const call = (q, p) => (broken ? Promise.resolve({ error: broken, fatal: true })
+      : new Promise((r) => { const id = ++seq; waiting.set(id, r); worker.postMessage({ id, q, p }); }));
+    return {
+      async open() {
+        const r = await Promise.race([call(null), new Promise((res) => setTimeout(() => res({ error: 'storage timed out', fatal: true }), 10000))]);
+        if (r.error) broken = r.error;
+        return !broken;
+      },
+      get ok() { return !broken; },
+      get reason() { return broken; },
+      async run(q, p) { const r = await call(q, p); if (r.error) throw new Error(r.error); return r.rows; },
+      write(q, p) { if (!broken) call(q, p).then((r) => { if (r.error) console.warn('[cellwise store]', r.error); if (r.fatal) broken = r.error; }); },
+    };
+  })();
+
+  async function restore() {
+    if (!(await store.open())) return null;
+    const books = await store.run(Q.savedBooks);
+    for (const b of books) {
+      const p = `${b.id}::`;
+      const sheets = (await store.run(Q.savedSheets, { id: b.id })).map((r) => r.name);
+      const cells = (await store.run(Q.savedCells, { id: b.id })).map((c) => ({ ...c, key: c.key.slice(p.length), sheet: c.sheet.slice(p.length) }));
+      const edges = (await store.run(Q.savedEdges, { id: b.id })).map((e) => ({ src: e.src.slice(p.length), dst: e.dst.slice(p.length) }));
+      addBook({ workbook: { name: b.file, sheets }, cells, edges }, { id: b.id, title: b.title });
+    }
+    const locks = await store.run(Q.savedLocks);
+    for (const l of locks) {
+      if (state.cellMap.has(l.key) && !run(Q.decision, { key: l.key }).length) run(Q.decide, { key: l.key, note: l.note, at: l.at });
+    }
+    return { files: books.length, locks: locks.length };
+  }
+
+  function renderSaved() {
+    const box = root.querySelector('.map-saved');
+    if (!store.ok) {
+      box.replaceChildren(el('p', { text: `Not saved between visits here (${store.reason}).` }));
+      root.setAttribute('data-saved', 'off');
+      return;
+    }
+    const files = state.books.filter((b) => b.saved).length;
+    const locks = run('MATCH (d:Decision) RETURN count(d) AS n')[0].n;
+    root.setAttribute('data-saved', `${files} ${locks}`);
+    const forget = el('button', { type: 'button', className: 'link-btn', text: 'Forget them' });
+    forget.addEventListener('click', async () => { await store.run('MATCH (n) DETACH DELETE n'); location.reload(); });
+    box.replaceChildren(el('p', {}, files || locks
+      ? [el('b', { text: 'Saved in this browser. ' }), `${files ? `${files} added file${files > 1 ? 's' : ''}` : ''}${files && locks ? ' and ' : ''}${locks ? `${locks} lock${locks > 1 ? 's' : ''}` : ''}, kept by Relate in this browser's private storage, not on any server. `, forget]
+      : [el('b', { text: 'Saved in this browser. ' }), 'Files you add and numbers you lock are kept by Relate in this browser\'s private storage, not on any server.']));
+  }
+
+  // ---- search by meaning: line items embedded in this tab ----------------------------------------------
+  async function embedItems() {
+    const todo = run(Q.todoItems);
+    if (!todo.length || !state.embed) return;
+    const vectors = await state.embed(todo.map((r) => r.name));
+    run(Q.setVectors, { rows: todo.map((r, i) => ({ name: r.name, v: vectors[i] })) });
+    for (const ix of ['item_vec', 'item_text']) { try { run(`DROP INDEX ${ix} IF EXISTS`); } catch { /* first time */ } }
+    run(Q.vecIndex);
+    run(Q.textIndex);
+  }
+
+  async function enableSearch() {
+    root.setAttribute('data-search', 'loading');
+    try {
+      state.embed = await loadEmbedder();
+      await embedItems();
+      root.setAttribute('data-search', 'ready');
+      askBox.searchInput.disabled = false;
+      askBox.searchInput.placeholder = 'Search line items by meaning, e.g. total project cost';
+      askBox.searchBtn.disabled = false;
+    } catch (e) {
+      root.setAttribute('data-search', 'off');
+      askBox.searchInput.placeholder = `Search by meaning is off here (${e.message})`;
+    }
+  }
+
+  async function search(text) {
+    if (!state.embed || !text.trim()) return;
+    tab('ask');
+    const [v] = await state.embed([text]);
+    const words = text.replace(/[^\p{L}\p{N}\s]/gu, ' ').trim();
+    const meaning = run(Q.byMeaning, { v }).filter((r) => r.score >= 0.65);
+    let byWords = [];
+    try { byWords = words ? run(Q.byWords, { text: words }) : []; } catch { /* no keyword hits */ }
+    const fused = new Map();  // reciprocal rank fusion of the two lists
+    meaning.forEach((r, i) => fused.set(r.line_item, { ...r, rank: 1 / (60 + i), by: 'meaning' }));
+    byWords.forEach((r, i) => {
+      const hit = fused.get(r.line_item);
+      if (hit) { hit.rank += 1 / (60 + i); hit.by = 'meaning + words'; } else fused.set(r.line_item, { ...r, score: null, rank: 1 / (60 + i), by: 'words' });
+    });
+    const order = { 'meaning + words': 0, meaning: 1, words: 2 };
+    const rows = [...fused.values()].sort((a, b) => order[a.by] - order[b.by] || (b.score ?? 0) - (a.score ?? 0) || b.rank - a.rank).slice(0, 12)
+      .map((r) => ({ line_item: r.line_item, found_by: r.by, similarity: r.score === null ? '' : Math.round((2 * r.score - 1) * 100) / 100, cells: r.cells }));
+    askBox.list.querySelectorAll('.question').forEach((b) => b.removeAttribute('aria-pressed'));
+    askBox.editor.value = `// by meaning ($v is your words, embedded in this tab)\n${Q.byMeaning}\n\n// by words\n${Q.byWords}`;
+    showAnswer({ why: `Hybrid search: the vector index finds lines that mean "${text}", the full-text index finds lines that use its words, and both lists are fused. Each hit is followed through the graph to its cells.` }, rows);
+    root.setAttribute('data-searched', text);
   }
 
   function recheck() {
@@ -169,7 +331,7 @@ async function main() {
     state.folder = index;
     for (const f of index.files) {
       const buf = await fetch(FOLDER + f.file).then((r) => r.arrayBuffer());
-      addBook(await parseWorkbookBuffer(f.file, buf), { id: f.file.replace('.cells.json', ''), title: f.title });
+      addBook(await parseWorkbookBuffer(f.file, buf), { id: f.file.replace('.cells.json', ''), title: f.title, short: f.short });
     }
     recheck();
   }
@@ -177,8 +339,10 @@ async function main() {
   async function addFiles(files) {
     ui.status.textContent = `Reading ${files.length} file${files.length > 1 ? 's' : ''} in this tab…`;
     try {
-      for (const file of files) addBook(await parseWorkbookBuffer(file.name, await file.arrayBuffer()), { title: file.name });
+      for (const file of files) addBook(await parseWorkbookBuffer(file.name, await file.arrayBuffer()), { title: file.name, persist: store.ok });
       recheck();
+      await embedItems();
+      renderSaved();
       ui.status.textContent = `Added ${files.length} file${files.length > 1 ? 's' : ''}. Nothing left this tab.`;
       showFolder();
     } catch (e) {
@@ -482,7 +646,12 @@ async function main() {
   }
 
   function lock(key, note = DEFAULT_NOTE) {
-    if (!run(Q.decision, { key }).length) run(Q.decide, { key, note, at: new Date().toISOString() });
+    if (!run(Q.decision, { key }).length) {
+      const at = new Date().toISOString();
+      run(Q.decide, { key, note, at });
+      store.write(Q.saveDecision, { key, note, at });
+      renderSaved();
+    }
     const book = key.slice(0, key.indexOf('::'));
     showFlow(book);
     select(key);
@@ -505,13 +674,22 @@ async function main() {
     askBox.details = el('details', { className: 'editor-wrap' }, [
       el('summary', { text: 'The Cypher behind the answer. Edit it, or write your own.' }), askBox.editor,
       el('div', { className: 'editor-bar' }, [runBtn, el('span', { className: 'pane-small', text: 'Runs in Relate, in this tab. ⌘/Ctrl + Enter.' })])]);
-    ui.askPane.replaceChildren(askBox.list, askBox.out, askBox.details);
+    askBox.searchInput = el('input', { type: 'search', className: 'search-input', disabled: '', 'aria-label': 'Search line items',
+      placeholder: 'Search by meaning (loading the language model in this tab…)' });
+    askBox.searchBtn = el('button', { type: 'submit', className: 'btn', disabled: '', text: 'Search' });
+    const form = el('form', { className: 'search-form' }, [askBox.searchInput, askBox.searchBtn]);
+    form.addEventListener('submit', (e) => { e.preventDefault(); search(askBox.searchInput.value); });
+    ui.askPane.replaceChildren(form, askBox.list, askBox.out, askBox.details);
   }
 
   function ask(id) {
     const q = QUESTIONS.find((x) => x.id === id);
     tab('ask');
     askBox.list.querySelectorAll('.question').forEach((b) => b.toggleAttribute('aria-pressed', b.dataset.q === id));
+    if (q.needs === 'vectors' && root.getAttribute('data-search') !== 'ready') {
+      askBox.out.replaceChildren(el('p', { className: 'pane-empty', text: 'The language model is still loading in this tab. Ask again in a moment.' }));
+      return;
+    }
     if (q.needs === 'cell' && !state.selected) {
       askBox.out.replaceChildren(el('p', { className: 'pane-empty', text: 'Click a number on the map first, then ask again.' }));
       return;
@@ -525,7 +703,9 @@ async function main() {
     }
     askBox.editor.value = q.cypher;
     try {
-      showAnswer(q, run(q.cypher, q.needs === 'cell' ? { key: state.selected } : null));
+      let rows = run(q.cypher, q.needs === 'cell' ? { key: state.selected } : null);
+      if (q.keep) rows = rows.filter(q.keep).slice(0, q.limit);
+      showAnswer(q, rows);
     } catch (e) {
       askBox.out.replaceChildren(el('p', { className: 'error', text: e.message }));
     }
@@ -548,7 +728,9 @@ async function main() {
     const fmtCell = (v) => {
       if (Array.isArray(v)) return el('span', {}, v.slice(0, 8).flatMap((x, i) => [i ? ', ' : '', fmtCell(x)]).concat(v.length > 8 ? [` +${v.length - 8}`] : []));
       if (typeof v === 'string' && state.cellMap.has(v)) {
-        const b = el('button', { type: 'button', className: 'cell-chip', text: addrOf(v), title: v.split('::')[0] });
+        const book = state.books.find((x) => x.id === v.slice(0, v.indexOf('::')));
+        const b = el('button', { type: 'button', className: 'cell-chip', title: book?.title || '' },
+          [...(state.books.length > 1 ? [el('small', { text: book?.short || '' })] : []), addrOf(v)]);
         b.addEventListener('click', () => select(v));
         return b;
       }
@@ -566,8 +748,10 @@ async function main() {
         el('tbody', {}, rows.slice(0, 200).map((r) => el('tr', {}, cols.map((c) => el('td', {}, fmtCell(r[c])))))),
       ])) : el('p', { className: 'pane-empty', text: 'No rows.' }),
     );
+    const hitBooks = new Set(hit.map((k) => k.slice(0, k.indexOf('::'))));
+    ui.canvas.querySelectorAll('.book-node').forEach((n) => n.toggleAttribute('data-hit', hitBooks.has(n.dataset.book)));
     if (hit.length) {
-      const books = new Set(hit.map((k) => k.slice(0, k.indexOf('::'))));
+      const books = hitBooks;
       if (books.size === 1 && state.active !== [...books][0]) showFlow([...books][0]);
       if (state.active) light(hit.filter((k) => k.startsWith(`${state.active}::`)), state.selected);
     }
@@ -590,18 +774,25 @@ async function main() {
 
   ui.status.textContent = 'Building the graph in this tab…';
   await loadFolder();
+  const restored = await restore();
+  if (restored?.files) recheck();
   buildAsk();
   showFolder();
   tab('ask');
   ui.status.textContent = `${state.books.length} files, ${run('MATCH (c:Cell) RETURN count(c) AS n')[0].n.toLocaleString('en-US')} cells, built into Relate in this tab. Nothing uploaded.`;
+  renderSaved();
   root.setAttribute('data-map-ready', 'true');
+  const searchReady = enableSearch();
 
   const script = new URLSearchParams(location.search).get('map');
-  for (const step of (script || '').split(/,(?=(?:book|select|lock|ask|pair|cypher):)/).filter(Boolean)) {
+  for (const step of (script || '').split(/,(?=(?:book|select|lock|ask|pair|cypher|search|add):)/).filter(Boolean)) {
     const i = step.indexOf(':');
     const verb = step.slice(0, i), arg = step.slice(i + 1);
     const inActive = (addr) => [...state.cellMap.keys()].find((k) => k.startsWith(`${state.active}::`) && addrOf(k) === addr);
-    if (verb === 'book') showFlow(arg);
+    if (verb === 'add') {
+      const buf = await fetch(arg).then((r) => r.arrayBuffer());
+      await addFiles([{ name: arg.split('/').pop(), arrayBuffer: async () => buf }]);
+    } else if (verb === 'search') { await searchReady; await search(arg); } else if (verb === 'ask' && arg === 'alike') { await searchReady; ask(arg); } else if (verb === 'book') showFlow(arg);
     else if (verb === 'select' && inActive(arg)) select(inActive(arg));
     else if (verb === 'lock' && inActive(arg)) lock(inActive(arg));
     else if (verb === 'ask') ask(arg);
