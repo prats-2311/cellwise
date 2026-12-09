@@ -343,15 +343,28 @@ class ScriptedModel(http.server.BaseHTTPRequestHandler):
 
     def do_POST(self):
         body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
-        ScriptedModel.seen_tools = [t["function"]["name"] for t in body.get("tools", [])]
+        if body.get("tools"):
+            ScriptedModel.seen_tools = [t["function"]["name"] for t in body["tools"]]
+        if body.get("response_format"):  # the restructuring step: a headline, tagged findings, a conclusion
+            text = body["messages"][-1]["content"]
+            ans = text.split("Answer: ", 1)[1]
+            refs = [r for r in ("El Paso A L32", "El Paso B N32", "El Paso A L322", "Sun Devil L46") if r in ans]
+            self._send({"choices": [{"message": {"role": "assistant", "content": json.dumps({
+                "headline": ans.replace("**", "").split(". ")[0].rstrip(".") + ".",
+                "findings": [{"kind": "note", "title": "Cells named", "detail": "From the graph.", "cells": refs}] if refs else [],
+                "conclusion": "Checked against the graph.", "caveats": [], "next_questions": ["What feeds Sun Devil L46?"]})}}]})
+            return
         done = sum(1 for m in body["messages"] if m["role"] == "tool")
         call = lambda name, args: {"role": "assistant", "content": "", "tool_calls": [
             {"id": f"c{done}", "type": "function", "function": {"name": name, "arguments": json.dumps(args)}}]}
         asked = body["messages"][-1 - 2 * done]["content"] if done else body["messages"][-1]["content"]
-        if done == 0 and "DELETE" in asked:
-            msg = call("read_cypher", {"query": "MATCH (c:Cell) DETACH DELETE c"})
-        elif done == 1 and "DELETE" in json.dumps(body["messages"]):
-            msg = {"role": "assistant", "content": "I can only read the graph."}
+        if "follow-up" in asked:
+            remembered = any(m["role"] == "user" and "How many files" in (m.get("content") or "") for m in body["messages"])
+            msg = {"role": "assistant", "content": "Yes: you asked how many files, and there are 4." if remembered else "I don't know what you asked before."}
+        elif "DELETE" in asked:
+            msg = call("read_cypher", {"query": "MATCH (c:Cell) DETACH DELETE c"}) if done == 0 else {"role": "assistant", "content": "I can only read the graph."}
+        elif "references" in asked:
+            msg = call("get_schema", {}) if done == 0 else {"role": "assistant", "content": "It moves 'El Paso A L32' and 'El Paso B N32', and also El Paso A L322."}
         elif done == 0:
             msg = call("read_cypher", {"query": "MATCH (w:Workbook) RETURN count(w) AS files"})
         elif done == 1:
@@ -391,7 +404,8 @@ def test_the_local_ai_queries_the_graph_lights_the_map_and_answers(ai_server, tm
     assert out["model"] == "lmstudio:qwen/qwen3.6-35b-a3b"
     assert "MATCH (w:Workbook)" in out["steps"][0] and out["steps"][0].endswith("1 row")
     assert "Lit 1 cell" in out["steps"][1] and out["summary"] == "Explored the graph · 2 steps"
-    assert out["answer"] == "There are 4 files. The biggest total is Sun Devil L46."  # thinking dropped, bold rendered
+    assert out["answer"].startswith("There are 4 files.") and "Sun DevilL46" in out["answer"]  # structured; the cell a chip
+    assert "Conclusion" in out["answer"]
     assert out["view"] == "flow" and out["lit"] == "true"
     assert {"read_cypher", "show_on_map", "shared_line_items", "compare_files", "what_feeds", "what_it_moves"} <= set(ScriptedModel.seen_tools)
 
@@ -413,4 +427,61 @@ def test_typing_a_slash_lists_the_commands_and_new_clears_the_chat(ai_server, tm
             " return JSON.stringify({menu: window.__menu, msgs: document.querySelectorAll('.ai-msg').length,"
             " empty: !document.querySelector('.ai-empty').hidden}); })(document.querySelector('#map'))")
     out = json.loads(poll(ai_server, "ai:How many files are there?", expr, tmp_path / "p"))
-    assert out == {"menu": "/new /explain /compare /search", "msgs": 0, "empty": True}
+    assert out == {"menu": "/new /explain /compare /search /compact /save /forget", "msgs": 0, "empty": True}
+
+
+@needs_node
+def test_cell_references_in_an_answer_are_checked_and_real_ones_light_the_map(ai_server, tmp_path):
+    expr = ("(m => m.dataset.aiTurns === '1' && JSON.stringify({chips: [...document.querySelectorAll('.ai-answer .cell-chip')].map(c => c.textContent),"
+            " bad: [...document.querySelectorAll('.ai-answer .bad-ref')].map(c => c.textContent),"
+            " lit: [...document.querySelectorAll('.ai-cells .cell-chip')].map(c => c.textContent)}))(document.querySelector('#map'))")
+    out = json.loads(poll(ai_server, "ai:Check the references please", expr, tmp_path / "p"))
+    assert set(out["chips"]) == {"El Paso AL32", "El Paso BN32"} and set(out["bad"]) == {"El Paso A L322"}
+    assert sorted(out["lit"]) == ["El Paso AL32", "El Paso BN32"]  # lit for it, though it never called show_on_map
+
+
+@needs_node
+def test_an_answer_can_be_copied_as_plain_text(ai_server, tmp_path):
+    expr = ("(m => { if (m.dataset.aiTurns !== '1') return ''; const b = document.querySelector('.ai-msg.bot .ai-copy');"
+            " if (!window.__c) { window.__c = 1; navigator.clipboard.writeText = (t) => { window.__copied = t; return Promise.resolve(); }; b.click(); return ''; }"
+            " return JSON.stringify({copied: window.__copied, label: b.textContent}); })(document.querySelector('#map'))")
+    out = json.loads(poll(ai_server, "ai:How many files are there?", expr, tmp_path / "p"))
+    assert out["label"] == "Copied" and out["copied"].startswith("There are 4 files.")
+    assert "Note: Cells named. From the graph. (Sun Devil L46)" in out["copied"] and "Conclusion: Checked against the graph." in out["copied"]
+
+
+@needs_node
+def test_a_follow_up_question_carries_the_conversation_so_far(ai_server, tmp_path):
+    expr = ("(m => m.dataset.aiTurns === '2' && JSON.stringify([...document.querySelectorAll('.ai-msg')].map(x => x.querySelector('.ans-headline, p')?.innerText)))"
+            "(document.querySelector('#map'))")
+    msgs = json.loads(poll(ai_server, "ai:How many files are there?,ai:A follow-up: what did I ask first?", expr, tmp_path / "p"))
+    assert msgs[-1] == "Yes: you asked how many files, and there are 4." and len(msgs) == 4
+
+
+@needs_node
+def test_answers_come_structured_with_exact_figures_from_the_tool(ai_server, tmp_path):
+    expr = ("(m => m.dataset.aiTurns === '1' && JSON.stringify({headline: document.querySelector('.ans-headline')?.innerText,"
+            " tags: [...document.querySelectorAll('.finding .tag')].map(t => t.textContent),"
+            " conclusion: !!document.querySelector('.ans-conclusion'), evidence: document.querySelector('.ans-evidence summary')?.innerText,"
+            " next: [...document.querySelectorAll('.ans-next button')].map(b => b.textContent)}))(document.querySelector('#map'))")
+    out = json.loads(poll(ai_server, "ai:How many files are there?", expr, tmp_path / "p"))
+    assert out["headline"] == "There are 4 files." and out["tags"] == ["Note"] and out["conclusion"]
+    assert out["evidence"].startswith("Exact figures from the graph") and "1 row" in out["evidence"]  # the read query's rows
+    assert out["next"] == ["What feeds Sun Devil L46?"]
+
+
+@needs_node
+def test_your_own_shortcut_is_saved_runs_and_survives_a_reload(ai_server, tmp_path):
+    profile = tmp_path / "p"
+    type_ = ("const i = document.querySelector('.ai-input'); const say = (t) => { i.value = t; i.dispatchEvent(new Event('input'));"
+             " document.querySelector('.ai-composer').requestSubmit(); };")
+    expr = (f"(m => {{ if (!m.dataset.mapReady || !m.dataset.aiReady && !window.__o) {{ if (m.dataset.mapReady && !window.__o) {{ window.__o = 1;"
+            f" document.querySelector('#ai-open').click(); }} return ''; }} {type_} window.__n = (window.__n || 0) + 1;"
+            " if (window.__n === 1) { say('/save /files How many files are there?'); return ''; }"
+            " if (window.__n === 2) { say('/files'); return ''; }"
+            " return m.dataset.aiTurns === '1' && document.querySelector('.ans-headline').innerText; })(document.querySelector('#map'))")
+    assert poll(ai_server, "", expr, profile) == "There are 4 files."
+    menu = ("(m => { if (!m.dataset.mapReady) return ''; if (!window.__o) { window.__o = 1; document.querySelector('#ai-open').click();"
+            " const i = document.querySelector('.ai-input'); i.value = '/f'; i.dispatchEvent(new Event('input')); return ''; }"
+            " return [...document.querySelectorAll('.ai-slash-item')].map(b => b.innerText.split('\\n')[0]).join(' | '); })(document.querySelector('#map'))")
+    assert "/filesyours" in poll(ai_server, "", menu, profile).replace(" ", "")

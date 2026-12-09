@@ -10,7 +10,7 @@
 
 import { exec, buildGraph, runSmells, parseWorkbookBuffer, CREATE_CELLS, CREATE_EDGES } from './engine.js';
 import { loadEmbedder, DIMS } from './embed.js';
-import { ask as askAI, askChrome, chromeModelState, listModels } from './agent.js';
+import { ask as askAI, askChrome, chromeModelState, listModels, structureLM, structureChrome } from './agent.js';
 
 const RELATE_URL = new URL('vendor/relate-wasm/relate.js', import.meta.url).href;
 const FOLDER = 'data/folder/';
@@ -526,9 +526,13 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
   const ai = { panel: document.querySelector('.ai-panel'), history: [], engines: null, choice: null };
   const KIND = { read_cypher: 'Query', search_line_items: 'Search', show_on_map: 'Map', get_schema: 'Schema', shared_line_items: 'Shared',
     compare_files: 'Compare', what_feeds: 'Trace', what_it_moves: 'Trace', biggest_totals: 'Rank' };
-  const aiContext = () => `\n\nFiles loaded (id: title): ${state.books.map((b) => `${b.id}: ${b.title}`).join('; ')}.`;
+  // the answer as plain text, for Copy: no markdown marks, cell keys written the way people read them
+  const clean = (text) => text.replace(/<think>[\s\S]*?<\/think>/g, '').replace(/\*\*([^*]+)\*\*/g, '$1').replace(/`([^`]+)`/g, '$1')
+    .replace(/([\w.-]+)::[^!\n]*!([A-Z]{1,3}\d+)/g, (m, id, addr) => `${state.books.find((b) => b.id === id)?.short || id} ${addr}`).trim();
+  const aiContext = () => `\n\nFiles loaded (id: title): ${state.books.map((b) => `${b.id}: ${b.title}`).join('; ')}.`
+    + (ai.summary ? `\n\nEarlier in this conversation:\n${ai.summary}` : '');
 
-  function richText(text) {  // the model's answer: paragraphs, lists, **bold** and `code`, built as DOM (never innerHTML)
+  function richText(text, refs = []) {  // the model's answer: paragraphs, lists, **bold** and `code`, built as DOM (never innerHTML)
     const ids = state.books.map((b) => b.id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
     const keyRe = ids ? new RegExp(`((?:${ids})::[^!\\n\`]*![A-Z]{1,3}\\d+)`) : null;
     const chip = (key) => {
@@ -537,7 +541,19 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
       b.addEventListener('click', () => select(key));
       return b;
     };
-    const keys = (text) => (keyRe ? text.split(keyRe).filter(Boolean).map((t) => (keyRe.test(t) && state.cellMap.has(t) ? chip(t) : t)) : [text]);
+    // "El Paso A L32": a file's short name and an address, checked against the graph
+    const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const shorts = state.books.map((b) => b.short).filter(Boolean).sort((a, b) => b.length - a.length).map(esc).join('|');
+    const refRe = shorts ? new RegExp(`((?:${shorts})\\s+[A-Z]{1,3}\\d+)(?![\\w])`) : null;
+    const ref = (t) => {
+      const m = /^(.*\S)\s+([A-Z]{1,3}\d+)$/.exec(t);
+      const book = m && state.books.find((b) => b.short === m[1]);
+      const key = book && [...state.cellMap.keys()].find((k) => k.startsWith(`${book.id}::`) && addrOf(k) === m[2]);
+      if (key) { refs.push(key); return chip(key); }
+      return el('span', { className: 'bad-ref', title: 'Not a cell in this file. The model may have mistyped it.', text: t });
+    };
+    const refs2 = (text) => (refRe ? text.split(refRe).filter(Boolean).map((t) => (refRe.test(t) && new RegExp(`^${refRe.source}$`).test(t) ? ref(t) : t)) : [text]);
+    const keys = (text) => (keyRe ? text.split(keyRe).filter(Boolean).flatMap((t) => (keyRe.test(t) && state.cellMap.has(t) ? [(refs.push(t), chip(t))] : refs2(t))) : refs2(text));
     const inline = (line) => line.split(/(\*\*[^*]+\*\*|`[^`]+`)/).filter(Boolean).flatMap((part) =>
       part.startsWith('**') ? [el('strong', {}, keys(part.slice(2, -2)))]
         : part.startsWith('`') ? (state.cellMap.has(part.slice(1, -1)) ? [chip(part.slice(1, -1))] : [el('code', { text: part.slice(1, -1) })]) : keys(part));
@@ -552,9 +568,79 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
     return out;
   }
 
+  // Exact figures for the answer, straight from the last tool that returned data (never from the model's text)
+  const DATA_TOOLS = ['compare_files', 'shared_line_items', 'what_feeds', 'what_it_moves', 'biggest_totals', 'search_line_items', 'read_cypher'];
+  function evidence(step) {
+    if (!step) return null;
+    const r = step.result || {};
+    const chipFor = (key) => { if (!state.cellMap.has(key)) return key; const b = el('button', { type: 'button', className: 'cell-chip' }, [el('small', { text: fileOf(key) }), addrOf(key)]); b.addEventListener('click', () => select(key)); return b; };
+    const money = (v) => (v === null || v === undefined || v === '' ? '' : /^-?\d+(\.\d+)?$/.test(String(v)) ? full(Number(v)) : String(v));
+    const badge = (text, kind) => el('span', { className: `tag tag-${kind}`, text });
+    let head = [], rows = [], title = '';
+    if (step.tool === 'compare_files' && r.changes) {
+      title = `${r.changes.length} change${r.changes.length === 1 ? '' : 's'} between ${r.file_a} and ${r.file_b}`;
+      head = ['Line item', 'Change', 'In A', 'In B', 'Totals it feeds'];
+      rows = r.changes.map((c) => [c.line_item, badge(/moved/.test(c.change) ? (/value changed/.test(c.change) ? 'Moved + changed' : 'Moved') : 'Changed', /value changed/.test(c.change) ? 'changed' : 'moved'),
+        chipFor(c.cell_a), chipFor(c.cell_b), (c.totals_it_feeds_in_a || []).join(', ') || 'none']);
+    } else if (step.tool === 'shared_line_items' && r.rows) {
+      title = `${r.rows.length} line items in more than one file`;
+      head = ['Line item', 'Files', 'Values', ''];
+      rows = r.rows.map((x) => { const vals = [...new Set(x.uses.map((u) => u.value))]; return [x.line_item, String(x.files),
+        el('span', {}, x.uses.slice(0, 4).flatMap((u, i) => [i ? ' · ' : '', chipFor(u.cell), ` ${money(u.value)}`])), badge(vals.length === 1 ? 'Agrees' : 'Differs', vals.length === 1 ? 'agrees' : 'differs')]; });
+    } else if ((step.tool === 'what_feeds' || step.tool === 'what_it_moves') && r.cell) {
+      const list = r.inputs || r.totals || [];
+      title = `${step.tool === 'what_feeds' ? 'Inputs feeding' : 'Totals moved by'} ${r.cell.where}`;
+      head = ['Cell', 'Line', 'Value'];
+      rows = [...list].sort((a, b) => (Math.abs(Number(b.value)) || 0) - (Math.abs(Number(a.value)) || 0)).map((x) => [chipFor(x.cell), x.line || '', money(x.value)]);
+    } else if (step.tool === 'biggest_totals' && r.rows) {
+      title = 'Totals, by how many inputs they rest on';
+      head = ['Total', 'Line', 'Value', 'Inputs'];
+      rows = r.rows.map((x) => [chipFor(x.cell), x.line || '', money(x.value), String(x.inputs)]);
+    } else if (step.tool === 'search_line_items' && r.rows) {
+      title = 'Line items found';
+      head = ['Line item', 'Found by', 'Cells'];
+      rows = r.rows.map((x) => [x.line_item, x.found_by, el('span', {}, (x.cells || []).slice(0, 4).map(chipFor))]);
+    } else if (step.tool === 'read_cypher' && r.rows?.length) {
+      title = `${r.total} row${r.total === 1 ? '' : 's'} from the query`;
+      head = Object.keys(r.rows[0]);
+      rows = r.rows.map((x) => head.map((k) => (typeof x[k] === 'string' && state.cellMap.has(x[k]) ? chipFor(x[k]) : typeof x[k] === 'object' ? JSON.stringify(x[k]) : money(x[k]))));
+    }
+    if (!rows.length) return null;
+    const show = 8;
+    const table = el('table', { className: 'ev-table' }, [el('thead', {}, el('tr', {}, head.map((h) => el('th', { text: h })))),
+      el('tbody', {}, rows.map((cells, i) => el('tr', i >= show ? { hidden: '' } : {}, cells.map((c) => el('td', {}, c)))))]);
+    const box = el('details', { className: 'ans-evidence', open: '' }, [el('summary', {}, [el('b', { text: 'Exact figures from the graph' }), el('span', { text: ` · ${title}` })]),
+      el('div', { className: 'ev-scroll' }, table)]);
+    if (rows.length > show) {
+      const more = el('button', { type: 'button', className: 'ai-act', text: `Show all ${rows.length}` });
+      more.addEventListener('click', () => { table.querySelectorAll('tr[hidden]').forEach((r2) => r2.removeAttribute('hidden')); more.remove(); });
+      box.append(more);
+    }
+    return box;
+  }
+
+  const KIND_LABEL = { changed: 'Changed', moved: 'Moved', agrees: 'Agrees', differs: 'Differs', risk: 'Risk', note: 'Note' };
+  function structuredAnswer(sa, refs) {
+    const parts = [el('p', { className: 'ans-headline' }, richInline(sa.headline, refs))];
+    if (sa.findings?.length) {
+      parts.push(el('ul', { className: 'ans-findings' }, sa.findings.slice(0, 8).map((f) => el('li', { className: `finding kind-${f.kind}` }, [
+        el('div', { className: 'finding-top' }, [el('span', { className: `tag tag-${f.kind}`, text: KIND_LABEL[f.kind] || 'Note' }), el('b', {}, richInline(f.title || '', refs))]),
+        ...(f.detail ? [el('p', {}, richInline(f.detail, refs))] : []),
+        ...(f.cells?.length ? [el('div', { className: 'finding-cells' }, f.cells.slice(0, 8).flatMap((c) => richInline(c, refs)))] : []),
+      ]))));
+    }
+    if (sa.conclusion) parts.push(el('div', { className: 'ans-conclusion' }, [el('b', { text: 'Conclusion' }), el('p', {}, richInline(sa.conclusion, refs))]));
+    if (sa.caveats?.length) parts.push(el('ul', { className: 'ans-caveats' }, sa.caveats.slice(0, 4).map((c) => el('li', {}, richInline(c, refs)))));
+    return parts;
+  }
+  const richInline = (text, refs) => { const nodes = richText(String(text || ''), refs); return nodes.length === 1 && nodes[0].tagName === 'P' ? [...nodes[0].childNodes] : nodes; };
+  const structuredPlain = (sa) => [sa.headline, ...(sa.findings || []).map((f) => `- ${KIND_LABEL[f.kind] || 'Note'}: ${f.title}${f.detail ? `. ${f.detail}` : ''}${f.cells?.length ? ` (${f.cells.join(', ')})` : ''}`),
+    sa.conclusion ? `Conclusion: ${sa.conclusion}` : '', ...(sa.caveats || []).map((c) => `Caveat: ${c}`)].filter(Boolean).join('\n');
+
   function pickModel(value) {
     const e = ai.engines.find((x) => x.value === value);
     if (!e) return;
+    if (ai.choice && ai.choice !== value) { ai.chromeSession?.destroy?.(); ai.chromeSession = null; }
     ai.choice = value;
     ai.panel.querySelector('.ai-model-name').textContent = e.name;
     ai.panel.querySelectorAll('.ai-option').forEach((o) => o.setAttribute('aria-selected', String(o.dataset.value === value)));
@@ -631,9 +717,11 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
     scroll.scrollTop = scroll.scrollHeight;
     let n = 0;
     const lit = [];
+    let lastData = null;
     ai.lastShown = '';
     const onStep = (s) => {
       n += 1;
+      if (DATA_TOOLS.includes(s.tool) && !s.result?.error) lastData = s;
       if (s.tool === 'show_on_map') lit.push(...(s.args.cells || []).filter((k) => state.cellMap.has(k)));
       const meta = s.result?.error ? 'retried' : s.result?.total !== undefined ? `${s.result.total} row${s.result.total === 1 ? '' : 's'}`
         : s.result?.rows ? `${s.result.rows.length} found` : s.result?.shown !== undefined ? `${s.result.shown} lit` : '';
@@ -646,12 +734,23 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
       scroll.scrollTop = scroll.scrollHeight;
     };
     try {
-      const { answer, messages } = ai.choice === 'chrome'
-        ? await askChrome({ question, tools: AI_TOOLS, context: aiContext(), onStep, onProgress: (p) => { label.textContent = `Chrome is getting its model ready · ${Math.round(p * 100)}%`; } })
+      const { answer, messages, session } = ai.choice === 'chrome'
+        ? await askChrome({ question, tools: AI_TOOLS, context: aiContext(), session: ai.chromeSession, onStep, onProgress: (p) => { label.textContent = `Chrome is getting its model ready · ${Math.round(p * 100)}%`; } })
         : await askAI({ question, model: ai.choice.replace(/^lmstudio:/, ''), tools: AI_TOOLS, history: ai.history, context: aiContext(), onStep });
       if (messages) ai.history = messages.slice(-24);
+      if (session) ai.chromeSession = session;
+      label.textContent = 'Organising the answer';
+      let sa = null;
+      try {
+        sa = ai.choice === 'chrome' ? await structureChrome({ question, answer: clean(answer || '') })
+          : await structureLM({ model: ai.choice.replace(/^lmstudio:/, ''), question, answer: clean(answer || '') });
+      } catch { sa = null; }
       label.textContent = n ? `Explored the graph · ${n} step${n > 1 ? 's' : ''}` : 'Answered without exploring';
-      turn.append(el('div', { className: 'ai-answer' }, richText(answer || '(no answer)')));
+      const refs = [];
+      turn.append(el('div', { className: `ai-answer${sa ? ' structured' : ''}` }, sa ? structuredAnswer(sa, refs) : richText(answer || '(no answer)', refs)));
+      const ev = evidence(lastData);
+      if (ev) turn.append(ev);
+      if (!lit.length && refs.length) { lit.push(...refs); showHits([...new Set(refs)]); }  // it named cells but didn't light them
       const uniq = [...new Set(lit)];
       if (uniq.length) {
         turn.append(el('div', { className: 'ai-cells' }, [el('span', { text: 'On the map:' }), ...uniq.slice(0, 12).map((k) => {
@@ -660,6 +759,22 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
           return b;
         })]));
       }
+      const plain = sa ? clean(structuredPlain(sa)) : clean(answer || '');
+      if (sa?.next_questions?.length) {
+        turn.append(el('div', { className: 'ans-next' }, sa.next_questions.slice(0, 3).map((q) => {
+          const b = el('button', { type: 'button', className: 'ai-card small', text: q });
+          b.addEventListener('click', () => askLocal(q));
+          return b;
+        })));
+      }
+      const copy = el('button', { type: 'button', className: 'ai-act ai-copy', title: 'Copy the answer', text: 'Copy' });
+      copy.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(plain); copy.textContent = 'Copied'; } catch { copy.textContent = 'Copy failed'; }
+        setTimeout(() => { copy.textContent = 'Copy'; }, 1800);
+      });
+      const again = el('button', { type: 'button', className: 'ai-act', title: 'Ask the same question again', text: 'Ask again' });
+      again.addEventListener('click', () => askLocal(question));
+      turn.append(el('div', { className: 'ai-acts' }, [copy, again]));
       turn.setAttribute('data-state', 'done');
       turn.setAttribute('data-engine', ai.choice === 'chrome' ? 'chrome' : 'lmstudio');
     } catch (e) {
@@ -680,9 +795,46 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
     { cmd: '/compare', hint: 'What changed between two files', run: (rest) => askLocal(rest ? `Compare ${rest}: what changed, and which totals does each change touch?` : 'Compare the two El Paso copies: what changed, and which totals does each change touch?') },
     { cmd: '/search', hint: 'Find line items by meaning, e.g. /search total project cost', run: (rest) => (rest
       ? askLocal(`Search the line items for "${rest}" and tell me which files and cells they are in.`) : sayLocal('Add what to look for, e.g. /search total project cost.')) },
+    { cmd: '/compact', hint: 'Keep only the questions and answers so far, to free the model\'s memory', run: () => compactChat() },
+    { cmd: '/save', hint: 'Make your own shortcut: /save /costs Which cost lines differ?', run: (rest) => saveShortcut(rest) },
+    { cmd: '/forget', hint: 'Remove one of your shortcuts: /forget /costs', run: (rest) => forgetShortcut(rest) },
   ];
+  ai.custom = [];
+  const allCommands = () => [...SLASH, ...ai.custom.map((c) => ({ cmd: c.name, hint: c.prompt, mine: true, run: () => askLocal(c.prompt) }))];
+  async function loadShortcuts() {
+    if (!store.ok) return;
+    try { ai.custom = await store.run('MATCH (s:Shortcut) RETURN s.name AS name, s.prompt AS prompt ORDER BY s.name'); } catch { ai.custom = []; }
+  }
+  function saveShortcut(rest) {
+    const m = /^(\/[a-z0-9-]{2,24})\s+(.+)$/i.exec(rest.trim());
+    if (!m) { sayLocal('Write it as /save /name your question, e.g. /save /costs Which cost lines differ between files?'); return; }
+    const name = m[1].toLowerCase();
+    if (SLASH.some((c) => c.cmd === name)) { sayLocal(`${name} is a built-in command. Pick another name.`); return; }
+    ai.custom = [...ai.custom.filter((c) => c.name !== name), { name, prompt: m[2] }].sort((a, b) => a.name.localeCompare(b.name));
+    store.write('MERGE (s:Shortcut {name: $name}) SET s.prompt = $prompt', { name, prompt: m[2] });
+    sayLocal(`Saved ${name}. Type it any time to ask: "${m[2]}"${store.ok ? ' It is kept in this browser.' : ''}`);
+  }
+  function forgetShortcut(rest) {
+    const name = rest.trim().toLowerCase();
+    if (!ai.custom.some((c) => c.name === name)) { sayLocal(`You have no shortcut called ${name || '(none given)'}.`); return; }
+    ai.custom = ai.custom.filter((c) => c.name !== name);
+    store.write('MATCH (s:Shortcut {name: $name}) DELETE s', { name });
+    sayLocal(`Removed ${name}.`);
+  }
+  function compactChat() {
+    const turns = [...ai.panel.querySelectorAll('.ai-msg')].map((m) => (m.classList.contains('user') ? `Q: ${m.innerText}` : `A: ${(m.querySelector('.ans-headline, .ai-answer') || m).innerText}`)).filter((t) => t.length > 3);
+    if (!turns.length) { sayLocal('Nothing to compact yet.'); return; }
+    ai.summary = turns.join('\n').slice(-3000);
+    ai.history = [];
+    ai.chromeSession?.destroy?.();
+    ai.chromeSession = null;
+    sayLocal(`Compacted ${turns.length} messages. The model keeps the questions and answers, not the steps.`);
+  }
   function newChat() {
     ai.history = [];
+    ai.summary = '';
+    ai.chromeSession?.destroy?.();
+    ai.chromeSession = null;
     ai.panel.querySelector('.ai-log').replaceChildren();
     ai.panel.querySelector('.ai-empty').hidden = false;
   }
@@ -692,7 +844,7 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
   }
   function runSlash(text) {
     const [word, ...rest] = text.trim().split(/\s+/);
-    const c = SLASH.find((x) => x.cmd === word.toLowerCase());
+    const c = allCommands().find((x) => x.cmd === word.toLowerCase());
     if (!c) return false;
     c.run(rest.join(' '));
     return true;
@@ -709,21 +861,21 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
     const slash = el('div', { className: 'ai-slash', role: 'listbox', 'aria-label': 'Commands', hidden: '' });
     form.prepend(slash);
     let active = 0;
-    const matches = () => (input.value.startsWith('/') && !/\s/.test(input.value) ? SLASH.filter((c) => c.cmd.startsWith(input.value.toLowerCase())) : []);
+    const matches = () => (input.value.startsWith('/') && !/\s/.test(input.value) ? allCommands().filter((c) => c.cmd.startsWith(input.value.toLowerCase())) : []);
     const drawSlash = () => {
       const m = matches();
       slash.hidden = !m.length;
       active = Math.min(active, Math.max(0, m.length - 1));
       slash.replaceChildren(...m.map((c, i) => {
         const b = el('button', { type: 'button', className: 'ai-slash-item', role: 'option', 'aria-selected': String(i === active) },
-          [el('b', { text: c.cmd }), el('span', { text: c.hint })]);
+          [el('b', {}, [c.cmd, ...(c.mine ? [el('em', { text: 'yours' })] : [])]), el('span', { text: c.hint })]);
         b.addEventListener('mousedown', (e) => { e.preventDefault(); choose(c); });
         return b;
       }));
     };
     const choose = (c) => {
       slash.hidden = true;
-      if (c.cmd === '/search' || c.cmd === '/compare') { input.value = `${c.cmd} `; input.focus(); return; }
+      if (['/search', '/compare', '/save', '/forget'].includes(c.cmd)) { input.value = `${c.cmd} `; input.focus(); return; }
       input.value = ''; grow(); c.run('');
     };
     input.addEventListener('input', () => { active = 0; drawSlash(); });
@@ -1466,6 +1618,7 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
   ui.status.textContent = 'Building the graph in this tab…';
   await loadFolder();
   const restored = await restore();
+  await loadShortcuts();
   if (restored?.files) recheck();
   buildAsk();
   showFolder();

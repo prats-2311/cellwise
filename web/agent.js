@@ -108,12 +108,13 @@ export function parseReply(text) {
   return { answer: t.trim() };
 }
 
-export async function askChrome({ question, tools, context = '', onStep = () => {}, onProgress = () => {} }) {
+// One Chrome session per conversation, so follow-up questions keep the earlier turns.
+export async function askChrome({ question, tools, context = '', session: existing = null, onStep = () => {}, onProgress = () => {} }) {
   const names = Object.keys(tools);
   const toolList = Object.entries(tools).map(([name, t]) => `- ${name}(${Object.keys(t.parameters.properties || {}).join(', ')}): ${t.description}`).join('\n');
   const system = `${SYSTEM}${context}\n\nTools:\n${toolList}\n\nReply with exactly one JSON object: {"tool": "<name>", "args": {...}} to call a tool, or {"tool": "answer", "answer": "<your answer>"} when you are done.`;
   const schema = { type: 'object', properties: { tool: { type: 'string', enum: [...names, 'answer'] }, args: { type: 'object' }, answer: { type: 'string' } }, required: ['tool'] };
-  const session = await chromeSession(system, onProgress);
+  const session = existing || await chromeSession(system, onProgress);
   const say = async (text) => {
     try { return await session.prompt(text, { responseConstraint: schema }); } catch { return session.prompt(text); }
   };
@@ -123,7 +124,7 @@ export async function askChrome({ question, tools, context = '', onStep = () => 
     for (let step = 0; step < 7; step++) {
       const parsed = parseReply(reply);
       if (!parsed.tool && !used && step < 2) { reply = await say(NUDGE); continue; }
-      if (!parsed.tool) return { answer: parsed.answer };
+      if (!parsed.tool) return { answer: parsed.answer, session };
       used += 1;
       const tool = tools[parsed.tool];
       let result;
@@ -131,8 +132,55 @@ export async function askChrome({ question, tools, context = '', onStep = () => 
       onStep({ tool: parsed.tool, label: tool?.label?.(parsed.args) || parsed.tool, args: parsed.args, result });
       reply = await say(`Tool result: ${JSON.stringify(result).slice(0, 3000)}`);
     }
-    return { answer: 'I stopped after six steps without a final answer. Try a narrower question, or a larger model in LM Studio.' };
-  } finally {
+    return { answer: 'I stopped after six steps without a final answer. Try a narrower question, or a larger model in LM Studio.', session };
+  } catch (e) {
     session.destroy?.();
+    throw e;
   }
+}
+
+// ---- the answer, restructured: a headline, tagged findings, a conclusion --------------------------------
+export const ANSWER_SCHEMA = {
+  type: 'object',
+  properties: {
+    headline: { type: 'string' },
+    findings: { type: 'array', items: { type: 'object', properties: {
+      kind: { type: 'string', enum: ['changed', 'moved', 'agrees', 'differs', 'risk', 'note'] },
+      title: { type: 'string' }, detail: { type: 'string' }, cells: { type: 'array', items: { type: 'string' } } }, required: ['kind', 'title'] } },
+    conclusion: { type: 'string' },
+    caveats: { type: 'array', items: { type: 'string' } },
+    next_questions: { type: 'array', items: { type: 'string' } },
+  },
+  required: ['headline', 'findings', 'conclusion'],
+};
+const FORMAT = (question, answer) => `Restructure this answer for an analyst, as JSON. Keep every fact and number exactly as written; add nothing.
+headline: the direct answer in one sentence. findings: up to 6 points, each with kind (changed, moved, agrees, differs, risk or note),
+a short title, a one-sentence detail, and the cells it is about written as "<file> <address>" (e.g. "Sun Devil L46").
+conclusion: what it means, in one or two sentences. caveats: anything uncertain. next_questions: two short follow-up questions.
+
+Question: ${question}
+
+Answer: ${answer}`;
+
+export function parseStructured(text) {
+  try {
+    const t = clean(text).replace(/```(?:json)?/g, '').trim();
+    const obj = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1));
+    return obj && typeof obj.headline === 'string' && Array.isArray(obj.findings) ? obj : null;
+  } catch { return null; }
+}
+
+export async function structureLM({ model, question, answer }) {
+  const res = await fetch(`${LLM}chat/completions`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ model, temperature: 0.1, messages: [{ role: 'user', content: FORMAT(question, answer) }],
+      response_format: { type: 'json_schema', json_schema: { name: 'answer', strict: true, schema: ANSWER_SCHEMA } } }),
+  });
+  if (!res.ok) return null;
+  return parseStructured((await res.json()).choices?.[0]?.message?.content || '');
+}
+
+export async function structureChrome({ question, answer }) {
+  const s = await LM().create({ expectedInputs: EN, expectedOutputs: EN });
+  try { return parseStructured(await s.prompt(FORMAT(question, answer), { responseConstraint: ANSWER_SCHEMA })); } catch { return null; } finally { s.destroy?.(); }
 }

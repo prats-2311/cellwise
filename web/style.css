@@ -1208,3 +1208,39 @@ body.graph-app[data-ai-open] .map-side { display: none; }
 .ai-slash-item span { font-size: 12.5px; color: var(--ink-soft); }
 .ai-slash-item[aria-selected="true"], .ai-slash-item:hover { background: var(--held-field); }
 .ai-msg.bot.note p { margin: 0; font-size: 14px; color: var(--ink-soft); }
+.bad-ref { text-decoration: underline wavy #c0841a; text-underline-offset: 3px; cursor: help; }
+.bad-ref::after { content: " (not a cell)"; font-size: 12px; color: #a0703a; }
+.ai-acts { display: flex; gap: 4px; margin-top: 8px; }
+.ai-act { font: inherit; font-size: 12.5px; font-weight: 600; color: var(--ink-soft); background: transparent; border: 0; border-radius: 6px; padding: 4px 8px; cursor: pointer; }
+.ai-act:hover { background: var(--bar); color: var(--ink); }
+
+/* the structured answer */
+.ai-answer.structured { display: grid; gap: 12px; }
+.ans-headline { margin: 0; font-size: 16.5px; font-weight: 700; line-height: 1.45; letter-spacing: -0.005em; }
+.ans-findings { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.finding { background: #fff; border-radius: 10px; padding: 10px 12px; box-shadow: 0 0 0 1px rgba(21, 33, 27, 0.07); }
+.finding-top { display: flex; gap: 8px; align-items: baseline; }
+.finding-top b { font-size: 14.5px; line-height: 1.35; }
+.finding p { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: var(--ink-soft); }
+.finding-cells { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.tag { flex: none; display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.02em; padding: 2px 7px; border-radius: 999px; background: var(--bar); color: var(--ink-soft); }
+.tag-changed { background: #fbe7c8; color: #8a5300; }
+.tag-moved { background: #dde8f6; color: #2d4f7c; }
+.tag-agrees { background: var(--held-field); color: var(--held); }
+.tag-differs, .tag-risk { background: var(--breach-field); color: var(--breach); }
+.ans-conclusion { background: var(--held-field); border-radius: 10px; padding: 10px 12px; }
+.ans-conclusion b { font-size: 12px; font-weight: 800; color: var(--held); }
+.ans-conclusion p { margin: 2px 0 0; font-size: 14.5px; line-height: 1.5; }
+.ans-caveats { margin: 0; padding-left: 18px; font-size: 13px; color: var(--ink-soft); }
+.ans-evidence { margin-top: 10px; background: #fff; border-radius: 10px; box-shadow: 0 0 0 1px rgba(21, 33, 27, 0.07); padding: 8px 10px; }
+.ans-evidence summary { cursor: pointer; font-size: 13px; }
+.ans-evidence summary span { color: var(--ink-soft); }
+.ev-scroll { overflow-x: auto; margin-top: 6px; }
+.ev-table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+.ev-table th { text-align: left; font-weight: 700; color: var(--ink-soft); padding: 4px 8px 4px 0; white-space: nowrap; }
+.ev-table td { padding: 5px 8px 5px 0; vertical-align: top; }
+.ev-table tbody tr:nth-child(odd) { background: var(--paper); }
+.ans-next { display: grid; gap: 6px; margin-top: 10px; }
+.ai-card.small { font-size: 13.5px; padding: 8px 12px; }
+.ai-slash-item em { font-style: normal; font-family: var(--text-face); font-size: 11px; font-weight: 700; margin-left: 6px; padding: 1px 6px; border-radius: 999px; background: var(--bar); color: var(--held); }
+.ai-slash { max-height: 320px; overflow-y: auto; }
