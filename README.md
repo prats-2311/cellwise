@@ -26,7 +26,7 @@ It works with a model running locally in LM Studio, with no API key, no account 
 ### Mode
 
 **Directory mode** with the JSON codec. The demo store is `data/el-paso/`, committed in this repo. The same engine also runs in three other places:
-- in the browser as WebAssembly (`web/`);
+- in the browser as WebAssembly (`web/`): four real Enron workbooks built into one graph in the tab, drawn as a map you can query with Cypher, with your own .xlsx files added the same way;
 - over the markdown vault of named checks (`vault/`);
 - behind `relate serve` for Neo4j Browser and raw MCP.
 
@@ -65,7 +65,7 @@ make install                      # .venv with relate-db, openpyxl, mcp
 Then:
 
 ```bash
-.venv/bin/cellwise web            # the page: the real eval replay, then the workbook as a graph in your tab
+.venv/bin/cellwise web            # the page: the workbook map, the real eval replay, your own files
 .venv/bin/cellwise impact L14 --store data/el-paso       # every total L14 feeds
 .venv/bin/cellwise impact N32 --upstream --store data/el-paso   # every cell feeding N32
 .venv/bin/cellwise scenario save L17 --value 550000 --name "Meter station +10%" --note "Vendor quote" --store data/el-paso

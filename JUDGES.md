@@ -9,7 +9,7 @@ make install && .venv/bin/cellwise demo
 .venv/bin/cellwise web           # open the printed URL
 ```
 
-The page opens with a small sample budget built into a Relate graph in your tab: click a line to see what it moves, lock a figure with a reason, then send an edit request and watch it previewed, made or refused. No model runs there. Below it is a real eval run: the same local model, asked to change a figure finance had protected, with and without Cellwise. At the bottom you can open the El Paso workbook or your own .xlsx. It all works with your network off.
+The page opens on a map: four real Enron cost estimates built into one Relate graph in your tab (`(:Workbook)-[:HAS]->(:Sheet)-[:HAS]->(:Cell)-[:FEEDS]->(:Cell)`, plus `(:Cell)-[:IS]->(:Item)` where files share a line item). Open a file to see its numbers flow into its totals, click one to light its path, lock it with a reason, or ask the graph a question; every answer shows its Cypher, which you can edit. Drop your own .xlsx files in the same way. Below it is a real eval run: the same local model, asked to change a figure finance had protected, with and without Cellwise. It all works with your network off.
 
 ## Claims and where to check them
 
@@ -20,7 +20,8 @@ The page opens with a small sample budget built into a Relate graph in your tab:
 | A preview is a transaction that is rolled back | `.venv/bin/cellwise simulate L17 --value 550000 --store data/el-paso`, then `git status data/` shows nothing changed; `Store.simulate` in `cellwise/graph.py` |
 | A person's decision blocks an edit | `.venv/bin/cellwise decide L20 --verdict intentional --note "Agreed with finance" --store data/el-paso`, then `.venv/bin/cellwise apply L20 --value 1 --store data/el-paso` exits 4; `cellwise reset-demo` puts it back |
 | The checks are Cypher queries in a Relate markdown vault | `vault/Smell/*.md`; `relate --snapshot-format markdown --markdown-body-properties text --database vault` |
-| The same graph runs in the browser through WebAssembly, offline | `web/app.js`, `web/try.js`, `web/vendor/relate-wasm/`; `tests/test_web.py::test_the_page_works_with_no_network` |
+| The same graph runs in the browser through WebAssembly, offline | `web/map.js`, `web/engine.js`, `web/vendor/relate-wasm/`; `tests/test_web.py::test_the_page_works_with_no_network` |
+| Two copies of one estimate are compared by line item, not cell address | the page's "What changed between the two copies" question; `tests/test_web.py::test_the_two_copies_of_one_estimate_are_compared_by_line_item_not_address` |
 | An agent's own Cypher is checked before it runs | `.venv/bin/cellwise cypher "MATCH (c:Cell)-[:FEEDS*0..2]->(t:Cell {key: 'El Paso Window Rock Study!N32'}) RETURN c.key" --store data/el-paso` names the cells the step limit missed |
 | The page's replay is an unedited eval run | `web/data/replay.json` is exported from `eval/runs/F3-07/` by `eval/export_replay.py`; `tests/test_replay.py` compares them |
 

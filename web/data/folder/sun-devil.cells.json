@@ -1,0 +1,1200 @@
+{
+ "workbook": {
+  "name": "kevin_hyatt_000_1_1.pst.51.xls",
+  "source_sha256": "cdf8e5458571263f9b4951279fe756a1252ba9f0a99abd1628f8de76b94e6144",
+  "sheets": [
+   "Downstream of Station #2",
+   "Fuel Summary"
+  ]
+ },
+ "cells": [
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "H2",
+   "formula": null,
+   "value": "Sun Devil Project"
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "H3",
+   "formula": null,
+   "value": "San Juan to Phoenix"
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "H4",
+   "formula": null,
+   "value": "Estimated Costs of Facilities"
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "H5",
+   "formula": null,
+   "value": "Revision #10 Dated 01-07-02"
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "C8",
+   "formula": null,
+   "value": "CASE X."
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "E8",
+   "formula": null,
+   "value": "36\" MAINLINE LOOP, AND HP"
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "E9",
+   "formula": null,
+   "value": "SUN DEVIL FROM STATION #2 DISCHARGE"
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "E10",
+   "formula": null,
+   "value": "EXPANSION TO PHOENIX ONLY"
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "E11",
+   "formula": null,
+   "value": "530 MMCF/D EXPANSION (1740 MMCF/D TOTAL)"
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "N13",
+   "formula": null,
+   "value": "Vol. Incr."
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "P13",
+   "formula": null,
+   "value": "Total Vol."
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "R13",
+   "formula": null,
+   "value": "Int., O/H, etc"
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "C14",
+   "formula": null,
+   "value": "From"
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "E14",
+   "formula": null,
+   "value": "To"
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "G14",
+   "formula": null,
+   "value": "Miles"
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "I14",
+   "formula": null,
+   "value": "Size (\")"
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "L14",
+   "formula": null,
+   "value": "Est. Costs"
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "N14",
+   "formula": null,
+   "value": "MMcf/d"
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "P14",
+   "formula": null,
+   "value": "MMcf/d"
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "R14",
+   "formula": null,
+   "value": "Not Included"
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "C15",
+   "formula": null,
+   "value": "BLFD CS"
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "E15",
+   "formula": null,
+   "value": "SJCT"
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "G15",
+   "formula": null,
+   "value": 96.83
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "I15",
+   "formula": null,
+   "value": 36
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "J15",
+   "formula": null,
+   "value": "\""
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "L15",
+   "formula": "I15*28000*1.1*G15",
+   "value": 107365104
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "R15",
+   "formula": "I15*28000*0.2*G15",
+   "value": 19520928
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "E16",
+   "formula": null,
+   "value": "Bloomfield Hp (7000 Hp)"
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "L16",
+   "formula": "13000000",
+   "value": 13000000
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "E17",
+   "formula": null,
+   "value": "Bloomfield Mods"
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "L17",
+   "formula": null,
+   "value": 1000000
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "E18",
+   "formula": null,
+   "value": "Bloomfield Compressor Mods"
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "L18",
+   "formula": null,
+   "value": 2400000
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "E19",
+   "formula": null,
+   "value": "Blanco Hub Mods"
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "L19",
+   "formula": null,
+   "value": 2000000
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "E20",
+   "formula": null,
+   "value": "Bisti CS Mods"
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "L20",
+   "formula": null,
+   "value": 1000000
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "E21",
+   "formula": null,
+   "value": "Standing Rock CS (0 Hp)"
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "L21",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "E22",
+   "formula": null,
+   "value": "Gallup CS Mods"
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "L22",
+   "formula": null,
+   "value": 5000000
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "F24",
+   "formula": null,
+   "value": "Total San Juan Expansion"
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "G24",
+   "formula": "SUM(G15:G23)",
+   "value": 96.83
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "L24",
+   "formula": "SUM(L15:L21)",
+   "value": 126765104
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "N24",
+   "formula": null,
+   "value": 670
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "P24",
+   "formula": null,
+   "value": 1520
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "R24",
+   "formula": "SUM(R15:R23)",
+   "value": 19520928
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "C26",
+   "formula": null,
+   "value": "SJCT"
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "D26",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "E26",
+   "formula": null,
+   "value": "Sta. #4"
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "G26",
+   "formula": "0.8+12.8+2.9+7.136+3.364+1.23+15.67",
+   "value": 43.9
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "I26",
+   "formula": null,
+   "value": 36
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "J26",
+   "formula": null,
+   "value": "\""
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "L26",
+   "formula": "I26*28000*1.1*G26",
+   "value": 48676320
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "R26",
+   "formula": "I26*28000*0.2*G26",
+   "value": 8850240
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "C27",
+   "formula": null,
+   "value": "Sta. #4"
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "D27",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "E27",
+   "formula": null,
+   "value": "Sta. #3"
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "G27",
+   "formula": "15.4+11.9+1.8+12.1+16.1+14.3",
+   "value": 71.60000000000001
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "I27",
+   "formula": null,
+   "value": 36
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "J27",
+   "formula": null,
+   "value": "\""
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "L27",
+   "formula": "I27*28000*1.1*G27",
+   "value": 79390080.00000001
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "R27",
+   "formula": "I27*28000*0.2*G27",
+   "value": 14434560.000000002
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "C28",
+   "formula": null,
+   "value": "Sta. #3"
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "D28",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "E28",
+   "formula": null,
+   "value": "Sta. #2"
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "G28",
+   "formula": "12.31+13.8+5.1+7.9+1+10.666+8.334",
+   "value": 59.11
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "I28",
+   "formula": null,
+   "value": 36
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "J28",
+   "formula": null,
+   "value": "\""
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "L28",
+   "formula": "I28*28000*1.1*G28",
+   "value": 65541168
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "R28",
+   "formula": "I28*28000*0.2*G28",
+   "value": 11916576
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "C29",
+   "formula": null,
+   "value": "Sta. #2"
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "E29",
+   "formula": null,
+   "value": "Sta. #1"
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "G29",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "I29",
+   "formula": null,
+   "value": 36
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "J29",
+   "formula": null,
+   "value": "\""
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "L29",
+   "formula": "I29*28000*1.1*G29",
+   "value": 0
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "R29",
+   "formula": "I29*28000*0.2*G29",
+   "value": 0
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "C30",
+   "formula": null,
+   "value": "Sta. #1"
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "E30",
+   "formula": null,
+   "value": "Needles"
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "G30",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "I30",
+   "formula": null,
+   "value": 36
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "J30",
+   "formula": null,
+   "value": "\""
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "L30",
+   "formula": "I30*28000*1.1*G30",
+   "value": 0
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "R30",
+   "formula": "I30*28000*0.2*G30",
+   "value": 0
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "E31",
+   "formula": null,
+   "value": "CS4              (25,000 Hp)"
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "L31",
+   "formula": null,
+   "value": 23000000
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "E32",
+   "formula": null,
+   "value": "CS15            (0 Hp)"
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "L32",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "E33",
+   "formula": null,
+   "value": "Kingman CS  (0 Hp)"
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "L33",
+   "formula": null,
+   "value": 0
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "F35",
+   "formula": null,
+   "value": "Total Mainline Expansion"
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "G35",
+   "formula": "SUM(G26:G34)",
+   "value": 174.61
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "L35",
+   "formula": "SUM(L26:L34)",
+   "value": 216607568
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "N35",
+   "formula": null,
+   "value": 530
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "P35",
+   "formula": null,
+   "value": 1740
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "R35",
+   "formula": "SUM(R26:R34)",
+   "value": 35201376
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "C37",
+   "formula": null,
+   "value": "M/L "
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "D37",
+   "formula": null,
+   "value": "-"
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "E37",
+   "formula": null,
+   "value": "Phoenix"
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "G37",
+   "formula": null,
+   "value": 135
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "I37",
+   "formula": null,
+   "value": 36
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "J37",
+   "formula": null,
+   "value": "\""
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "L37",
+   "formula": "I37*28000*1.1*G37",
+   "value": 149688000
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "R37",
+   "formula": "I37*28000*0.2*G37",
+   "value": 27216000
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "F39",
+   "formula": null,
+   "value": "Total Sun Devil Pipeline"
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "G39",
+   "formula": "SUM(G37:G38)",
+   "value": 135
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "L39",
+   "formula": "SUM(L37:L38)",
+   "value": 149688000
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "N39",
+   "formula": null,
+   "value": "---"
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "P39",
+   "formula": null,
+   "value": 500
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "R39",
+   "formula": "SUM(R37:R38)",
+   "value": 27216000
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "F41",
+   "formula": null,
+   "value": "Project  Excl. Int., O/H, etc."
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "G41",
+   "formula": "G24+G35+G39",
+   "value": 406.44
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "L41",
+   "formula": "L24+L35+L39",
+   "value": 493060672
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "R41",
+   "formula": "R24+R35+R39",
+   "value": 81938304
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "F43",
+   "formula": null,
+   "value": "Project  Incl. Int., O/H, etc."
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "L43",
+   "formula": "SUM(L41:R41)",
+   "value": 574998976
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "F44",
+   "formula": null,
+   "value": "Engineering Items to be included"
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "L44",
+   "formula": "150500000+12800000",
+   "value": 163300000
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "F46",
+   "formula": null,
+   "value": "Total Project  Incl. Int., O/H, etc."
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "L46",
+   "formula": "SUM(L43:L44)",
+   "value": 738298976
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "C48",
+   "formula": null,
+   "value": "Note:"
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "D48",
+   "formula": null,
+   "value": "1."
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "E48",
+   "formula": null,
+   "value": "Interest and overheads are added separately."
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "D49",
+   "formula": null,
+   "value": "2."
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "E49",
+   "formula": null,
+   "value": "Station #4 Hp changeout included in this project."
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "D50",
+   "formula": null,
+   "value": "3."
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "E50",
+   "formula": null,
+   "value": "Bloomfield Unit #4 service change to low side BRI Val Verde receipt required."
+  },
+  {
+   "sheet": "Downstream of Station #2",
+   "addr": "E51",
+   "formula": null,
+   "value": "Bloomfield Unit #3 moved to the high side with compressor change out on Unit #1 - #3."
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "B1",
+   "formula": null,
+   "value": "SUN DEVIL PROJECT"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "B4",
+   "formula": null,
+   "value": "RED ROCK EXPANSION BASE"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "F6",
+   "formula": null,
+   "value": "Fuel req'd"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "B7",
+   "formula": null,
+   "value": "Station"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "C7",
+   "formula": null,
+   "value": "HP (ISO)"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "D7",
+   "formula": null,
+   "value": "HP (site)"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "E7",
+   "formula": null,
+   "value": "HP (req'd)"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "F7",
+   "formula": null,
+   "value": "MMcf/d"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "B9",
+   "formula": null,
+   "value": "Sta. #4"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "C9",
+   "formula": null,
+   "value": 41500
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "D9",
+   "formula": null,
+   "value": 25000
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "E9",
+   "formula": null,
+   "value": 18285
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "F9",
+   "formula": null,
+   "value": 3.2
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "B10",
+   "formula": null,
+   "value": "Sta. #3"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "C10",
+   "formula": null,
+   "value": 41500
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "D10",
+   "formula": null,
+   "value": 28000
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "E10",
+   "formula": null,
+   "value": 20926
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "F10",
+   "formula": null,
+   "value": 3.7
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "B11",
+   "formula": null,
+   "value": "Sta. #2"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "C11",
+   "formula": null,
+   "value": 41500
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "D11",
+   "formula": null,
+   "value": 25000
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "E11",
+   "formula": null,
+   "value": 21441
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "F11",
+   "formula": null,
+   "value": 3.8
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "B12",
+   "formula": null,
+   "value": "Sta. #1"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "C12",
+   "formula": null,
+   "value": 41500
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "D12",
+   "formula": null,
+   "value": 27500
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "E12",
+   "formula": null,
+   "value": 21203
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "F12",
+   "formula": null,
+   "value": 3.7
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "C14",
+   "formula": null,
+   "value": "TOTAL"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "E14",
+   "formula": "SUM(E9:E13)",
+   "value": 81855
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "F14",
+   "formula": "SUM(F9:F13)",
+   "value": 14.399999999999999
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "B16",
+   "formula": null,
+   "value": "SUN DEVIL FUEL CHANGES"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "E17",
+   "formula": null,
+   "value": "CASE X."
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "E18",
+   "formula": null,
+   "value": "No M/L MAOP Increase"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "E19",
+   "formula": null,
+   "value": "36\" Loop and Hp"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "F20",
+   "formula": null,
+   "value": "Fuel req'd"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "B21",
+   "formula": null,
+   "value": "Station"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "C21",
+   "formula": null,
+   "value": "HP (ISO)"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "D21",
+   "formula": null,
+   "value": "HP (site)"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "E21",
+   "formula": null,
+   "value": "HP (req'd)"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "F21",
+   "formula": null,
+   "value": "MMcf/d"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "B23",
+   "formula": null,
+   "value": "Sta. #4"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "C23",
+   "formula": "41500",
+   "value": 41500
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "D23",
+   "formula": "25000",
+   "value": 25000
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "E23",
+   "formula": null,
+   "value": 18000
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "F23",
+   "formula": null,
+   "value": 3.142
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "B24",
+   "formula": null,
+   "value": "Sta. #3"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "C24",
+   "formula": null,
+   "value": 41500
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "D24",
+   "formula": null,
+   "value": 28000
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "E24",
+   "formula": null,
+   "value": 24600
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "F24",
+   "formula": null,
+   "value": 4.305
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "B25",
+   "formula": null,
+   "value": "Sta. #2"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "C25",
+   "formula": null,
+   "value": 41500
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "D25",
+   "formula": null,
+   "value": 25000
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "E25",
+   "formula": null,
+   "value": 19200
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "F25",
+   "formula": null,
+   "value": 3.349
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "B26",
+   "formula": null,
+   "value": "Sta. #1"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "C26",
+   "formula": null,
+   "value": 41500
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "D26",
+   "formula": null,
+   "value": 27500
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "E26",
+   "formula": null,
+   "value": 27200
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "F26",
+   "formula": null,
+   "value": 4.754
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "B27",
+   "formula": null,
+   "value": "Bloomfield"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "C27",
+   "formula": null,
+   "value": 13000
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "D27",
+   "formula": null,
+   "value": 8190
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "E27",
+   "formula": null,
+   "value": 7000
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "F27",
+   "formula": null,
+   "value": 1.54
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "C29",
+   "formula": null,
+   "value": "TOTAL"
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "E29",
+   "formula": "SUM(E23:E28)",
+   "value": 96000
+  },
+  {
+   "sheet": "Fuel Summary",
+   "addr": "F29",
+   "formula": "SUM(F23:F28)",
+   "value": 17.09
+  }
+ ]
+}

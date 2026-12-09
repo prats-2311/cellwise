@@ -1,7 +1,6 @@
-import { buildWorkbook } from './parse.js';
+import { KNOWN_CLASSES, exec, buildGraph, runSmells, parseWorkbookBuffer, fmtRawNum } from './engine.js';
 
 const RELATE_URL = new URL('vendor/relate-wasm/relate.js', import.meta.url).href;  // vendored: works offline
-const XLSX_URL = new URL('vendor/xlsx.mjs', import.meta.url).href;
 const MAX_BROWSER_EDGES = 50000;
 
 const IMPACT_QUERY = `
@@ -12,32 +11,6 @@ RETURN t.key AS key, t.num AS value, t.row_label AS row_label, t.col_label AS co
 ORDER BY size(path) DESC, key
 LIMIT 200
 `;
-
-const CREATE_CELLS = `
-UNWIND $rows AS r
-CREATE (:Cell {
-  key: r.key, sheet: r.sheet, addr: r.addr, row: r.row, col: r.col,
-  formula: r.formula, num: toFloat(r.num), text: r.text,
-  lits: [x IN r.lits | toFloat(x)], row_label: r.row_label, col_label: r.col_label,
-  sig: r.sig, msig: r.msig
-})
-`;
-
-const CREATE_EDGES = `
-UNWIND $rows AS r
-MATCH (a:Cell {key: r.src}), (b:Cell {key: r.dst})
-CREATE (a)-[:FEEDS]->(b)
-`;
-
-const REL_ORDER = { x: 0, '1+x': 1, '1-x': 2, 'x*100': 3, 'x/100': 4 };
-const DIR_ORDER = { row: 0, column: 1 };
-const KNOWN_CLASSES = new Set(['input_ignored', 'hardcoded_on_path', 'inconsistent_formula', 'near_miss_number']);
-
-let xlsxPromise = null;
-function getXlsx() {
-  if (!xlsxPromise) xlsxPromise = import(XLSX_URL);
-  return xlsxPromise;
-}
 
 function addrOf(key) {
   const idx = key.indexOf('!');
@@ -71,118 +44,6 @@ function fmtNumber(n) {
     return new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(n);
   }
   return new Intl.NumberFormat('en-US', { maximumFractionDigits: 4 }).format(n);
-}
-
-function fmtRawNum(n) {
-  if (n === null || n === undefined) return '';
-  return Number.isInteger(n) ? String(n) : String(Number(n));
-}
-
-function exec(db, cypher, params = null) {
-  const raw = db.execute(cypher, params ? JSON.stringify(params) : null);
-  const res = JSON.parse(raw);
-  if (res.error) {
-    throw new Error(typeof res.error === 'string' ? res.error : JSON.stringify(res.error));
-  }
-  return res.rows || [];
-}
-
-function buildGraph(db, cells, edges) {
-  const BATCH = 2000;
-  for (let i = 0; i < cells.length; i += BATCH) {
-    exec(db, CREATE_CELLS, { rows: cells.slice(i, i + BATCH) });
-  }
-  exec(db, 'CREATE INDEX cell_key IF NOT EXISTS FOR (c:Cell) ON (c.key)');
-  for (let i = 0; i < edges.length; i += BATCH) {
-    exec(db, CREATE_EDGES, { rows: edges.slice(i, i + BATCH) });
-  }
-}
-
-function runSmells(db, smells, cellMap) {
-  const byCell = new Map();
-  const addProblem = (cellKey, prob) => {
-    if (!byCell.has(cellKey)) byCell.set(cellKey, []);
-    byCell.get(cellKey).push(prob);
-  };
-
-  for (const smell of smells) {
-    const rows = exec(db, smell.query);
-    if (smell.kind === 'input_ignored') {
-      const grouped = new Map();
-      for (const r of rows) {
-        if (!grouped.has(r.cell)) grouped.set(r.cell, []);
-        grouped.get(r.cell).push(r);
-      }
-      for (const [cellKey, cands] of grouped.entries()) {
-        cands.sort((a, b) => {
-          const ea = a.evidence;
-          const eb = b.evidence;
-          return (ea.col - eb.col) || (ea.lit_idx - eb.lit_idx) ||
-            ((REL_ORDER[ea.relation] ?? 99) - (REL_ORDER[eb.relation] ?? 99));
-        });
-        const ev = cands[0].evidence;
-        addProblem(cellKey, {
-          kind: smell.kind,
-          title: smell.title,
-          detail: `holds ${fmtRawNum(ev.value)}, but ${addrOf(ev.used_instead_in)} uses a typed-in ${fmtRawNum(ev.typed_number)} (${ev.relation})`,
-        });
-      }
-    } else if (smell.kind === 'hardcoded_on_path') {
-      const seen = new Set();
-      for (const r of rows) {
-        if (seen.has(r.cell)) continue;
-        seen.add(r.cell);
-        const nums = (r.evidence.typed_numbers || []).map(fmtRawNum).join(', ');
-        const f = cellMap.get(r.cell)?.formula || '';
-        addProblem(r.cell, {
-          kind: smell.kind,
-          title: smell.title,
-          detail: `typed-in ${nums} inside =${f}`,
-        });
-      }
-    } else if (smell.kind === 'inconsistent_formula') {
-      const grouped = new Map();
-      for (const r of rows) {
-        if (!grouped.has(r.cell)) grouped.set(r.cell, []);
-        grouped.get(r.cell).push(r);
-      }
-      for (const [cellKey, cands] of grouped.entries()) {
-        cands.sort((a, b) => (DIR_ORDER[a.evidence.direction] ?? 99) - (DIR_ORDER[b.evidence.direction] ?? 99));
-        const ev = cands[0].evidence;
-        const [a, b] = ev.neighbours;
-        const [fa, fb] = ev.neighbour_formulas;
-        addProblem(cellKey, {
-          kind: smell.kind,
-          title: smell.title,
-          detail: `uses =${ev.formula}, whereas ${addrOf(a)} and ${addrOf(b)} follow ${fa} / ${fb}`,
-        });
-      }
-    } else if (smell.kind === 'near_miss_number') {
-      const grouped = new Map();
-      for (const r of rows) {
-        if (!grouped.has(r.cell)) grouped.set(r.cell, []);
-        grouped.get(r.cell).push(r);
-      }
-      for (const [cellKey, cands] of grouped.entries()) {
-        cands.sort((a, b) => (DIR_ORDER[a.evidence.direction] ?? 99) - (DIR_ORDER[b.evidence.direction] ?? 99));
-        const ev = cands[0].evidence;
-        const [a, b] = ev.neighbours;
-        addProblem(cellKey, {
-          kind: smell.kind,
-          title: smell.title,
-          detail: `uses ${fmtRawNum(ev.used)} where ${addrOf(a)} and ${addrOf(b)} both use ${fmtRawNum(ev.expected)}`,
-        });
-      }
-    } else {
-      const seen = new Set();
-      for (const r of rows) {
-        if (seen.has(r.cell)) continue;
-        seen.add(r.cell);
-        addProblem(r.cell, { kind: smell.kind, title: smell.title, detail: smell.title });
-      }
-    }
-  }
-  return byCell;
 }
 
 function showError(title, reason, { allowBack = false } = {}) {
@@ -222,37 +83,6 @@ function validateRelativeFileUrl(raw) {
     throw new Error(`Only relative, same-origin file paths are allowed (${raw})`);
   }
   return raw;
-}
-
-async function parseWorkbookBuffer(fileName, buffer) {
-  if (fileName.toLowerCase().endsWith('.json')) {
-    const text = new TextDecoder().decode(buffer);
-    const doc = JSON.parse(text);
-    if (!doc || !Array.isArray(doc.cells)) {
-      throw new Error('Expected a JSON workbook with a cells array');
-    }
-    const sheets = doc.workbook?.sheets?.length
-      ? doc.workbook.sheets
-      : [...new Set(doc.cells.map((c) => c.sheet))];
-    return buildWorkbook({ name: doc.workbook?.name || fileName, sheets, cells: doc.cells });
-  }
-  const XLSX = await getXlsx();
-  const wb = XLSX.read(new Uint8Array(buffer), { type: 'array', cellFormula: true });
-  const cells = [];
-  for (const sheet of wb.SheetNames) {
-    const ws = wb.Sheets[sheet];
-    for (const addr of Object.keys(ws)) {
-      if (addr.startsWith('!')) continue;
-      const c = ws[addr];
-      cells.push({
-        sheet,
-        addr,
-        formula: c.f ?? null,
-        value: typeof c.v === 'number' || typeof c.v === 'string' || typeof c.v === 'boolean' ? c.v : null,
-      });
-    }
-  }
-  return buildWorkbook({ name: fileName, sheets: wb.SheetNames, cells });
 }
 
 async function main() {

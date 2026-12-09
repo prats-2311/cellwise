@@ -124,52 +124,81 @@ def test_the_page_works_with_no_network(server, tmp_path):
                        capture_output=True, text=True, timeout=120)
     dom = p.stdout
     assert 'data-ready="true"' in dom and "71 cells" in dom and 'data-total="N32"' in dom, dom[-1500:]
-    assert 'data-replay-ready="true"' in dom and 'data-try-ready="true"' in dom
-    for f in ("index.html", "app.js", "replay.js", "try.js", "parse.js", "style.css"):
+    assert 'data-replay-ready="true"' in dom and 'data-map-ready="true"' in dom
+    for f in ("index.html", "app.js", "replay.js", "map.js", "engine.js", "parse.js", "style.css"):
         text = (WEB / f).read_text()
         assert "https://cdn" not in text and "fonts.googleapis" not in text, f
 
 
-# The guided "try it" budget: a sample budget built into Relate in the tab. `?try=` scripts the clicks.
-def try_dom(server, tmp_path, script):
-    dom = render(f"{server}/?try={script}", tmp_path)
-    assert 'data-try-ready="true"' in dom, dom[-1500:]
+# The workbook map: a folder of four real Enron estimates built into one Relate graph in the tab.
+# `?map=` scripts the clicks: book:<id>, select:<addr>, lock:<addr>, ask:<question id>, cypher:<query>.
+def map_dom(server, tmp_path, script=""):
+    from urllib.parse import quote
+    dom = render(f"{server}/?map={quote(script)}" if script else f"{server}/", tmp_path)
+    assert 'data-map-ready="true"' in dom, dom[-2000:]
     return dom
 
 
-def row(dom, key):
+def node(dom, addr):
     import re
-    m = re.search(rf'<tr[^>]*data-key="{key}"[^>]*>.*?</tr>', dom, re.S)
-    assert m, key
+    m = re.search(rf'<g[^>]*class="node[^"]*"[^>]*data-addr="{re.escape(addr)}"[^>]*>', dom)
+    assert m, addr
+    return m.group(0)
+
+
+def answer(dom):
+    import re
+    m = re.search(r'<table[^>]*class="answer-table"[^>]*>.*?</table>', dom, re.S)
+    assert m, dom[-2000:]
     return m.group(0)
 
 
 @needs_browser
-def test_clicking_a_line_lights_every_total_it_moves(server, tmp_path):
-    dom = try_dom(server, tmp_path, "select:pipe")
-    for k in ("sub", "cont", "total"):
-        assert 'data-on-path="true"' in row(dom, k), k
-    assert 'data-on-path="true"' not in row(dom, "meter")
-    assert 'data-step-done="1"' in dom
+def test_the_folder_opens_as_one_graph_of_four_workbooks_and_the_items_they_share(server, tmp_path):
+    dom = map_dom(server, tmp_path)
+    assert 'data-books="4"' in dom and 'data-view="folder"' in dom
+    assert dom.count('class="book-node') == 4 and 'class="link pair-link' in dom
+    assert "FEEDS" in dom and "Workbook" in dom and "Item" in dom  # the live schema
 
 
 @needs_browser
-def test_a_safe_request_is_previewed_then_made(server, tmp_path):
-    dom = try_dom(server, tmp_path, "ask:pipe10")
-    assert 'data-outcome="applied"' in dom and "19,910,000" in row(dom, "total")
-    assert "18,590,000 → 19,910,000" in dom  # the preview, before the write
+def test_a_line_between_two_files_lists_the_line_items_they_share(server, tmp_path):
+    dom = map_dom(server, tmp_path, "pair:el-paso-a|el-paso-b")
+    t = answer(dom)
+    assert "Total Window Rock Pipeline · Not Included" in t and "P20" in t and "R20" in t
 
 
 @needs_browser
-def test_a_locked_figure_is_refused_with_the_reason_and_nothing_changes(server, tmp_path):
-    dom = try_dom(server, tmp_path, "lock:rate,ask:rate15")
-    assert 'data-outcome="blocked"' in dom and "Agreed with finance" in dom
-    assert "18,590,000" in row(dom, "total") and "10%" in row(dom, "rate")
-    assert 'data-locked="true"' in row(dom, "rate") and 'data-decisions="1"' in dom
-    assert "19,435,000" in dom  # what an AI editing the file would have made the total
+def test_a_workbook_opens_as_a_flow_map_from_inputs_to_totals(server, tmp_path):
+    dom = map_dom(server, tmp_path, "book:sun-devil")
+    assert 'data-view="flow"' in dom and 'data-nodes="111"' in dom
+    assert 'data-kind="total"' in node(dom, "L46")
 
 
 @needs_browser
-def test_without_a_lock_the_same_request_goes_through(server, tmp_path):
-    dom = try_dom(server, tmp_path, "ask:rate15")
-    assert 'data-outcome="applied"' in dom and "19,435,000" in row(dom, "total")
+def test_clicking_a_number_lights_every_total_it_moves(server, tmp_path):
+    dom = map_dom(server, tmp_path, "book:el-paso-a,select:L14")
+    for addr in ("L20", "L32", "N32"):
+        assert 'data-on-path="true"' in node(dom, addr), addr
+    assert 'data-on-path="true"' not in node(dom, "L17")
+    assert "Feeds 2 totals" in dom
+
+
+@needs_browser
+def test_the_two_copies_of_one_estimate_are_compared_by_line_item_not_address(server, tmp_path):
+    t = answer(map_dom(server, tmp_path, "ask:versions"))
+    assert "P20" in t and "R20" in t  # the same line item, moved one column over
+
+
+@needs_browser
+def test_a_lock_is_a_decision_in_the_graph_with_what_it_protects(server, tmp_path):
+    dom = map_dom(server, tmp_path, "book:el-paso-a,lock:L20,ask:locks")
+    assert 'data-locked="true"' in node(dom, "L20")
+    t = answer(dom)
+    assert "L20" in t and "Agreed with finance" in t and "L32" in t
+
+
+@needs_browser
+def test_any_cypher_runs_against_the_graph(server, tmp_path):
+    t = answer(map_dom(server, tmp_path, "cypher:MATCH (w:Workbook) RETURN count(w) AS files"))
+    assert ">4<" in t
