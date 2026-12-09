@@ -33,6 +33,8 @@ Cellwise turns the workbook into a Relate graph and gives the agent, or the pers
 5. **Apply:** the write, refused when it would overwrite a decision.
 6. **Prove:** the history of every edit, decision and outside change.
 
+**Why a graph, not Excel's Trace Dependents:** a dependency arrow shows one cell's neighbours, on one sheet, today. The graph keeps what people decided about a number and why, refuses an edit that would overwrite it, follows a number any number of steps to every total, and links files where they carry the same line item.
+
 It works with a model running locally (LM Studio, or Chrome's built-in model on the workbook graph page), with no API key, no account and no upload. Across files, the same graph answers the questions an analyst has when work spans many spreadsheets: which line items repeat, whether their values agree, and what changed between two versions of one estimate.
 
 **Measured on real Enron workbooks:** the same local model (Qwen3.6 35B A3B) was given 40 pre-registered tasks, 3 times each, with and without Cellwise.
