@@ -417,6 +417,15 @@ async function main() {
     const pool = [...state.cellMap.keys()].filter((k) => addrOf(k) === addr && (!books.length || books.some((b) => k.startsWith(`${b.id}::`))));
     return pool[0] || null;
   };
+  // a file the model names loosely: "el-paso_b", "El Paso B", "copy b", "sun devil"
+  const squash = (x) => String(x || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const bookFor = (f) => {
+    const q = squash(f);
+    if (!q) return null;
+    return state.books.find((b) => [b.id, b.title, b.short].some((x) => squash(x) === q))
+      || state.books.find((b) => squash(b.title).endsWith(q) || squash(b.id).endsWith(q))
+      || state.books.find((b) => [b.id, b.title, b.short].some((x) => squash(x).includes(q) || q.includes(squash(x))));
+  };
   // models pass lists loosely: an array, a JSON string, or "a, b"
   const asList = (v) => {
     if (Array.isArray(v)) return v.map(String);
@@ -428,7 +437,7 @@ async function main() {
   const describe = (key) => { const c = state.cellMap.get(key); return { cell: key, where: `${fileOf(key)} ${addrOf(key)}`, line: itemName(c), value: c?.num ?? c?.text ?? null, formula: c?.formula || null }; };
   const AI_TOOLS = {
     shared_line_items: {
-      description: 'Line items that appear in more than one file, with each file\'s cell and value, so you can say whether they agree.',
+      description: 'Line items that appear in more than one file, with each file\'s cell and value. Use for: which lines are shared, repeated across estimates, and whether their values agree.',
       parameters: { type: 'object', properties: {} },
       label: () => 'Found the line items shared across files',
       run: async () => ({ rows: run(`MATCH (c:Cell)-[:IS]->(i:Item)
@@ -436,12 +445,11 @@ WITH i, collect({file: c.file, cell: c.key, value: coalesce(toString(c.num), c.t
 WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, line_item LIMIT 30`) }),
     },
     compare_files: {
-      get description() { return `Every line item two files share, with both values. Files: ${state.books.map((b) => `${b.id} (${b.title})`).join(', ')}`; },
+      get description() { return `What changed between two particular files, line by line. Use for: compare A with B, what differs between two copies. Files: ${state.books.map((b) => `${b.id} (${b.title})`).join(', ')}`; },
       parameters: { type: 'object', properties: { file_a: { type: 'string' }, file_b: { type: 'string' } }, required: ['file_a', 'file_b'] },
       label: (a) => `Compared ${a.file_a} with ${a.file_b}`,
       run: async ({ file_a, file_b }) => {
-        const pick = (f) => state.books.find((b) => [b.id, b.title, b.short].some((x) => String(x).toLowerCase() === String(f || '').toLowerCase()))
-          || state.books.find((b) => `${b.id} ${b.title}`.toLowerCase().includes(String(f || '').toLowerCase()));
+        const pick = (f) => bookFor(f);
         const a = pick(file_a), b = pick(file_b);
         if (!a || !b) return { error: `unknown file; use one of ${state.books.map((x) => x.id).join(', ')}` };
         const rows = run(Q.pair, { a: a.id, b: b.id });
@@ -458,7 +466,7 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
       },
     },
     what_feeds: {
-      description: 'Every cell feeding a cell (its inputs and formulas), any number of steps back.',
+      description: 'Every cell feeding a cell, any number of steps back. Use for: what feeds this total, where does this number come from.',
       parameters: { type: 'object', properties: { cell: { type: 'string' }, file: { type: 'string' } }, required: ['cell'] },
       label: (a) => `Traced what feeds ${a.cell}`,
       run: async ({ cell, file }) => {
@@ -469,7 +477,7 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
       },
     },
     what_it_moves: {
-      description: 'Every total a cell moves, any number of steps forward.',
+      description: 'Every total a cell moves, any number of steps forward. Use for: what does this number affect, which totals change if it changes.',
       parameters: { type: 'object', properties: { cell: { type: 'string' }, file: { type: 'string' } }, required: ['cell'] },
       label: (a) => `Traced what ${a.cell} moves`,
       run: async ({ cell, file }) => {
@@ -479,7 +487,7 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
       },
     },
     biggest_totals: {
-      description: 'The totals that rest on the most inputs, across all files, with their values.',
+      description: 'The totals across all files with their values and how many inputs each rests on. Use for: biggest totals, most complex totals.',
       parameters: { type: 'object', properties: {} },
       label: () => 'Ranked the totals by how many inputs they rest on',
       run: async () => ({ rows: run(QUESTIONS.find((q) => q.id === 'widest').cypher).map((r) => ({ ...describe(r.total), inputs: r.inputs })) }),
@@ -526,6 +534,18 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
       },
     },
   };
+  // the same call twice gets the model nowhere: say so, so it answers
+  function guarded(tools) {
+    const seen = new Set();
+    return Object.fromEntries(Object.entries(tools).map(([name, t]) => [name, { ...t, get description() { return t.description; }, run: async (args) => {
+      const sig = `${name}:${JSON.stringify(args)}`;
+      if (seen.has(sig) && name !== 'show_on_map') return { note: 'You already have this result above. Do not call it again; write your answer now.' };
+      seen.add(sig);
+      return t.run(args);
+    } }]));
+  }
+  const SMALL_TOOLS = ['shared_line_items', 'compare_files', 'what_feeds', 'what_it_moves', 'biggest_totals', 'search_line_items', 'show_on_map'];
+  const toolsFor = (choice) => guarded(choice === 'chrome' ? Object.fromEntries(SMALL_TOOLS.map((n) => [n, AI_TOOLS[n]])) : AI_TOOLS);
   const AI_SUGGEST = [
     'Which cost lines appear in more than one estimate, and do their values agree?',
     'What changed between the two El Paso copies, and which totals does it touch?',
@@ -560,7 +580,8 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
       if (key) { refs.push(key); return chip(key); }
       return el('span', { className: 'bad-ref', title: 'Not a cell in this file. The model may have mistyped it.', text: t });
     };
-    const refs2 = (text) => (refRe ? text.split(refRe).filter(Boolean).map((t) => (refRe.test(t) && new RegExp(`^${refRe.source}$`).test(t) ? ref(t) : t)) : [text]);
+    const unquote = (text) => (refRe ? text.replace(new RegExp(`['"‘’“”]\\s*(${refRe.source})\\s*['"‘’“”]`, 'g'), '$1') : text);
+    const refs2 = (raw) => { const text = unquote(raw); return (refRe ? text.split(refRe).filter(Boolean).map((t) => (refRe.test(t) && new RegExp(`^${refRe.source}$`).test(t) ? ref(t) : t)) : [text]); };
     const keys = (text) => (keyRe ? text.split(keyRe).filter(Boolean).flatMap((t) => (keyRe.test(t) && state.cellMap.has(t) ? [(refs.push(t), chip(t))] : refs2(t))) : refs2(text));
     const inline = (line) => line.split(/(\*\*[^*]+\*\*|`[^`]+`)/).filter(Boolean).flatMap((part) =>
       part.startsWith('**') ? [el('strong', {}, keys(part.slice(2, -2)))]
@@ -635,8 +656,9 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
         el('div', { className: 'finding-top' }, [el('span', { className: `tag tag-${f.kind}`, text: KIND_LABEL[f.kind] || 'Note' }), el('b', {}, richInline(f.title || '', refs))]),
         ...(f.detail ? [el('p', {}, richInline(f.detail, refs))] : []),
         ...((() => {  // a finding shows only cells the answer or the tools really named
-          const keep = asList(f.cells).filter((c) => { const k = resolveCell(c); return k && (!allowed || allowed.has(k)); }).slice(0, 8);
-          return keep.length ? [el('div', { className: 'finding-cells' }, keep.flatMap((c) => richInline(c, refs)))] : [];
+          const keep = [...new Set(asList(f.cells).map((c) => resolveAllowed(c, allowed)).filter(Boolean))].slice(0, 8);
+          keep.forEach((k) => refs.push(k));
+          return keep.length ? [el('div', { className: 'finding-cells' }, keep.map((k) => cellChip(k)))] : [];
         })()),
       ]))));
     }
@@ -644,8 +666,20 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
     if (sa.caveats?.length) parts.push(el('ul', { className: 'ans-caveats' }, sa.caveats.slice(0, 4).map((c) => el('li', {}, richInline(c, refs)))));
     return parts;
   }
+  // a cell the model names: a full key, "El Paso A P17", or a bare "P17" that the tools returned
+  const resolveAllowed = (c, allowed) => {
+    const direct = resolveCell(c);
+    if (direct && (!allowed || allowed.has(direct))) return direct;
+    const addr = String(c).trim().toUpperCase();
+    if (!/^[A-Z]{1,3}\d+$/.test(addr) || !allowed) return null;
+    return [...allowed].find((k) => addrOf(k) === addr) || null;
+  };
+  const cellChip = (key) => { const b = el('button', { type: 'button', className: 'cell-chip', title: key }, [el('small', { text: fileOf(key) }), addrOf(key)]); b.addEventListener('click', () => select(key)); return b; };
   const richInline = (text, refs) => { const nodes = richText(String(text || ''), refs); return nodes.length === 1 && nodes[0].tagName === 'P' ? [...nodes[0].childNodes] : nodes; };
-  const structuredPlain = (sa) => [sa.headline, ...(sa.findings || []).map((f) => `- ${KIND_LABEL[f.kind] || 'Note'}: ${f.title}${f.detail ? `. ${f.detail}` : ''}${f.cells?.length ? ` (${f.cells.join(', ')})` : ''}`),
+  const structuredPlain = (sa, allowed = null) => [sa.headline, ...(sa.findings || []).map((f) => {
+    const cells = [...new Set(asList(f.cells).map((c) => resolveAllowed(c, allowed)).filter(Boolean))].map((k) => `${fileOf(k)} ${addrOf(k)}`);
+    return `- ${KIND_LABEL[f.kind] || 'Note'}: ${f.title}${f.detail ? `. ${f.detail.replace(/\.$/, '')}` : ''}${cells.length ? ` (${cells.join(', ')})` : ''}`;
+  }),
     sa.conclusion ? `Conclusion: ${sa.conclusion}` : '', ...(sa.caveats || []).map((c) => `Caveat: ${c}`)].filter(Boolean).join('\n');
 
   function pickModel(value) {
@@ -732,7 +766,7 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
     ai.lastShown = '';
     const onStep = (s) => {
       n += 1;
-      if (DATA_TOOLS.includes(s.tool) && !s.result?.error) lastData = s;
+      if (DATA_TOOLS.includes(s.tool) && !s.result?.error && Object.keys(s.result || {}).some((k) => k !== 'note')) lastData = s;  // a repeat's note is not data
       if (s.tool === 'show_on_map') lit.push(...asList(s.args?.cells).map((k) => resolveCell(k)).filter(Boolean));
       const meta = s.result?.error ? 'retried' : s.result?.total !== undefined ? `${s.result.total} row${s.result.total === 1 ? '' : 's'}`
         : s.result?.rows ? `${s.result.rows.length} found` : s.result?.shown !== undefined ? `${s.result.shown} lit` : '';
@@ -745,11 +779,30 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
       scroll.scrollTop = scroll.scrollHeight;
     };
     try {
-      const { answer, messages, session } = ai.choice === 'chrome'
-        ? await askChrome({ question, tools: AI_TOOLS, context: aiContext(), session: ai.chromeSession, onStep, onProgress: (p) => { label.textContent = `Chrome is getting its model ready · ${Math.round(p * 100)}%`; } })
-        : await askAI({ question, model: ai.choice.replace(/^lmstudio:/, ''), tools: AI_TOOLS, history: ai.history, context: aiContext(), onStep });
+      const tools = toolsFor(ai.choice);
+      const { answer, messages, session, stopped } = ai.choice === 'chrome'
+        ? await askChrome({ question, tools, context: aiContext(), session: ai.chromeSession, onStep, onProgress: (p) => { label.textContent = `Chrome is getting its model ready · ${Math.round(p * 100)}%`; } })
+        : await askAI({ question, model: ai.choice.replace(/^lmstudio:/, ''), tools, history: ai.history, context: aiContext(), onStep });
       if (messages) ai.history = messages.slice(-24);
       if (session) ai.chromeSession = session;
+      if (stopped) {  // it ran out of steps: say so plainly, no dressed-up conclusion
+        label.textContent = n ? `Explored the graph · ${n} step${n > 1 ? 's' : ''}` : 'No steps';
+        const name = ai.engines.find((e) => e.value === ai.choice)?.name || 'The model';
+        const better = ai.engines.find((e) => e.ok && e.value.startsWith('lmstudio:') && e.value !== ai.choice);
+        const box = el('div', { className: 'ai-stopped' }, [el('b', { text: `${name} couldn't finish this one.` }),
+          el('p', { text: 'It ran out of steps before reaching an answer. The figures it did find are below.' })]);
+        if (better) {
+          const b = el('button', { type: 'button', className: 'btn', text: `Ask ${better.name} instead` });
+          b.addEventListener('click', () => { pickModel(better.value); askLocal(question); });
+          box.append(b);
+        }
+        turn.append(box);
+        const ev0 = evidence(lastData);
+        if (ev0) turn.append(ev0);
+        turn.setAttribute('data-state', 'stopped');
+        scroll.scrollTop = scroll.scrollHeight;
+        return;
+      }
       label.textContent = 'Organising the answer';
       let sa = null;
       try {
@@ -774,7 +827,7 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
           return b;
         })]));
       }
-      const plain = sa ? clean(structuredPlain(sa)) : clean(answer || '');
+      const plain = sa ? clean(structuredPlain(sa, allowed)) : clean(answer || '');
       if (sa?.next_questions?.length) {
         turn.append(el('div', { className: 'ans-next' }, sa.next_questions.slice(0, 3).map((q) => {
           const b = el('button', { type: 'button', className: 'ai-card small', text: q });

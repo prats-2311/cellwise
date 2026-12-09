@@ -349,6 +349,12 @@ class ScriptedModel(http.server.BaseHTTPRequestHandler):
             text = body["messages"][-1]["content"]
             ans = text.split("Answer: ", 1)[1]
             refs = [r for r in ("El Paso A L32", "El Paso B N32", "El Paso A L322", "Sun Devil L46") if r in ans]
+            if "bare" in ans:  # what a small model really sends: bare addresses, a line name, a quoted reference
+                self._send({"choices": [{"message": {"role": "assistant", "content": json.dumps({
+                    "headline": "It moved 'El Paso A L32' along.", "conclusion": "Moved.",
+                    "findings": [{"kind": "moved", "title": "Measurement Facility", "detail": "Moved from P17 to R17.",
+                                  "cells": ["Measurement Facility · Not Included", "P17", "R17"]}]})}}]})
+                return
             self._send({"choices": [{"message": {"role": "assistant", "content": json.dumps({
                 "headline": ans.replace("**", "").split(". ")[0].rstrip(".") + ".",
                 "findings": [{"kind": "note", "title": "Cells named", "detail": "From the graph.", "cells": refs + ["Mainline L49"]}] if refs else [],
@@ -357,8 +363,19 @@ class ScriptedModel(http.server.BaseHTTPRequestHandler):
         done = sum(1 for m in body["messages"] if m["role"] == "tool")
         call = lambda name, args: {"role": "assistant", "content": "", "tool_calls": [
             {"id": f"c{done}", "type": "function", "function": {"name": name, "arguments": json.dumps(args)}}]}
-        asked = body["messages"][-1 - 2 * done]["content"] if done else body["messages"][-1]["content"]
-        if "follow-up" in asked:
+        asked = [m["content"] for m in body["messages"] if m["role"] == "user"
+                 and not m["content"].startswith(("Stop calling tools", "You have not looked"))][-1]
+        if "bare" in asked:
+            msg = call("compare_files", {"file_a": "el-paso-a", "file_b": "el-paso-b"}) if done == 0 else {"role": "assistant", "content": "bare: moved P17 to R17, which feeds 'El Paso A L32'."}
+        elif "loop" in asked:  # mangled file names, the same call twice, then an answer
+            if done < 2:
+                msg = call("compare_files", {"file_a": "el-paso_a", "file_b": "El Paso B"})
+            else:
+                tool_results = [m["content"] for m in body["messages"] if m["role"] == "tool"]
+                msg = {"role": "assistant", "content": "6 changes." if "already have this result" in tool_results[-1] and '"changes"' in tool_results[0] else "broken"}
+        elif "never answer" in asked:
+            msg = call("biggest_totals", {}) if body.get("tools") else {"role": "assistant", "content": ""}
+        elif "follow-up" in asked:
             remembered = any(m["role"] == "user" and "How many files" in (m.get("content") or "") for m in body["messages"])
             msg = {"role": "assistant", "content": "Yes: you asked how many files, and there are 4." if remembered else "I don't know what you asked before."}
         elif "DELETE" in asked:
@@ -447,7 +464,7 @@ def test_an_answer_can_be_copied_as_plain_text(ai_server, tmp_path):
             " return JSON.stringify({copied: window.__copied, label: b.textContent}); })(document.querySelector('#map'))")
     out = json.loads(poll(ai_server, "ai:How many files are there?", expr, tmp_path / "p"))
     assert out["label"] == "Copied" and out["copied"].startswith("There are 4 files.")
-    assert "Note: Cells named. From the graph." in out["copied"] and "Conclusion: Checked against the graph." in out["copied"]
+    assert "Note: Cells named. From the graph (Sun Devil L46)" in out["copied"] and "Conclusion: Checked against the graph." in out["copied"]
 
 
 @needs_node
@@ -489,3 +506,29 @@ def test_your_own_shortcut_is_saved_runs_and_survives_a_reload(ai_server, tmp_pa
             " const i = document.querySelector('.ai-input'); i.value = '/f'; i.dispatchEvent(new Event('input')); return ''; }"
             " return [...document.querySelectorAll('.ai-slash-item')].map(b => b.innerText.split('\\n')[0]).join(' | '); })(document.querySelector('#map'))")
     assert "/filesyours" in poll(ai_server, "", menu, profile).replace(" ", "")
+
+
+@needs_node
+def test_loose_file_names_resolve_and_a_repeated_call_is_told_to_answer(ai_server, tmp_path):
+    expr = ("(m => m.dataset.aiTurns === '1' && JSON.stringify({steps: [...document.querySelectorAll('.ai-step')].map(s => s.textContent),"
+            " headline: document.querySelector('.ans-headline')?.innerText}))(document.querySelector('#map'))")
+    out = json.loads(poll(ai_server, "ai:Please loop on the comparison", expr, tmp_path / "p"))
+    assert out["headline"] == "6 changes." and len(out["steps"]) == 2 and not any("retried" in s for s in out["steps"])
+
+
+@needs_node
+def test_a_model_that_never_answers_is_shown_as_stopped_not_as_a_conclusion(ai_server, tmp_path):
+    expr = ("(() => { const t = document.querySelector('.ai-msg.bot[data-state=stopped]'); return t && JSON.stringify({"
+            " text: t.querySelector('.ai-stopped').innerText, conclusion: !!t.querySelector('.ans-conclusion'),"
+            " evidence: !!t.querySelector('.ans-evidence')}); })()")
+    out = json.loads(poll(ai_server, "ai:Please never answer", expr, tmp_path / "p"))
+    assert "couldn't finish this one" in out["text"] and out["conclusion"] is False and out["evidence"] is True
+
+
+@needs_node
+def test_bare_addresses_from_the_tool_become_chips_and_quotes_are_dropped(ai_server, tmp_path):
+    expr = ("(m => m.dataset.aiTurns === '1' && JSON.stringify({cells: [...document.querySelectorAll('.finding-cells .cell-chip')].map(c => c.textContent),"
+            " headline: document.querySelector('.ans-headline').innerText}))(document.querySelector('#map'))")
+    out = json.loads(poll(ai_server, "ai:Show me the bare moves", expr, tmp_path / "p"))
+    assert out["cells"] == ["El Paso AP17", "El Paso BR17"]
+    assert out["headline"] == "It moved El Paso AL32 along."  # no stray quote marks around the chip

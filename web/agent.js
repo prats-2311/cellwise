@@ -47,7 +47,7 @@ export async function ask({ question, model, tools, history = [], context = '', 
       messages.push({ role: 'user', content: NUDGE });
       continue;
     }
-    if (!calls.length) return { answer: clean(msg.content), messages: messages.slice(1) };
+    if (!calls.length) return clean(msg.content) ? { answer: clean(msg.content), messages: messages.slice(1) } : { answer: '', stopped: true, messages: messages.slice(1) };
     used += calls.length;
     for (const call of calls) {
       const tool = tools[call.function?.name];
@@ -63,7 +63,7 @@ export async function ask({ question, model, tools, history = [], context = '', 
       messages.push({ role: 'tool', tool_call_id: call.id, content: JSON.stringify(result).slice(0, 12000) });
     }
   }
-  return { answer: 'I stopped after ten steps without a final answer. Try a narrower question.', messages: messages.slice(1) };
+  return { answer: '', stopped: true, messages: messages.slice(1) };
 }
 
 const NUDGE = 'You have not looked at the graph yet. Call a tool first; the files are listed above.';
@@ -124,7 +124,7 @@ export async function askChrome({ question, tools, context = '', session: existi
     for (let step = 0; step < 7; step++) {
       const parsed = parseReply(reply);
       if (!parsed.tool && !used && step < 2) { reply = await say(NUDGE); continue; }
-      if (!parsed.tool) return { answer: parsed.answer, session };
+      if (!parsed.tool) return parsed.answer?.trim() ? { answer: parsed.answer, session } : { answer: '', stopped: true, session };
       used += 1;
       const tool = tools[parsed.tool];
       let result;
@@ -132,7 +132,13 @@ export async function askChrome({ question, tools, context = '', session: existi
       try { onStep({ tool: parsed.tool, label: tool?.label?.(parsed.args) || parsed.tool, args: parsed.args, result }); } catch (e) { console.warn('[cellwise ai] step display', e); }
       reply = await say(`Tool result: ${JSON.stringify(result).slice(0, 3000)}`);
     }
-    return { answer: 'I stopped after six steps without a final answer. Try a narrower question, or a larger model in LM Studio.', session };
+    // out of steps: one last turn, answer only, from what it found
+    const finalSchema = { type: 'object', properties: { tool: { type: 'string', enum: ['answer'] }, answer: { type: 'string' } }, required: ['tool', 'answer'] };
+    let last = '';
+    try { last = await session.prompt('Stop calling tools. Answer now from the tool results above, and say plainly what you could not find.', { responseConstraint: finalSchema }); } catch { /* fall through */ }
+    const final = parseReply(last);
+    if (!final.tool && final.answer && final.answer.length > 20) return { answer: final.answer, session };
+    return { answer: '', stopped: true, session };
   } catch (e) {
     session.destroy?.();
     throw e;
