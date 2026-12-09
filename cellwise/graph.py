@@ -276,7 +276,7 @@ class Store:
     def _rows(self, query: str, params: dict | None = None) -> list[dict]:
         return [dict(r) for r in self.conn.execute(query, params or {})]
 
-    def load(self, doc: WorkbookDoc, source: str | Path | None = None) -> None:
+    def load(self, doc: WorkbookDoc, source: str | Path | None = None, built_at: str | None = None) -> None:
         """Replace the store's contents with this workbook. `source` enables the freshness check."""
         self.conn.execute("MATCH (n:Cell) DETACH DELETE n")
         self.conn.execute("MATCH (n:Workbook) DETACH DELETE n")
@@ -313,7 +313,7 @@ class Store:
             "CREATE (:Workbook {name: $name, source_sha256: $sha, sheets: $sheets, built_at: $at, "
             "input_path: $ipath, input_sha256: $isha})",
             {"name": doc.name, "sha": doc.source_sha256, "sheets": doc.sheets,
-             "at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "ipath": src_rel, "isha": src_sha},
+             "at": built_at or datetime.now(timezone.utc).isoformat(timespec="seconds"), "ipath": src_rel, "isha": src_sha},
         )
         self._reanchor()
         # saved scenarios outlive a reload: link each back to its cell by key

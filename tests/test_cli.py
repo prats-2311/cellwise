@@ -124,3 +124,15 @@ def test_changed_source_is_reloaded_and_reported(tmp_path):
     assert code == 0
     res = json.loads(out)
     assert res["freshness"] == "reloaded" and res["cell"]["formula"] == "I14*28000*1.2*G14"
+
+
+def test_reset_demo_rebuilds_the_committed_store_byte_for_byte(tmp_path):
+    p = subprocess.run([sys.executable, "-m", "cellwise", "reset-demo", "--store", str(tmp_path / "el-paso")],
+                       capture_output=True, text=True, cwd=ROOT)
+    assert p.returncode == 0, p.stderr
+    tracked = subprocess.run(["git", "ls-files", "data/el-paso"], capture_output=True, text=True, cwd=ROOT).stdout.split()
+    for rel in tracked:  # so demo then reset-demo leaves git status clean
+        name = rel.split("data/el-paso/", 1)[1]
+        rebuilt = tmp_path / "el-paso" / name
+        assert rebuilt.exists(), name
+        assert rebuilt.read_bytes() == (ROOT / rel).read_bytes(), name

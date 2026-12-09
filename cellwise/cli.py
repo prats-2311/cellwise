@@ -757,6 +757,10 @@ def cmd_doctor(args) -> int:
     return EXIT_OK if (py_ok and rel_ver is not None) else EXIT_RUNTIME
 
 
+# The demo store's fixed build time, so a reset reproduces the committed data/el-paso byte for byte.
+DEMO_BUILT_AT = "2026-12-01T00:00:00+00:00"
+
+
 def cmd_reset_demo(args) -> int:
     store_path = Path(args.store)
     if store_path.exists():
@@ -777,7 +781,7 @@ def cmd_reset_demo(args) -> int:
         shutil.rmtree(store_path)
     doc = load_any(target_wb)
     with Store(store_path) as s:
-        s.load(doc, source=target_wb)
+        s.load(doc, source=target_wb, built_at=DEMO_BUILT_AT)
         wb = s.workbook()
     payload = {"store": str(args.store), "workbook": wb, "decisions": 0, "edits": 0}
     _emit(
