@@ -68,7 +68,7 @@ make install                      # .venv with relate-db, openpyxl, mcp
 Then:
 
 ```bash
-.venv/bin/cellwise web            # the page: the workbook map, the real eval replay, your own files
+.venv/bin/cellwise web            # the story page, and the workbook graph at /graph.html (Overview, Schema, Query editor, Status)
 .venv/bin/cellwise impact L14 --store data/el-paso       # every total L14 feeds
 .venv/bin/cellwise impact N32 --upstream --store data/el-paso   # every cell feeding N32
 .venv/bin/cellwise scenario save L17 --value 550000 --name "Meter station +10%" --note "Vendor quote" --store data/el-paso
@@ -82,6 +82,8 @@ The page works with no network: the Relate WebAssembly engine and the fonts are 
 **With a local AI (optional, no key):** run [LM Studio](https://lmstudio.ai) with `qwen/qwen3.6-35b-a3b`, temperature 0.3, and add the two MCP servers from `.mcp.json`:
 - `cellwise`: 8 tools;
 - `relate`: raw read-only Cypher.
+
+**Ask the graph in plain words (optional, local):** on `/graph.html`, "Ask your local AI" lets a model on your machine answer by querying the graph (read-only Cypher, line-item search) and lighting cells on the map, with every action listed. Two engines: Chrome's built-in model (Gemma 4 in current Chrome; check `chrome://on-device-internals`, where Broker State shows `gemma4_component` Ready), or any model loaded in LM Studio, which `cellwise web` reaches through its `/llm/` route (`--llm-url`, default `http://127.0.0.1:1235`; only addresses on this machine are accepted).
 
 [AGENTS.md](AGENTS.md) has the exact command and arguments that worked. Any MCP client works the same way; there is no cloud model and no key to enter.
 

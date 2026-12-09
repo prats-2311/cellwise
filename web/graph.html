@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cellwise workbook graph</title>
+  <meta name="description" content="Four real Enron cost estimates built into one Relate graph in your browser tab: see how numbers flow, compare files line by line, search by meaning, query it with Cypher. Nothing is uploaded.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="graph-app">
+  <a class="skip" href="#map">Skip to the graph</a>
+  <header class="app-bar">
+    <a class="wordmark" href="./">Cellwise</a>
+    <nav class="app-crumbs" aria-label="Breadcrumb">
+      <a href="./">The story</a><span aria-hidden="true">/</span><span aria-current="page">Workbook graph</span>
+    </nav>
+    <p class="map-status" aria-live="polite">Loading the graph engine…</p>
+    <label class="btn app-add">
+      <input id="map-files-input" type="file" multiple accept=".xlsx,.xlsm,.xls,.cells.json,.json">
+      <span>Add your files</span>
+    </label>
+  </header>
+
+  <main id="map" class="map app" data-tab="overview" aria-labelledby="app-title">
+    <div class="app-head">
+      <h1 id="app-title">Workbook graph</h1>
+      <div class="app-tabs" role="tablist" aria-label="Views">
+        <button type="button" class="app-tab" role="tab" data-page="overview" aria-selected="true">Overview</button>
+        <button type="button" class="app-tab" role="tab" data-page="schema" aria-selected="false">Schema</button>
+        <button type="button" class="app-tab" role="tab" data-page="query" aria-selected="false">Query editor</button>
+        <button type="button" class="app-tab" role="tab" data-page="status" aria-selected="false">Status</button>
+      </div>
+      <div class="app-head-actions">
+        <button type="button" class="btn" id="ai-open">Ask your local AI</button>
+        <button type="button" class="btn btn-quiet" id="qs-toggle" aria-expanded="false" aria-controls="quickstart">Quickstart</button>
+      </div>
+    </div>
+    <section id="quickstart" class="quickstart" hidden aria-label="Quickstart">
+      <p class="qs-title"><b>Quickstart</b> Use the graph with a local AI on this page, in your own agents, or both.</p>
+      <div class="qs-cols">
+        <div>
+          <h2>Ask your local AI here</h2>
+          <p>A model in LM Studio on this machine answers questions by querying this graph, and lights what it finds on the map. Nothing leaves your computer.</p>
+          <button type="button" class="btn btn-quiet" data-ai-open>Ask your local AI</button>
+        </div>
+        <div>
+          <h2>Use it with your own agents</h2>
+          <p>Give Claude Code, Cursor or any MCP client Cellwise's 8 tools on a workbook: what an edit moves, a preview, the decisions people made, and a guarded write.</p>
+          <p class="qs-cmd"><code>.venv/bin/cellwise mcp --store data/el-paso</code> <button type="button" class="link-btn" data-copy=".venv/bin/cellwise mcp --store data/el-paso">Copy</button></p>
+          <p class="pane-small">The repo's <code>.mcp.json</code> already lists it, with Relate's own read-only MCP server beside it. See AGENTS.md.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="app-panel" data-panel="overview" role="tabpanel" aria-label="Overview">
+      <div class="map-shell">
+        <aside class="map-rail" aria-label="Your files">
+          <div class="map-summary"></div>
+          <p class="rail-title">Files</p>
+          <div class="map-files"></div>
+          <label class="map-drop">
+            <input id="map-drop-input" type="file" multiple accept=".xlsx,.xlsm,.xls,.cells.json,.json">
+            <span><b>Add your own files.</b> Drop .xlsx files here. They're read in this tab; nothing is uploaded.</span>
+          </label>
+          <div class="map-saved" aria-live="polite"></div>
+        </aside>
+        <div class="map-main">
+          <div class="map-crumb"></div>
+          <div class="map-canvas" data-ui tabindex="0"></div>
+        </div>
+        <aside class="map-side" aria-label="Details and questions">
+          <div class="side-tabs" role="tablist">
+            <button type="button" class="side-tab" role="tab" data-tab="ask" aria-selected="true">Ask</button>
+            <button type="button" class="side-tab" role="tab" data-tab="cell" aria-selected="false">Selected number</button>
+          </div>
+          <div class="side-pane" data-pane="ask"></div>
+          <div class="side-pane" data-pane="cell" hidden></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="app-panel" data-panel="schema" role="tabpanel" aria-label="Schema" hidden>
+      <div class="schema-page">
+        <div class="schema-intro">
+          <h2>How your data connects</h2>
+          <p>Every kind of node in the graph and how they link, read live from Relate. Pick one to see its properties, its links, and a query to start from.</p>
+        </div>
+        <div class="schema-body">
+          <div class="schema-canvas" data-ui></div>
+          <aside class="schema-detail" aria-live="polite"></aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="app-panel" data-panel="query" role="tabpanel" aria-label="Query editor" hidden>
+      <div class="query-page">
+        <div class="query-main"></div>
+        <aside class="query-ref" hidden aria-label="Query reference"></aside>
+      </div>
+    </section>
+
+    <section class="app-panel" data-panel="status" role="tabpanel" aria-label="Status" hidden>
+      <div class="status-page"></div>
+    </section>
+    <aside class="ai-drawer" hidden aria-label="Ask your local AI">
+      <div class="ai-head">
+        <div><p class="ai-title">Ask your local AI</p><p class="ai-status" aria-live="polite">Looking for LM Studio on this machine…</p></div>
+        <select class="ai-model" aria-label="Model"></select>
+        <button type="button" class="ref-close ai-close" aria-label="Close">×</button>
+      </div>
+      <div class="ai-log" aria-live="polite"></div>
+      <form class="ai-form">
+        <div class="ai-suggest"></div>
+        <textarea class="ai-input" rows="3" placeholder="Ask about these spreadsheets…" aria-label="Your question"></textarea>
+        <div class="ai-bar"><span class="pane-small">Runs on your machine. Answers come only from the graph.</span><button type="submit" class="btn">Ask</button></div>
+      </form>
+    </aside>
+  </main>
+
+  <script type="module" src="map.js"></script>
+</body>
+</html>

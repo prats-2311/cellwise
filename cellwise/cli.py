@@ -672,8 +672,11 @@ def cmd_web(args) -> int:
     target_dir = resources.web_dir()
     if not target_dir.exists():
         raise Usage(f"no web directory at {target_dir}")
-    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(target_dir))
-    httpd = http.server.ThreadingHTTPServer(("127.0.0.1", args.port), handler)
+    from cellwise.webserve import make_server
+    try:
+        httpd = make_server(target_dir, args.port, llm_url=args.llm_url)
+    except ValueError as e:
+        raise Usage(str(e)) from e
     url = f"http://127.0.0.1:{httpd.server_address[1]}/"
     print(url, flush=True)
     try:
@@ -1068,6 +1071,7 @@ def main(argv: list[str] | None = None) -> int:
 
     p = sub.add_parser("web", description="serve the static Cellwise browser page on 127.0.0.1")
     p.add_argument("--port", type=int, default=8000)
+    p.add_argument("--llm-url", default=None, help="local model server for the page's AI panel (default $CELLWISE_LLM_URL or http://127.0.0.1:1235, LM Studio)")
     p.set_defaults(fn=cmd_web)
 
     p = sub.add_parser("mcp", description="run the Cellwise MCP server on stdio")

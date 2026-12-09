@@ -124,8 +124,12 @@ def test_the_page_works_with_no_network(server, tmp_path):
                        capture_output=True, text=True, timeout=120)
     dom = p.stdout
     assert 'data-ready="true"' in dom and "71 cells" in dom and 'data-total="N32"' in dom, dom[-1500:]
-    assert 'data-replay-ready="true"' in dom and 'data-map-ready="true"' in dom
-    for f in ("index.html", "app.js", "replay.js", "map.js", "nav.js", "engine.js", "embed.js", "store-worker.js", "parse.js", "style.css"):
+    assert 'data-replay-ready="true"' in dom
+    graph = subprocess.run([chrome(), "--headless=new", "--disable-gpu", "--no-first-run",
+                            f"--user-data-dir={tmp_path / 'chrome2'}", "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
+                            "--virtual-time-budget=30000", "--dump-dom", f"{server}/graph.html"], capture_output=True, text=True, timeout=120).stdout
+    assert 'data-map-ready="true"' in graph and 'data-books="4"' in graph
+    for f in ("index.html", "graph.html", "app.js", "replay.js", "map.js", "nav.js", "engine.js", "embed.js", "store-worker.js", "parse.js", "style.css"):
         text = (WEB / f).read_text()
         assert "https://cdn" not in text and "fonts.googleapis" not in text, f
 
@@ -134,7 +138,7 @@ def test_the_page_works_with_no_network(server, tmp_path):
 # `?map=` scripts the clicks: book:<id>, select:<addr>, lock:<addr>, ask:<question id>, cypher:<query>.
 def map_dom(server, tmp_path, script=""):
     from urllib.parse import quote
-    dom = render(f"{server}/?map={quote(script)}" if script else f"{server}/", tmp_path)
+    dom = render(f"{server}/graph.html?map={quote(script)}" if script else f"{server}/graph.html", tmp_path)
     assert 'data-map-ready="true"' in dom, dom[-2000:]
     return dom
 
@@ -158,7 +162,23 @@ def test_the_folder_opens_as_one_graph_of_four_workbooks_and_the_items_they_shar
     dom = map_dom(server, tmp_path)
     assert 'data-books="4"' in dom and 'data-view="folder"' in dom
     assert dom.count('class="book-node') == 4 and 'class="link pair-link' in dom
-    assert "FEEDS" in dom and "Workbook" in dom and "Item" in dom  # the live schema
+    assert "937" in dom and "On your map" in dom  # the summary card
+
+
+@needs_browser
+def test_the_schema_tab_draws_every_kind_of_node_live_from_relate(server, tmp_path):
+    dom = render(f"{server}/graph.html#schema", tmp_path)
+    assert 'data-map-ready="true"' in dom and 'data-tab="schema"' in dom
+    for label in ("Workbook", "Sheet", "Cell", "Item"):
+        assert f'data-label="{label}"' in dom, label
+    assert "FEEDS 503" in dom and "(:Cell)-[:FEEDS]-&gt;(:Cell)" in dom  # the link, and the detail panel for Cell
+
+
+@needs_browser
+def test_the_status_tab_lists_every_file_and_the_engines(server, tmp_path):
+    dom = render(f"{server}/graph.html#status", tmp_path)
+    assert 'data-tab="status"' in dom and dom.count('<tr data-book=') == 4
+    assert "Relate graph in this tab" in dom and "Saved store" in dom and "Vector index" in dom
 
 
 @needs_browser
@@ -206,10 +226,10 @@ def test_any_cypher_runs_against_the_graph(server, tmp_path):
 
 # Saving and search need real time (a worker opening storage, a language model loading), so these drive
 # Chrome over the DevTools protocol with tests/cdp.mjs instead of --dump-dom.
-def poll(server, script, expr, profile, secs=150, offline=False):
+def poll(server, script, expr, profile, secs=150, offline=False, page="graph.html"):
     from urllib.parse import quote
     env = {**os.environ, **({"EXTRA_CHROME_ARGS": json.dumps(["--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"])} if offline else {})}
-    p = subprocess.run(["node", str(ROOT / "tests" / "cdp.mjs"), f"{server}/?map={quote(script)}", expr, str(secs), str(profile)],
+    p = subprocess.run(["node", str(ROOT / "tests" / "cdp.mjs"), f"{server}/{page}?map={quote(script)}", expr, str(secs), str(profile)],
                        capture_output=True, text=True, timeout=secs + 60, env=env)
     return p.stdout.strip()
 
@@ -282,7 +302,7 @@ def test_every_click_is_in_the_url_so_a_refresh_and_back_keep_your_place(server,
 def test_the_nav_marks_the_section_you_are_in(server, tmp_path):
     expr = ("(() => { const a = document.querySelector('.bar nav a[aria-current]'); if (!window.__s) { window.__s = 1;"
             " document.querySelector('#results').scrollIntoView(); return ''; } return a && a.getAttribute('href'); })()")
-    assert poll(server, "", expr, tmp_path / "p") == "#results"
+    assert poll(server, "", expr, tmp_path / "p", page="") == "#results"
 
 
 @needs_browser
@@ -309,3 +329,76 @@ def test_cryptic_labels_are_explained_in_plain_words(server, tmp_path):
     dom = map_dom(server, tmp_path, "book:el-paso-a,select:L14")
     assert "Sta. = station" in dom and "estimated cost" in dom  # hover text on the map, and the cell pane
     assert 'class="plain"' in dom
+
+
+class ScriptedModel(http.server.BaseHTTPRequestHandler):
+    """A stand-in for LM Studio: one read query, one map highlight, then the answer."""
+    seen_tools = []
+
+    def log_message(self, *a):
+        pass
+
+    def do_GET(self):
+        self._send({"data": [{"id": "qwen/qwen3.6-35b-a3b"}, {"id": "text-embedding-nomic"}]})
+
+    def do_POST(self):
+        body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        ScriptedModel.seen_tools = [t["function"]["name"] for t in body.get("tools", [])]
+        done = sum(1 for m in body["messages"] if m["role"] == "tool")
+        call = lambda name, args: {"role": "assistant", "content": "", "tool_calls": [
+            {"id": f"c{done}", "type": "function", "function": {"name": name, "arguments": json.dumps(args)}}]}
+        asked = body["messages"][-1 - 2 * done]["content"] if done else body["messages"][-1]["content"]
+        if done == 0 and "DELETE" in asked:
+            msg = call("read_cypher", {"query": "MATCH (c:Cell) DETACH DELETE c"})
+        elif done == 1 and "DELETE" in json.dumps(body["messages"]):
+            msg = {"role": "assistant", "content": "I can only read the graph."}
+        elif done == 0:
+            msg = call("read_cypher", {"query": "MATCH (w:Workbook) RETURN count(w) AS files"})
+        elif done == 1:
+            msg = call("show_on_map", {"cells": ["sun-devil::Downstream of Station #2!L46"]})
+        else:
+            msg = {"role": "assistant", "content": "<think>ok</think>There are **4** files. The biggest total is Sun Devil L46."}
+        self._send({"choices": [{"message": msg}]})
+
+    def _send(self, obj):
+        data = json.dumps(obj).encode()
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+
+@pytest.fixture(scope="module")
+def ai_server():
+    from cellwise.webserve import make_server
+    model = http.server.ThreadingHTTPServer(("127.0.0.1", 0), ScriptedModel)
+    threading.Thread(target=model.serve_forever, daemon=True).start()
+    web = make_server(WEB, 0, llm_url=f"http://127.0.0.1:{model.server_address[1]}")
+    threading.Thread(target=web.serve_forever, daemon=True).start()
+    yield f"http://127.0.0.1:{web.server_address[1]}"
+    web.shutdown()
+    model.shutdown()
+
+
+@needs_node
+def test_the_local_ai_queries_the_graph_lights_the_map_and_answers(ai_server, tmp_path):
+    expr = ("(m => m.dataset.aiTurns === '1' && JSON.stringify({steps: [...document.querySelectorAll('.ai-step')].map(s => s.textContent),"
+            " summary: document.querySelector('.ai-actions summary').textContent, answer: document.querySelector('.ai-answer').innerText,"
+            " model: document.querySelector('.ai-model').value, view: m.dataset.view,"
+            " lit: document.querySelector('.node[data-addr=L46]')?.dataset.onPath}))(document.querySelector('#map'))")
+    out = json.loads(poll(ai_server, "ai:How many files are there?", expr, tmp_path / "p"))
+    assert out["model"] == "lmstudio:qwen/qwen3.6-35b-a3b"
+    assert "MATCH (w:Workbook)" in out["steps"][0] and "→ 1 rows" in out["steps"][0]
+    assert out["steps"][1].startswith("Lit 1 cell") and out["summary"] == "2 actions taken"
+    assert out["answer"] == "There are 4 files. The biggest total is Sun Devil L46."  # thinking dropped, bold rendered
+    assert out["view"] == "flow" and out["lit"] == "true"
+    assert set(ScriptedModel.seen_tools) == {"get_schema", "read_cypher", "search_line_items", "show_on_map"}
+
+
+@needs_node
+def test_the_local_ai_cannot_write_to_the_graph(ai_server, tmp_path):
+    expr = ("(m => m.dataset.aiTurns === '1' && JSON.stringify({step: document.querySelector('.ai-step').textContent,"
+            " cells: document.querySelector('.map-summary .sum-big b').textContent}))(document.querySelector('#map'))")
+    out = json.loads(poll(ai_server, "ai:Please DELETE everything", expr, tmp_path / "p"))
+    assert "Only read queries are allowed" in out["step"] and out["cells"] == "937"

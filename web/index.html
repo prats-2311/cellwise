@@ -12,7 +12,7 @@
   <header class="bar">
     <a class="wordmark" href="#top">Cellwise</a>
     <nav aria-label="Sections">
-      <a href="#map">The graph</a>
+      <a href="graph.html">The graph</a>
       <a href="#replay">A real run</a>
       <a href="#results">All 240 runs</a>
       <a href="#workbook">Your own file</a>
@@ -32,41 +32,26 @@
         <p class="lede">Cellwise works with a model on your own machine. It turns the sheet into a graph, shows the AI every total an edit would move, and refuses changes to figures people locked, with their reason.</p>
       </div>
       <p class="hero-action">
-        <a class="btn" href="#map">Explore the graph</a>
+        <a class="btn" href="graph.html">Explore the graph</a>
         <a id="hero-play" class="btn btn-quiet" href="#replay">Watch a real AI run</a>
       </p>
     </section>
 
-    <section id="map" class="map" aria-labelledby="map-title">
-      <div class="map-intro">
+    <section id="map" class="graph-teaser" aria-labelledby="map-title">
+      <div class="teaser-text">
         <h2 id="map-title" data-reveal>Your spreadsheets, as one graph you can ask</h2>
-        <p class="lede">Four real cost estimates from one Enron pipeline team, built into a Relate graph inside this tab. Open a file to see how its numbers flow, ask a question, or drop your own files in.</p>
+        <p class="lede">Four real cost estimates from one Enron pipeline team, built into a Relate graph inside your browser tab. See how every number flows into its totals, compare two copies of an estimate line by line, search by meaning, and query it all with Cypher. Nothing is uploaded.</p>
+        <p class="teaser-actions">
+          <a class="btn" href="graph.html">Open the workbook graph</a>
+          <a class="btn btn-quiet" href="graph.html?map=ask%3Aversions#overview">See what changed between two copies</a>
+        </p>
       </div>
-      <p class="map-status" aria-live="polite">Loading the graph engine…</p>
-      <div class="map-shell">
-        <aside class="map-rail" aria-label="Files and schema">
-          <p class="rail-title">Files</p>
-          <div class="map-files"></div>
-          <label class="map-drop">
-            <input id="map-files-input" type="file" multiple accept=".xlsx,.xlsm,.xls,.cells.json,.json">
-            <span><b>Add your own files.</b> Drop .xlsx files here or choose them. They're read in this tab; nothing is uploaded.</span>
-          </label>
-          <div class="map-saved" aria-live="polite"></div>
-          <div class="map-schema"></div>
-        </aside>
-        <div class="map-main">
-          <div class="map-crumb"></div>
-          <div class="map-canvas" data-ui tabindex="0"></div>
-        </div>
-        <aside class="map-side" aria-label="Details and questions">
-          <div class="side-tabs" role="tablist">
-            <button type="button" class="side-tab" role="tab" data-tab="ask" aria-selected="true">Ask</button>
-            <button type="button" class="side-tab" role="tab" data-tab="cell" aria-selected="false">Selected number</button>
-          </div>
-          <div class="side-pane" data-pane="ask"></div>
-          <div class="side-pane" data-pane="cell" hidden></div>
-        </aside>
-      </div>
+      <ul class="teaser-points">
+        <li><b>Overview.</b> Files and the lines they share; open one to see inputs flow into totals.</li>
+        <li><b>Schema.</b> Workbook, Sheet, Cell, Item and Decision nodes, read live from Relate.</li>
+        <li><b>Query editor.</b> Cypher with examples, a reference, and answers lit on the map.</li>
+        <li><b>Status.</b> What's saved in this browser, and the indexes behind search.</li>
+      </ul>
     </section>
 
     <section id="replay" class="replay" aria-labelledby="replay-title">
@@ -197,7 +182,6 @@
   </footer>
 
   <script type="module" src="nav.js"></script>
-  <script type="module" src="map.js"></script>
   <script type="module" src="replay.js"></script>
   <script type="module" src="app.js"></script>
 </body>

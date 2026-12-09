@@ -10,12 +10,37 @@
 
 import { exec, buildGraph, runSmells, parseWorkbookBuffer, CREATE_CELLS, CREATE_EDGES } from './engine.js';
 import { loadEmbedder, DIMS } from './embed.js';
+import { ask as askAI, askChrome, chromeModelState, listModels } from './agent.js';
 
 const RELATE_URL = new URL('vendor/relate-wasm/relate.js', import.meta.url).href;
 const FOLDER = 'data/folder/';
 const SVGNS = 'http://www.w3.org/2000/svg';
 const DEFAULT_NOTE = 'Agreed with finance. Ask the owner before changing.';
 const MAX_FLOW_NODES = 1500;
+const PAGES = ['overview', 'schema', 'query', 'status'];
+// Starter queries for the Schema page, one per kind of node.
+const STARTERS = {
+  Workbook: 'MATCH (w:Workbook)-[:HAS]->(s:Sheet)\nRETURN w.title AS file, collect(s.name) AS sheets',
+  Sheet: 'MATCH (s:Sheet)-[:HAS]->(c:Cell)\nRETURN s.name AS sheet, s.book AS file, count(c) AS cells\nORDER BY cells DESC',
+  Cell: 'MATCH (c:Cell)-[:FEEDS]->(t:Cell)\nWHERE NOT (t)-[:FEEDS]->()\nRETURN t.key AS total, t.row_label AS line, count(c) AS fed_by\nORDER BY fed_by DESC LIMIT 15',
+  Item: 'MATCH (c:Cell)-[:IS]->(i:Item)\nRETURN i.name AS line_item, count(DISTINCT c.book) AS files, collect(c.key) AS cells\nORDER BY files DESC LIMIT 15',
+  Decision: 'MATCH (d:Decision)-[:ABOUT]->(c:Cell)\nRETURN c.key AS cell, d.note AS why, d.at AS at',
+};
+// The Query reference drawer: Cypher as Relate runs it, on this graph.
+const SYNTAX = [
+  ['MATCH (c:Cell)-[:FEEDS]->(t:Cell)', 'Find cells and how they connect: c is read by the formula in t.'],
+  ["WHERE c.row_label CONTAINS 'Sta.'", 'Keep the matches that meet a condition. Also STARTS WITH, =, <, IN [...].'],
+  ['RETURN t.key AS total, count(c) AS inputs', 'Choose the columns; count, sum, avg, min, max group the rest.'],
+  ['ORDER BY inputs DESC LIMIT 10', 'Sort, and keep the first rows.'],
+  ['MATCH (c:Cell {key: $key})-[:FEEDS*1..30]->(t:Cell)', 'Follow formulas 1 to 30 steps: everything a cell moves. $key is the number selected on the map.'],
+  ['WHERE NOT (t)-[:FEEDS]->()', 'Only cells nothing reads: the totals.'],
+  ['MATCH p = SHORTEST 1 (a:Cell {key: $key})-[:FEEDS]->+(t:Cell)', 'The shortest chain of formulas from a cell to each total.'],
+  ['MATCH (a:Cell)-[:IS]->(i:Item)<-[:IS]-(b:Cell) WHERE a.book <> b.book', 'The same line item in two files.'],
+  ['MATCH (d:Decision)-[:ABOUT]->(c:Cell)', 'Numbers people locked, and why (d.note).'],
+  ["MATCH (i:Item) SEARCH i IN (FULLTEXT INDEX item_text FOR 'compressor' LIMIT 10)", 'Find line items by their words.'],
+  ["CALL db.index.vector.queryNodes('item_vec', 5, i.embedding) YIELD node, score", 'The five line items nearest in meaning to i.'],
+  ['MATCH (n) RETURN labels(n)[0] AS kind, count(*) AS n', 'What the graph holds.'],
+];
 
 const Q = {
   book: 'CREATE (:Workbook {id: $id, title: $title, file: $file})',
@@ -202,10 +227,16 @@ async function main() {
     side: root.querySelector('.map-side'),
     cellPane: root.querySelector('[data-pane="cell"]'),
     askPane: root.querySelector('[data-pane="ask"]'),
-    status: root.querySelector('.map-status'),
+    status: document.querySelector('.map-status'),
+    summary: root.querySelector('.map-summary'),
+    schemaCanvas: root.querySelector('.schema-canvas'),
+    schemaDetail: root.querySelector('.schema-detail'),
+    queryMain: root.querySelector('.query-main'),
+    queryRef: root.querySelector('.query-ref'),
+    statusPage: root.querySelector('.status-page'),
   };
   const initialScript = new URLSearchParams(location.search).get('map');  // read before any view writes the URL
-  const state = { answer: null, restoring: true, books: [], active: null, selected: null, smells: [], problems: new Map(), cellMap: new Map(), lit: new Set() };
+  const state = { tab: PAGES.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'overview', answer: null, restoring: true, books: [], active: null, selected: null, smells: [], problems: new Map(), cellMap: new Map(), lit: new Set() };
 
   // ---- the address bar: every view is a URL, so refresh, Back and a shared link all land here ----------
   function scriptNow() {
@@ -219,10 +250,10 @@ async function main() {
     if (state.restoring) return;
     const params = new URLSearchParams(location.search);
     const script = scriptNow();
-    if ((params.get('map') || '') === script) return;
+    if ((params.get('map') || '') === script && location.hash === `#${state.tab}`) return;
     if (script) params.set('map', script); else params.delete('map');
     const qs = params.toString();
-    history[push ? 'pushState' : 'replaceState']({ map: script }, '', `${location.pathname}${qs ? `?${qs}` : ''}#map`);
+    history[push ? 'pushState' : 'replaceState']({ map: script }, '', `${location.pathname}${qs ? `?${qs}` : ''}#${state.tab}`);
   }
 
   // ---- loading ---------------------------------------------------------------------------------
@@ -332,6 +363,7 @@ async function main() {
       state.embed = await loadEmbedder();
       await embedItems();
       root.setAttribute('data-search', 'ready');
+      if (state.tab === 'status') renderStatus();
       askBox.searchInput.disabled = false;
       askBox.searchInput.placeholder = 'Search line items by meaning, e.g. total project cost';
       askBox.searchBtn.disabled = false;
@@ -346,6 +378,14 @@ async function main() {
     tab('ask');
     state.answer = `search:${text.trim()}`;
     syncUrl(false);
+    const rows = await searchRows(text);
+    askBox.list.querySelectorAll('.question').forEach((b) => b.removeAttribute('aria-pressed'));
+    askBox.editor.value = `// by meaning ($v is your words, embedded in this tab)\n${Q.byMeaning}\n\n// by words\n${Q.byWords}`;
+    showAnswer({ text: `Search: “${text.trim()}”`, why: `Hybrid search: the vector index finds lines that mean "${text}", the full-text index finds lines that use its words, and both lists are fused. Each hit is followed through the graph to its cells.` }, rows);
+    root.setAttribute('data-searched', text);
+  }
+
+  async function searchRows(text) {
     const [v] = await state.embed([text]);
     const words = text.replace(/[^\p{L}\p{N}\s]/gu, ' ').trim();
     const meaning = run(Q.byMeaning, { v }).filter((r) => r.score >= 0.65);
@@ -360,10 +400,158 @@ async function main() {
     const order = { 'meaning + words': 0, meaning: 1, words: 2 };
     const rows = [...fused.values()].sort((a, b) => order[a.by] - order[b.by] || (b.score ?? 0) - (a.score ?? 0) || b.rank - a.rank).slice(0, 12)
       .map((r) => ({ line_item: r.line_item, found_by: r.by, similarity: r.score === null ? '' : Math.round((2 * r.score - 1) * 100) / 100, cells: r.cells }));
-    askBox.list.querySelectorAll('.question').forEach((b) => b.removeAttribute('aria-pressed'));
-    askBox.editor.value = `// by meaning ($v is your words, embedded in this tab)\n${Q.byMeaning}\n\n// by words\n${Q.byWords}`;
-    showAnswer({ text: `Search: “${text.trim()}”`, why: `Hybrid search: the vector index finds lines that mean "${text}", the full-text index finds lines that use its words, and both lists are fused. Each hit is followed through the graph to its cells.` }, rows);
-    root.setAttribute('data-searched', text);
+    return rows;
+  }
+
+  // ---- the local AI: a model in LM Studio, using tools that run on this graph ---------------------------
+  const WRITES = /\b(CREATE|MERGE|SET|DELETE|DETACH|REMOVE|DROP|LOAD|FOREACH)\b/i;
+  const noVectors = (v) => (Array.isArray(v) ? (v.length > 64 && v.every((x) => typeof x === 'number') ? `[vector of ${v.length}]` : v.map(noVectors))
+    : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).filter(([k]) => k !== 'embedding').map(([k, x]) => [k, noVectors(x)])) : v);
+  const AI_TOOLS = {
+    get_schema: {
+      description: 'The kinds of node, how they link, each kind\'s properties, and the files loaded.',
+      parameters: { type: 'object', properties: {} },
+      label: () => 'Read the graph\'s schema',
+      run: async () => ({
+        nodes: run(Q.schemaNodes), relationships: run(Q.schemaRels),
+        properties: Object.fromEntries(run(Q.schemaNodes).map((r) => [r.label, (run(`MATCH (n:${r.label}) RETURN keys(n) AS k LIMIT 1`)[0]?.k || []).filter((k) => k !== 'embedding')])),
+        files: state.books.map((b) => ({ id: b.id, title: b.title, sheets: b.sheets })),
+      }),
+    },
+    read_cypher: {
+      description: 'Run one read-only Cypher query on the graph and get up to 40 rows. No writes.',
+      parameters: { type: 'object', properties: { query: { type: 'string' } }, required: ['query'] },
+      label: (a) => `Queried the graph: ${a.query || ''}`,
+      run: async ({ query }) => {
+        if (!query || WRITES.test(query)) return { error: 'Only read queries are allowed.' };
+        const rows = run(query, state.selected ? { key: state.selected } : null);
+        return { rows: noVectors(rows.slice(0, 40)), total: rows.length };
+      },
+    },
+    search_line_items: {
+      description: 'Find line items by meaning and by words (vector + full-text search), with their cells.',
+      parameters: { type: 'object', properties: { text: { type: 'string' } }, required: ['text'] },
+      label: (a) => `Searched line items for “${a.text || ''}”`,
+      run: async ({ text }) => (state.embed ? { rows: await searchRows(text || '') } : { error: 'The language model for search is still loading.' }),
+    },
+    show_on_map: {
+      description: 'Light these cells on the map for the person. Pass cell keys.',
+      parameters: { type: 'object', properties: { cells: { type: 'array', items: { type: 'string' } } }, required: ['cells'] },
+      label: (a) => `Lit ${(a.cells || []).length} cell${(a.cells || []).length === 1 ? '' : 's'} on the map`,
+      run: async ({ cells }) => {
+        const keys = (cells || []).filter((k) => state.cellMap.has(k));
+        if (keys.length) showHits(keys);
+        return { shown: keys.length, unknown: (cells || []).length - keys.length };
+      },
+    },
+  };
+  const AI_SUGGEST = [
+    'Which cost lines appear in more than one estimate, and do their values agree?',
+    'What changed between the two El Paso copies, and which totals does it touch?',
+    'Which total rests on the most inputs, and what are the biggest of them?',
+  ];
+  const ai = { drawer: root.querySelector('.ai-drawer'), history: [], models: null };
+
+  function richText(text) {  // the model's answer: paragraphs, lists, **bold** and `code`, built as DOM (never innerHTML)
+    const inline = (line) => line.split(/(\*\*[^*]+\*\*|`[^`]+`)/).filter(Boolean).map((part) =>
+      part.startsWith('**') ? el('strong', { text: part.slice(2, -2) }) : part.startsWith('`') ? el('code', { text: part.slice(1, -1) }) : part);
+    const out = [];
+    let list = null;
+    for (const line of text.split('\n')) {
+      const item = /^\s*(?:[-*]|\d+[.)])\s+(.*)$/.exec(line);
+      if (item) { if (!list) { list = el(/^\s*\d/.test(line) ? 'ol' : 'ul'); out.push(list); } list.append(el('li', {}, inline(item[1]))); continue; }
+      list = null;
+      if (line.trim()) out.push(el('p', {}, inline(line.replace(/^#+\s*/, ''))));
+    }
+    return out;
+  }
+
+  async function openAI() {
+    ai.drawer.hidden = false;
+    root.setAttribute('data-ai', 'open');
+    const status = ai.drawer.querySelector('.ai-status');
+    const select = ai.drawer.querySelector('.ai-model');
+    if (!ai.models) {
+      // two engines, both on this machine: Chrome's built-in model, and whatever LM Studio has loaded
+      const [chrome, studio] = await Promise.all([chromeModelState(), listModels().catch(() => [])]);
+      ai.chrome = chrome;
+      const chromeText = { available: 'Gemma 4 · Chrome built-in (ready)', downloadable: 'Gemma 4 · Chrome built-in (Chrome downloads it once)',
+        downloading: 'Gemma 4 · Chrome built-in (downloading)', unavailable: 'Chrome built-in model (not on this device)',
+        missing: 'Chrome built-in model (not in this browser)' }[chrome] || `Chrome built-in model (${chrome})`;
+      const usable = chrome === 'available' || chrome === 'downloadable' || chrome === 'downloading';
+      ai.models = [...(usable ? ['chrome'] : []), ...studio.map((m) => `lmstudio:${m}`)];
+      select.replaceChildren(
+        el('optgroup', { label: 'In this browser' }, [el('option', { value: 'chrome', text: chromeText, ...(usable ? {} : { disabled: '' }) })]),
+        el('optgroup', { label: 'LM Studio on this machine (more capable)' }, studio.length
+          ? studio.map((m) => el('option', { value: `lmstudio:${m}`, text: m }))
+          : [el('option', { value: '', disabled: '', text: 'Not running: start its local server on port 1235' })]),
+      );
+      const pick = ai.models.find((m) => /qwen3\.6/i.test(m)) || ai.models.find((m) => m.startsWith('lmstudio:')) || ai.models[0];
+      if (pick) select.value = pick;
+      status.textContent = !ai.models.length
+        ? 'No local model here. Use Chrome with its built-in AI on, or start LM Studio\'s local server with a model loaded and open this page with `cellwise web`.'
+        : 'Runs on this machine. Pick a model below.';
+      root.setAttribute('data-ai-ready', ai.models.length ? 'true' : 'false');
+      root.setAttribute('data-ai-engines', ai.models.join(' '));
+    }
+    ai.drawer.querySelector('.ai-input').focus();
+  }
+
+  async function askLocal(question) {
+    if (!question.trim()) return;
+    await openAI();
+    const log = ai.drawer.querySelector('.ai-log');
+    if (!ai.models?.length) return;
+    log.append(el('p', { className: 'ai-user', text: question }));
+    const steps = el('ol', { className: 'ai-steps' });
+    const summary = el('summary', { text: 'Working…' });
+    const turn = el('div', { className: 'ai-turn', 'data-state': 'working' }, [el('details', { className: 'ai-actions' }, [summary, steps])]);
+    log.append(turn);
+    log.scrollTop = log.scrollHeight;
+    let n = 0;
+    try {
+      const choice = ai.drawer.querySelector('.ai-model').value;
+      const onStep = (s) => {
+          n += 1;
+          summary.textContent = `${n} action${n > 1 ? 's' : ''} taken`;
+          steps.append(el('li', { className: s.result?.error ? 'ai-step failed' : 'ai-step' }, [el('span', { text: s.label }),
+            ...(s.result?.error ? [el('small', { text: ` (${s.result.error})` })] : s.result?.total !== undefined ? [el('small', { text: ` → ${s.result.total} rows` })] : [])]));
+          log.scrollTop = log.scrollHeight;
+      };
+      const { answer, messages } = choice === 'chrome'
+        ? await askChrome({ question, tools: AI_TOOLS, onStep, onProgress: (p) => { summary.textContent = `Chrome is downloading its model: ${Math.round(p * 100)}%`; } })
+        : await askAI({ question, model: choice.replace(/^lmstudio:/, ''), tools: AI_TOOLS, history: ai.history, onStep });
+      if (messages) ai.history = messages.slice(-24);
+      turn.setAttribute('data-engine', choice === 'chrome' ? 'chrome' : 'lmstudio');
+      summary.textContent = `${n} action${n === 1 ? '' : 's'} taken`;
+      turn.append(el('div', { className: 'ai-answer' }, richText(answer || '(no answer)')));
+      turn.setAttribute('data-state', 'done');
+    } catch (e) {
+      turn.append(el('p', { className: 'error', text: `The local model stopped: ${e.message}` }));
+      turn.setAttribute('data-state', 'failed');
+    }
+    log.scrollTop = log.scrollHeight;
+    root.setAttribute('data-ai-turns', String(log.querySelectorAll('.ai-turn[data-state="done"]').length));
+  }
+
+  function setupAI() {
+    for (const b of document.querySelectorAll('#ai-open, [data-ai-open]')) b.addEventListener('click', openAI);
+    ai.drawer.querySelector('.ai-close').addEventListener('click', () => { ai.drawer.hidden = true; root.removeAttribute('data-ai'); });
+    const input = ai.drawer.querySelector('.ai-input');
+    const form = ai.drawer.querySelector('.ai-form');
+    form.addEventListener('submit', (e) => { e.preventDefault(); const q = input.value; input.value = ''; askLocal(q); });
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
+    ai.drawer.querySelector('.ai-suggest').replaceChildren(...AI_SUGGEST.map((q) => {
+      const b = el('button', { type: 'button', className: 'chip', text: q });
+      b.addEventListener('click', () => askLocal(q));
+      return b;
+    }));
+    const qs = document.getElementById('qs-toggle');
+    const card = document.getElementById('quickstart');
+    qs.addEventListener('click', () => { card.hidden = !card.hidden; qs.setAttribute('aria-expanded', String(!card.hidden)); });
+    for (const b of document.querySelectorAll('[data-copy]')) {
+      b.addEventListener('click', async () => { try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; } catch { b.textContent = 'Select and copy'; } });
+    }
   }
 
   function recheck() {
@@ -420,6 +608,8 @@ async function main() {
     root.setAttribute('data-books', String(state.books.length));
   }
   function renderSchema() {
+    renderSummary();
+    if (!ui.schema) return;
     const nodes = run(Q.schemaNodes);
     const rels = run(Q.schemaRels);
     ui.schema.replaceChildren(
@@ -577,14 +767,28 @@ async function main() {
     ui.crumb.replaceChildren(back, el('span', { className: 'crumb-sep', text: '/' }), el('span', { text: book.title }),
       el('span', { className: 'crumb-hint', text: keys.length ? 'Inputs on the left, totals on the right. Click any number.' : 'This file has no formulas linking its cells.' }));
     const { columns, succs } = layout(keys, edges);
-    const NW = 190, NH = 40, CG = 64, RG = 8, PAD = 16;
-    const W = Math.max(PAD * 2 + columns.length * NW + (columns.length - 1) * CG, 600);
-    const H = PAD * 2 + Math.max(1, ...columns.map((c) => c.length)) * (NH + RG);
+    const NW = 190, NH = 40, CG = 64, SG = 14, RG = 8, PAD = 16;
+    // A very tall column (dozens of inputs) wraps into side-by-side sub-columns, so the map's shape
+    // follows the window's instead of becoming a thin strip.
+    const maxRows = Math.max(10, Math.ceil(Math.sqrt(keys.length / 0.23)));
     const at = new Map();
+    let x = PAD, tallest = 1;
+    const placed = [];
     columns.forEach((col, d) => {
-      const colH = col.length * (NH + RG);
-      col.forEach((k, i) => at.set(k, [PAD + d * (NW + CG), PAD + (H - PAD * 2 - colH) / 2 + i * (NH + RG)]));
+      const chunks = [];
+      for (let i = 0; i < col.length; i += maxRows) chunks.push(col.slice(i, i + maxRows));
+      chunks.forEach((chunk, j) => {
+        placed.push([chunk, x]);
+        tallest = Math.max(tallest, chunk.length);
+        x += NW + (j < chunks.length - 1 ? SG : CG);
+      });
     });
+    const W = Math.max(x - CG + PAD, 600);
+    const H = PAD * 2 + tallest * (NH + RG);
+    for (const [chunk, cx] of placed) {
+      const colH = chunk.length * (NH + RG);
+      chunk.forEach((k, i) => at.set(k, [cx, PAD + (H - PAD * 2 - colH) / 2 + i * (NH + RG)]));
+    }
     const locked = new Set(run(Q.locked).map((r) => r.key));
     const linkG = svg('g', { class: 'links' });
     for (const e of edges) {
@@ -618,13 +822,36 @@ async function main() {
       nodeG.append(g);
     }
     const sheetNote = book.sheets.length > 1 ? svg('text', { x: PAD, y: H - 4, class: 'caption' }, `${book.sheets.length} sheets: ${book.sheets.join(', ')}`) : null;
+    state.flowSize = [W, H];
     ui.canvas.replaceChildren(svg('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, class: 'map-svg flow-svg', role: 'img',
       'aria-label': `How the numbers in ${book.title} flow into its totals` }, [linkG, nodeG, ...(sheetNote ? [sheetNote] : [])]));
+    zoomTo('fit');
+    ui.crumb.append(zoomControls());
     ui.canvas.scrollTo?.({ top: 0, left: 0 });
     renderFiles();
     renderSchema();
     showCell(null);
     syncUrl(true);
+  }
+
+  function zoomTo(how) {  // the flow map: fit it to the window, or step in and out
+    const s = ui.canvas.querySelector('.flow-svg');
+    if (!s || !state.flowSize) return;
+    const [W, H] = state.flowSize;
+    const fit = Math.max(0.55, Math.min(1, (ui.canvas.clientWidth - 8) / W, (ui.canvas.clientHeight - 8) / H));
+    state.zoom = how === 'fit' ? fit : Math.min(2, Math.max(0.3, (state.zoom || fit) * (how === 'in' ? 1.25 : 0.8)));
+    s.setAttribute('width', String(Math.round(W * state.zoom)));
+    s.setAttribute('height', String(Math.round(H * state.zoom)));
+    root.setAttribute('data-zoom', state.zoom.toFixed(2));
+  }
+  function zoomControls() {
+    const box = el('span', { className: 'zoom', role: 'group', 'aria-label': 'Zoom' });
+    for (const [how, label, name] of [['out', '−', 'Zoom out'], ['fit', 'Fit', 'Fit to the window'], ['in', '+', 'Zoom in']]) {
+      const b = el('button', { type: 'button', 'aria-label': name, text: label });
+      b.addEventListener('click', () => zoomTo(how));
+      box.append(b);
+    }
+    return box;
   }
 
   function light(keys, focus = null) {
@@ -732,62 +959,63 @@ async function main() {
     runBtn.addEventListener('click', () => runCypher(askBox.editor.value));
     askBox.editor.addEventListener('keydown', (e) => { if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') runCypher(askBox.editor.value); });
     askBox.out = el('div', { className: 'answer', 'aria-live': 'polite' });
-    askBox.details = el('details', { className: 'editor-wrap' }, [
-      el('summary', { text: 'The Cypher behind the answer. Edit it, or write your own.' }), askBox.editor,
-      el('div', { className: 'editor-bar' }, [runBtn, el('span', { className: 'pane-small', text: 'Runs in Relate, in this tab. ⌘/Ctrl + Enter.' })])]);
+    askBox.toEditor = el('button', { type: 'button', className: 'link-btn to-editor', text: 'See and edit the Cypher behind this answer' });
+    askBox.toEditor.addEventListener('click', () => page('query'));
+    buildQuery(runBtn);
     askBox.searchInput = el('input', { type: 'search', className: 'search-input', disabled: '', 'aria-label': 'Search line items',
       placeholder: 'Search by meaning (loading the language model in this tab…)' });
     askBox.searchBtn = el('button', { type: 'submit', className: 'btn', disabled: '', text: 'Search' });
     const form = el('form', { className: 'search-form' }, [askBox.searchInput, askBox.searchBtn]);
     form.addEventListener('submit', (e) => { e.preventDefault(); search(askBox.searchInput.value); });
-    ui.askPane.replaceChildren(form, askBox.fold, askBox.out, askBox.details);
+    ui.askPane.replaceChildren(form, askBox.fold, askBox.out, askBox.toEditor);
   }
 
-  function ask(id) {
+  function ask(id, where = 'side') {
     const q = QUESTIONS.find((x) => x.id === id);
     if (!q) return;
-    tab('ask');
+    const target = where === 'query' ? askBox.qOut : askBox.out;
+    if (where === 'query') page('query'); else tab('ask');
     state.answer = `ask:${id}`;
     syncUrl(false);
     askBox.list.querySelectorAll('.question').forEach((b) => b.toggleAttribute('aria-pressed', b.dataset.q === id));
     if (q.needs === 'vectors' && root.getAttribute('data-search') !== 'ready') {
-      askBox.out.replaceChildren(el('p', { className: 'pane-empty', text: 'The language model is still loading in this tab. Ask again in a moment.' }));
+      target.replaceChildren(el('p', { className: 'pane-empty', text: 'The language model is still loading in this tab. Ask again in a moment.' }));
       return;
     }
     if (q.needs === 'cell' && !state.selected) {
-      askBox.out.replaceChildren(el('p', { className: 'pane-empty', text: 'Click a number on the map first, then ask again.' }));
+      target.replaceChildren(el('p', { className: 'pane-empty', text: 'Click a number on the map first, then ask again.' }));
       return;
     }
     if (q.smell) {
       const smell = state.smells.find((s) => s.kind === q.smell);
       askBox.editor.value = smell.query.trim();
       showAnswer(q, [...state.problems].filter(([, ps]) => ps.some((p) => p.kind === q.smell))
-        .map(([k, ps]) => ({ cell: k, file: state.cellMap.get(k)?.sheet.split('::')[0], problem: ps.find((p) => p.kind === q.smell).detail })));
+        .map(([k, ps]) => ({ cell: k, problem: ps.find((p) => p.kind === q.smell).detail })), target);
       return;
     }
     askBox.editor.value = q.cypher;
     try {
       let rows = run(q.cypher, q.needs === 'cell' ? { key: state.selected } : null);
       if (q.keep) rows = rows.filter(q.keep).slice(0, q.limit);
-      showAnswer(q, rows);
+      showAnswer(q, rows, target);
     } catch (e) {
-      askBox.out.replaceChildren(el('p', { className: 'error', text: e.message }));
+      target.replaceChildren(el('p', { className: 'error', text: e.message }));
     }
   }
 
   function runCypher(text) {
-    tab('ask');
+    page('query');
     state.answer = `cypher:${text}`;
     syncUrl(false);
     askBox.editor.value = text;
     try {
-      showAnswer({ text: 'Your query' }, run(text, state.selected ? { key: state.selected } : null));
+      showAnswer({ text: 'Your query' }, run(text, state.selected ? { key: state.selected } : null), askBox.qOut);
     } catch (e) {
-      askBox.out.replaceChildren(el('p', { className: 'error', text: `Relate says: ${e.message}` }));
+      askBox.qOut.replaceChildren(el('p', { className: 'error', text: `Relate says: ${e.message}` }));
     }
   }
 
-  function showAnswer(q, rows) {
+  function showAnswer(q, rows, target = askBox.out) {
     const keysIn = (v) => [].concat(v).filter((x) => typeof x === 'string' && state.cellMap.has(x));
     const hit = [...new Set(rows.flatMap((r) => Object.values(r).flatMap(keysIn)))];
     const cols = rows.length ? Object.keys(rows[0]) : [];
@@ -811,9 +1039,13 @@ async function main() {
       if (typeof v === 'boolean') return v ? 'yes' : 'no';
       return v ?? '';
     };
-    askBox.fold.open = false;
-    askBox.foldLabel.textContent = `More questions (${QUESTIONS.length})`;
-    askBox.out.replaceChildren(
+    if (target === askBox.out) {
+      askBox.fold.open = false;
+      askBox.foldLabel.textContent = `More questions (${QUESTIONS.length})`;
+    }
+    const toMap = target === askBox.qOut && hit.length
+      ? (() => { const b = el('button', { type: 'button', className: 'btn btn-quiet', text: `Show these ${hit.length} cells on the map` }); b.addEventListener('click', () => showHits(hit)); return [b]; })() : [];
+    target.replaceChildren(
       ...(q.text ? [el('p', { className: 'answer-q', text: q.text })] : []),
       el('p', { className: 'answer-head' }, [el('b', { text: `${rows.length} row${rows.length === 1 ? '' : 's'}` }),
         hit.length ? ` · ${hit.length} cell${hit.length > 1 ? 's' : ''} lit on the map` : '']),
@@ -822,6 +1054,7 @@ async function main() {
         el('thead', {}, el('tr', {}, cols.map((c) => el('th', { text: c.replace(/_/g, ' ') })))),
         el('tbody', {}, rows.slice(0, 200).map((r) => el('tr', {}, cols.map((c) => el('td', {}, fmtCell(r[c], c)))))),
       ])) : el('p', { className: 'pane-empty', text: 'No rows.' }),
+      ...toMap,
     );
     const hitBooks = new Set(hit.map((k) => k.slice(0, k.indexOf('::'))));
     markHits(hit);
@@ -830,6 +1063,173 @@ async function main() {
       if (books.size === 1 && state.active !== [...books][0]) showFlow([...books][0]);
       if (state.active) light(hit.filter((k) => k.startsWith(`${state.active}::`)), state.selected);
     }
+  }
+
+  function showHits(hit) {
+    const books = new Set(hit.map((k) => k.slice(0, k.indexOf('::'))));
+    if (books.size === 1) { const b = [...books][0]; if (state.active !== b) showFlow(b); light(hit, null); } else { showFolder(); markHits(hit); }
+    page('overview');
+  }
+
+  function page(name, push = true) {
+    if (!PAGES.includes(name)) name = 'overview';
+    state.tab = name;
+    root.setAttribute('data-tab', name);
+    root.querySelectorAll('.app-tab').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.page === name)));
+    root.querySelectorAll('.app-panel').forEach((p) => { p.hidden = p.dataset.panel !== name; });
+    if (name === 'schema') renderSchemaPage();
+    if (name === 'status') renderStatus();
+    syncUrl(push);
+  }
+
+  function buildQuery(runBtn) {
+    askBox.qOut = el('div', { className: 'answer query-answer', 'aria-live': 'polite' });
+    const refBtn = el('button', { type: 'button', className: 'btn btn-quiet', text: 'Query reference' });
+    refBtn.addEventListener('click', () => { ui.queryRef.hidden = !ui.queryRef.hidden; if (!ui.queryRef.hidden) renderRef('schema'); });
+    const examples = el('div', { className: 'examples' }, [el('span', { text: 'Try an example:' }), ...QUESTIONS.map((q) => {
+      const b = el('button', { type: 'button', className: 'chip', text: q.text });
+      b.addEventListener('click', () => ask(q.id, 'query'));
+      return b;
+    })]);
+    askBox.editor.rows = 9;
+    ui.queryMain.replaceChildren(
+      el('h2', { text: 'Query your graph with Cypher' }),
+      el('p', { className: 'pane-small', text: 'Exact, repeatable answers, run by Relate in this tab. $key is the number selected on the map.' }),
+      el('div', { className: 'query-tools' }, [refBtn]),
+      el('div', { className: 'editor-box' }, [askBox.editor,
+        el('div', { className: 'editor-bar' }, [el('span', { className: 'pane-small', text: '⌘/Ctrl + Enter to run.' }), runBtn])]),
+      examples, askBox.qOut);
+    runBtn.textContent = 'Run query';
+  }
+
+  function renderRef(which) {
+    const tabs = el('div', { className: 'ref-tabs' }, ['schema', 'syntax'].map((t) => {
+      const b = el('button', { type: 'button', className: 'ref-tab', 'aria-selected': String(t === which), text: t === 'schema' ? 'Schema' : 'Cypher syntax' });
+      b.addEventListener('click', () => renderRef(t));
+      return b;
+    }));
+    const close = el('button', { type: 'button', className: 'ref-close', 'aria-label': 'Close the reference', text: '×' });
+    close.addEventListener('click', () => { ui.queryRef.hidden = true; });
+    const insert = (text) => { askBox.editor.value = text; askBox.editor.focus(); };
+    let body;
+    if (which === 'schema') {
+      body = el('div', {}, run(Q.schemaNodes).map((r) => {
+        const keys = run(`MATCH (n:${r.label}) RETURN keys(n) AS k LIMIT 1`)[0]?.k || [];
+        const b = el('button', { type: 'button', className: 'ref-entity' }, [el('b', { text: r.label }), el('span', { text: ` ${r.n.toLocaleString('en-US')}` }),
+          el('small', { text: keys.filter((k) => k !== 'embedding').join(', ') })]);
+        b.addEventListener('click', () => insert(STARTERS[r.label] || `MATCH (n:${r.label}) RETURN n LIMIT 10`));
+        return b;
+      }));
+    } else {
+      body = el('div', {}, SYNTAX.map(([code, words]) => {
+        const b = el('button', { type: 'button', className: 'ref-snippet', title: 'Put it in the editor' }, [el('code', { text: code }), el('span', { text: words })]);
+        b.addEventListener('click', () => insert(code));
+        return b;
+      }));
+    }
+    ui.queryRef.replaceChildren(el('div', { className: 'ref-head' }, [el('h3', { text: 'Query reference' }), close]), tabs, body,
+      el('p', { className: 'pane-small', text: 'Relate speaks openCypher with Cypher 25 additions: quantified paths, SHORTEST, SEARCH.' }));
+  }
+
+  function renderSummary() {
+    if (!ui.summary) return;
+    const n = (q) => run(q)[0].n;
+    const rows = [
+      ['Inputs', n('MATCH (c:Cell) WHERE (c)-[:FEEDS]->() AND NOT ()-[:FEEDS]->(c) RETURN count(c) AS n'), 'input'],
+      ['Formulas', n('MATCH (c:Cell) WHERE (c)-[:FEEDS]->() AND ()-[:FEEDS]->(c) RETURN count(c) AS n'), 'formula'],
+      ['Totals', n('MATCH (c:Cell) WHERE ()-[:FEEDS]->(c) AND NOT (c)-[:FEEDS]->() RETURN count(c) AS n'), 'total'],
+      ['Line items', n('MATCH (i:Item) RETURN count(i) AS n'), 'item'],
+      ['Problems', [...state.problems.keys()].length, 'problem'],
+      ['Locked', n('MATCH (d:Decision) RETURN count(d) AS n'), 'lock'],
+    ];
+    const cells = n('MATCH (c:Cell) RETURN count(c) AS n');
+    ui.summary.replaceChildren(el('p', { className: 'sum-title', text: 'On your map' }),
+      el('p', { className: 'sum-big' }, [el('b', { text: cells.toLocaleString('en-US') }), ' cells']),
+      el('p', { className: 'pane-small', text: `in ${state.books.length} file${state.books.length > 1 ? 's' : ''}, ${state.books.reduce((s, b) => s + b.sheets.length, 0)} sheets` }),
+      el('ul', { className: 'sum-rows' }, rows.map(([label, v, kind]) => el('li', { 'data-kind': kind }, [el('span', { text: label }), el('b', { text: v.toLocaleString('en-US') })]))),
+      (() => { const b = el('button', { type: 'button', className: 'link-btn', text: 'See how it connects' }); b.addEventListener('click', () => page('schema')); return b; })());
+  }
+
+  function renderSchemaPage(focus = null) {
+    const nodes = run(Q.schemaNodes);
+    const rels = run(Q.schemaRels);
+    const POS = { Workbook: [120, 110], Sheet: [330, 110], Cell: [560, 250], Item: [820, 130], Decision: [820, 380] };
+    let extra = 0;
+    const at = (label) => POS[label] || (POS[label] = [160 + 180 * extra++, 420]);
+    const maxN = Math.max(...nodes.map((r) => r.n));
+    const radius = (label) => { const r = nodes.find((x) => x.label === label); return Math.max(46, 8 * label.length / 1.6) + 18 * Math.sqrt((r?.n || 1) / maxN); };
+    const g = svg('g');
+    for (const r of rels) {
+      const [x1, y1] = at(r.from), [x2, y2] = at(r.to);
+      if (r.from === r.to) {
+        const rr = radius(r.from);
+        g.append(svg('path', { class: 'schema-link', d: `M${x1 - 20},${y1 - rr + 4} C${x1 - 70},${y1 - rr - 90} ${x1 + 70},${y1 - rr - 90} ${x1 + 20},${y1 - rr + 4}` }),
+          svg('text', { class: 'schema-rel', x: x1, y: y1 - rr - 72, 'text-anchor': 'middle' }, `${r.rel} ${r.n.toLocaleString('en-US')}`));
+      } else {
+        g.append(svg('line', { class: 'schema-link', x1, y1, x2, y2 }),
+          svg('text', { class: 'schema-rel', x: (x1 + x2) / 2, y: (y1 + y2) / 2 - 8, 'text-anchor': 'middle' }, `${r.rel} ${r.n.toLocaleString('en-US')}`));
+      }
+    }
+    for (const r of nodes) {
+      const [x, y] = at(r.label);
+      const node = svg('g', { class: 'schema-node', transform: `translate(${x},${y})`, tabindex: '0', role: 'button', 'data-label': r.label,
+        'aria-label': `${r.label}, ${r.n}`, ...(focus === r.label ? { 'aria-pressed': 'true' } : {}) }, [
+        svg('circle', { r: radius(r.label) }),
+        svg('text', { class: 'schema-name', y: 4, 'text-anchor': 'middle' }, r.label),
+        svg('text', { class: 'schema-count', y: radius(r.label) + 20, 'text-anchor': 'middle' }, r.n.toLocaleString('en-US')),
+      ]);
+      const open = () => renderSchemaPage(r.label);
+      node.addEventListener('click', open);
+      node.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+      g.append(node);
+    }
+    ui.schemaCanvas.replaceChildren(svg('svg', { viewBox: '0 0 960 500', class: 'schema-svg', role: 'img', 'aria-label': 'The kinds of node in the graph and how they link' }, g));
+    const label = focus || 'Cell';
+    const count = nodes.find((r) => r.label === label)?.n || 0;
+    const keys = (run(`MATCH (n:${label}) RETURN keys(n) AS k LIMIT 1`)[0]?.k || []).filter((k) => k !== 'embedding');
+    const hasVec = run(`MATCH (n:${label}) WHERE n.embedding IS NOT NULL RETURN count(n) AS n`)[0]?.n;
+    const mine = rels.filter((r) => r.from === label || r.to === label);
+    const runIt = el('button', { type: 'button', className: 'btn', text: 'Run it' });
+    runIt.addEventListener('click', () => runCypher(STARTERS[label] || `MATCH (n:${label}) RETURN n LIMIT 10`));
+    ui.schemaDetail.replaceChildren(
+      el('h3', { text: label }), el('p', { className: 'pane-small', text: `${count.toLocaleString('en-US')} in the graph` }),
+      el('h4', { text: 'Properties' }), el('p', { className: 'props' }, keys.map((k) => el('code', { text: k })).concat(hasVec ? [el('code', { text: `embedding (vector, ${DIMS})` })] : [])),
+      el('h4', { text: 'Links' }), el('ul', { className: 'links-list' }, mine.map((r) => el('li', {}, [el('code', { text: `(:${r.from})-[:${r.rel}]->(:${r.to})` }), ` ${r.n.toLocaleString('en-US')}`]))),
+      el('h4', { text: 'A query to start from' }), el('pre', {}, el('code', { text: STARTERS[label] || `MATCH (n:${label}) RETURN n LIMIT 10` })), runIt,
+    );
+    root.setAttribute('data-schema', label);
+  }
+
+  function renderStatus() {
+    const lines = (id) => run('MATCH (c:Cell {book: $id})-[:IS]->(i:Item) RETURN count(DISTINCT i) AS n', { id })[0].n;
+    const locks = new Set(run(Q.locked).map((r) => r.key));
+    const rows = state.books.map((b) => {
+      const c = counts(b.id);
+      return el('tr', { 'data-book': b.id }, [el('th', { scope: 'row' }, [el('b', { text: b.title }), el('small', { text: b.sheets.join(', ') })]),
+        el('td', { text: b.cells.toLocaleString('en-US') }), el('td', { text: String(b.edges) }), el('td', { text: String(lines(b.id)) }),
+        el('td', { text: String(c.probs) }), el('td', { text: String([...locks].filter((k) => k.startsWith(`${b.id}::`)).length) }),
+        el('td', {}, el('span', { className: `state ${b.saved ? 'on' : ''}`, text: b.saved ? 'Saved' : 'Sample' }))]);
+    });
+    const search = root.getAttribute('data-search');
+    const vecs = run('MATCH (i:Item) WHERE i.embedding IS NOT NULL RETURN count(i) AS n')[0].n;
+    const engine = (name, on, words) => el('li', {}, [el('span', { className: `state ${on ? 'on' : ''}`, text: on ? 'On' : 'Off' }), el('b', { text: name }), ` ${words}`]);
+    const forget = el('button', { type: 'button', className: 'btn btn-quiet', text: 'Forget what this browser saved' });
+    forget.addEventListener('click', async () => { await store.run('MATCH (n) DETACH DELETE n'); location.reload(); });
+    ui.statusPage.replaceChildren(
+      el('h2', { text: 'Files' }),
+      el('p', { className: 'pane-small', text: 'Every file in the graph. Sample files come with the page; saved files are ones you added, kept in this browser.' }),
+      el('div', { className: 'answer-scroll' }, el('table', { className: 'status-table' }, [
+        el('thead', {}, el('tr', {}, ['File', 'Cells', 'Formula links', 'Line items', 'Problems', 'Locked', 'Kept'].map((h) => el('th', { scope: 'col', text: h })))),
+        el('tbody', {}, rows)])),
+      el('h2', { text: 'Engines' }),
+      el('ul', { className: 'engines' }, [
+        engine('Relate graph in this tab', true, `WebAssembly. ${run('MATCH (n) RETURN count(n) AS n')[0].n.toLocaleString('en-US')} nodes, ${run('MATCH ()-[r]->() RETURN count(r) AS n')[0].n.toLocaleString('en-US')} relationships.`),
+        engine('Saved store', store.ok, store.ok ? 'Relate on the browser\'s private file system (opfs://cellwise), in a worker. Files you add and numbers you lock live here.' : `Not available here (${store.reason}).`),
+        engine('Language model', search === 'ready', search === 'ready' ? 'all-MiniLM-L6-v2, running in this tab. No text leaves the machine.' : search === 'loading' ? 'Loading in this tab…' : 'Off.'),
+        engine('Vector index', vecs > 0, `item_vec: ${vecs.toLocaleString('en-US')} line items, 384 dimensions, cosine.`),
+        engine('Full-text index', vecs > 0, 'item_text: line item names.'),
+      ]),
+      forget);
   }
 
   function markHits(hit) {  // on the folder view: how many of the answer's cells each file holds
@@ -851,8 +1251,11 @@ async function main() {
 
   // ---- wiring -----------------------------------------------------------------------------------
   root.querySelectorAll('.side-tab').forEach((t) => t.addEventListener('click', () => tab(t.dataset.tab)));
-  const input = root.querySelector('#map-files-input');
-  input.addEventListener('change', () => { if (input.files.length) addFiles([...input.files]); input.value = ''; });
+  root.querySelectorAll('.app-tab').forEach((t) => t.addEventListener('click', () => page(t.dataset.page)));
+  setupAI();
+  for (const input of document.querySelectorAll('#map-files-input, #map-drop-input')) {
+    input.addEventListener('change', () => { if (input.files.length) { page('overview'); addFiles([...input.files]); } input.value = ''; });
+  }
   const drop = root.querySelector('.map-drop');
   ['dragenter', 'dragover'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.setAttribute('data-over', ''); }));
   ['dragleave', 'drop'].forEach((ev) => drop.addEventListener(ev, () => drop.removeAttribute('data-over')));
@@ -872,7 +1275,7 @@ async function main() {
   async function applyScript(script) {
     state.restoring = true;
     try {
-      for (const step of (script || '').split(/,(?=(?:book|select|lock|ask|pair|cypher|search|add):)/).filter(Boolean)) {
+      for (const step of (script || '').split(/,(?=(?:book|select|lock|ask|pair|cypher|search|add|ai):)/).filter(Boolean)) {
         const i = step.indexOf(':');
         const verb = step.slice(0, i), arg = step.slice(i + 1);
         const inActive = (addr) => [...state.cellMap.keys()].find((k) => k.startsWith(`${state.active}::`) && addrOf(k) === addr);
@@ -880,6 +1283,7 @@ async function main() {
           const buf = await fetch(arg).then((r) => r.arrayBuffer());
           await addFiles([{ name: arg.split('/').pop(), arrayBuffer: async () => buf }]);
         } else if (verb === 'search') { await searchReady; await search(arg); }
+        else if (verb === 'ai') { await askLocal(arg); }
         else if (verb === 'ask' && arg === 'alike') { await searchReady; ask(arg); }
         else if (verb === 'book') showFlow(arg);
         else if (verb === 'select' && inActive(arg)) select(inActive(arg));
@@ -904,7 +1308,9 @@ async function main() {
 
   window.addEventListener('popstate', async () => {
     const script = new URLSearchParams(location.search).get('map') || '';
-    if (script === scriptNow()) return;  // only the section anchor changed
+    const hashTab = PAGES.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'overview';
+    if (hashTab !== state.tab) { state.restoring = true; page(hashTab, false); state.restoring = false; }
+    if (script === scriptNow()) return;
     state.restoring = true;
     clearAnswer();
     showFolder();
@@ -913,6 +1319,8 @@ async function main() {
   });
 
   await applyScript(initialScript);
+  const startTab = PAGES.includes(location.hash.slice(1)) ? location.hash.slice(1) : state.tab;  // a script's last view wins
+  page(startTab, false);
   history.replaceState({ map: scriptNow() }, '', location.href);
   root.setAttribute('data-map-ready', 'true');
 }

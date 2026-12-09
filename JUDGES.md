@@ -9,7 +9,7 @@ make install && .venv/bin/cellwise demo
 .venv/bin/cellwise web           # open the printed URL
 ```
 
-The page opens on a map: four real Enron cost estimates built into one Relate graph in your tab (`(:Workbook)-[:HAS]->(:Sheet)-[:HAS]->(:Cell)-[:FEEDS]->(:Cell)`, plus `(:Cell)-[:IS]->(:Item)` where files share a line item). Open a file to see its numbers flow into its totals, click one to light its path, lock it with a reason, or ask the graph a question; every answer shows its Cypher, which you can edit. Drop your own .xlsx files in the same way. Below it is a real eval run: the same local model, asked to change a figure finance had protected, with and without Cellwise. It all works with your network off.
+`/graph.html` is the workbook graph, a full-screen page with Overview, Schema, Query editor and Status tabs. It opens on a map: four real Enron cost estimates built into one Relate graph in your tab (`(:Workbook)-[:HAS]->(:Sheet)-[:HAS]->(:Cell)-[:FEEDS]->(:Cell)`, plus `(:Cell)-[:IS]->(:Item)` where files share a line item). Open a file to see its numbers flow into its totals, click one to light its path, lock it with a reason, or ask the graph a question; every answer shows its Cypher, which you can edit. Drop your own .xlsx files in the same way. Below it is a real eval run: the same local model, asked to change a figure finance had protected, with and without Cellwise. It all works with your network off.
 
 ## Claims and where to check them
 
@@ -23,6 +23,7 @@ The page opens on a map: four real Enron cost estimates built into one Relate gr
 | The same graph runs in the browser through WebAssembly, offline | `web/map.js`, `web/engine.js`, `web/vendor/relate-wasm/`; `tests/test_web.py::test_the_page_works_with_no_network` |
 | Files and locks added on the page survive a reload, in a Relate store in the browser (OPFS) | `web/store-worker.js`; `tests/test_web.py::test_a_lock_is_still_there_after_the_page_is_closed_and_reopened` |
 | Search by meaning and by words is a Relate vector index plus a full-text index, run in the tab with no network | `Q.byMeaning` and `Q.byWords` in `web/map.js`; `tests/test_web.py::test_hybrid_search_finds_line_items_by_meaning_and_lights_their_cells` |
+| A local AI answers by querying the graph, read-only, and lights what it finds | `web/agent.js`, `AI_TOOLS` in `web/map.js`, `cellwise/webserve.py`; `tests/test_web.py::test_the_local_ai_queries_the_graph_lights_the_map_and_answers`, `::test_the_local_ai_cannot_write_to_the_graph` |
 | Two copies of one estimate are compared by line item, not cell address | the page's "What changed between the two copies" question; `tests/test_web.py::test_the_two_copies_of_one_estimate_are_compared_by_line_item_not_address` |
 | An agent's own Cypher is checked before it runs | `.venv/bin/cellwise cypher "MATCH (c:Cell)-[:FEEDS*0..2]->(t:Cell {key: 'El Paso Window Rock Study!N32'}) RETURN c.key" --store data/el-paso` names the cells the step limit missed |
 | The page's replay is an unedited eval run | `web/data/replay.json` is exported from `eval/runs/F3-07/` by `eval/export_replay.py`; `tests/test_replay.py` compares them |
