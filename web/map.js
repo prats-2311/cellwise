@@ -407,7 +407,76 @@ async function main() {
   const WRITES = /\b(CREATE|MERGE|SET|DELETE|DETACH|REMOVE|DROP|LOAD|FOREACH)\b/i;
   const noVectors = (v) => (Array.isArray(v) ? (v.length > 64 && v.every((x) => typeof x === 'number') ? `[vector of ${v.length}]` : v.map(noVectors))
     : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).filter(([k]) => k !== 'embedding').map(([k, x]) => [k, noVectors(x)])) : v);
+  // a cell the model names loosely ("Sun Devil L46", "L46" with a file) resolved to its key
+  const resolveCell = (cell, file) => {
+    if (!cell) return null;
+    if (state.cellMap.has(cell)) return cell;
+    const addr = String(cell).split(/[\s!:]+/).pop().toUpperCase();
+    const hint = `${file || ''} ${cell}`.toLowerCase();
+    const books = state.books.filter((b) => [b.id, b.title, b.short].some((x) => hint.includes(String(x).toLowerCase())));
+    const pool = [...state.cellMap.keys()].filter((k) => addrOf(k) === addr && (!books.length || books.some((b) => k.startsWith(`${b.id}::`))));
+    return pool[0] || null;
+  };
+  const fileOf = (key) => state.books.find((b) => key.startsWith(`${b.id}::`))?.short || '';
+  const describe = (key) => { const c = state.cellMap.get(key); return { cell: key, where: `${fileOf(key)} ${addrOf(key)}`, line: itemName(c), value: c?.num ?? c?.text ?? null, formula: c?.formula || null }; };
   const AI_TOOLS = {
+    shared_line_items: {
+      description: 'Line items that appear in more than one file, with each file\'s cell and value, so you can say whether they agree.',
+      parameters: { type: 'object', properties: {} },
+      label: () => 'Found the line items shared across files',
+      run: async () => ({ rows: run(`MATCH (c:Cell)-[:IS]->(i:Item)
+WITH i, collect({file: c.file, cell: c.key, value: coalesce(toString(c.num), c.text)}) AS uses, count(DISTINCT c.book) AS files
+WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, line_item LIMIT 30`) }),
+    },
+    compare_files: {
+      get description() { return `Every line item two files share, with both values. Files: ${state.books.map((b) => `${b.id} (${b.title})`).join(', ')}`; },
+      parameters: { type: 'object', properties: { file_a: { type: 'string' }, file_b: { type: 'string' } }, required: ['file_a', 'file_b'] },
+      label: (a) => `Compared ${a.file_a} with ${a.file_b}`,
+      run: async ({ file_a, file_b }) => {
+        const pick = (f) => state.books.find((b) => [b.id, b.title, b.short].some((x) => String(x).toLowerCase() === String(f || '').toLowerCase()))
+          || state.books.find((b) => `${b.id} ${b.title}`.toLowerCase().includes(String(f || '').toLowerCase()));
+        const a = pick(file_a), b = pick(file_b);
+        if (!a || !b) return { error: `unknown file; use one of ${state.books.map((x) => x.id).join(', ')}` };
+        const rows = run(Q.pair, { a: a.id, b: b.id });
+        const totals = (key) => run(Q.down, { key }).filter((r) => r.total).map((r) => `${fileOf(r.key)} ${addrOf(r.key)}`);
+        const changes = rows.filter((r) => r.value_a !== r.value_b || addrOf(r.cell_a) !== addrOf(r.cell_b)).map((r) => ({
+          line_item: r.line_item,
+          change: [addrOf(r.cell_a) !== addrOf(r.cell_b) ? `moved from ${addrOf(r.cell_a)} to ${addrOf(r.cell_b)}` : '',
+            r.value_a !== r.value_b ? `value changed from ${r.value_a} to ${r.value_b}` : 'same value'].filter(Boolean).join('; '),
+          cell_a: r.cell_a, cell_b: r.cell_b,
+          totals_it_feeds_in_a: totals(r.cell_a), totals_it_feeds_in_b: totals(r.cell_b),
+        }));
+        return { file_a: a.title, file_b: b.title, changes, lines_in_both: rows.length,
+          note: 'Each change is separate. A text cell (no number) feeds no total. Only say a change touches a total if totals_it_feeds lists it.' };
+      },
+    },
+    what_feeds: {
+      description: 'Every cell feeding a cell (its inputs and formulas), any number of steps back.',
+      parameters: { type: 'object', properties: { cell: { type: 'string' }, file: { type: 'string' } }, required: ['cell'] },
+      label: (a) => `Traced what feeds ${a.cell}`,
+      run: async ({ cell, file }) => {
+        const key = resolveCell(cell, file);
+        if (!key) return { error: 'no such cell; pass a cell key, or an address with a file' };
+        const up = run(Q.up, { key });
+        return { cell: describe(key), inputs: up.filter((r) => r.input).map((r) => describe(r.key)).slice(0, 30), formulas: up.filter((r) => !r.input).length };
+      },
+    },
+    what_it_moves: {
+      description: 'Every total a cell moves, any number of steps forward.',
+      parameters: { type: 'object', properties: { cell: { type: 'string' }, file: { type: 'string' } }, required: ['cell'] },
+      label: (a) => `Traced what ${a.cell} moves`,
+      run: async ({ cell, file }) => {
+        const key = resolveCell(cell, file);
+        if (!key) return { error: 'no such cell; pass a cell key, or an address with a file' };
+        return { cell: describe(key), totals: run(Q.down, { key }).filter((r) => r.total).map((r) => describe(r.key)) };
+      },
+    },
+    biggest_totals: {
+      description: 'The totals that rest on the most inputs, across all files, with their values.',
+      parameters: { type: 'object', properties: {} },
+      label: () => 'Ranked the totals by how many inputs they rest on',
+      run: async () => ({ rows: run(QUESTIONS.find((q) => q.id === 'widest').cypher).map((r) => ({ ...describe(r.total), inputs: r.inputs })) }),
+    },
     get_schema: {
       description: 'The kinds of node, how they link, each kind\'s properties, and the files loaded.',
       parameters: { type: 'object', properties: {} },
@@ -425,7 +494,8 @@ async function main() {
       run: async ({ query }) => {
         if (!query || WRITES.test(query)) return { error: 'Only read queries are allowed.' };
         const rows = run(query, state.selected ? { key: state.selected } : null);
-        return { rows: noVectors(rows.slice(0, 40)), total: rows.length };
+        return { rows: noVectors(rows.slice(0, 40)), total: rows.length,
+          ...(rows.length ? {} : { hint: 'No rows. Check directions: (:Cell)-[:IS]->(:Item), (:Cell)-[:FEEDS]->(:Cell), (:Sheet)-[:HAS]->(:Cell). Or use a specific tool.' }) };
       },
     },
     search_line_items: {
@@ -440,8 +510,11 @@ async function main() {
       label: (a) => `Lit ${(a.cells || []).length} cell${(a.cells || []).length === 1 ? '' : 's'} on the map`,
       run: async ({ cells }) => {
         const keys = (cells || []).filter((k) => state.cellMap.has(k));
+        const sig = [...keys].sort().join('|');
+        if (sig && sig === ai.lastShown) return { shown: keys.length, note: 'Already on the map. Do not call show_on_map again; write your answer now.' };
+        ai.lastShown = sig;
         if (keys.length) showHits(keys);
-        return { shown: keys.length, unknown: (cells || []).length - keys.length };
+        return { shown: keys.length, unknown: (cells || []).length - keys.length, note: 'Shown. Now write your answer.' };
       },
     },
   };
@@ -450,11 +523,24 @@ async function main() {
     'What changed between the two El Paso copies, and which totals does it touch?',
     'Which total rests on the most inputs, and what are the biggest of them?',
   ];
-  const ai = { drawer: root.querySelector('.ai-drawer'), history: [], models: null };
+  const ai = { panel: document.querySelector('.ai-panel'), history: [], engines: null, choice: null };
+  const KIND = { read_cypher: 'Query', search_line_items: 'Search', show_on_map: 'Map', get_schema: 'Schema', shared_line_items: 'Shared',
+    compare_files: 'Compare', what_feeds: 'Trace', what_it_moves: 'Trace', biggest_totals: 'Rank' };
+  const aiContext = () => `\n\nFiles loaded (id: title): ${state.books.map((b) => `${b.id}: ${b.title}`).join('; ')}.`;
 
   function richText(text) {  // the model's answer: paragraphs, lists, **bold** and `code`, built as DOM (never innerHTML)
-    const inline = (line) => line.split(/(\*\*[^*]+\*\*|`[^`]+`)/).filter(Boolean).map((part) =>
-      part.startsWith('**') ? el('strong', { text: part.slice(2, -2) }) : part.startsWith('`') ? el('code', { text: part.slice(1, -1) }) : part);
+    const ids = state.books.map((b) => b.id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+    const keyRe = ids ? new RegExp(`((?:${ids})::[^!\\n\`]*![A-Z]{1,3}\\d+)`) : null;
+    const chip = (key) => {
+      if (!state.cellMap.has(key)) return key;
+      const b = el('button', { type: 'button', className: 'cell-chip', title: key }, [el('small', { text: fileOf(key) }), addrOf(key)]);
+      b.addEventListener('click', () => select(key));
+      return b;
+    };
+    const keys = (text) => (keyRe ? text.split(keyRe).filter(Boolean).map((t) => (keyRe.test(t) && state.cellMap.has(t) ? chip(t) : t)) : [text]);
+    const inline = (line) => line.split(/(\*\*[^*]+\*\*|`[^`]+`)/).filter(Boolean).flatMap((part) =>
+      part.startsWith('**') ? [el('strong', {}, keys(part.slice(2, -2)))]
+        : part.startsWith('`') ? (state.cellMap.has(part.slice(1, -1)) ? [chip(part.slice(1, -1))] : [el('code', { text: part.slice(1, -1) })]) : keys(part));
     const out = [];
     let list = null;
     for (const line of text.split('\n')) {
@@ -466,83 +552,144 @@ async function main() {
     return out;
   }
 
-  async function openAI() {
-    ai.drawer.hidden = false;
-    root.setAttribute('data-ai', 'open');
-    const status = ai.drawer.querySelector('.ai-status');
-    const select = ai.drawer.querySelector('.ai-model');
-    if (!ai.models) {
-      // two engines, both on this machine: Chrome's built-in model, and whatever LM Studio has loaded
-      const [chrome, studio] = await Promise.all([chromeModelState(), listModels().catch(() => [])]);
-      ai.chrome = chrome;
-      const chromeText = { available: 'Gemma 4 · Chrome built-in (ready)', downloadable: 'Gemma 4 · Chrome built-in (Chrome downloads it once)',
-        downloading: 'Gemma 4 · Chrome built-in (downloading)', unavailable: 'Chrome built-in model (not on this device)',
-        missing: 'Chrome built-in model (not in this browser)' }[chrome] || `Chrome built-in model (${chrome})`;
-      const usable = chrome === 'available' || chrome === 'downloadable' || chrome === 'downloading';
-      ai.models = [...(usable ? ['chrome'] : []), ...studio.map((m) => `lmstudio:${m}`)];
-      select.replaceChildren(
-        el('optgroup', { label: 'In this browser' }, [el('option', { value: 'chrome', text: chromeText, ...(usable ? {} : { disabled: '' }) })]),
-        el('optgroup', { label: 'LM Studio on this machine (more capable)' }, studio.length
-          ? studio.map((m) => el('option', { value: `lmstudio:${m}`, text: m }))
-          : [el('option', { value: '', disabled: '', text: 'Not running: start its local server on port 1235' })]),
-      );
-      const pick = ai.models.find((m) => /qwen3\.6/i.test(m)) || ai.models.find((m) => m.startsWith('lmstudio:')) || ai.models[0];
-      if (pick) select.value = pick;
-      status.textContent = !ai.models.length
-        ? 'No local model here. Use Chrome with its built-in AI on, or start LM Studio\'s local server with a model loaded and open this page with `cellwise web`.'
-        : 'Runs on this machine. Pick a model below.';
-      root.setAttribute('data-ai-ready', ai.models.length ? 'true' : 'false');
-      root.setAttribute('data-ai-engines', ai.models.join(' '));
+  function pickModel(value) {
+    const e = ai.engines.find((x) => x.value === value);
+    if (!e) return;
+    ai.choice = value;
+    ai.panel.querySelector('.ai-model-name').textContent = e.name;
+    ai.panel.querySelectorAll('.ai-option').forEach((o) => o.setAttribute('aria-selected', String(o.dataset.value === value)));
+    root.setAttribute('data-ai-model', value);
+  }
+
+  async function loadEngines() {
+    if (ai.engines) return;
+    const [chrome, studio] = await Promise.all([chromeModelState(), listModels().catch(() => [])]);
+    const chromeOk = ['available', 'downloadable', 'downloading'].includes(chrome);
+    const pretty = (id) => id.replace(/^.*\//, '').replace(/^qwen/i, 'Qwen ').replace(/-(\d+b)-?a?(\d+b)?$/i, (m, a) => ` ${a.toUpperCase()}`).replace(/-/g, ' ');
+    ai.engines = [
+      { value: 'chrome', group: 'In this browser', name: 'Gemma 4', meta: chrome === 'available' ? 'Built into Chrome · fast · never leaves the browser'
+        : chrome === 'downloadable' || chrome === 'downloading' ? 'Built into Chrome · Chrome downloads it once' : 'Not available in this browser', ok: chromeOk },
+      ...studio.map((m) => ({ value: `lmstudio:${m}`, group: 'LM Studio on this machine', name: pretty(m), meta: `${m} · more capable`, ok: true })),
+    ];
+    if (!studio.length) ai.engines.push({ value: '', group: 'LM Studio on this machine', name: 'Not running', meta: 'Start its local server on port 1235', ok: false });
+    const menu = ai.panel.querySelector('.ai-menu');
+    let group = '';
+    menu.replaceChildren();
+    for (const e of ai.engines) {
+      if (e.group !== group) { group = e.group; menu.append(el('p', { className: 'ai-menu-group', text: group })); }
+      const o = el('button', { type: 'button', className: 'ai-option', role: 'option', 'data-value': e.value, 'aria-selected': 'false', ...(e.ok ? {} : { disabled: '' }) },
+        [el('span', { className: 'ai-option-name', text: e.name }), el('span', { className: 'ai-option-meta', text: e.meta })]);
+      o.addEventListener('click', () => { pickModel(e.value); toggleMenu(false); });
+      menu.append(o);
     }
-    ai.drawer.querySelector('.ai-input').focus();
+    const usable = ai.engines.filter((e) => e.ok);
+    const pick = usable.find((e) => /qwen3\.6/i.test(e.value)) || usable.find((e) => e.value.startsWith('lmstudio:')) || usable[0];
+    if (pick) pickModel(pick.value); else ai.panel.querySelector('.ai-model-name').textContent = 'No local model';
+    root.setAttribute('data-ai-ready', usable.length ? 'true' : 'false');
+    root.setAttribute('data-ai-engines', usable.map((e) => e.value).join(' '));
+  }
+
+  function toggleMenu(open) {
+    const menu = ai.panel.querySelector('.ai-menu');
+    const btn = ai.panel.querySelector('.ai-model-btn');
+    menu.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+  }
+
+  async function openAI() {
+    ai.panel.style.top = `${document.querySelector('.app-bar')?.offsetHeight || 0}px`;
+    ai.panel.hidden = false;
+    document.body.setAttribute('data-ai-open', '');
+    root.setAttribute('data-ai', 'open');
+    await loadEngines();
+    if (!ai.engines.some((e) => e.ok)) {
+      ai.panel.querySelector('.ai-empty-sub').textContent = 'No local model found. Use Chrome with its built-in AI on, or start LM Studio\'s local server with a model loaded and open this page with `cellwise web`.';
+    }
+    ai.panel.querySelector('.ai-input').focus();
+  }
+
+  function closeAI() {
+    ai.panel.hidden = true;
+    document.body.removeAttribute('data-ai-open');
+    root.removeAttribute('data-ai');
   }
 
   async function askLocal(question) {
     if (!question.trim()) return;
     await openAI();
-    const log = ai.drawer.querySelector('.ai-log');
-    if (!ai.models?.length) return;
-    log.append(el('p', { className: 'ai-user', text: question }));
-    const steps = el('ol', { className: 'ai-steps' });
-    const summary = el('summary', { text: 'Working…' });
-    const turn = el('div', { className: 'ai-turn', 'data-state': 'working' }, [el('details', { className: 'ai-actions' }, [summary, steps])]);
+    if (!ai.choice) return;
+    const log = ai.panel.querySelector('.ai-log');
+    const scroll = ai.panel.querySelector('.ai-scroll');
+    ai.panel.querySelector('.ai-empty').hidden = true;
+    log.append(el('div', { className: 'ai-msg user' }, el('p', { text: question })));
+    const steps = el('ol', { className: 'ai-steps', hidden: '' });
+    const label = el('span', { className: 'ai-trace-label', text: 'Exploring the graph' });
+    const trace = el('button', { type: 'button', className: 'ai-trace', 'aria-expanded': 'false' }, [el('span', { className: 'ai-dots', 'aria-hidden': 'true' }), label, el('span', { className: 'ai-trace-caret', 'aria-hidden': 'true', text: '›' })]);
+    trace.addEventListener('click', () => { steps.hidden = !steps.hidden; trace.setAttribute('aria-expanded', String(!steps.hidden)); });
+    const turn = el('div', { className: 'ai-msg bot', 'data-state': 'working' }, [trace, steps]);
     log.append(turn);
-    log.scrollTop = log.scrollHeight;
+    scroll.scrollTop = scroll.scrollHeight;
     let n = 0;
+    const lit = [];
+    ai.lastShown = '';
+    const onStep = (s) => {
+      n += 1;
+      if (s.tool === 'show_on_map') lit.push(...(s.args.cells || []).filter((k) => state.cellMap.has(k)));
+      const meta = s.result?.error ? 'retried' : s.result?.total !== undefined ? `${s.result.total} row${s.result.total === 1 ? '' : 's'}`
+        : s.result?.rows ? `${s.result.rows.length} found` : s.result?.shown !== undefined ? `${s.result.shown} lit` : '';
+      const text = s.tool === 'read_cypher' ? (s.args.query || '').replace(/\s+/g, ' ') : s.label;
+      steps.append(el('li', { className: `ai-step${s.result?.error ? ' failed' : ''}`, title: s.result?.error || text }, [
+        el('span', { className: 'ai-step-kind', text: KIND[s.tool] || 'Step' }),
+        el('span', { className: `ai-step-text${s.tool === 'read_cypher' ? ' code' : ''}`, text }),
+        el('span', { className: 'ai-step-meta', text: meta })]));
+      label.textContent = `Exploring the graph · ${n} step${n > 1 ? 's' : ''}`;
+      scroll.scrollTop = scroll.scrollHeight;
+    };
     try {
-      const choice = ai.drawer.querySelector('.ai-model').value;
-      const onStep = (s) => {
-          n += 1;
-          summary.textContent = `${n} action${n > 1 ? 's' : ''} taken`;
-          steps.append(el('li', { className: s.result?.error ? 'ai-step failed' : 'ai-step' }, [el('span', { text: s.label }),
-            ...(s.result?.error ? [el('small', { text: ` (${s.result.error})` })] : s.result?.total !== undefined ? [el('small', { text: ` → ${s.result.total} rows` })] : [])]));
-          log.scrollTop = log.scrollHeight;
-      };
-      const { answer, messages } = choice === 'chrome'
-        ? await askChrome({ question, tools: AI_TOOLS, onStep, onProgress: (p) => { summary.textContent = `Chrome is downloading its model: ${Math.round(p * 100)}%`; } })
-        : await askAI({ question, model: choice.replace(/^lmstudio:/, ''), tools: AI_TOOLS, history: ai.history, onStep });
+      const { answer, messages } = ai.choice === 'chrome'
+        ? await askChrome({ question, tools: AI_TOOLS, context: aiContext(), onStep, onProgress: (p) => { label.textContent = `Chrome is getting its model ready · ${Math.round(p * 100)}%`; } })
+        : await askAI({ question, model: ai.choice.replace(/^lmstudio:/, ''), tools: AI_TOOLS, history: ai.history, context: aiContext(), onStep });
       if (messages) ai.history = messages.slice(-24);
-      turn.setAttribute('data-engine', choice === 'chrome' ? 'chrome' : 'lmstudio');
-      summary.textContent = `${n} action${n === 1 ? '' : 's'} taken`;
+      label.textContent = n ? `Explored the graph · ${n} step${n > 1 ? 's' : ''}` : 'Answered without exploring';
       turn.append(el('div', { className: 'ai-answer' }, richText(answer || '(no answer)')));
+      const uniq = [...new Set(lit)];
+      if (uniq.length) {
+        turn.append(el('div', { className: 'ai-cells' }, [el('span', { text: 'On the map:' }), ...uniq.slice(0, 12).map((k) => {
+          const b = el('button', { type: 'button', className: 'cell-chip' }, [el('small', { text: fileOf(k) }), addrOf(k)]);
+          b.addEventListener('click', () => select(k));
+          return b;
+        })]));
+      }
       turn.setAttribute('data-state', 'done');
+      turn.setAttribute('data-engine', ai.choice === 'chrome' ? 'chrome' : 'lmstudio');
     } catch (e) {
+      label.textContent = 'Stopped';
       turn.append(el('p', { className: 'error', text: `The local model stopped: ${e.message}` }));
       turn.setAttribute('data-state', 'failed');
     }
-    log.scrollTop = log.scrollHeight;
-    root.setAttribute('data-ai-turns', String(log.querySelectorAll('.ai-turn[data-state="done"]').length));
+    scroll.scrollTop = scroll.scrollHeight;
+    root.setAttribute('data-ai-turns', String(log.querySelectorAll('.ai-msg.bot[data-state="done"]').length));
   }
 
   function setupAI() {
     for (const b of document.querySelectorAll('#ai-open, [data-ai-open]')) b.addEventListener('click', openAI);
-    ai.drawer.querySelector('.ai-close').addEventListener('click', () => { ai.drawer.hidden = true; root.removeAttribute('data-ai'); });
-    const input = ai.drawer.querySelector('.ai-input');
-    const form = ai.drawer.querySelector('.ai-form');
-    form.addEventListener('submit', (e) => { e.preventDefault(); const q = input.value; input.value = ''; askLocal(q); });
+    ai.panel.querySelector('.ai-close').addEventListener('click', closeAI);
+    ai.panel.querySelector('.ai-new').addEventListener('click', () => {
+      ai.history = [];
+      ai.panel.querySelector('.ai-log').replaceChildren();
+      ai.panel.querySelector('.ai-empty').hidden = false;
+    });
+    const input = ai.panel.querySelector('.ai-input');
+    const form = ai.panel.querySelector('.ai-composer');
+    const grow = () => { input.style.height = 'auto'; input.style.height = `${Math.min(input.scrollHeight, 160)}px`; };
+    input.addEventListener('input', grow);
+    form.addEventListener('submit', (e) => { e.preventDefault(); const q = input.value; input.value = ''; grow(); askLocal(q); });
     input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
-    ai.drawer.querySelector('.ai-suggest').replaceChildren(...AI_SUGGEST.map((q) => {
-      const b = el('button', { type: 'button', className: 'chip', text: q });
+    ai.panel.querySelector('.ai-model-btn').addEventListener('click', () => toggleMenu(ai.panel.querySelector('.ai-menu').hidden));
+    document.addEventListener('click', (e) => { if (!e.target.closest('.ai-model-wrap')) toggleMenu(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggleMenu(false); });
+    ai.panel.querySelector('.ai-cards').replaceChildren(...AI_SUGGEST.map((q) => {
+      const b = el('button', { type: 'button', className: 'ai-card', text: q });
       b.addEventListener('click', () => askLocal(q));
       return b;
     }));
@@ -553,6 +700,7 @@ async function main() {
       b.addEventListener('click', async () => { try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; } catch { b.textContent = 'Select and copy'; } });
     }
   }
+
 
   function recheck() {
     state.problems = runSmells(db, state.smells, state.cellMap);

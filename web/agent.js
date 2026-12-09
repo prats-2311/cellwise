@@ -3,7 +3,7 @@
 // Either way the model answers by calling tools that run against the Relate graph in this tab.
 
 const LLM = typeof document === 'undefined' ? '' : new URL('llm/v1/', document.baseURI).href;
-const MAX_STEPS = 10;
+const MAX_STEPS = 8;
 
 export async function listModels() {
   const res = await fetch(`${LLM}models`);
@@ -12,29 +12,43 @@ export async function listModels() {
   return (data.data || []).map((m) => m.id).filter((id) => !/embed/i.test(id));
 }
 
-const SYSTEM = `You answer questions about an analyst's spreadsheets, which are loaded into a graph database (Relate,
-openCypher). Use the tools: call get_schema first if you are unsure of names. Cell keys look like
-"<file id>::<sheet>!<cell>", for example "sun-devil::Downstream of Station #2!L46". (:Cell)-[:FEEDS]->(:Cell) means
-the first cell is read by the formula in the second; a cell nothing reads is a total. (:Cell)-[:IS]->(:Item) links a
-cell to its labelled line item, so files meet where they share an Item. (:Decision)-[:ABOUT]->(:Cell) is a number a
-person locked, with d.note saying why. Cells have row_label, col_label, num, formula, file, book, addr.
-Answer only from what the tools return; never invent numbers. When cells matter, call show_on_map with their keys so
-the person sees them. Keep the answer short and plain, and name cells by file and address.`;
+const SYSTEM = `You answer an analyst's questions about their spreadsheets. They are loaded into a graph
+database (Relate, openCypher). Prefer the specific tools (shared_line_items, compare_files, what_feeds, what_it_moves,
+biggest_totals, search_line_items); write read_cypher only when none of them fits.
+
+The graph, with relationship directions exactly as stored:
+  (:Workbook {id, title})-[:HAS]->(:Sheet {name, book})-[:HAS]->(:Cell)
+  (:Cell)-[:FEEDS]->(:Cell)   the first cell is read by the formula in the second; a cell nothing reads is a total
+  (:Cell)-[:IS]->(:Item {name})   the cell's labelled line item; files meet where they share an Item
+  (:Decision {note, at})-[:ABOUT]->(:Cell)   a number a person locked, and why
+Cell properties: key, book (file id), file (file title), sheet_name, addr, row_label, col_label, num, text, formula.
+Cell keys look like "<file id>::<sheet>!<cell>", e.g. "sun-devil::Downstream of Station #2!L46".
+
+Answer only from what the tools return; never invent numbers. Call show_on_map with the cells your answer is about.
+Answer in a few short sentences or a short list. Name cells as "<file> <address>", e.g. "Sun Devil L46".`;
 
 // tools: { name: { description, parameters, run: async (args) => result, label: (args) => string } }
-export async function ask({ question, model, tools, history = [], onStep = () => {} }) {
-  const messages = [{ role: 'system', content: SYSTEM }, ...history, { role: 'user', content: question }];
+export async function ask({ question, model, tools, history = [], context = '', onStep = () => {} }) {
+  const messages = [{ role: 'system', content: `${SYSTEM}${context}` }, ...history, { role: 'user', content: question }];
+  let used = 0;
   const spec = Object.entries(tools).map(([name, t]) => ({ type: 'function', function: { name, description: t.description, parameters: t.parameters } }));
   for (let step = 0; step < MAX_STEPS; step++) {
+    const last = step === MAX_STEPS - 1;
+    if (last) messages.push({ role: 'user', content: 'Stop calling tools. Answer now from the results above, and say plainly what you could not find.' });
     const res = await fetch(`${LLM}chat/completions`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ model, messages, tools: spec, temperature: 0.3 }),
+      body: JSON.stringify({ model, messages, ...(last ? {} : { tools: spec }), temperature: 0.3 }),
     });
     if (!res.ok) throw new Error((await res.text()).slice(0, 300) || `HTTP ${res.status}`);
     const msg = (await res.json()).choices?.[0]?.message || {};
     const calls = msg.tool_calls || [];
     messages.push({ role: 'assistant', content: msg.content || '', ...(calls.length ? { tool_calls: calls } : {}) });
+    if (!calls.length && !used && step < 2 && !last) {  // it answered without looking: send it back once
+      messages.push({ role: 'user', content: NUDGE });
+      continue;
+    }
     if (!calls.length) return { answer: clean(msg.content), messages: messages.slice(1) };
+    used += calls.length;
     for (const call of calls) {
       const tool = tools[call.function?.name];
       let args = {};
@@ -52,6 +66,7 @@ export async function ask({ question, model, tools, history = [], onStep = () =>
   return { answer: 'I stopped after ten steps without a final answer. Try a narrower question.', messages: messages.slice(1) };
 }
 
+const NUDGE = 'You have not looked at the graph yet. Call a tool first; the files are listed above.';
 const clean = (text) => (text || '').replace(/<think>[\s\S]*?<\/think>/g, '').trim();
 
 // ---- Chrome's built-in model (Gemma 4 in current Chrome; Gemini Nano 3 before it) ---------------------
@@ -93,10 +108,10 @@ export function parseReply(text) {
   return { answer: t.trim() };
 }
 
-export async function askChrome({ question, tools, onStep = () => {}, onProgress = () => {} }) {
+export async function askChrome({ question, tools, context = '', onStep = () => {}, onProgress = () => {} }) {
   const names = Object.keys(tools);
   const toolList = Object.entries(tools).map(([name, t]) => `- ${name}(${Object.keys(t.parameters.properties || {}).join(', ')}): ${t.description}`).join('\n');
-  const system = `${SYSTEM}\n\nTools:\n${toolList}\n\nReply with exactly one JSON object: {"tool": "<name>", "args": {...}} to call a tool, or {"tool": "answer", "answer": "<your answer>"} when you are done.`;
+  const system = `${SYSTEM}${context}\n\nTools:\n${toolList}\n\nReply with exactly one JSON object: {"tool": "<name>", "args": {...}} to call a tool, or {"tool": "answer", "answer": "<your answer>"} when you are done.`;
   const schema = { type: 'object', properties: { tool: { type: 'string', enum: [...names, 'answer'] }, args: { type: 'object' }, answer: { type: 'string' } }, required: ['tool'] };
   const session = await chromeSession(system, onProgress);
   const say = async (text) => {
@@ -104,9 +119,12 @@ export async function askChrome({ question, tools, onStep = () => {}, onProgress
   };
   try {
     let reply = await say(`Question: ${question}`);
-    for (let step = 0; step < 6; step++) {
+    let used = 0;
+    for (let step = 0; step < 7; step++) {
       const parsed = parseReply(reply);
+      if (!parsed.tool && !used && step < 2) { reply = await say(NUDGE); continue; }
       if (!parsed.tool) return { answer: parsed.answer };
+      used += 1;
       const tool = tools[parsed.tool];
       let result;
       try { result = tool ? await tool.run(parsed.args) : { error: `no tool called ${parsed.tool}` }; } catch (e) { result = { error: e.message }; }

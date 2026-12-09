@@ -384,21 +384,21 @@ def ai_server():
 @needs_node
 def test_the_local_ai_queries_the_graph_lights_the_map_and_answers(ai_server, tmp_path):
     expr = ("(m => m.dataset.aiTurns === '1' && JSON.stringify({steps: [...document.querySelectorAll('.ai-step')].map(s => s.textContent),"
-            " summary: document.querySelector('.ai-actions summary').textContent, answer: document.querySelector('.ai-answer').innerText,"
-            " model: document.querySelector('.ai-model').value, view: m.dataset.view,"
+            " summary: document.querySelector('.ai-trace-label').textContent, answer: document.querySelector('.ai-answer').innerText,"
+            " model: m.dataset.aiModel, view: m.dataset.view,"
             " lit: document.querySelector('.node[data-addr=L46]')?.dataset.onPath}))(document.querySelector('#map'))")
     out = json.loads(poll(ai_server, "ai:How many files are there?", expr, tmp_path / "p"))
     assert out["model"] == "lmstudio:qwen/qwen3.6-35b-a3b"
-    assert "MATCH (w:Workbook)" in out["steps"][0] and "→ 1 rows" in out["steps"][0]
-    assert out["steps"][1].startswith("Lit 1 cell") and out["summary"] == "2 actions taken"
+    assert "MATCH (w:Workbook)" in out["steps"][0] and out["steps"][0].endswith("1 row")
+    assert "Lit 1 cell" in out["steps"][1] and out["summary"] == "Explored the graph · 2 steps"
     assert out["answer"] == "There are 4 files. The biggest total is Sun Devil L46."  # thinking dropped, bold rendered
     assert out["view"] == "flow" and out["lit"] == "true"
-    assert set(ScriptedModel.seen_tools) == {"get_schema", "read_cypher", "search_line_items", "show_on_map"}
+    assert {"read_cypher", "show_on_map", "shared_line_items", "compare_files", "what_feeds", "what_it_moves"} <= set(ScriptedModel.seen_tools)
 
 
 @needs_node
 def test_the_local_ai_cannot_write_to_the_graph(ai_server, tmp_path):
-    expr = ("(m => m.dataset.aiTurns === '1' && JSON.stringify({step: document.querySelector('.ai-step').textContent,"
+    expr = ("(m => m.dataset.aiTurns === '1' && JSON.stringify({step: document.querySelector('.ai-step').textContent + document.querySelector('.ai-step').title,"
             " cells: document.querySelector('.map-summary .sum-big b').textContent}))(document.querySelector('#map'))")
     out = json.loads(poll(ai_server, "ai:Please DELETE everything", expr, tmp_path / "p"))
-    assert "Only read queries are allowed" in out["step"] and out["cells"] == "937"
+    assert "retried" in out["step"] and out["cells"] == "937"

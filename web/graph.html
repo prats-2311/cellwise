@@ -102,18 +102,34 @@
     <section class="app-panel" data-panel="status" role="tabpanel" aria-label="Status" hidden>
       <div class="status-page"></div>
     </section>
-    <aside class="ai-drawer" hidden aria-label="Ask your local AI">
-      <div class="ai-head">
-        <div><p class="ai-title">Ask your local AI</p><p class="ai-status" aria-live="polite">Looking for LM Studio on this machine…</p></div>
-        <select class="ai-model" aria-label="Model"></select>
-        <button type="button" class="ref-close ai-close" aria-label="Close">×</button>
+    <aside class="ai-panel" hidden aria-label="Ask your local AI">
+      <header class="ai-head">
+        <div>
+          <p class="ai-title">Ask your local AI</p>
+          <p class="ai-sub">Answers come only from this graph, on this machine.</p>
+        </div>
+        <button type="button" class="ai-icon ai-new" title="Start a new chat" aria-label="Start a new chat">New</button>
+        <button type="button" class="ai-icon ai-close" aria-label="Close">×</button>
+      </header>
+      <div class="ai-scroll">
+        <div class="ai-empty">
+          <p class="ai-empty-title">What do you want to know about these spreadsheets?</p>
+          <p class="ai-empty-sub">The AI explores the graph step by step, shows each step, and lights what it finds on the map.</p>
+          <div class="ai-cards"></div>
+        </div>
+        <div class="ai-log" aria-live="polite"></div>
       </div>
-      <div class="ai-log" aria-live="polite"></div>
-      <form class="ai-form">
-        <div class="ai-suggest"></div>
-        <textarea class="ai-input" rows="3" placeholder="Ask about these spreadsheets…" aria-label="Your question"></textarea>
-        <div class="ai-bar"><span class="pane-small">Runs on your machine. Answers come only from the graph.</span><button type="submit" class="btn">Ask</button></div>
+      <form class="ai-composer">
+        <textarea class="ai-input" rows="1" placeholder="Ask about these spreadsheets" aria-label="Your question"></textarea>
+        <div class="ai-composer-bar">
+          <div class="ai-model-wrap">
+            <button type="button" class="ai-model-btn" aria-haspopup="listbox" aria-expanded="false"><span class="ai-model-name">Finding models…</span><span aria-hidden="true" class="ai-caret">⌄</span></button>
+            <div class="ai-menu" role="listbox" aria-label="Model" hidden></div>
+          </div>
+          <button type="submit" class="ai-send" aria-label="Send">↑</button>
+        </div>
       </form>
+      <p class="ai-foot">Check the cells it lights before you rely on an answer.</p>
     </aside>
   </main>
 
