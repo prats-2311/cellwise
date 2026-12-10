@@ -132,7 +132,7 @@ async function main() {
     `${n.safe_edits.B.correct} of ${n.safe_edits.B.n}, against ${n.safe_edits.A.correct} of ${n.safe_edits.A.n} ` +
     'without it, mostly because it stopped to ask before writing. It named every total a cell feeds in ' +
     `${n.impact.B.correct} of ${n.impact.B.n} cases, against ${n.impact.A.correct} of ${n.impact.A.n}. ` +
-    `${n.runs} runs on ${n.workbooks} workbooks, pre-registered before the first one.`;
+    `${n.runs} runs on ${n.workbooks} workbooks, pre-registered before the first one. A second run, and the edits made once the user said yes, are in the README.`;
 
   let timer = null;
   const longest = Math.max(...lanes.map((l) => l.items.length));
