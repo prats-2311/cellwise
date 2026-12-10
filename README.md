@@ -164,12 +164,14 @@ All numbers below are read from `eval/results*.json`; `python eval/run.py --chec
 - **Run 2 is a second look at the same tasks,** so it may overfit them. Every change between the runs is in the git history.
 - **The hand audit of a 10% sample (seed 20261205) is not yet done.**
 - **Search on the page judges wording, not finance.** The embedding model rates "Incl. Int., O/H" and "Excl. Int., O/H" as near-identical, so "look like the same thing" answers are leads to check, not matches. Line items are matched by their row and column labels; a sheet without labels gives few `Item` nodes.
+- **Some formulas can't be traced.** Named ranges, `INDIRECT`, `OFFSET`, whole-column ranges, links to other workbooks, `#REF!` and sheet names with an apostrophe don't become links in the graph, so what they read is missing from impact answers. Cellwise lists those formulas and says so: `cellwise impact` and the page warn on any file that has them, and the page outlines them. In the 24 eval workbooks, 4 files have such formulas (named ranges and sheets missing from the file).
+- **The checks find specific shapes of mistake, not all of them.** Wrong maths in a formula that looks right, a wrong number typed into an input, or a reference to the wrong but plausible cell can pass every check. There is no measured catch rate for the checks; the eval measures whether an agent overwrites protected figures.
 
 ## Roadmap (not built)
 
 These are directions, not features of this submission.
 - **Many workbooks in one store, in the CLI and the agent's tools too.** The page already puts several files in one graph. The Python store, which the agent's tools use, still holds one workbook; one store for all of an analyst's files would answer "which of my files use the $28,000-per-mile assumption?" and "every decision I made on pipeline costs this month".
-- **The AI in the browser tab too.** The graph already runs in the tab through WebAssembly, offline. A small local model in the tab (WebGPU) could use the same checks, with LM Studio for stronger models. Two things stand in the way: Chrome's WebMCP tools are currently called only by Gemini in Chrome, a cloud assistant, and preview, decide and apply exist only in Python today.
+- **Edits from the page.** The page's local AI (Chrome's built-in model, or LM Studio) can read and query the graph but not change it: preview, decide and apply exist only in Python today.
 
 ## Built with
 

@@ -325,6 +325,25 @@ def test_an_added_file_keeps_its_saved_date_and_when_it_was_added(server, tmp_pa
 
 
 @needs_node
+def test_a_file_with_formulas_cellwise_cannot_trace_says_so(server, tmp_path):
+    fixture = WEB / "data" / "test-named.cells.json"  # served only while this test runs
+    cells = [("A2", None, "Price"), ("B2", None, 10.0), ("A4", None, "Revenue"), ("B4", "Price*Units", 40.0),
+             ("A5", None, "Total"), ("B5", "B4+B2", 50.0)]
+    fixture.write_text(json.dumps({"workbook": {"name": "named.xlsx", "sheets": ["S"]},
+                                   "cells": [{"sheet": "S", "addr": a, "formula": f, "value": v} for a, f, v in cells]}))
+    try:
+        expr = ("(m => m.dataset.saved === '1 0' && [document.querySelector('.file-row[data-book=\"f1\"] .file-meta').textContent,"
+                " document.querySelector('.node[data-addr=\"B4\"]')?.dataset.untraced,"
+                " document.querySelector('[data-pane=\"cell\"]').textContent].join(' | '))(document.querySelector('#map'))")
+        out = poll(server, "add:data/test-named.cells.json,book:f1,select:B2", expr, tmp_path / "profile")
+    finally:
+        fixture.unlink()
+    meta, flag, pane = out.split(" | ")
+    assert "1 formula Cellwise can't trace" in meta and flag == "true", out
+    assert "may be missing" in pane, out
+
+
+@needs_node
 def test_hybrid_search_finds_line_items_by_meaning_and_lights_their_cells(server, tmp_path):
     table = ("(m => m.dataset.searched && document.querySelector('.answer-table')?.innerText)"
              "(document.querySelector('#map'))")

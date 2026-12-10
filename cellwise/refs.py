@@ -130,3 +130,42 @@ def to_r1c1(formula: str, addr: str) -> str:
         pos = m.end()
     parts.append(formula[pos:])
     return "".join(parts)
+
+
+_APOS_SHEET = re.compile(r"'([^'!]*'[^!]*?)'!\$?[A-Z]{1,3}\$?\d+(?::\$?[A-Z]{1,3}\$?\d+)?")
+_DYNAMIC = re.compile(r"\b(INDIRECT|OFFSET)\(", re.I)
+_WHOLE = re.compile(r"(?<![A-Za-z0-9_$])\$?[A-Z]{1,3}:\$?[A-Z]{1,3}(?![A-Za-z0-9_(])|(?<![A-Za-z0-9_$])\$?\d+:\$?\d+(?![0-9])")
+_NAME = re.compile(r"(?<![A-Za-z0-9_.$#\\])[A-Za-z_\\][A-Za-z0-9_.]*(?![A-Za-z0-9_.(!])")
+
+
+def untraced(formula: str, sheets: set[str]) -> list[str]:
+    """What in a formula Cellwise cannot turn into a link: the reason it would miss what the formula reads."""
+    text = re.sub(r'"[^"]*"', '""', formula or "")
+    out: list[str] = []
+    for m in _APOS_SHEET.finditer(text):  # 'Edison Int'l '!Q8: the parser cannot read a sheet name with an apostrophe
+        out.append(f"the sheet '{m.group(1)}', whose name has an apostrophe")
+        text = text[:m.start()] + " " * (m.end() - m.start()) + text[m.end():]
+    if "#REF!" in text.upper():
+        out.append("a broken reference (#REF!)")
+    for m in _DYNAMIC.finditer(text):
+        out.append(f"{m.group(1).upper()}, which picks its cells only when Excel runs it")
+    blanked = list(text)
+    for m in _WHOLE.finditer(text):
+        out.append(f"the whole-{'column' if m.group(0).lstrip('$')[0].isalpha() else 'row'} range {m.group(0)}")
+        blanked[m.start():m.end()] = " " * (m.end() - m.start())
+    text = "".join(blanked)
+    for m in _REF.finditer(text):
+        if m.start() > 0 and (text[m.start() - 1].isalnum() or text[m.start() - 1] == "_"):
+            continue
+        ref_sheet = m.group("qsheet") or m.group("sheet")
+        if ref_sheet is not None and ref_sheet not in sheets:
+            out.append(f"another workbook ({ref_sheet})" if "[" in ref_sheet else f"a sheet that is not in this file ({ref_sheet})")
+        blanked[m.start():m.end()] = " " * (m.end() - m.start())
+    rest = _FUNC.sub(lambda m: " " * len(m.group(0)), "".join(blanked))
+    rest = re.sub(r"'[^']*'!|[A-Za-z0-9_.\[\]]+!", " ", rest)  # sheet prefixes already judged above
+    for m in _NAME.finditer(rest):
+        word = m.group(0)
+        if word.upper() in ("TRUE", "FALSE") or re.fullmatch(r"[Ee]", word):
+            continue
+        out.append(f"the name {word}, defined elsewhere in the workbook")
+    return list(dict.fromkeys(out))

@@ -114,6 +114,29 @@ def impact_payload(store: Store, key: str, limit: int | None = None) -> dict:
     }
 
 
+def untraced_formulas(store: Store) -> list[dict]:
+    """Formulas whose references Cellwise cannot turn into links (names, INDIRECT, other workbooks...)."""
+    from cellwise.refs import untraced
+    sheets = set(store.workbook().get("sheets") or [])
+    rows = store.read_query("MATCH (c:Cell) WHERE c.formula <> '' RETURN c.key AS cell, c.formula AS formula ORDER BY c.key")
+    out = []
+    for r in rows:
+        reasons = untraced(r["formula"], sheets)
+        if reasons:
+            out.append({"cell": r["cell"], "formula": r["formula"], "reasons": reasons})
+    return out
+
+
+def _with_coverage(store: Store, payload: dict) -> dict:
+    blind = untraced_formulas(store)
+    if not blind:
+        return payload
+    n = len(blind)
+    return {**payload, "untraced": blind, "warning": (
+        f"{n} formula{'s' if n > 1 else ''} in this file read{'' if n > 1 else 's'} cells through names, INDIRECT, OFFSET or links "
+        "Cellwise can't trace, so totals or inputs that go through them may be missing from this answer.")}
+
+
 def impact(store: Store, cell: str, limit: int | None = None, direction: str = "downstream") -> dict:
     """downstream: every final total the cell feeds. upstream: every cell that feeds it."""
     if limit is not None and limit < 0:
@@ -130,7 +153,7 @@ def impact(store: Store, cell: str, limit: int | None = None, direction: str = "
                        "truncated": len(shown) < len(feeders), "total_count": len(feeders)}
         else:
             payload = {**impact_payload(store, key, limit=limit), "direction": "downstream"}
-        return {**payload, "graph": _graph_stamp(store), "freshness": status}
+        return _with_coverage(store, {**payload, "graph": _graph_stamp(store), "freshness": status})
     except KeyError:
         raise UnknownCell(cell) from None
 

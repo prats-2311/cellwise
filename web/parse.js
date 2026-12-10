@@ -295,3 +295,40 @@ export function buildWorkbook({ name, sheets, cells: rawCells, saved = null }) {
     capped,
   };
 }
+
+// What in a formula Cellwise cannot turn into a link: the reason it would miss what the formula reads.
+// The twin of untraced() in cellwise/refs.py; tests/test_untraced.py runs both on the same cases.
+const APOS_SHEET_RE = /'([^'!]*'[^!]*?)'!\$?[A-Z]{1,3}\$?\d+(?::\$?[A-Z]{1,3}\$?\d+)?/g;
+const DYNAMIC_RE = /\b(INDIRECT|OFFSET)\(/gi;
+const WHOLE_RE = /(?<![A-Za-z0-9_$])\$?[A-Z]{1,3}:\$?[A-Z]{1,3}(?![A-Za-z0-9_(])|(?<![A-Za-z0-9_$])\$?\d+:\$?\d+(?![0-9])/g;
+const NAME_RE = /(?<![A-Za-z0-9_.$#\\])[A-Za-z_\\][A-Za-z0-9_.]*(?![A-Za-z0-9_.(!])/g;
+const blank = (s, start, end) => s.slice(0, start) + ' '.repeat(end - start) + s.slice(end);
+
+export function untraced(formula, sheetsSet) {
+  let text = (formula || '').replace(/"[^"]*"/g, '""');
+  const out = [];
+  for (const m of [...text.matchAll(APOS_SHEET_RE)]) {
+    out.push(`the sheet '${m[1]}', whose name has an apostrophe`);
+    text = blank(text, m.index, m.index + m[0].length);
+  }
+  if (text.toUpperCase().includes('#REF!')) out.push('a broken reference (#REF!)');
+  for (const m of text.matchAll(DYNAMIC_RE)) out.push(`${m[1].toUpperCase()}, which picks its cells only when Excel runs it`);
+  for (const m of [...text.matchAll(WHOLE_RE)]) {
+    out.push(`the whole-${/[A-Za-z]/.test(m[0].replace(/^\$/, '')[0]) ? 'column' : 'row'} range ${m[0]}`);
+    text = blank(text, m.index, m.index + m[0].length);
+  }
+  for (const m of [...text.matchAll(REF_RE)]) {
+    if (m.index > 0 && ALNUM_OR_US.test(text[m.index - 1])) continue;
+    const refSheet = m.groups.qsheet ?? m.groups.sheet ?? null;
+    if (refSheet !== null && !sheetsSet.has(refSheet)) {
+      out.push(refSheet.includes('[') ? `another workbook (${refSheet})` : `a sheet that is not in this file (${refSheet})`);
+    }
+    text = blank(text, m.index, m.index + m[0].length);
+  }
+  const rest = text.replace(FUNC_RE, (s) => ' '.repeat(s.length)).replace(/'[^']*'!|[A-Za-z0-9_.[\]]+!/g, ' ');
+  for (const m of rest.matchAll(NAME_RE)) {
+    if (['TRUE', 'FALSE'].includes(m[0].toUpperCase()) || /^[Ee]$/.test(m[0])) continue;
+    out.push(`the name ${m[0]}, defined elsewhere in the workbook`);
+  }
+  return [...new Set(out)];
+}

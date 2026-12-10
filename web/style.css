@@ -1280,3 +1280,7 @@ body.graph-app[data-ai-open] .map-side { display: none; }
 .sheet-cell[data-selected] { outline: 2px solid #1f7a45; outline-offset: -2px; background: #b8e6c9; }
 .sheet-cell[data-problem="true"] { background-image: linear-gradient(225deg, #c0392b 7px, transparent 7px); }
 .sheet-cell[data-locked="true"] { box-shadow: inset 0 -3px 0 #c8a24a; }
+.flow-svg .node[data-untraced="true"] rect { stroke: #e0b04a; stroke-dasharray: 4 3; stroke-width: 1.5; }
+.sheet-cell[data-untraced="true"] { outline: 1px dashed #c8a24a; outline-offset: -2px; }
+.coverage-block { border-left: 3px solid #c8a24a; padding-left: 10px; }
+.coverage-block p { font-size: 13px; }

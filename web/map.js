@@ -10,6 +10,7 @@
 
 import { exec, buildGraph, runSmells, parseWorkbookBuffer, CREATE_CELLS, CREATE_EDGES } from './engine.js';
 import { loadEmbedder, DIMS } from './embed.js';
+import { untraced } from './parse.js';
 import { ask as askAI, askChrome, chromeModelState, listModels, structureLM, structureChrome } from './agent.js';
 
 const RELATE_URL = new URL('vendor/relate-wasm/relate.js', import.meta.url).href;
@@ -236,7 +237,7 @@ async function main() {
     statusPage: root.querySelector('.status-page'),
   };
   const initialScript = new URLSearchParams(location.search).get('map');  // read before any view writes the URL
-  const state = { tab: PAGES.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'overview', answer: null, restoring: true, books: [], active: null, selected: null, smells: [], problems: new Map(), cellMap: new Map(), lit: new Set(), view: 'graph', sheetName: null };
+  const state = { tab: PAGES.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'overview', answer: null, restoring: true, books: [], active: null, selected: null, smells: [], problems: new Map(), cellMap: new Map(), lit: new Set(), view: 'graph', sheetName: null, untraced: new Map() };
 
   // ---- the address bar: every view is a URL, so refresh, Back and a shared link all land here ----------
   function scriptNow() {
@@ -283,9 +284,15 @@ async function main() {
       for (const [q, params] of statements) store.write(q, params);
     }
     for (const c of cells) state.cellMap.set(c.key, c);
+    const sheetSet = new Set(sheets);
+    let blind = 0;  // formulas whose references Cellwise can't turn into links: what they read is not in the graph
+    for (const c of cells) {
+      const why = c.formula ? untraced(c.formula, sheetSet) : [];
+      if (why.length) { state.untraced.set(c.key, why); blind += 1; }
+    }
     let fp = 2166136261;  // FNV-1a over every cell's address, formula and value: the file's content fingerprint
     for (const c of cells) for (const ch of `${c.key}|${c.formula ?? ''}|${c.num ?? ''}|${c.text ?? ''};`) { fp ^= ch.charCodeAt(0); fp = Math.imul(fp, 16777619) >>> 0; }
-    state.books.push({ id: bid, fp, title, short: short || clip(title.replace(/\.(xlsx|xlsm|xls|json)$/i, '').replace(/\.cells$/, ''), 14), cells: cells.length, edges: edges.length, sheets, original, lastSaved: saved, added, saved: persist || !!id?.startsWith('f') });
+    state.books.push({ id: bid, fp, title, short: short || clip(title.replace(/\.(xlsx|xlsm|xls|json)$/i, '').replace(/\.cells$/, ''), 14), cells: cells.length, edges: edges.length, sheets, original, lastSaved: saved, added, blind, saved: persist || !!id?.startsWith('f') });
     nextId = Math.max(nextId, Number(/^f(\d+)$/.exec(bid)?.[1] || 0));
   }
 
@@ -504,7 +511,7 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
         const key = resolveCell(cell, file);
         if (!key) return { error: 'no such cell; pass a cell key, or an address with a file' };
         const up = run(Q.up, { key });
-        return { cell: describe(key), inputs: up.filter((r) => r.input).map((r) => describe(r.key)).slice(0, 30), formulas: up.filter((r) => !r.input).length };
+        return { cell: describe(key), inputs: up.filter((r) => r.input).map((r) => describe(r.key)).slice(0, 30), formulas: up.filter((r) => !r.input).length, ...(coverageWarning(key) ? { warning: coverageWarning(key) } : {}) };
       },
     },
     what_it_moves: {
@@ -514,7 +521,7 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
       run: async ({ cell, file }) => {
         const key = resolveCell(cell, file);
         if (!key) return { error: 'no such cell; pass a cell key, or an address with a file' };
-        return { cell: describe(key), totals: run(Q.down, { key }).filter((r) => r.total).map((r) => describe(r.key)) };
+        return { cell: describe(key), totals: run(Q.down, { key }).filter((r) => r.total).map((r) => describe(r.key)), ...(coverageWarning(key) ? { warning: coverageWarning(key) } : {}) };
       },
     },
     biggest_totals: {
@@ -1113,6 +1120,7 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
         el('span', { className: 'file-title', text: b.title }),
         el('span', { className: 'file-meta', text: `${b.cells.toLocaleString('en-US')} cells · ${b.edges} links` +
           (c.probs ? ` · ${c.probs} problem${c.probs > 1 ? 's' : ''}` : '') + (c.locks ? ` · ${c.locks} locked` : '') +
+          (b.blind ? ` · ${b.blind} formula${b.blind > 1 ? 's' : ''} Cellwise can't trace` : '') +
           (b.lastSaved ? ` · last saved ${day(b.lastSaved)}` : '') + (b.added ? ` · added ${addedOn(b.added)}` : '') }),
       ]);
       btn.addEventListener('click', () => showFlow(b.id));
@@ -1322,6 +1330,7 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
       const label = clip(c.row_label || c.col_label || addrOf(k), 24);
       const g = svg('g', { class: 'node', transform: `translate(${x},${y})`, 'data-key': k, 'data-addr': addrOf(k),
         'data-kind': kind, 'data-on-path': 'false', ...(problem ? { 'data-problem': 'true' } : {}),
+        ...(state.untraced.has(k) ? { 'data-untraced': 'true' } : {}),
         ...(locked.has(k) ? { 'data-locked': 'true' } : {}), tabindex: '0', role: 'button',
         'aria-label': `${addrOf(k)} ${c.row_label || ''} ${full(c.num)}` }, [
         svg('title', {}, [itemName(c) || addrOf(k), explain(itemName(c))].filter(Boolean).join('\n')),
@@ -1409,7 +1418,8 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
         const td = el('td', { className: 'sheet-cell', 'data-addr': addr, 'data-key': k, 'data-on-path': 'false',
           'data-kind': c.formula ? 'formula' : isNum ? 'input' : 'text', tabindex: '0',
           ...(c.formula ? { title: `=${c.formula}` } : {}),
-          ...(state.problems.has(k) ? { 'data-problem': 'true' } : {}), ...(locked.has(k) ? { 'data-locked': 'true' } : {}) },
+          ...(state.problems.has(k) ? { 'data-problem': 'true' } : {}), ...(locked.has(k) ? { 'data-locked': 'true' } : {}),
+          ...(state.untraced.has(k) ? { 'data-untraced': 'true' } : {}) },
           isNum ? Number(c.num).toLocaleString('en-US', { maximumFractionDigits: 2 }) : String(c.text ?? ''));
         td.addEventListener('click', () => select(k));
         td.addEventListener('keydown', (e) => { if (e.key === 'Enter') select(k); });
@@ -1511,6 +1521,22 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
     syncUrl(true);
   }
 
+  // Where the graph can't see: this cell's own formula, or any formula in its file Cellwise can't trace.
+  function blindIn(key) { const id = key.slice(0, key.indexOf('::')); return state.books.find((b) => b.id === id)?.blind || 0; }
+  function coverageWarning(key) {
+    const n = blindIn(key);
+    return n ? `${n} formula${n > 1 ? 's' : ''} in this file read${n > 1 ? '' : 's'} cells through names, INDIRECT, OFFSET or links Cellwise can't trace, so totals or inputs that go through them may be missing here.` : null;
+  }
+  function coverageNote(key) {
+    const own = state.untraced.get(key), warn = coverageWarning(key);
+    if (!own && !warn) return null;
+    return el('div', { className: 'rel-block coverage-block' }, [
+      el('h4', { text: 'What the graph can\'t see' }),
+      ...(own ? [el('p', { text: `This formula uses ${own.join('; ')}. What it reads through those isn't in the graph.` })] : []),
+      ...(warn ? [el('p', { text: warn })] : []),
+    ]);
+  }
+
   function cellLink(k) {
     const c = state.cellMap.get(k);
     const b = el('button', { type: 'button', className: 'cell-link' }, [el('b', { text: addrOf(k) }),
@@ -1561,6 +1587,7 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
         el('h4', { text: `Rests on ${rel.inputs.length} input${rel.inputs.length > 1 ? 's' : ''}` }),
         inputLinks(rel.inputs),
       ]) : null,
+      coverageNote(key),
       probs.length ? el('div', { className: 'rel-block problems-block' }, [el('h4', { text: 'Problems' }),
         ...probs.map((p) => el('p', {}, [el('b', { text: `${p.title}. ` }), p.detail]))]) : null,
       lockBox,

@@ -103,11 +103,19 @@ def cmd_impact(args) -> int:
         payload = api.impact(s, args.cell, limit=args.limit, direction=direction)
     if direction == "upstream":
         extra = f"\n  (showing {len(payload['feeders'])} of {payload['total_count']})" if payload["truncated"] else ""
-        _emit(args.json, payload, _freshness_note(payload["freshness"]) + _upstream_human(payload) + extra)
+        _emit(args.json, payload, _freshness_note(payload["freshness"]) + _upstream_human(payload) + extra + _coverage_note(payload))
         return EXIT_OK
     extra = f"\n  (showing {len(payload['totals'])} of {payload['total_count']} totals)" if payload.get("truncated") else ""
-    _emit(args.json, payload, _freshness_note(payload["freshness"]) + _impact_human(payload) + extra)
+    _emit(args.json, payload, _freshness_note(payload["freshness"]) + _impact_human(payload) + extra + _coverage_note(payload))
     return EXIT_OK
+
+
+def _coverage_note(payload: dict) -> str:
+    if not payload.get("warning"):
+        return ""
+    cells = ", ".join(u["cell"].split("!")[-1] for u in payload["untraced"][:8])
+    more = f" and {len(payload['untraced']) - 8} more" if len(payload["untraced"]) > 8 else ""
+    return f"\n  warning: {payload['warning']} ({cells}{more})"
 
 
 def _simulate_human(p: dict, header: str = "Preview:", note_line: str | None = "  (applied inside a Relate transaction, then rolled back: nothing was written)") -> str:
