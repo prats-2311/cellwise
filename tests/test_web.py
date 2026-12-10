@@ -179,6 +179,7 @@ def test_the_status_tab_lists_every_file_and_the_engines(server, tmp_path):
     dom = render(f"{server}/graph.html#status", tmp_path)
     assert 'data-tab="status"' in dom and dom.count('<tr data-book=') == 4
     assert "Relate graph in this tab" in dom and "Saved store" in dom and "Vector index" in dom
+    assert "Last saved" in dom and "12 Feb 2002" in dom
 
 
 @needs_browser
@@ -217,6 +218,38 @@ def test_a_big_total_lists_all_its_inputs_and_no_stray_text(server, tmp_path):
 def test_a_total_whose_range_stops_short_is_flagged_on_the_map(server, tmp_path):
     dom = map_dom(server, tmp_path, "book:sun-devil,select:L24")
     assert "Range that stops short" in dom and "=SUM(L15:L21) reads L15:L21, but L22 next to it holds a number" in dom
+
+
+@needs_browser
+def test_a_file_opens_as_its_real_sheet_in_sync_with_the_graph(server, tmp_path):
+    import re
+    dom = map_dom(server, tmp_path, "book:sun-devil,view:sheet,select:L24")
+    assert 'data-view-mode="sheet"' in dom
+    tabs = re.findall(r'<button[^>]*class="sheet-tab[^"]*"[^>]*>([^<]*)<', dom)
+    assert tabs == ["Downstream of Station #2", "Fuel Summary"]
+    cell = lambda a: re.search(rf'<td[^>]*data-addr="{a}"[^>]*>.*?</td>', dom, re.S).group(0)
+    assert "5,000,000" in cell("L22") and "Gallup CS Mods" in cell("E22")
+    assert 'data-selected=""' in cell("L24") and 'data-problem="true"' in cell("L24")
+    assert 'title="=SUM(L15:L21)"' in cell("L24")
+    assert 'data-on-path="true"' in cell("L41")  # what L24 moves is lit on the grid, as on the graph
+    assert 'data-on-path="true"' not in cell("L22")  # the line the range leaves out is not on its path
+    assert 'href="data/folder/sun-devil.xls"' in dom and "Download the original .xls" in dom
+
+
+def test_every_folder_file_ships_its_original_excel_file():
+    index = json.loads((WEB / "data" / "folder" / "index.json").read_text())
+    for f in index["files"]:
+        original = WEB / "data" / "folder" / f["original"]
+        assert original.suffix == ".xls" and original.stat().st_size > 10_000, f
+
+
+@needs_browser
+def test_each_file_shows_when_it_was_last_saved_and_the_newer_copy_is_named(server, tmp_path):
+    import re
+    dom = map_dom(server, tmp_path, "ask:versions")
+    meta = dict(re.findall(r'data-book="([^"]+)".*?class="file-meta"[^>]*>([^<]*)<', dom, re.S))
+    assert "last saved 12 Dec 2001" in meta["el-paso-a"] and "last saved 12 Feb 2002" in meta["el-paso-b"]
+    assert "El Paso Window Rock, copy B was saved last, on 12 Feb 2002 (copy A: 12 Dec 2001)" in dom
 
 
 @needs_browser
@@ -268,6 +301,27 @@ def test_an_added_file_is_still_in_the_graph_after_the_page_is_reopened(server, 
     books = "(m => m.dataset.saved === '1 0' && m.dataset.books)(document.querySelector('#map'))"
     assert poll(server, "add:data/folder/sun-devil.cells.json", books, profile) == "5"
     assert poll(server, "", f"{READY} && document.querySelector('#map').dataset.books", profile) == "5"
+
+
+@needs_node
+def test_dragging_the_canvas_moves_around_a_zoomed_in_map(server, tmp_path):
+    drag = (f"{READY} && (() => {{ const c = document.querySelector('.map-canvas');"
+            " for (let i = 0; i < 4; i++) document.querySelector('.zoom button[aria-label=\"Zoom in\"]').click();"
+            " c.scrollLeft = 300; c.scrollTop = 200; const x0 = c.scrollLeft, y0 = c.scrollTop;"
+            " const at = (type, x, y) => c.dispatchEvent(new PointerEvent(type, {bubbles: true, button: 0, clientX: x, clientY: y, pointerId: 1}));"
+            " at('pointerdown', 600, 500); at('pointermove', 560, 480); at('pointermove', 400, 400); at('pointerup', 400, 400);"
+            " return `${x0 - c.scrollLeft} ${document.querySelector('#map').dataset.viewMode}`; })()")
+    assert poll(server, "book:mainline-expansion", drag, tmp_path / "profile") == "-200 graph"
+
+
+@needs_node
+def test_an_added_file_keeps_its_saved_date_and_when_it_was_added(server, tmp_path):
+    profile = tmp_path / "profile"
+    meta = "(m => m.dataset.saved === '1 0' && document.querySelector('.file-row[data-book=\"f1\"] .file-meta').textContent)(document.querySelector('#map'))"
+    first = poll(server, "add:data/folder/sun-devil.xls", meta, profile)
+    assert "last saved 7 Jan 2002" in first and "added today" in first, first
+    again = poll(server, "", f"{READY} && document.querySelector('.file-row[data-book=\"f1\"] .file-meta').textContent", profile)
+    assert "last saved 7 Jan 2002" in again and "added today" in again, again
 
 
 @needs_node

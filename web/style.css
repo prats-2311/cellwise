@@ -1249,3 +1249,34 @@ body.graph-app[data-ai-open] .map-side { display: none; }
 .ai-stopped p { margin: 4px 0 10px; font-size: 14px; color: var(--ink-soft); }
 .ai-stopped .btn { min-height: 36px; padding: 0 14px; font-size: 14px; border-radius: 8px; }
 .ai-msg.bot[data-cached] .ai-trace { background: #e7eef8; color: #2d4f7c; }
+
+/* ---- moving around the canvas, and the file as its real sheet ---------------------------------- */
+.graph-app #map[data-view="flow"] .map-canvas { cursor: grab; }
+.graph-app #map[data-panning] .map-canvas { cursor: grabbing; user-select: none; }
+.graph-app #map[data-view="flow"][data-view-mode="graph"] .map-canvas { display: flex; }
+.graph-app .flow-svg { flex: none; margin: auto; }  /* centred when smaller than the window; scrolls safely when bigger */
+.view-toggle { display: inline-flex; margin-left: 12px; border: 1px solid var(--border-strong); border-radius: 6px; overflow: hidden; }
+.view-toggle button { font: inherit; font-size: 13px; padding: 3px 12px; border: 0; background: transparent; color: var(--ink); cursor: pointer; }
+.view-toggle button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.crumb-original { margin-left: 12px; font-size: 13px; }
+.graph-app #map[data-view-mode="sheet"] .map-canvas { background: #fff; cursor: default; overflow: hidden; display: flex; }
+.graph-app #map[data-view-mode="sheet"] .zoom { display: none; }
+.sheet-view { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.sheet-tabs { flex: none; display: flex; gap: 2px; padding: 6px 8px 0; background: #eef0ec; border-bottom: 1px solid #c9cfc6; overflow-x: auto; }
+.sheet-tab { font: inherit; font-size: 13px; padding: 5px 12px; border: 1px solid #c9cfc6; border-bottom: 0; border-radius: 5px 5px 0 0; background: #f7f8f5; color: #39443d; cursor: pointer; }
+.sheet-tab[aria-selected="true"] { background: #fff; color: #14201a; font-weight: 600; }
+.sheet-scroll { flex: 1; min-height: 0; overflow: auto; }
+.sheet-grid { border-collapse: collapse; font-size: 12px; font-family: var(--text-face); color: #1b231e; }
+.sheet-grid th { position: sticky; background: #eef0ec; color: #5b665f; font-weight: 500; border: 1px solid #d3d8d0; padding: 2px 6px; z-index: 1; }
+.sheet-grid thead th { top: 0; }
+.sheet-grid tbody th { left: 0; text-align: right; min-width: 32px; z-index: 2; }
+.sheet-grid .sheet-corner { left: 0; z-index: 3; }
+.sheet-grid td { border: 1px solid #e3e6e0; padding: 2px 6px; min-width: 64px; max-width: 220px; height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sheet-cell { cursor: pointer; }
+.sheet-cell[data-kind="input"], .sheet-cell[data-kind="formula"] { text-align: right; font-variant-numeric: tabular-nums; }
+.sheet-cell[data-kind="formula"] { color: #1f5c3a; }
+.sheet-cell:hover { outline: 1px solid #6f8478; }
+.sheet-cell[data-on-path="true"] { background: #d9f2e2; }
+.sheet-cell[data-selected] { outline: 2px solid #1f7a45; outline-offset: -2px; background: #b8e6c9; }
+.sheet-cell[data-problem="true"] { background-image: linear-gradient(225deg, #c0392b 7px, transparent 7px); }
+.sheet-cell[data-locked="true"] { box-shadow: inset 0 -3px 0 #c8a24a; }

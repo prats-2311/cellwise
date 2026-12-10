@@ -5,22 +5,30 @@
   {
    "file": "el-paso-a.cells.json",
    "title": "El Paso Window Rock, copy A",
-   "short": "El Paso A"
+   "short": "El Paso A",
+   "original": "el-paso-a.xls",
+   "saved": "2001-12-12T17:01:24.000Z"
   },
   {
    "file": "el-paso-b.cells.json",
    "title": "El Paso Window Rock, copy B",
-   "short": "El Paso B"
+   "short": "El Paso B",
+   "original": "el-paso-b.xls",
+   "saved": "2002-02-12T16:56:00.000Z"
   },
   {
    "file": "sun-devil.cells.json",
    "title": "Sun Devil, downstream of Station 2",
-   "short": "Sun Devil"
+   "short": "Sun Devil",
+   "original": "sun-devil.xls",
+   "saved": "2002-01-07T15:24:14.000Z"
   },
   {
    "file": "mainline-expansion.cells.json",
    "title": "Mainline Expansion, four cases",
-   "short": "Mainline"
+   "short": "Mainline",
+   "original": "mainline-expansion.xls",
+   "saved": "2001-10-26T14:10:24.000Z"
   }
  ]
 }

@@ -167,7 +167,7 @@ export async function parseWorkbookBuffer(fileName, buffer) {
     const sheets = doc.workbook?.sheets?.length
       ? doc.workbook.sheets
       : [...new Set(doc.cells.map((c) => c.sheet))];
-    return buildWorkbook({ name: doc.workbook?.name || fileName, sheets, cells: doc.cells });
+    return buildWorkbook({ name: doc.workbook?.name || fileName, sheets, cells: doc.cells, saved: doc.workbook?.saved || null });
   }
   const XLSX = await getXlsx();
   const wb = XLSX.read(new Uint8Array(buffer), { type: 'array', cellFormula: true });
@@ -185,7 +185,8 @@ export async function parseWorkbookBuffer(fileName, buffer) {
       });
     }
   }
-  return buildWorkbook({ name: fileName, sheets: wb.SheetNames, cells });
+  const modified = wb.Props?.ModifiedDate ? new Date(wb.Props.ModifiedDate) : null;  // when the file was last saved, from its own properties
+  return buildWorkbook({ name: fileName, sheets: wb.SheetNames, cells, saved: modified && !isNaN(modified) ? modified.toISOString() : null });
 }
 
 

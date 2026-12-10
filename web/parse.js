@@ -209,7 +209,7 @@ function attachLabels(cellsMap) {
   }
 }
 
-export function buildWorkbook({ name, sheets, cells: rawCells }) {
+export function buildWorkbook({ name, sheets, cells: rawCells, saved = null }) {
   const sheetList = sheets && sheets.length ? [...sheets] : [...new Set(rawCells.map((c) => c.sheet))];
   const sheetSet = new Set(sheetList);
   const cellsMap = new Map();
@@ -289,7 +289,7 @@ export function buildWorkbook({ name, sheets, cells: rawCells }) {
   ));
 
   return {
-    workbook: { name, sheets: sheetList },
+    workbook: { name, sheets: sheetList, saved },
     cells: outCells,
     edges,
     capped,

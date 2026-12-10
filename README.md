@@ -12,7 +12,7 @@ make install && .venv/bin/cellwise web     # then open the "workbook graph" addr
 ![The workbook graph: four real Enron cost estimates in one Relate graph, a flow map from inputs to totals with one path lit](docs/images/graph-flow.png)
 
 On the workbook graph (`/graph.html`), all built by Relate inside your browser tab:
-- **Overview:** four real Enron cost estimates in one graph. Open a file to see its numbers flow into its totals; click a number to light every total it moves and every input it rests on; lock it with a reason.
+- **Overview:** four real Enron cost estimates in one graph. Open a file to see its numbers flow into its totals; click a number to light every total it moves and every input it rests on; lock it with a reason. Switch a file to **Sheet** to see it as rows and columns, lit the same way, or download the original .xls. Each file shows when it was last saved (from its own properties), and comparing two copies names the later one.
 - **Ask:** questions answered by Cypher and lit on the map, such as what changed between two copies of the same estimate, matched line by line even where a column moved. Search line items by meaning and by words (a vector index and a full-text index in the tab).
 - **Schema** and **Query editor:** the live graph model, and Cypher with examples and a reference.
 - **Ask your local AI:** a model on your machine (Chrome's built-in model, which is Gemma 4 in current Chrome, or Qwen in LM Studio) answers by querying the graph, read-only, and returns a headline, tagged findings and the exact figures from the graph, with every step listed.

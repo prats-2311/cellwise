@@ -43,7 +43,7 @@ const SYNTAX = [
 ];
 
 const Q = {
-  book: 'CREATE (:Workbook {id: $id, title: $title, file: $file})',
+  book: 'CREATE (:Workbook {id: $id, title: $title, file: $file, saved: $saved, added: $added})',
   sheets: `UNWIND $rows AS r MATCH (w:Workbook {id: $id})
 CREATE (w)-[:HAS]->(:Sheet {key: r.key, name: r.name, book: $id, idx: r.idx})`,
   cellsOf: `UNWIND $rows AS r MATCH (s:Sheet {key: r.sheet}), (c:Cell {key: r.key})
@@ -74,7 +74,7 @@ CREATE (:Decision {cell: $key, verdict: 'intentional', note: $note, by: 'you', a
   saveDecision: `CREATE (d:Decision {cell: $key, verdict: 'intentional', note: $note, by: 'you', at: $at})
 WITH d OPTIONAL MATCH (c:Cell {key: $key})
 FOREACH (_ IN CASE WHEN c IS NULL THEN [] ELSE [1] END | CREATE (d)-[:ABOUT]->(c))`,
-  savedBooks: 'MATCH (w:Workbook) RETURN w.id AS id, w.title AS title, w.file AS file ORDER BY w.id',
+  savedBooks: 'MATCH (w:Workbook) RETURN w.id AS id, w.title AS title, w.file AS file, w.saved AS saved, w.added AS added ORDER BY w.id',
   savedSheets: 'MATCH (s:Sheet {book: $id}) RETURN s.name AS name ORDER BY s.idx',
   savedCells: `MATCH (c:Cell {book: $id})
 RETURN c.key AS key, c.sheet AS sheet, c.addr AS addr, c.row AS row, c.col AS col, c.formula AS formula,
@@ -236,12 +236,13 @@ async function main() {
     statusPage: root.querySelector('.status-page'),
   };
   const initialScript = new URLSearchParams(location.search).get('map');  // read before any view writes the URL
-  const state = { tab: PAGES.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'overview', answer: null, restoring: true, books: [], active: null, selected: null, smells: [], problems: new Map(), cellMap: new Map(), lit: new Set() };
+  const state = { tab: PAGES.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'overview', answer: null, restoring: true, books: [], active: null, selected: null, smells: [], problems: new Map(), cellMap: new Map(), lit: new Set(), view: 'graph', sheetName: null };
 
   // ---- the address bar: every view is a URL, so refresh, Back and a shared link all land here ----------
   function scriptNow() {
     const parts = [];
     if (state.active) parts.push(`book:${state.active}`);
+    if (state.active && state.view === 'sheet') parts.push('view:sheet');
     if (state.selected) parts.push(`select:${addrOf(state.selected)}`);
     if (state.answer) parts.push(state.answer);
     return parts.join(',');
@@ -258,15 +259,17 @@ async function main() {
 
   // ---- loading ---------------------------------------------------------------------------------
   let nextId = 0;
-  function addBook(wb, { id, title, short = null, persist = false }) {
+  function addBook(wb, { id, title, short = null, persist = false, original = null, saved = null, added = null }) {
     const bid = id || `f${++nextId}`;
     const p = `${bid}::`;
     const cells = wb.cells.map((c) => ({ ...c, key: p + c.key, sheet: p + c.sheet }));
     const edges = wb.edges.map((e) => ({ src: p + e.src, dst: p + e.dst }));
     buildGraph(db, cells, edges);
     const sheets = wb.workbook?.sheets?.length ? wb.workbook.sheets : [...new Set(wb.cells.map((c) => c.sheet))];
+    saved = saved || wb.workbook?.saved || null;   // when the file itself was last saved (its own properties)
+    added = added || (persist ? new Date().toISOString() : null);  // when it was added here, saved automatically with it
     const statements = [
-      [Q.book, { id: bid, title, file: wb.workbook?.name || title }],
+      [Q.book, { id: bid, title, file: wb.workbook?.name || title, saved, added }],
       [Q.sheets, { id: bid, rows: sheets.map((name, idx) => ({ key: p + name, name, idx })) }],
       [Q.cellsOf, { id: bid, title, rows: cells.map((c) => ({ key: c.key, sheet: c.sheet })) }],
       [Q.items, { rows: cells.filter((c) => c.row_label && (c.num !== null || (c.text && c.col_label)) && itemName(c))
@@ -282,7 +285,7 @@ async function main() {
     for (const c of cells) state.cellMap.set(c.key, c);
     let fp = 2166136261;  // FNV-1a over every cell's address, formula and value: the file's content fingerprint
     for (const c of cells) for (const ch of `${c.key}|${c.formula ?? ''}|${c.num ?? ''}|${c.text ?? ''};`) { fp ^= ch.charCodeAt(0); fp = Math.imul(fp, 16777619) >>> 0; }
-    state.books.push({ id: bid, fp, title, short: short || clip(title.replace(/\.(xlsx|xlsm|xls|json)$/i, '').replace(/\.cells$/, ''), 14), cells: cells.length, edges: edges.length, sheets, saved: persist || !!id?.startsWith('f') });
+    state.books.push({ id: bid, fp, title, short: short || clip(title.replace(/\.(xlsx|xlsm|xls|json)$/i, '').replace(/\.cells$/, ''), 14), cells: cells.length, edges: edges.length, sheets, original, lastSaved: saved, added, saved: persist || !!id?.startsWith('f') });
     nextId = Math.max(nextId, Number(/^f(\d+)$/.exec(bid)?.[1] || 0));
   }
 
@@ -322,7 +325,7 @@ async function main() {
       const sheets = (await store.run(Q.savedSheets, { id: b.id })).map((r) => r.name);
       const cells = (await store.run(Q.savedCells, { id: b.id })).map((c) => ({ ...c, key: c.key.slice(p.length), sheet: c.sheet.slice(p.length) }));
       const edges = (await store.run(Q.savedEdges, { id: b.id })).map((e) => ({ src: e.src.slice(p.length), dst: e.dst.slice(p.length) }));
-      addBook({ workbook: { name: b.file, sheets }, cells, edges }, { id: b.id, title: b.title });
+      addBook({ workbook: { name: b.file, sheets }, cells, edges }, { id: b.id, title: b.title, saved: b.saved, added: b.added });
     }
     const locks = await store.run(Q.savedLocks);
     for (const l of locks) {
@@ -488,7 +491,8 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
           cell_a: r.cell_a, cell_b: r.cell_b,
           totals_it_feeds_in_a: totals(r.cell_a), totals_it_feeds_in_b: totals(r.cell_b),
         }));
-        return { file_a: a.title, file_b: b.title, changes, lines_in_both: rows.length,
+        return { file_a: a.title, file_b: b.title, last_saved_a: a.lastSaved, last_saved_b: b.lastSaved,
+          which_is_newer: newerNote([a.id, b.id]), changes, lines_in_both: rows.length,
           note: 'Each change is separate. A text cell (no number) feeds no total. Only say a change touches a total if totals_it_feeds lists it.' };
       },
     },
@@ -1060,7 +1064,7 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
     state.folder = index;
     for (const f of index.files) {
       const buf = await fetch(FOLDER + f.file).then((r) => r.arrayBuffer());
-      addBook(await parseWorkbookBuffer(f.file, buf), { id: f.file.replace('.cells.json', ''), title: f.title, short: f.short });
+      addBook(await parseWorkbookBuffer(f.file, buf), { id: f.file.replace('.cells.json', ''), title: f.title, short: f.short, original: f.original ? FOLDER + f.original : null, saved: f.saved || null });
     }
     recheck();
   }
@@ -1087,6 +1091,20 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
     const locks = run(Q.locked).filter((r) => r.key.startsWith(`${id}::`)).length;
     return { probs, locks };
   }
+  const day = (iso) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+  const addedOn = (iso) => {  // when it was added here: in local time, "today" when it was
+    const d = new Date(iso);
+    return d.toDateString() === new Date().toDateString() ? 'today' : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  };
+  // Which of two copies is newer, by when each file was last saved: evidence for "which copy is current", not proof.
+  function newerNote(ids) {
+    const books = [...new Set(ids)].map((id) => state.books.find((b) => b.id === id)).filter((b) => b?.lastSaved);
+    if (books.length !== 2) return null;
+    const [old, neu] = [...books].sort((x, y) => x.lastSaved.localeCompare(y.lastSaved));
+    if (old.lastSaved === neu.lastSaved) return `Both files were last saved at the same moment (${day(neu.lastSaved)}).`;
+    const tail = (t) => t.replace(/^.*,\s*/, '');
+    return `${neu.title} was saved last, on ${day(neu.lastSaved)} (${tail(old.title)}: ${day(old.lastSaved)}). By its own file properties it is the later copy.`;
+  }
   function renderFiles() {
     ui.files.replaceChildren(...state.books.map((b) => {
       const c = counts(b.id);
@@ -1094,7 +1112,8 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
         ...(state.active === b.id ? { 'aria-current': 'true' } : {}) }, [
         el('span', { className: 'file-title', text: b.title }),
         el('span', { className: 'file-meta', text: `${b.cells.toLocaleString('en-US')} cells · ${b.edges} links` +
-          (c.probs ? ` · ${c.probs} problem${c.probs > 1 ? 's' : ''}` : '') + (c.locks ? ` · ${c.locks} locked` : '') }),
+          (c.probs ? ` · ${c.probs} problem${c.probs > 1 ? 's' : ''}` : '') + (c.locks ? ` · ${c.locks} locked` : '') +
+          (b.lastSaved ? ` · last saved ${day(b.lastSaved)}` : '') + (b.added ? ` · added ${addedOn(b.added)}` : '') }),
       ]);
       btn.addEventListener('click', () => showFlow(b.id));
       return btn;
@@ -1258,8 +1277,9 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
     root.setAttribute('data-nodes', String(keys.length));
     const back = el('button', { type: 'button', className: 'crumb-back', text: `All ${state.books.length} files` });
     back.addEventListener('click', showFolder);
-    ui.crumb.replaceChildren(back, el('span', { className: 'crumb-sep', text: '/' }), el('span', { text: book.title }),
-      el('span', { className: 'crumb-hint', text: keys.length ? 'Inputs on the left, totals on the right. Click any number.' : 'This file has no formulas linking its cells.' }));
+    ui.crumb.replaceChildren(back, el('span', { className: 'crumb-sep', text: '/' }), el('span', { text: book.title }), viewToggle(),
+      ...(book.original ? [el('a', { className: 'crumb-original', href: book.original, download: '', text: 'Download the original .xls' })] : []),
+      el('span', { className: 'crumb-hint', text: keys.length ? 'Inputs on the left, totals on the right. Click any number. Drag to move around.' : 'This file has no formulas linking its cells.' }));
     const { columns, succs } = layout(keys, edges);
     const NW = 190, NH = 40, CG = 64, SG = 14, RG = 8, PAD = 16;
     // A very tall column (dozens of inputs) wraps into side-by-side sub-columns, so the map's shape
@@ -1317,23 +1337,104 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
     }
     const sheetNote = book.sheets.length > 1 ? svg('text', { x: PAD, y: H - 4, class: 'caption' }, `${book.sheets.length} sheets: ${book.sheets.join(', ')}`) : null;
     state.flowSize = [W, H];
-    ui.canvas.replaceChildren(svg('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, class: 'map-svg flow-svg', role: 'img',
-      'aria-label': `How the numbers in ${book.title} flow into its totals` }, [linkG, nodeG, ...(sheetNote ? [sheetNote] : [])]));
-    zoomTo('fit');
+    state.flowSvg = svg('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, class: 'map-svg flow-svg', role: 'img',
+      'aria-label': `How the numbers in ${book.title} flow into its totals` }, [linkG, nodeG, ...(sheetNote ? [sheetNote] : [])]);
+    state.sheetName = book.sheets[0];
     ui.crumb.append(zoomControls());
-    ui.canvas.scrollTo?.({ top: 0, left: 0 });
+    renderCanvas();
     renderFiles();
     renderSchema();
     showCell(null);
     syncUrl(true);
   }
 
+  // ---- the same file as its real sheet: rows and columns, in sync with the graph ----------------------
+  function viewToggle() {
+    const box = el('span', { className: 'view-toggle', role: 'group', 'aria-label': 'Show the file as' });
+    for (const [v, label] of [['graph', 'Graph'], ['sheet', 'Sheet']]) {
+      const b = el('button', { type: 'button', 'data-view-btn': v, 'aria-pressed': String(state.view === v), text: label });
+      b.addEventListener('click', () => setView(v));
+      box.append(b);
+    }
+    return box;
+  }
+  function setView(v) {
+    if (!['graph', 'sheet'].includes(v) || !state.active) return;
+    state.view = v;
+    ui.crumb.querySelectorAll('[data-view-btn]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.viewBtn === v)));
+    renderCanvas();
+    syncUrl(true);
+  }
+  function renderCanvas() {
+    root.setAttribute('data-view-mode', state.view);
+    const hint = ui.crumb.querySelector('.crumb-hint');
+    if (hint && state.flowSvg) hint.textContent = state.view === 'sheet'
+      ? 'The file as it is. Click a cell: what it moves and what feeds it light up. A red corner marks a problem.'
+      : 'Inputs on the left, totals on the right. Click any number. Drag to move around.';
+    if (state.view === 'sheet') {
+      renderSheet();
+    } else {
+      ui.canvas.replaceChildren(state.flowSvg);
+      zoomTo('fit');
+      ui.canvas.scrollTo?.({ top: 0, left: 0 });
+    }
+    light([...state.lit], state.selected);
+  }
+  const colNum = (letters) => [...letters].reduce((n, ch) => n * 26 + ch.charCodeAt(0) - 64, 0);
+  const colName = (n) => { let out = ''; for (; n > 0; n = Math.floor((n - 1) / 26)) out = String.fromCharCode(65 + ((n - 1) % 26)) + out; return out; };
+  function renderSheet() {
+    const book = state.books.find((b) => b.id === state.active);
+    const prefix = `${book.id}::${state.sheetName}!`;
+    const cells = new Map();
+    let maxR = 1, maxC = 1;
+    for (const [k, c] of state.cellMap) {
+      if (!k.startsWith(prefix)) continue;
+      const m = /^([A-Z]+)(\d+)$/.exec(addrOf(k));
+      if (!m) continue;
+      const r = Number(m[2]), col = colNum(m[1]);
+      cells.set(`${m[1]}${r}`, [k, c]);
+      maxR = Math.max(maxR, r); maxC = Math.max(maxC, col);
+    }
+    const locked = new Set(run(Q.locked).map((r) => r.key));
+    const head = el('tr', {}, [el('th', { className: 'sheet-corner' }), ...Array.from({ length: maxC }, (_, i) => el('th', { scope: 'col', text: colName(i + 1) }))]);
+    const body = [];
+    for (let r = 1; r <= maxR; r++) {
+      const tds = [el('th', { scope: 'row', text: String(r) })];
+      for (let ci = 1; ci <= maxC; ci++) {
+        const addr = `${colName(ci)}${r}`;
+        const hit = cells.get(addr);
+        if (!hit) { tds.push(el('td', { 'data-addr': addr })); continue; }
+        const [k, c] = hit;
+        const isNum = c.num !== null && c.num !== undefined;
+        const td = el('td', { className: 'sheet-cell', 'data-addr': addr, 'data-key': k, 'data-on-path': 'false',
+          'data-kind': c.formula ? 'formula' : isNum ? 'input' : 'text', tabindex: '0',
+          ...(c.formula ? { title: `=${c.formula}` } : {}),
+          ...(state.problems.has(k) ? { 'data-problem': 'true' } : {}), ...(locked.has(k) ? { 'data-locked': 'true' } : {}) },
+          isNum ? Number(c.num).toLocaleString('en-US', { maximumFractionDigits: 2 }) : String(c.text ?? ''));
+        td.addEventListener('click', () => select(k));
+        td.addEventListener('keydown', (e) => { if (e.key === 'Enter') select(k); });
+        tds.push(td);
+      }
+      body.push(el('tr', {}, tds));
+    }
+    const tabs = el('div', { className: 'sheet-tabs', role: 'tablist', 'aria-label': 'Sheets' }, book.sheets.map((name) => {
+      const b = el('button', { type: 'button', className: 'sheet-tab', role: 'tab', 'aria-selected': String(name === state.sheetName), text: name });
+      b.addEventListener('click', () => { state.sheetName = name; renderSheet(); light([...state.lit], state.selected); });
+      return b;
+    }));
+    ui.canvas.replaceChildren(el('div', { className: 'sheet-view' }, [tabs,
+      el('div', { className: 'sheet-scroll' }, el('table', { className: 'sheet-grid', 'aria-label': `${book.title}, ${state.sheetName}` },
+        [el('thead', {}, head), el('tbody', {}, body)]))]));
+  }
+
   function zoomTo(how) {  // the flow map: fit it to the window, or step in and out
     const s = ui.canvas.querySelector('.flow-svg');
     if (!s || !state.flowSize) return;
     const [W, H] = state.flowSize;
-    const fit = Math.max(0.55, Math.min(1, (ui.canvas.clientWidth - 8) / W, (ui.canvas.clientHeight - 8) / H));
-    state.zoom = how === 'fit' ? fit : Math.min(2, Math.max(0.3, (state.zoom || fit) * (how === 'in' ? 1.25 : 0.8)));
+    const whole = Math.min(1, (ui.canvas.clientWidth - 8) / W, (ui.canvas.clientHeight - 8) / H);  // the whole map in view
+    const fit = Math.max(0.55, whole);
+    const factor = typeof how === 'number' ? how : how === 'in' ? 1.25 : 0.8;
+    state.zoom = how === 'fit' ? fit : Math.min(2, Math.max(Math.min(whole, fit), (state.zoom || fit) * factor));
     s.setAttribute('width', String(Math.round(W * state.zoom)));
     s.setAttribute('height', String(Math.round(H * state.zoom)));
     root.setAttribute('data-zoom', state.zoom.toFixed(2));
@@ -1348,9 +1449,43 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
     return box;
   }
 
+  // Drag the canvas to move around it; pinch, or Ctrl/Cmd + scroll, zooms the flow map around the pointer.
+  (() => {
+    let drag = null, moved = false;
+    ui.canvas.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 || e.target.closest('button, a, input, .sheet-tab')) return;
+      const p = (ui.canvas.querySelector('.sheet-scroll') || ui.canvas);
+      drag = { x: e.clientX, y: e.clientY, left: p.scrollLeft, top: p.scrollTop, id: e.pointerId, p };
+      moved = false;
+    });
+    ui.canvas.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!moved && Math.hypot(dx, dy) < 4) return;  // a click, not a drag
+      if (!moved) { moved = true; ui.canvas.setPointerCapture?.(drag.id); root.setAttribute('data-panning', ''); }
+      drag.p.scrollLeft = drag.left - dx;
+      drag.p.scrollTop = drag.top - dy;
+    });
+    const end = () => { drag = null; root.removeAttribute('data-panning'); };
+    ui.canvas.addEventListener('pointerup', end);
+    ui.canvas.addEventListener('pointercancel', end);
+    ui.canvas.addEventListener('click', (e) => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+    ui.canvas.addEventListener('wheel', (e) => {
+      if (!(e.ctrlKey || e.metaKey) || !ui.canvas.querySelector('.flow-svg')) return;
+      e.preventDefault();
+      const box = ui.canvas.getBoundingClientRect();
+      const px = e.clientX - box.left, py = e.clientY - box.top;
+      const before = state.zoom || 1;
+      const cx = (ui.canvas.scrollLeft + px) / before, cy = (ui.canvas.scrollTop + py) / before;
+      zoomTo(Math.exp(-e.deltaY * 0.01));
+      ui.canvas.scrollLeft = cx * state.zoom - px;
+      ui.canvas.scrollTop = cy * state.zoom - py;
+    }, { passive: false });
+  })();
+
   function light(keys, focus = null) {
     state.lit = new Set(keys);
-    ui.canvas.querySelectorAll('.node').forEach((n) => {
+    ui.canvas.querySelectorAll('.node, .sheet-cell').forEach((n) => {
       n.setAttribute('data-on-path', String(state.lit.has(n.dataset.key)));
       n.toggleAttribute('data-selected', n.dataset.key === focus);
     });
@@ -1364,10 +1499,12 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
     const book = key.slice(0, key.indexOf('::'));
     if (state.active !== book) showFlow(book);
     state.selected = key;
+    const sheetOf = state.cellMap.get(key)?.sheet?.split('::')[1];
+    if (state.view === 'sheet' && sheetOf && sheetOf !== state.sheetName) { state.sheetName = sheetOf; renderSheet(); }
     const down = run(Q.down, { key });
     const up = run(Q.up, { key });
     light([...down, ...up].map((r) => r.key), key);
-    const node = ui.canvas.querySelector(`.node[data-key="${CSS.escape(key)}"]`);
+    const node = ui.canvas.querySelector(`.node[data-key="${CSS.escape(key)}"], .sheet-cell[data-key="${CSS.escape(key)}"]`);
     node?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
     showCell(key, { totals: down.filter((r) => r.total).map((r) => r.key), inputs: up.filter((r) => r.input).map((r) => r.key) });
     tab('cell');
@@ -1499,6 +1636,8 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
       let rows = run(q.cypher, q.needs === 'cell' ? { key: state.selected } : null);
       if (q.keep) rows = rows.filter(q.keep).slice(0, q.limit);
       showAnswer(q, rows, target);
+      const note = id === 'versions' && newerNote(rows.flatMap((r) => [r.copy_a, r.copy_b]).filter(Boolean).map((k) => k.slice(0, k.indexOf('::'))));
+      if (note) target.prepend(el('p', { className: 'answer-note newer-note', text: note }));
     } catch (e) {
       target.replaceChildren(el('p', { className: 'error', text: e.message }));
     }
@@ -1709,7 +1848,8 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
       return el('tr', { 'data-book': b.id }, [el('th', { scope: 'row' }, [el('b', { text: b.title }), el('small', { text: b.sheets.join(', ') })]),
         el('td', { text: b.cells.toLocaleString('en-US') }), el('td', { text: String(b.edges) }), el('td', { text: String(lines(b.id)) }),
         el('td', { text: String(c.probs) }), el('td', { text: String([...locks].filter((k) => k.startsWith(`${b.id}::`)).length) }),
-        el('td', {}, el('span', { className: `state ${b.saved ? 'on' : ''}`, text: b.saved ? 'Saved' : 'Sample' }))]);
+        el('td', { text: b.lastSaved ? day(b.lastSaved) : '—' }),
+        el('td', {}, el('span', { className: `state ${b.saved ? 'on' : ''}`, text: b.saved ? `Saved${b.added ? `, added ${addedOn(b.added)}` : ''}` : 'Sample' }))]);
     });
     const search = root.getAttribute('data-search');
     const vecs = run('MATCH (i:Item) WHERE i.embedding IS NOT NULL RETURN count(i) AS n')[0].n;
@@ -1720,7 +1860,7 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
       el('h2', { text: 'Files' }),
       el('p', { className: 'pane-small', text: 'Every file in the graph. Sample files come with the page; saved files are ones you added, kept in this browser.' }),
       el('div', { className: 'answer-scroll' }, el('table', { className: 'status-table' }, [
-        el('thead', {}, el('tr', {}, ['File', 'Cells', 'Formula links', 'Line items', 'Problems', 'Locked', 'Kept'].map((h) => el('th', { scope: 'col', text: h })))),
+        el('thead', {}, el('tr', {}, ['File', 'Cells', 'Formula links', 'Line items', 'Problems', 'Locked', 'Last saved', 'Kept'].map((h) => el('th', { scope: 'col', text: h })))),
         el('tbody', {}, rows)])),
       el('h2', { text: 'Engines' }),
       el('ul', { className: 'engines' }, [
@@ -1778,7 +1918,7 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
   async function applyScript(script) {
     state.restoring = true;
     try {
-      for (const step of (script || '').split(/,(?=(?:book|select|lock|ask|pair|cypher|search|add|ai):)/).filter(Boolean)) {
+      for (const step of (script || '').split(/,(?=(?:book|view|select|lock|ask|pair|cypher|search|add|ai):)/).filter(Boolean)) {
         const i = step.indexOf(':');
         const verb = step.slice(0, i), arg = step.slice(i + 1);
         const inActive = (addr) => [...state.cellMap.keys()].find((k) => k.startsWith(`${state.active}::`) && addrOf(k) === addr);
@@ -1789,6 +1929,7 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
         else if (verb === 'ai') { await askLocal(arg); }
         else if (verb === 'ask' && arg === 'alike') { await searchReady; ask(arg); }
         else if (verb === 'book') showFlow(arg);
+        else if (verb === 'view') setView(arg);
         else if (verb === 'select' && inActive(arg)) select(inActive(arg));
         else if (verb === 'lock' && inActive(arg)) lock(inActive(arg));
         else if (verb === 'ask') ask(arg);
