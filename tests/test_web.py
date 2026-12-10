@@ -214,6 +214,12 @@ def test_a_big_total_lists_all_its_inputs_and_no_stray_text(server, tmp_path):
 
 
 @needs_browser
+def test_a_total_whose_range_stops_short_is_flagged_on_the_map(server, tmp_path):
+    dom = map_dom(server, tmp_path, "book:sun-devil,select:L24")
+    assert "Range that stops short" in dom and "=SUM(L15:L21) reads L15:L21, but L22 next to it holds a number" in dom
+
+
+@needs_browser
 def test_the_two_copies_of_one_estimate_are_compared_by_line_item_not_address(server, tmp_path):
     t = answer(map_dom(server, tmp_path, "ask:versions"))
     assert "P20" in t and "R20" in t  # the same line item, moved one column over

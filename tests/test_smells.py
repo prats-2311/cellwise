@@ -90,7 +90,7 @@ def test_inconsistent_formula_in_a_row_and_in_a_column(open_wb):
 
 
 def test_the_real_example_has_no_inconsistent_formula(open_wb):
-    assert api.risks(open_wb(EXAMPLE))["counts"] == {"input_ignored": 2, "hardcoded_on_path": 8, "inconsistent_formula": 0, "near_miss_number": 0}
+    assert api.risks(open_wb(EXAMPLE))["counts"] == {"input_ignored": 2, "hardcoded_on_path": 8, "inconsistent_formula": 0, "near_miss_number": 0, "range_stops_short": 0}
 
 
 def test_a_cell_breaking_its_row_and_column_is_reported_once(tmp_path, open_wb):
@@ -213,3 +213,37 @@ def test_whole_number_inputs_stored_as_integers_still_match(open_wb):
     s.conn.execute("MATCH (c:Cell {key: 'S!B5'}) SET c.num = toInteger(c.num)")
     ignored = [r.cell for r in risks(s) if r.kind == "input_ignored"]
     assert "S!B5" in ignored
+
+
+def _sheet(tmp_path, cells, name="rr"):
+    src = tmp_path / f"{name}.cells.json"
+    src.write_text(json.dumps({"workbook": {"name": f"{name}.xlsx", "source_sha256": name, "sheets": ["R"]},
+                               "cells": [{"sheet": "R", "addr": a, "formula": f, "value": v} for a, f, v in cells]}))
+    return src
+
+
+def test_a_range_that_stops_short_of_the_numbers_below_it(tmp_path, open_wb):
+    # Synthetic, shaped like the Reinhart-Rogoff error: an average that leaves out the last rows of its column.
+    rows = [(f"A{r}", None, f"Country {r}") for r in range(2, 10)] + [(f"B{r}", None, 1.5 + r) for r in range(2, 10)]
+    src = _sheet(tmp_path, rows + [("A11", None, "Average"), ("B11", "AVERAGE(B2:B6)", 5.5)])
+    (found,) = [r for r in risks(open_wb(src)) if r.kind == "range_stops_short"]
+    assert found.cell == "R!B11"
+    assert found.evidence["range"] == "B2:B6" and found.evidence["skipped"] == ["R!B7", "R!B8", "R!B9"]
+    assert "B7:B9" in found.detail and "AVERAGE(B2:B6)" in found.detail
+
+
+def test_a_range_whose_next_cell_is_a_total_or_already_read_is_fine(tmp_path, open_wb):
+    nums = [(f"B{r}", None, 10.0) for r in range(2, 6)]
+    total_below = _sheet(tmp_path, nums + [("B6", "SUM(B2:B5)", 40.0)], "a")           # the next cell is the total itself
+    read_below = _sheet(tmp_path, nums + [("B6", None, 3.0), ("C2", "SUM(B2:B5)", 40.0), ("C6", "B6*2", 6.0)], "b")
+    short_range = _sheet(tmp_path, [("B2", None, 1.0), ("B3", None, 2.0), ("B4", None, 3.0), ("C2", "SUM(B2:B3)", 3.0)], "c")
+    for src in (total_below, read_below, short_range):
+        assert not [r for r in risks(open_wb(src, src.stem)) if r.kind == "range_stops_short"], src.stem
+
+
+def test_a_real_enron_total_that_leaves_out_a_five_million_dollar_line(open_wb):
+    s = open_wb(ROOT / "eval" / "workbooks" / "kevin_hyatt_000_1_1.pst.51.cells.json")
+    (found,) = [r for r in risks(s) if r.kind == "range_stops_short"]
+    assert found.cell == "Downstream of Station #2!L24" and found.evidence["skipped"] == ["Downstream of Station #2!L22"]
+    assert found.detail == "=SUM(L15:L21) reads L15:L21, but L22 next to it holds a number no formula reads"
+    assert s.cell("Downstream of Station #2!L22")["value"] == 5_000_000  # Gallup CS Mods

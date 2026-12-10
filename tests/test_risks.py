@@ -108,7 +108,7 @@ def test_risks_cli_json(tmp_path):
     code, out, _ = cw("risks", "--store", str(store), "--json")
     assert code == 0
     p = json.loads(out)
-    assert p["counts"] == {"input_ignored": 2, "hardcoded_on_path": 8, "inconsistent_formula": 0, "near_miss_number": 0}  # every smell is counted
+    assert p["counts"] == {"input_ignored": 2, "hardcoded_on_path": 8, "inconsistent_formula": 0, "near_miss_number": 0, "range_stops_short": 0}  # every smell is counted
     assert p["risks"][0]["cell"] == f"{S}!I29"
     assert p["freshness"] == "fresh"
 

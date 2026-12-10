@@ -26,7 +26,7 @@ A finance analyst keeps a cost model whose numbers can't go to a cloud service. 
 
 Cellwise turns the workbook into a Relate graph and gives the agent, or the person, six steps:
 
-1. **Find:** problems already in the sheet (inputs no formula reads, numbers typed into formulas, broken patterns).
+1. **Find:** problems already in the sheet (inputs no formula reads, numbers typed into formulas, broken patterns, and a total whose range stops short of the line next to it, the shape of the Reinhart–Rogoff error). On the real Sun Devil estimate, the San Juan total `L24 =SUM(L15:L21)` leaves out L22, a $5,000,000 line (Gallup CS Mods), while the other totals on that row run through row 23.
 2. **Understand:** every total a cell feeds, every cell feeding a total, and a report on where a total comes from.
 3. **Try:** a preview of an edit, with every total before and after, rolled back. A preview can be kept as a named scenario with the analyst's reasoning, and re-run on a later version of the file to see then against now.
 4. **Decide:** a person marks a cell intentional, with their reason.

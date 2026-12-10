@@ -20,7 +20,7 @@ CREATE (a)-[:FEEDS]->(b)
 
 export const REL_ORDER = { x: 0, '1+x': 1, '1-x': 2, 'x*100': 3, 'x/100': 4 };
 export const DIR_ORDER = { row: 0, column: 1 };
-export const KNOWN_CLASSES = new Set(['input_ignored', 'hardcoded_on_path', 'inconsistent_formula', 'near_miss_number']);
+export const KNOWN_CLASSES = new Set(['input_ignored', 'hardcoded_on_path', 'inconsistent_formula', 'near_miss_number', 'range_stops_short']);
 
 let xlsxPromise = null;
 export function getXlsx() {
@@ -127,6 +127,23 @@ export function runSmells(db, smells, cellMap) {
           title: smell.title,
           detail: `uses ${fmtRawNum(ev.used)} where ${addrOf(a)} and ${addrOf(b)} both use ${fmtRawNum(ev.expected)}`,
         });
+      }
+    } else if (smell.kind === 'range_stops_short') {
+      // the unread numbers running on from either end of the range, nearest first, with no gap
+      const seen = new Set();
+      for (const r of rows) {
+        const ev = r.evidence;
+        const at = new Map((ev.outside || []).map((o) => [o.row, o.key]));
+        const below = [], above = [];
+        for (let row = ev.bottom_row + 1; at.has(row); row++) below.push(at.get(row));
+        for (let row = ev.top_row - 1; at.has(row); row--) above.unshift(at.get(row));
+        const skipped = [...above, ...below];
+        const range = `${addrOf(ev.top)}:${addrOf(ev.bottom)}`;
+        if (!skipped.length || !(ev.formula || '').replaceAll('$', '').includes(range) || seen.has(r.cell + range)) continue;
+        seen.add(r.cell + range);
+        const first = addrOf(skipped[0]), last = addrOf(skipped[skipped.length - 1]);
+        const span = first === last ? `${first} next to it holds a number` : `${first}:${last} next to it hold numbers`;
+        addProblem(r.cell, { kind: smell.kind, title: smell.title, detail: `=${ev.formula} reads ${range}, but ${span} no formula reads` });
       }
     } else {
       const seen = new Set();

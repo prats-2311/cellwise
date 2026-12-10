@@ -50,8 +50,8 @@ def audit(corpus, *extra):
 def test_audit_checks_every_workbook_and_survives_a_broken_one(corpus):
     r = audit(corpus)
     assert r["files"] == {"total": 3, "ok": 2, "load_error": 1, "risks_error": 0, "timeout": 0, "with_formulas": 2}
-    assert r["counts"] == {"input_ignored": 7, "hardcoded_on_path": 23, "inconsistent_formula": 2, "near_miss_number": 1}
-    assert r["files_with"] == {"input_ignored": 2, "hardcoded_on_path": 2, "inconsistent_formula": 1, "near_miss_number": 1}
+    assert r["counts"] == {"input_ignored": 7, "hardcoded_on_path": 23, "inconsistent_formula": 2, "near_miss_number": 1, "range_stops_short": 0}
+    assert r["files_with"] == {"input_ignored": 2, "hardcoded_on_path": 2, "inconsistent_formula": 1, "near_miss_number": 1, "range_stops_short": 0}
     assert [w["file"] for w in r["workbooks"]] == ["broken.cells.json", "el-paso.cells.json", "smells.cells.json"]
     assert r["workbooks"][0]["status"] == "load_error" and r["workbooks"][0]["error"]
     assert r["relate_db"] == "1.4.0" and r["generated_by"] == "cellwise audit"
@@ -109,7 +109,7 @@ def test_loading_the_checks_ignores_findings_and_stays_fast(vault):
         (vault / "Finding" / f"f-{i:010x}.md").write_text(
             f'---\ntype: Finding\nname: f-{i:010x}\nkind: inconsistent_formula\nreview: unreviewed\nreview_note: ""\n---\nx\n')
     t = time.time()
-    assert len(load_smells(vault)) == 4
+    assert len(load_smells(vault)) == 5
     assert time.time() - t < 2
 
 

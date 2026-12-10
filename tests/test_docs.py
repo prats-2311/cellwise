@@ -14,6 +14,7 @@ CMD = re.compile(r"\.venv/bin/cellwise ([^`\n#]+)")
 
 def test_every_cellwise_command_in_the_docs_runs(tmp_path):
     shutil.copytree(ROOT / "data", tmp_path / "data", ignore=shutil.ignore_patterns("edits", "cache"))
+    shutil.copytree(ROOT / "eval" / "workbooks", tmp_path / "eval" / "workbooks")
     ran = 0
     for doc in DOCS:
         for m in CMD.finditer(doc.read_text()):

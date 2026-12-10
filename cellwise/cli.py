@@ -918,7 +918,7 @@ def cmd_demo(args) -> int:
 
 
 _HELP_EPILOG = """1. Find
-  problems     problems already in the workbook: ignored inputs, typed-in numbers, formulas that break their neighbours' pattern
+  problems     problems already in the workbook: ignored inputs, typed-in numbers, formulas that break their neighbours' pattern, ranges that stop short
   audit        run checks across all workbooks in a directory
   checks       list the named Cypher checks in the vault
 
@@ -1014,7 +1014,7 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser(
         "problems",
         aliases=["risks"],
-        description="problems already in the workbook: ignored inputs, typed-in numbers, formulas that break their neighbours' pattern",
+        description="problems already in the workbook: ignored inputs, typed-in numbers, formulas that break their neighbours' pattern, ranges that stop short",
     )
     p.add_argument("--store", required=True)
     p.add_argument("--vault", default=None, help="directory of the check vault")

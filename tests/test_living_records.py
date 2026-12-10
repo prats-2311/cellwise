@@ -78,7 +78,7 @@ def test_risk_lists_are_bounded_but_counts_are_not(tmp_path):
     with Store(tmp_path / "store") as s:
         s.load(load_any(src), source=src)
         p = api.risks(s, limit=2)
-    assert p["counts"] == {"input_ignored": 5, "hardcoded_on_path": 15, "inconsistent_formula": 2, "near_miss_number": 1}
+    assert p["counts"] == {"input_ignored": 5, "hardcoded_on_path": 15, "inconsistent_formula": 2, "near_miss_number": 1, "range_stops_short": 0}
     per_kind = {}
     for r in p["risks"]:
         per_kind[r["kind"]] = per_kind.get(r["kind"], 0) + 1

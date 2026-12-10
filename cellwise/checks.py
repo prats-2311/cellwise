@@ -166,6 +166,41 @@ def _format_near_miss(rows: list[dict], meta: dict[str, dict], totals: dict[str,
     return out
 
 
+def _skipped_run(ev: dict) -> list[str]:
+    """The unread numbers running on from either end of the range, nearest first, with no gap."""
+    rows = {o["row"]: o["key"] for o in ev.get("outside") or ()}
+    below, r = [], ev["bottom_row"] + 1
+    while r in rows:
+        below.append(rows[r]); r += 1
+    above, r = [], ev["top_row"] - 1
+    while r in rows:
+        above.append(rows[r]); r -= 1
+    return list(reversed(above)) + below
+
+
+def _format_range_short(rows: list[dict], meta: dict[str, dict], totals: dict[str, list[str]]) -> list[Risk]:
+    out, seen = [], set()
+    for r in rows:
+        ev = r["evidence"]
+        top, bottom = ev["top"].split("!")[-1], ev["bottom"].split("!")[-1]
+        rng = f"{top}:{bottom}"
+        skipped = _skipped_run(ev)
+        if not skipped or rng not in (ev["formula"] or "").replace("$", "") or (r["cell"], rng) in seen:
+            continue  # the formula reads those cells one by one, not as this range
+        seen.add((r["cell"], rng))
+        first, last = skipped[0].split("!")[-1], skipped[-1].split("!")[-1]
+        span, verb = (first, "holds a number") if first == last else (f"{first}:{last}", "hold numbers")
+        out.append(Risk(
+            kind="range_stops_short",
+            cell=r["cell"],
+            label=meta[r["cell"]]["label"],
+            detail=f"={ev['formula']} reads {rng}, but {span} next to it {verb} no formula reads",
+            evidence={"formula": ev["formula"], "range": rng, "skipped": skipped},
+            totals=totals.get(r["cell"], []),
+        ))
+    return out
+
+
 def _format_generic(smell: Smell, rows: list[dict], meta: dict[str, dict], totals: dict[str, list[str]]) -> list[Risk]:
     seen: set[str] = set()
     out = []
@@ -215,6 +250,8 @@ def risks(store: Store, vault: str | Path | None = None, *, smells: list[Smell] 
             formatted = _format_inconsistent(rows, meta, totals)
         elif smell.kind == "near_miss_number":
             formatted = _format_near_miss(rows, meta, totals)
+        elif smell.kind == "range_stops_short":
+            formatted = _format_range_short(rows, meta, totals)
         else:
             formatted = _format_generic(smell, rows, meta, totals)
         formatted.sort(key=lambda r: (meta[r.cell]["sheet"], meta[r.cell]["row"], meta[r.cell]["col"]))
