@@ -58,6 +58,17 @@ def _num(v) -> float:
         raise EvalError("#VALUE!") from None
 
 
+def _text(v) -> str:
+    # as Excel joins text: 10.0 & "x" is "10x", a blank is ""
+    if v is None:
+        return ""
+    if isinstance(v, bool):
+        return "TRUE" if v else "FALSE"
+    if isinstance(v, float) and v.is_integer():
+        return str(int(v))
+    return str(v)
+
+
 def _flat(args) -> list:
     out = []
     for a in args:
@@ -152,7 +163,7 @@ class _Parser:
         while self.peek()[1] == "&":
             self.take()
             right = self.additive()
-            left = f"{'' if left is None else left}{'' if right is None else right}"
+            left = f"{_text(left)}{_text(right)}"
         return left
 
     def additive(self):

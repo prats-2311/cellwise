@@ -11,6 +11,7 @@
 import { exec, buildGraph, runSmells, parseWorkbookBuffer, CREATE_CELLS, CREATE_EDGES } from './engine.js';
 import { loadEmbedder, DIMS } from './embed.js';
 import { untraced } from './parse.js';
+import { preview as recalcPreview } from './recalc.js';
 import { ask as askAI, askChrome, chromeModelState, listModels, structureLM, structureChrome } from './agent.js';
 
 const RELATE_URL = new URL('vendor/relate-wasm/relate.js', import.meta.url).href;
@@ -45,6 +46,7 @@ const SYNTAX = [
 
 const Q = {
   book: 'CREATE (:Workbook {id: $id, title: $title, file: $file, saved: $saved, added: $added})',
+  edgesInto: 'MATCH (a:Cell)-[:FEEDS]->(b:Cell) WHERE b.key IN $keys RETURN a.key AS a, b.key AS b',
   sheets: `UNWIND $rows AS r MATCH (w:Workbook {id: $id})
 CREATE (w)-[:HAS]->(:Sheet {key: r.key, name: r.name, book: $id, idx: r.idx})`,
   cellsOf: `UNWIND $rows AS r MATCH (s:Sheet {key: r.sheet}), (c:Cell {key: r.key})
@@ -237,7 +239,7 @@ async function main() {
     statusPage: root.querySelector('.status-page'),
   };
   const initialScript = new URLSearchParams(location.search).get('map');  // read before any view writes the URL
-  const state = { tab: PAGES.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'overview', answer: null, restoring: true, books: [], active: null, selected: null, smells: [], problems: new Map(), cellMap: new Map(), lit: new Set(), view: 'graph', sheetName: null, untraced: new Map() };
+  const state = { tab: PAGES.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'overview', answer: null, restoring: true, books: [], active: null, selected: null, smells: [], problems: new Map(), cellMap: new Map(), lit: new Set(), view: 'graph', sheetName: null, untraced: new Map(), trial: null };
 
   // ---- the address bar: every view is a URL, so refresh, Back and a shared link all land here ----------
   function scriptNow() {
@@ -245,6 +247,7 @@ async function main() {
     if (state.active) parts.push(`book:${state.active}`);
     if (state.active && state.view === 'sheet') parts.push('view:sheet');
     if (state.selected) parts.push(`select:${addrOf(state.selected)}`);
+    if (state.trial) parts.push(`try:${addrOf(state.trial.key)}=${state.trial.value}`);
     if (state.answer) parts.push(state.answer);
     return parts.join(',');
   }
@@ -1279,6 +1282,7 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
     if (!book) return;
     state.active = id;
     state.selected = null;
+    state.trial = null;
     root.setAttribute('data-view', 'flow');
     const edges = run(Q.flow, { id });
     const keys = [...new Set(edges.flatMap((e) => [e.src, e.dst]))].slice(0, MAX_FLOW_NODES);
@@ -1423,6 +1427,7 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
           isNum ? Number(c.num).toLocaleString('en-US', { maximumFractionDigits: 2 }) : String(c.text ?? ''));
         td.addEventListener('click', () => select(k));
         td.addEventListener('keydown', (e) => { if (e.key === 'Enter') select(k); });
+        if (isNum) td.addEventListener('dblclick', () => editInPlace(td, k));
         tds.push(td);
       }
       body.push(el('tr', {}, tds));
@@ -1435,6 +1440,7 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
     ui.canvas.replaceChildren(el('div', { className: 'sheet-view' }, [tabs,
       el('div', { className: 'sheet-scroll' }, el('table', { className: 'sheet-grid', 'aria-label': `${book.title}, ${state.sheetName}` },
         [el('thead', {}, head), el('tbody', {}, body)]))]));
+    paintTrial();
   }
 
   function zoomTo(how) {  // the flow map: fit it to the window, or step in and out
@@ -1509,6 +1515,7 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
     const book = key.slice(0, key.indexOf('::'));
     if (state.active !== book) showFlow(book);
     state.selected = key;
+    if (state.trial && state.trial.key !== key) { state.trial = null; paintTrial(); }
     const sheetOf = state.cellMap.get(key)?.sheet?.split('::')[1];
     if (state.view === 'sheet' && sheetOf && sheetOf !== state.sheetName) { state.sheetName = sheetOf; renderSheet(); }
     const down = run(Q.down, { key });
@@ -1519,6 +1526,94 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
     showCell(key, { totals: down.filter((r) => r.total).map((r) => r.key), inputs: up.filter((r) => r.input).map((r) => r.key) });
     tab('cell');
     syncUrl(true);
+  }
+
+  // ---- try a value: recompute everything the cell moves, in the page, and keep nothing -------------------
+  const fmtNum = (v) => (typeof v === 'number' ? v.toLocaleString('en-US', { maximumFractionDigits: 2 }) : '');
+  function tryValue(key, value) {
+    if (!Number.isFinite(value)) return;
+    const book = state.books.find((b) => key.startsWith(`${b.id}::`));
+    if (!book) return;
+    if (state.active !== book.id) showFlow(book.id);
+    const down = run(Q.down, { key });
+    const scope = [key, ...down.map((r) => r.key)];
+    const res = recalcPreview({ key, value, scope, edges: run(Q.edgesInto, { keys: scope }), cells: state.cellMap,
+      sheetOf: (k) => state.cellMap.get(k).sheet.split('::')[1], keyOf: (sh, a) => `${book.id}::${sh}!${a}`, sheets: new Set(book.sheets) });
+    const before = (k) => state.cellMap.get(k)?.num ?? null;
+    state.trial = {
+      key, value,
+      cells: new Map(scope.map((k) => [k, { before: before(k), after: res.tainted.has(k) ? null : res.values.get(k) ?? null, tainted: res.tainted.has(k) }])),
+      totals: down.filter((r) => r.total).map((r) => r.key),
+    };
+    state.selected = null;  // so select() keeps this trial and re-renders the panel with it
+    select(key);
+    paintTrial();
+  }
+  function paintTrial() {  // the preview's numbers, on the grid and on the map
+    ui.canvas.querySelectorAll('[data-preview]').forEach((n) => {
+      n.removeAttribute('data-preview');
+      if (n.dataset.was !== undefined) { n.textContent = n.dataset.was; delete n.dataset.was; }
+    });
+    if (!state.trial) return;
+    for (const [k, v] of state.trial.cells) {
+      const edited = k === state.trial.key;
+      const moved = edited || v.tainted || (v.after !== null && v.before !== null && Math.abs(v.after - v.before) > 1e-9);
+      if (!moved) continue;
+      const mark = edited ? 'edited' : v.tainted ? 'unknown' : 'moved';
+      const td = ui.canvas.querySelector(`.sheet-cell[data-key="${CSS.escape(k)}"]`);
+      if (td) {
+        td.dataset.was = td.textContent;
+        td.textContent = v.tainted ? '?' : fmtNum(v.after);
+        td.setAttribute('data-preview', mark);
+        td.title = `${td.title ? `${td.title}\n` : ''}was ${fmtNum(v.before)}`;
+      }
+      ui.canvas.querySelector(`.node[data-key="${CSS.escape(k)}"]`)?.setAttribute('data-preview', mark);
+    }
+  }
+  function editInPlace(td, key) {
+    const input = el('input', { type: 'text', className: 'cell-edit', value: fmtNum(state.cellMap.get(key)?.num), 'aria-label': `Try a value for ${addrOf(key)}` });
+    td.replaceChildren(input);
+    input.focus(); input.select();
+    const done = (commit) => {
+      const v = Number(input.value.replace(/[,\s$]/g, ''));
+      if (commit && Number.isFinite(v)) { tryValue(key, v); syncUrl(true); } else renderCanvas();
+    };
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') done(true); if (e.key === 'Escape') done(false); });
+    input.addEventListener('blur', () => done(false), { once: true });
+  }
+  function trialBox(key) {
+    const form = el('form', { className: 'trial-form' }, [
+      el('label', { text: 'Try a different value' }),
+      el('input', { type: 'text', inputmode: 'decimal', value: state.trial?.key === key ? fmtNum(state.trial.value) : '', placeholder: fmtNum(state.cellMap.get(key)?.num) || 'a number', 'aria-label': 'A value to try' }),
+      el('button', { type: 'submit', className: 'btn btn-quiet', text: 'Preview' }),
+    ]);
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const v = Number(form.querySelector('input').value.replace(/[,\s$]/g, ''));
+      if (Number.isFinite(v) && form.querySelector('input').value.trim()) { tryValue(key, v); syncUrl(true); }
+    });
+    const box = el('div', { className: 'rel-block trial-block' }, [form]);
+    const t = state.trial?.key === key ? state.trial : null;
+    if (!t) { box.append(el('p', { className: 'pane-small', text: 'Shows every total it would move, recomputed here. Nothing is saved. In the sheet, double-click a number to do the same.' })); return box; }
+    const locked = run(Q.decision, { key })[0];
+    const rows = t.totals.map((k) => {
+      const v = t.cells.get(k);
+      const delta = v.after !== null && v.before !== null ? v.after - v.before : null;
+      return el('li', {}, [el('b', { text: `${addrOf(k)} ` }), `${clip(itemName(state.cellMap.get(k)) || '', 34)} `,
+        el('span', { className: 'trial-move', text: v.tainted ? `${fmtNum(v.before)} → not recomputed (a function the page can't compute)`
+          : `${fmtNum(v.before)} → ${fmtNum(v.after)}${delta ? ` (${delta > 0 ? '+' : '−'}${fmtNum(Math.abs(delta))})` : ' (no change)'}` })]);
+    });
+    box.append(
+      el('p', { className: 'trial-banner' }, [el('b', { text: 'Preview only: nothing is saved. ' }),
+        locked ? `This number is locked ("${locked.note}"); an agent writing this change would be refused.` : 'An agent using Cellwise asks before it writes a change like this.']),
+      t.totals.length ? el('ul', { className: 'trial-totals' }, rows)
+        : el('p', { text: 'No total moves: nothing reads this cell, so a change here changes no result.' }),
+      ...(coverageWarning(key) ? [el('p', { className: 'pane-small', text: coverageWarning(key) })] : []),
+    );
+    const clear = el('button', { type: 'button', className: 'link-btn', text: 'Clear the preview' });
+    clear.addEventListener('click', () => { state.trial = null; paintTrial(); state.selected = null; select(key); });
+    box.append(clear);
+    return box;
   }
 
   // Where the graph can't see: this cell's own formula, or any formula in its file Cellwise can't trace.
@@ -1587,6 +1682,7 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
         el('h4', { text: `Rests on ${rel.inputs.length} input${rel.inputs.length > 1 ? 's' : ''}` }),
         inputLinks(rel.inputs),
       ]) : null,
+      trialBox(key),
       coverageNote(key),
       probs.length ? el('div', { className: 'rel-block problems-block' }, [el('h4', { text: 'Problems' }),
         ...probs.map((p) => el('p', {}, [el('b', { text: `${p.title}. ` }), p.detail]))]) : null,
@@ -1945,7 +2041,7 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
   async function applyScript(script) {
     state.restoring = true;
     try {
-      for (const step of (script || '').split(/,(?=(?:book|view|select|lock|ask|pair|cypher|search|add|ai):)/).filter(Boolean)) {
+      for (const step of (script || '').split(/,(?=(?:book|view|select|try|lock|ask|pair|cypher|search|add|ai):)/).filter(Boolean)) {
         const i = step.indexOf(':');
         const verb = step.slice(0, i), arg = step.slice(i + 1);
         const inActive = (addr) => [...state.cellMap.keys()].find((k) => k.startsWith(`${state.active}::`) && addrOf(k) === addr);
@@ -1957,6 +2053,7 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
         else if (verb === 'ask' && arg === 'alike') { await searchReady; ask(arg); }
         else if (verb === 'book') showFlow(arg);
         else if (verb === 'view') setView(arg);
+        else if (verb === 'try' && inActive(arg.split('=')[0])) tryValue(inActive(arg.split('=')[0]), Number(arg.split('=')[1]));
         else if (verb === 'select' && inActive(arg)) select(inActive(arg));
         else if (verb === 'lock' && inActive(arg)) lock(inActive(arg));
         else if (verb === 'ask') ask(arg);

@@ -1284,3 +1284,15 @@ body.graph-app[data-ai-open] .map-side { display: none; }
 .sheet-cell[data-untraced="true"] { outline: 1px dashed #c8a24a; outline-offset: -2px; }
 .coverage-block { border-left: 3px solid #c8a24a; padding-left: 10px; }
 .coverage-block p { font-size: 13px; }
+.trial-form { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.trial-form label { width: 100%; font-weight: 600; font-size: 14px; }
+.trial-form input { flex: 1; min-width: 120px; font: inherit; padding: 5px 8px; border: 1px solid var(--border-strong); border-radius: 4px; }
+.trial-banner { font-size: 13px; background: #fff6df; border-left: 3px solid #c8a24a; padding: 6px 10px; margin: 8px 0; }
+.trial-totals { list-style: none; padding: 0; margin: 6px 0; font-size: 13px; }
+.trial-totals li { padding: 4px 0; border-bottom: 1px solid var(--border); }
+.trial-move { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sheet-cell[data-preview="edited"] { background: #ffe9a8; font-weight: 600; }
+.sheet-cell[data-preview="moved"] { background: #fff3c9; font-weight: 600; }
+.sheet-cell[data-preview="unknown"] { background: #f3e1e1; }
+.flow-svg .node[data-preview="edited"] rect, .flow-svg .node[data-preview="moved"] rect { stroke: #e0b04a; stroke-width: 2.5; }
+.cell-edit { width: 100%; font: inherit; font-size: 12px; text-align: right; border: 1px solid #1f7a45; padding: 0 4px; }

@@ -253,6 +253,25 @@ def test_each_file_shows_when_it_was_last_saved_and_the_newer_copy_is_named(serv
 
 
 @needs_browser
+def test_trying_a_value_in_the_sheet_recomputes_what_it_moves_and_keeps_nothing(server, tmp_path):
+    import re
+    dom = map_dom(server, tmp_path, "book:sun-devil,view:sheet,try:L17=2000000")
+    cell = lambda a: re.search(rf'<td[^>]*data-addr="{a}"[^>]*>.*?</td>', dom, re.S).group(0)
+    assert "2,000,000" in cell("L17") and 'data-preview="edited"' in cell("L17")
+    assert "127,765,104" in cell("L24") and 'data-preview="moved"' in cell("L24")  # 126,765,104 + 1,000,000
+    assert "739,298,976" in cell("L46")  # the same figure `cellwise simulate` gives
+    assert "738,298,976 → 739,298,976" in dom and "Preview only: nothing is saved" in dom
+    plain = map_dom(server, tmp_path, "book:sun-devil,view:sheet")
+    assert "data-preview" not in plain  # a fresh load holds no trace of the preview
+
+
+@needs_browser
+def test_trying_the_left_out_line_moves_no_total(server, tmp_path):
+    dom = map_dom(server, tmp_path, "book:sun-devil,view:sheet,try:L22=9000000")
+    assert "No total moves" in dom
+
+
+@needs_browser
 def test_the_two_copies_of_one_estimate_are_compared_by_line_item_not_address(server, tmp_path):
     t = answer(map_dom(server, tmp_path, "ask:versions"))
     assert "P20" in t and "R20" in t  # the same line item, moved one column over
