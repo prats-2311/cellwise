@@ -67,9 +67,9 @@ If one shot goes wrong, re-shoot only that shot from its **Start URL** and splic
 - **Start URL:** `http://127.0.0.1:8765/graph.html?map=book:sun-devil,select:L46`
 - **Do:**
   1. Click **L24, Total San Juan Expansion** (126.8M, middle-right column). The panel shows **Problems › Range that stops short: "=SUM(L15:L21) reads L15:L21, but L22 next to it holds a number no formula reads"**.
-  2. Click **Sheet** (top, next to Graph). Scroll so rows 14–24 of column L are visible: L15–L21 are lit, **L22 = 5,000,000 sits just below and isn't**, and L24 has a red corner.
+  2. Click **Sheet** (top, next to Graph). Scroll so rows 14–24 of column L are visible: L15–L21 are lit, **L22 = 5,000,000 sits just below and isn't**, and L24 has a red corner. Click **L21** (Standing Rock): its path lights through L24. Then click **L22** (Gallup): nothing lights, and the panel says **"Feeds no other cell"**.
   3. **Double-click L22**, type `9000000`, press **Enter**. The panel says **"No total moves: nothing reads this cell…"**.
-- **Say:** "And it checks the sheet. This total stops one row short: it leaves out Gallup, a five-million-dollar line, while the other totals on this row include it. Change it, and nothing moves. The same kind of mistake as Reinhart–Rogoff, in a real estimate."
+- **Say:** "And it checks the sheet. This total stops one row short. The line above feeds the total. Gallup feeds nothing: five million dollars no total counts. Change it, and nothing moves. The same kind of mistake as Reinhart–Rogoff, in a real estimate."
 - **Optional contrast** (only if time allows): double-click **L21**, type `5000000`, press Enter. The panel lists L46 going from 738,298,976 to 743,298,976 (+5,000,000).
 
 ### Shot 6 · 0:48–0:58 · two copies: what changed, which is newer
@@ -113,7 +113,7 @@ About 290 words, roughly 1:55. If a take runs long, cut in this order:
 **Never cut** shot 5 or the cost sentence in shot 8.
 
 ## E. Honesty checks before export
-- **Shot 5:** say "leaves out" or "misses", never "Enron's error". We know only that the range stops short and the same row's other totals include it.
+- **Shot 5:** say "leaves out" or "misses", never "Enron's error". We know only that the range stops short and that no formula reads L22 (the same row's other totals, G24 and R24, run through row 23).
 - **Reinhart–Rogoff:** say "the same kind of mistake", never "Cellwise would have prevented it".
 - **Shot 7:** the answer must be that take's real one; don't edit its text. Don't say Gemma is as good as Qwen.
 - **Shot 8:** "an unedited run", not "live". The figures on screen are the pre-registered run's.
