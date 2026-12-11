@@ -640,8 +640,9 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
     return out;
   }
 
-  // Exact figures for the answer, straight from the last tool that returned data (never from the model's text)
-  const DATA_TOOLS = ['compare_files', 'shared_line_items', 'what_feeds', 'what_it_moves', 'biggest_totals', 'search_line_items', 'read_cypher'];
+  // Exact figures for the answer, straight from a tool's result (never from the model's text). Most specific first:
+  // a model that compares the copies and then looks at the biggest totals answered from the comparison.
+  const DATA_TOOLS = ['compare_files', 'shared_line_items', 'what_feeds', 'what_it_moves', 'search_line_items', 'read_cypher', 'biggest_totals'];
   function evidence(step) {
     if (!step) return null;
     const r = step.result || {};
@@ -831,13 +832,16 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
     scroll.scrollTop = scroll.scrollHeight;
     let n = 0;
     const lit = [];
-    let lastData = null;
+    let lastData = null, bestData = null;
     const stepLog = [];
     ai.lastShown = '';
     const onStep = (s) => {
       n += 1;
       stepLog.push({ tool: s.tool, label: s.label, args: s.args, result: s.result });
-      if (DATA_TOOLS.includes(s.tool) && !s.result?.error && Object.keys(s.result || {}).some((k) => k !== 'note')) lastData = s;  // a repeat's note is not data
+      if (DATA_TOOLS.includes(s.tool) && !s.result?.error && Object.keys(s.result || {}).some((k) => k !== 'note')) {  // a repeat's note is not data
+        lastData = s;
+        if (!bestData || DATA_TOOLS.indexOf(s.tool) <= DATA_TOOLS.indexOf(bestData.tool)) bestData = s;
+      }
       if (s.tool === 'show_on_map') lit.push(...asList(s.args?.cells).map((k) => resolveCell(k)).filter(Boolean));
       const meta = s.result?.error ? 'retried' : s.result?.total !== undefined ? `${s.result.total} row${s.result.total === 1 ? '' : 's'}`
         : s.result?.rows ? `${s.result.rows.length} found` : s.result?.shown !== undefined ? `${s.result.shown} lit` : '';
@@ -874,7 +878,7 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
           box.append(b);
         }
         turn.append(box);
-        const ev0 = evidence(lastData);
+        const ev0 = evidence(bestData);
         if (ev0) turn.append(ev0);
         turn.setAttribute('data-state', 'stopped');
         scroll.scrollTop = scroll.scrollHeight;
@@ -894,10 +898,10 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
       const refs = [];
       const named = [];
       richText(answer || '', named);  // the cells the model's own answer names
-      const fromTools = JSON.stringify(lastData?.result || {}).match(/[\w.-]+::[^"!]*![A-Z]{1,3}\d+/g) || [];
+      const fromTools = JSON.stringify([bestData?.result, lastData?.result]).match(/[\w.-]+::[^"!]*![A-Z]{1,3}\d+/g) || [];
       const allowed = new Set([...named, ...lit, ...fromTools.filter((k) => state.cellMap.has(k))]);
       turn.append(el('div', { className: `ai-answer${sa ? ' structured' : ''}` }, sa ? structuredAnswer(sa, refs, allowed) : richText(answer || '(no answer)', refs)));
-      const ev = evidence(lastData);
+      const ev = evidence(bestData);
       if (ev) turn.append(ev);
       if (!lit.length && refs.length) { lit.push(...refs); showHits([...new Set(refs)]); }  // it named cells but didn't light them
       const uniq = [...new Set(lit)];

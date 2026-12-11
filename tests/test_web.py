@@ -485,6 +485,9 @@ class ScriptedModel(http.server.BaseHTTPRequestHandler):
             else:
                 tool_results = [m["content"] for m in body["messages"] if m["role"] == "tool"]
                 msg = {"role": "assistant", "content": "6 changes." if "already have this result" in tool_results[-1] and '"changes"' in tool_results[0] else "broken"}
+        elif "wander" in asked:  # the comparison the question needs, then an unrelated call, then the answer
+            msg = (call("compare_files", {"file_a": "el-paso-a", "file_b": "el-paso-b"}) if done == 0
+                   else call("biggest_totals", {}) if done == 1 else {"role": "assistant", "content": "Six lines changed."})
         elif "never answer" in asked:
             msg = call("biggest_totals", {}) if body.get("tools") else {"role": "assistant", "content": ""}
         elif "follow-up" in asked:
@@ -626,6 +629,13 @@ def test_loose_file_names_resolve_and_a_repeated_call_is_told_to_answer(ai_serve
             " headline: document.querySelector('.ans-headline')?.innerText}))(document.querySelector('#map'))")
     out = json.loads(poll(ai_server, "ai:Please loop on the comparison", expr, tmp_path / "p"))
     assert out["headline"] == "6 changes." and len(out["steps"]) == 2 and not any("retried" in s for s in out["steps"])
+
+
+@needs_node
+def test_the_exact_figures_come_from_the_call_that_answers_the_question_not_the_last_one(ai_server, tmp_path):
+    expr = ("(m => m.dataset.aiTurns === '1' && document.querySelector('.ans-evidence summary')?.innerText)(document.querySelector('#map'))")
+    out = poll(ai_server, "ai:Compare the two El Paso copies, then wander off", expr, tmp_path / "p")
+    assert "changes between" in out and "by how many inputs" not in out  # the comparison, not the biggest totals it called after
 
 
 @needs_node
