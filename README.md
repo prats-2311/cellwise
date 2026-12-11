@@ -8,6 +8,7 @@
 
 Cellwise turns workbooks into a [Relate by Neo4j](https://relatedb.ai) graph of cells and the formulas that link them. A person, or a local AI, can then ask what an edit moves before making it, find mistakes already in the sheet, and lock a figure with a reason. The lock is in the graph, so a write that would overwrite it is refused. Everything runs on your machine: no upload, no account, no API key.
 
+- **Demo video (2 min):** [youtu.be/Kk12OJzUF18](https://youtu.be/Kk12OJzUF18)
 - **Five-minute check for judges:** [JUDGES.md](JUDGES.md), every claim with the command or file that shows it.
 - **Built for:** the [Relate by Neo4j Hackathon](https://relate.devpost.com/), in Relate's directory mode with the JSON codec (`data/el-paso/`).
 
