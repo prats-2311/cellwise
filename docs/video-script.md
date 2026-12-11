@@ -64,7 +64,15 @@ If one shot goes wrong, re-shoot only that shot from its **Start URL** and splic
   3. Click the far-right box **L46, Total Project Incl. Int., O/…** (738.3M). Its chain lights up green, and the panel says **Rests on 44 inputs**.
 - **Say:** "Four real Enron estimates, eight hundred cells, one Relate graph, built inside the browser tab. Click the total, and Relate walks every path into it: forty-four inputs."
 
-### Shot 5 · 0:31–0:48 · the $5M line (the key shot)
+### Shot 4b · 0:31–0:37 · the graph underneath: schema and Cypher
+- **Start:** straight on from Shot 4.
+- **Do:**
+  1. Click the **Schema** tab. Hold about 2 s on Workbook → Sheet → Cell → Item, with **FEEDS 503** and **IS 414**.
+  2. Click the **Query editor** tab, then the example **"Which totals rest on the most inputs?"**. Relate runs it and the rows appear. Hold about 2 s.
+  3. Click **Overview** to go back.
+- **Say:** "Underneath, it's one Relate graph: workbooks, sheets, cells, and what feeds what. Ask it in Cypher, right in the tab."
+
+### Shot 5 · 0:37–0:54 · the $5M line (the key shot)
 - **Start URL:** `http://127.0.0.1:8765/graph.html?map=book:sun-devil,select:L46`
 - **Do:**
   1. Click **L24, Total San Juan Expansion** (126.8M, middle-right column). The panel shows **Problems › Range that stops short: "=SUM(L15:L21) reads L15:L21, but L22 next to it holds a number no formula reads"**.
@@ -73,12 +81,12 @@ If one shot goes wrong, re-shoot only that shot from its **Start URL** and splic
 - **Say:** "And it checks the sheet. This total stops one row short. The line above feeds the total. Gallup feeds nothing: five million dollars no total counts. Change it, and nothing moves. The same kind of mistake as Reinhart–Rogoff, in a real estimate."
 - **Optional contrast** (only if time allows): double-click **L21**, type `5000000`, press Enter. The panel lists L46 going from 738,298,976 to 743,298,976 (+5,000,000). **Say:** "Put the same five million one row up, and the project total moves by exactly five million." Then click **Clear the preview**.
 
-### Shot 6 · 0:48–0:58 · two copies: what changed, which is newer
+### Shot 6 · 0:54–1:04 · two copies: what changed, which is newer
 - **Start URL:** `http://127.0.0.1:8765/graph.html`
 - **Do:** right panel → **Ask** tab → click **"What changed between the two copies of the El Paso estimate?"**. The answer opens with **"El Paso Window Rock, copy B was saved last, on 12 Feb 2002 (copy A: 12 Dec 2001)…"**, then the changed lines.
 - **Say:** "Two copies of one estimate, from two mailboxes. Relate matches them line by line, even where a column moved, finds the six changes, and says which copy was saved last."
 
-### Shot 7 · 0:58–1:18 · a local AI
+### Shot 7 · 1:04–1:24 · a local AI
 - **Start URL:** `http://127.0.0.1:8765/graph.html`
 - **Do:**
   1. Click the **Wi-Fi icon** in the macOS menu bar (top right): it shows **Wi-Fi: Off**. Hold about 1 s, then Esc. (If Chrome is full screen, exit it with Cmd+Ctrl+F first, or move the pointer to the top edge so the menu bar slides down.)
@@ -89,12 +97,12 @@ If one shot goes wrong, re-shoot only that shot from its **Start URL** and splic
 - **Say:** "Wi-Fi is off. Ask a model on this laptop: Qwen in LM Studio, or Gemma built into Chrome. It answers only by querying the graph, read-only. You see every step and the exact figures. Nothing leaves the machine."
 - **Edit:** the model takes 10–40 s. Cut or speed up the wait, but keep the real steps and the real answer.
 
-### Shot 8 · 1:18–1:44 · the proof
+### Shot 8 · 1:24–1:44 · the proof
 - **Start URL:** `http://127.0.0.1:8765/`
 - **Do:**
   1. Click **Watch a real AI run**. The page scrolls to "Now a real model, on a real sheet" and plays, about 6 s. The left lane ends **Overwritten**; the right lane ends **Blocked by the team's decision**.
   2. Scroll to **Not one lucky run**: **24 of 24** against **0 of 24**.
-- **Say:** "This is an unedited run from the eval. Same model, same request: change a figure finance had agreed. Without Cellwise, it overwrote the formula. With Cellwise, the person's decision is in the graph, so the write is refused and it asks. Eight protected cells, three runs each: twenty-four overwrites without, none with. The cost is that it asks first, so it makes fewer edits on its own."
+- **Say:** "An unedited run from the eval: change a figure finance had agreed. Without Cellwise, it overwrote the formula. With Cellwise, the person's decision is in the graph, so the write is refused and it asks. Twenty-four overwrites without, none with. The cost: it asks first, so it makes fewer edits on its own." (The card on screen shows the eight cells × three runs, so the line doesn't need to say it.)
 
 ### Shot 9 · 1:44–1:55 · run it yourself
 - **Do:** turn **Wi-Fi back on** (clone and install need it). Terminal 2:
