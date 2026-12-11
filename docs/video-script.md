@@ -25,7 +25,7 @@ version: 4
 5. **Do Not Disturb on** (macOS Focus).
 6. **Warm the AI once:** graph page → **Ask your local AI** → pick **Qwen 3.6** → ask anything → press **New**.
 7. **Recorder:** Cmd+Shift+5 → Record Selected Portion, with the microphone on in Options. OBS also works. For Shot 7, the recorded area must include the right end of the macOS menu bar (or use Record Entire Screen for that shot), so the Wi-Fi menu is in frame.
-8. **Wi-Fi off** for Shots 1–8, after step 6. Then check once, offline: hard-reload the graph page, run the El Paso comparison from the Ask tab, ask Qwen anything, and pick Gemma once to see it's ready (no download starting). Turn Wi-Fi back on only for Shot 9.
+8. **Wi-Fi off** for Shots 1–8, after step 6. Then check once, offline: hard-reload the graph page, run the El Paso comparison from the Ask tab, ask Qwen anything, and pick Gemma once to see it's ready (no download starting). Turn it back on for Shot 9 if you show the GitHub page (an end card needs none).
 
 **Check before take 1:** the status line under the file cards says **809 cells** (if it says 937, the page is stale: hard-reload).
 **Then:** `http://127.0.0.1:8765/graph.html?map=book:sun-devil,select:L24`. The panel should show **Problems › Range that stops short**, and the left rail shouldn't say "storage locked". If the check is missing, hard-reload (Cmd+Shift+R).
@@ -105,21 +105,17 @@ If one shot goes wrong, re-shoot only that shot from its **Start URL** and splic
   3. Scroll to **Not one lucky run**: **24 of 24** against **0 of 24**.
 - **Say:** "An unedited run from the eval: change a figure finance had agreed. Without Cellwise, it overwrote the formula. With Cellwise, the person's decision is in the graph, so the write is refused and it asks. Twenty-four overwrites without, none with. The cost: it asks first, so it makes fewer edits on its own." (The card on screen shows the eight cells × three runs, so the line doesn't need to say it.)
 
-### Shot 9 · 1:44–1:55 · run it yourself
-- **Do:** turn **Wi-Fi back on** (clone and install need it). Terminal 2:
-  `git clone https://github.com/prats-2311/cellwise && cd cellwise`
-  `make install && .venv/bin/cellwise web`
-  Then the repo URL as text, on an end card you make yourself or the GitHub page.
-- **Say:** "Clone it, one command, no API key, and it works offline. Cellwise, on Relate."
+### Shot 9 · 1:44–1:47 · where the code is
+- **Do:** Wi-Fi can come back on. Show **github.com/prats-2311/cellwise** (the README top and the green CI badge), or an end card you make yourself with the repo URL and "Cellwise · built on Relate". Hold 2–3 s. No terminal: installing is covered by the README's "Setup and run", and the rest of the video already shows it running.
+- **Say:** "It's all on GitHub: no API key, and it runs offline. Cellwise, on Relate."
 
 ---
 
 ## D. Timing
-About 290 words, roughly 1:55. If a take runs long, cut in this order:
+About 270 words, roughly 1:50. If the edit runs long, first trim every silent pause to about 0.3 s and cut or speed up the AI's wait in Shot 7; then cut in this order:
 1. Shot 7: skip the Gemma pause (−2 s).
 2. Shot 6: shorten to "Two copies: six changes, and which was saved last." (−4 s)
 3. Shot 2: drop "And now AI is the one editing it." (−2 s)
-4. Shot 9: show only the URL card (−5 s).
 
 **Never cut** shot 5 or the cost sentence in shot 8.
 

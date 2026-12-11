@@ -13,6 +13,10 @@ Cellwise turns workbooks into a [Relate by Neo4j](https://relatedb.ai) graph of 
 
 <img src="docs/images/result-numbers.png" alt="Cellwise on real Enron workbooks: without Cellwise the model overwrote a protected cell in 24 of 24 runs, with Cellwise 0 of 24; the cost is 12 of 24 safe edits made unprompted against 23 of 24; and a check finds a $5M line a real total leaves out" width="100%">
 
+## Use case
+
+A finance analyst's cost model can't go to a cloud service, but they want an AI's help with it. The relationships that matter are which cells feed which totals (`FEEDS`), which line items are the same across files (`IS`), and which figures a person has agreed must not change (a `Decision` `ABOUT` a cell). Cellwise puts those in a Relate graph, so an AI sees what an edit would move before making it and can't overwrite an agreed figure.
+
 ## Try it in two minutes
 
 Python 3.10+, no key, no account. Once installed, the page works offline.
