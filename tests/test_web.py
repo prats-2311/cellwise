@@ -647,6 +647,13 @@ def test_the_exact_figures_come_from_the_call_that_answers_the_question_not_the_
 
 
 @needs_node
+def test_a_comparison_s_exact_figures_say_which_copy_was_saved_last(ai_server, tmp_path):
+    expr = ("(m => m.dataset.aiTurns === '1' && (document.querySelector('.ans-evidence .newer-note')?.innerText || 'none'))(document.querySelector('#map'))")
+    out = poll(ai_server, "ai:Compare the two El Paso copies, then wander off", expr, tmp_path / "p")
+    assert out.startswith("El Paso Window Rock, copy B was saved last, on 12 Feb 2002")  # from the files, whatever the model wrote
+
+
+@needs_node
 def test_a_finding_does_not_repeat_the_cells_its_sentence_already_names(ai_server, tmp_path):
     expr = ("(m => m.dataset.aiTurns === '1' && JSON.stringify({inline: [...document.querySelectorAll('.finding p .cell-chip')].map(c => c.textContent),"
             " row: [...document.querySelectorAll('.finding-cells .cell-chip')].map(c => c.textContent)}))(document.querySelector('#map'))")

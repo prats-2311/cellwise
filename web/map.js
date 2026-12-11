@@ -682,7 +682,9 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
     const show = 8;
     const table = el('table', { className: 'ev-table' }, [el('thead', {}, el('tr', {}, head.map((h) => el('th', { text: h })))),
       el('tbody', {}, rows.map((cells, i) => el('tr', i >= show ? { hidden: '' } : {}, cells.map((c) => el('td', {}, c)))))]);
+    const newer = step.tool === 'compare_files' && r.which_is_newer;  // which copy is later, from the files' own properties
     const box = el('details', { className: 'ans-evidence', open: '' }, [el('summary', {}, [el('b', { text: 'Exact figures from the graph' }), el('span', { text: ` · ${title}` })]),
+      ...(newer ? [el('p', { className: 'answer-note newer-note', text: newer })] : []),
       el('div', { className: 'ev-scroll' }, table)]);
     if (rows.length > show) {
       const more = el('button', { type: 'button', className: 'ai-act', text: `Show all ${rows.length}` });
