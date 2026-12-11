@@ -173,6 +173,8 @@ def test_the_schema_tab_draws_every_kind_of_node_live_from_relate(server, tmp_pa
     for label in ("Workbook", "Sheet", "Cell", "Item"):
         assert f'data-label="{label}"' in dom, label
     assert "FEEDS 503" in dom and "(:Cell)-[:FEEDS]-&gt;(:Cell)" in dom  # the link, and the detail panel for Cell
+    # the node count includes the empty cells ranges read, so it says how it squares with the 809 cells on the page
+    assert "937 in the graph: 809 hold a value; 128 are empty cells a range reads" in dom
 
 
 @needs_browser

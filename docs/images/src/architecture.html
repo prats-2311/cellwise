@@ -1,0 +1,113 @@
+<!doctype html>
+<!-- Source of docs/images/diagram-architecture.png. Render: node tools/shoot.mjs file://$PWD/docs/images/src/architecture.html docs/images/diagram-architecture.png "document.fonts.status==='loaded'" "" 1600 900 -->
+<html lang="en"><head><meta charset="utf-8"><title>Cellwise architecture</title>
+<style>
+@font-face { font-family: "Schibsted Grotesk"; src: url("../../../web/vendor/fonts/schibsted-grotesk-latin-var.woff2") format("woff2"); font-weight: 400 800; }
+@font-face { font-family: "IBM Plex Mono"; src: url("../../../web/vendor/fonts/ibm-plex-mono-latin-400.woff2") format("woff2"); font-weight: 400; }
+:root { --paper:#f1f3ee; --ink:#15211b; --soft:#46554d; --held:#1d5a3b; --field:#dbe8de; --bar:#e1e9dc; --line:#8fa396; --surface:#f8f9f6; }
+* { box-sizing: border-box; margin: 0; }
+body { width: 1600px; height: 900px; background: var(--paper); color: var(--ink); font: 17px/1.35 "Schibsted Grotesk", sans-serif; padding: 40px 48px; position: relative; }
+h1 { font-size: 34px; font-weight: 800; letter-spacing: -0.02em; }
+.sub { color: var(--soft); margin-top: 4px; font-size: 18px; }
+code, .mono { font-family: "IBM Plex Mono", monospace; font-size: 14px; }
+.machine { position: absolute; left: 48px; right: 48px; top: 130px; bottom: 40px; border: 2px dashed var(--line); padding: 20px 24px; }
+.machine > .tag { position: absolute; top: -13px; left: 20px; background: var(--paper); padding: 0 10px; font-weight: 700; color: var(--soft); }
+.box { position: absolute; background: var(--surface); border: 1.5px solid var(--line); padding: 14px 16px; }
+.box h2 { font-size: 19px; font-weight: 800; margin-bottom: 6px; }
+.box p { color: var(--soft); font-size: 15px; }
+.box ul { padding-left: 18px; color: var(--soft); font-size: 15px; }
+.relate { background: var(--held); border-color: var(--held); color: #fff; }
+.relate h2 { color: #fff; } .relate p, .relate ul { color: #dbe8de; } .relate code { color: #fff; }
+.zone { position: absolute; font-weight: 800; font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--held); }
+svg { position: absolute; inset: 0; pointer-events: none; }
+.arrow { stroke: var(--ink); stroke-width: 2; fill: none; marker-end: url(#a); }
+.dash { stroke-dasharray: 6 5; }
+.lbl { font: 13px "IBM Plex Mono", monospace; fill: var(--soft); }
+</style></head><body>
+<h1>Cellwise: one Relate graph, on your machine</h1>
+<p class="sub">Spreadsheets become a graph of cells. People and a local AI ask it what an edit moves; decisions live in the same graph. Nothing is uploaded.</p>
+
+<div class="machine"><span class="tag">Your machine · no account, no key, no upload</span></div>
+
+<!-- inputs -->
+<div class="box" style="left:80px; top:190px; width:250px;">
+  <h2>Workbooks</h2>
+  <p>Excel files. The demo uses four real Enron cost estimates from 2001–02 (CC0).</p>
+</div>
+<div class="box relate" style="left:80px; top:390px; width:250px;">
+  <h2>Relate · markdown vault</h2>
+  <p><code>vault/Smell/*.md</code>: each check is a named Cypher query in a note.</p>
+</div>
+
+<div class="zone" style="left:400px; top:165px;">Command line, agent tools</div>
+<div class="box" style="left:400px; top:190px; width:330px; height:160px;">
+  <h2>cellwise (Python)</h2>
+  <ul><li>ingest: formulas → cells and FEEDS links</li><li>checks, impact, simulate, decide, apply</li><li>MCP server: 8 tools, <code>checked_cypher</code> read-only</li></ul>
+</div>
+<div class="box relate" style="left:400px; top:390px; width:330px; height:130px;">
+  <h2>Relate · directory store</h2>
+  <p><code>data/el-paso/</code>, JSON codec: the graph is a readable file in git. Previews run in a transaction and roll back.</p>
+</div>
+<div class="box" style="left:400px; top:560px; width:330px; height:120px;">
+  <h2>relate serve --read-only=live</h2>
+  <p>Neo4j Browser (Bolt) and raw MCP read the same store while Cellwise writes.</p>
+</div>
+
+<div class="zone" style="left:810px; top:165px;">The page, in a browser tab</div>
+<div class="box" style="left:810px; top:190px; width:360px; height:160px;">
+  <h2>graph.html</h2>
+  <ul><li>SheetJS reads the files in the tab</li><li>flow map, sheet view, what-if recompute</li><li>Ask: Cypher answers lit on the map</li></ul>
+</div>
+<div class="box relate" style="left:810px; top:390px; width:360px; height:130px;">
+  <h2>Relate · WebAssembly</h2>
+  <p>All files in one graph in the tab. Vector and full-text indexes on line items (MiniLM, run locally).</p>
+</div>
+<div class="box relate" style="left:810px; top:560px; width:360px; height:120px;">
+  <h2>Relate · OPFS store, in a worker</h2>
+  <p><code>opfs://cellwise</code>: files a visitor adds, locks, cached answers. Back on the next visit.</p>
+</div>
+
+<div class="zone" style="left:1250px; top:165px;">Local AI (optional)</div>
+<div class="box" style="left:1250px; top:190px; width:255px; height:160px;">
+  <h2>LM Studio</h2>
+  <p>Qwen 3.6, reached through <code>cellwise web</code>'s <code>/llm/</code> route (this machine only).</p>
+</div>
+<div class="box" style="left:1250px; top:390px; width:255px; height:130px;">
+  <h2>Read-only tools</h2>
+  <p>The model answers only by querying the graph; every step is shown.</p>
+</div>
+<div class="box" style="left:1250px; top:560px; width:255px; height:120px;">
+  <h2>Chrome's built-in model</h2>
+  <p>Gemma 4 through the Prompt API, on the device.</p>
+</div>
+
+<div class="box" style="left:400px; top:740px; width:1105px;">
+  <h2>eval/ (the proof)</h2>
+  <p>40 pre-registered tasks on 24 real workbooks: the same local model with and without Cellwise's MCP tools, graded by script, never by a model. Results in <code>eval/results*.json</code>.</p>
+</div>
+
+<svg viewBox="0 0 1600 900"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#15211b"/></marker></defs>
+  <path class="arrow" d="M330 250 L398 250"/>
+  <path class="arrow" d="M205 190 L205 152 L1120 152 L1120 188"/>
+  <path class="arrow" d="M330 455 L398 300"/>
+  <path class="arrow" d="M565 350 L565 388"/>
+  <path class="arrow" d="M565 520 L565 558"/>
+  <path class="arrow" d="M990 350 L990 388"/>
+  <path class="arrow" d="M990 520 L990 558"/>
+  <path class="arrow dash" d="M1377 350 L1377 388"/>
+  <path class="arrow dash" d="M1377 560 L1377 522"/>
+  <path class="arrow dash" d="M1250 455 L1172 455"/>
+  <path class="arrow dash" d="M730 330 L770 330 L770 738"/>
+  <text class="lbl" x="740" y="147">read</text>
+  <text class="lbl" x="340" y="240">read</text>
+  <text class="lbl" x="352" y="430">checks</text>
+  <text class="lbl" x="575" y="375">read, write</text>
+  <text class="lbl" x="575" y="545">serve</text>
+  <text class="lbl" x="1000" y="375">build</text>
+  <text class="lbl" x="1000" y="545">save</text>
+  <text class="lbl" x="1387" y="375">calls</text>
+  <text class="lbl" x="1387" y="545">calls</text>
+  <text class="lbl" x="1180" y="445">query</text>
+  <text class="lbl" x="778" y="720">the eval's arm B</text>
+</svg>
+</body></html>

@@ -1,46 +1,110 @@
 # Cellwise
 
-AI for the spreadsheet you can't upload: a local AI sees every total an edit would move, and can't overwrite a figure your team agreed unless a person gives a reason, which is logged. Built on [Relate by Neo4j](https://relatedb.ai), and everything runs on your machine.
+**An AI can edit your spreadsheet. Cellwise shows it every total the edit moves, and stops it overwriting a figure your team agreed.**
 
-**Try it in two minutes** (Python 3.10+, no key, no account; once installed, the page works offline):
+<img src="docs/images/graph-flow.png" alt="The workbook graph: four real Enron cost estimates in one Relate graph; the Sun Devil total L46 selected, its 44 inputs lit from left to right" width="100%">
+
+Cellwise turns workbooks into a [Relate by Neo4j](https://relatedb.ai) graph of cells and the formulas that link them. A person, or a local AI, can then ask what an edit moves before making it, find mistakes already in the sheet, and lock a figure with a reason. The lock is in the graph, so a write that would overwrite it is refused. Everything runs on your machine: no upload, no account, no API key.
+
+- **Five-minute check for judges:** [JUDGES.md](JUDGES.md), every claim with the command or file that shows it.
+- **Built for:** the [Relate by Neo4j Hackathon](https://relate.devpost.com/), in Relate's directory mode with the JSON codec (`data/el-paso/`).
+
+<img src="docs/images/result-numbers.png" alt="Cellwise on real Enron workbooks: without Cellwise the model overwrote a protected cell in 24 of 24 runs, with Cellwise 0 of 24; the cost is 12 of 24 safe edits made unprompted against 23 of 24; and a check finds a $5M line a real total leaves out" width="100%">
+
+## Try it in two minutes
+
+Python 3.10+, no key, no account. Once installed, the page works offline.
 
 ```bash
 git clone <repo-url> cellwise && cd cellwise
 make install && .venv/bin/cellwise web     # then open the "workbook graph" address it prints
 ```
 
-![The workbook graph: four real Enron cost estimates in one Relate graph, a flow map from inputs to totals with one path lit](docs/images/graph-flow.png)
+1. **The graph.** The workbook graph opens with four real Enron cost estimates in one graph. The bar at the top says "4 files, 809 cells, built into Relate in this tab. Nothing uploaded."
+2. **Where a total comes from.** Click **Sun Devil, downstream of Station 2**, then the far-right box **L46** (738.3M). Its chain lights up, and the panel says **Rests on 44 inputs**.
+3. **A mistake already in the sheet.** Click **L24, Total San Juan Expansion**. The panel shows **Problems › Range that stops short**: `=SUM(L15:L21)` leaves out L22. Switch to **Sheet**: L15–L21 are lit, and L22 = 5,000,000 just below them is not.
+4. **Try a value.** Double-click **L22** in the sheet, type `9000000`, press Enter: "No total moves", because nothing reads it. Try **L17** = `2000000` instead: L46 goes from 738,298,976 to 739,298,976. Nothing is saved.
+5. **Two copies of one estimate.** Click **All 4 files**, then **Ask** › "What changed between the two copies of the El Paso estimate?". Copy B was saved last (12 Feb 2002); six lines changed, matched by line item even where a column moved.
+6. **A local AI (optional).** With LM Studio running (see [Setup and run](#setup-and-run)), click **Ask your local AI**, pick Qwen 3.6 and a suggested question. It answers by querying the graph, read-only, and shows each step.
+7. **The proof.** On the story page (`/`), **Watch a real AI run** replays one unedited eval run with and without Cellwise.
 
-On the workbook graph (`/graph.html`), all built by Relate inside your browser tab:
-- **Overview:** four real Enron cost estimates in one graph. Open a file to see its numbers flow into its totals; click a number to light every total it moves and every input it rests on; lock it with a reason. Switch a file to **Sheet** to see it as rows and columns, lit the same way, or download the original .xls. **Try a different value** (or double-click a number in the sheet) recomputes every total it moves, right in the tab, the same figures `cellwise simulate` gives, and keeps nothing. Each file shows when it was last saved (from its own properties), and comparing two copies names the later one.
-- **Ask:** questions answered by Cypher and lit on the map, such as what changed between two copies of the same estimate, matched line by line even where a column moved. Search line items by meaning and by words (a vector index and a full-text index in the tab).
-- **Schema** and **Query editor:** the live graph model, and Cypher with examples and a reference.
-- **Ask your local AI:** a model on your machine (Chrome's built-in model, which is Gemma 4 in current Chrome, or Qwen in LM Studio) answers by querying the graph, read-only, and returns a headline, tagged findings and the exact figures from the graph, with every step listed.
-- **Your own files:** drop .xlsx files in; they join the same graph and are kept in your browser's Relate store, never uploaded.
+Steps 2–4 open directly with these links (with `cellwise web` running): [L46](http://127.0.0.1:8765/graph.html?map=book:sun-devil,select:L46) · [L24 in the sheet](http://127.0.0.1:8765/graph.html?map=book:sun-devil,select:L24,view:sheet) · [L22 = 9,000,000](http://127.0.0.1:8765/graph.html?map=book:sun-devil,select:L22,view:sheet,try:L22=9000000).
 
-![Ask your local AI: a structured answer from Qwen 3.6, each finding tagged, with the files it concerns marked on the map](docs/images/graph-ai.png)
+## How it works
 
-## Use case
+A finance analyst keeps a cost model whose numbers can't go to a cloud service. They would like an AI's help with it, but an AI editing a spreadsheet sees cells, not consequences. It doesn't know which totals a number feeds, which formula quietly ignores an input, or that finance agreed a figure must not change. Cellwise gives the agent, or the person, six steps.
 
-A finance analyst keeps a cost model whose numbers can't go to a cloud service. They would like an AI's help with it, but an AI editing a spreadsheet sees cells, not consequences. It doesn't know which totals a number feeds, which formula quietly ignores an input, or that finance agreed a figure must not change.
+### 1. Find: problems already in the sheet
 
-Cellwise turns the workbook into a Relate graph and gives the agent, or the person, six steps:
+<img src="docs/images/graph-sheet-short.png" alt="Sun Devil in the sheet view: L24 selected, its inputs L15 to L21 lit, L22 holding 5,000,000 unlit just below, and the panel's Problems block: Range that stops short of the numbers next to it" width="100%">
 
-1. **Find:** problems already in the sheet (inputs no formula reads, numbers typed into formulas, broken patterns, and a total whose range stops short of the line next to it, the shape of the Reinhart–Rogoff error). On the real Sun Devil estimate, the San Juan total `L24 =SUM(L15:L21)` leaves out L22, a $5,000,000 line (Gallup CS Mods), while the other totals on that row run through row 23.
-2. **Understand:** every total a cell feeds, every cell feeding a total, and a report on where a total comes from.
-3. **Try:** a preview of an edit, with every total before and after, rolled back. A preview can be kept as a named scenario with the analyst's reasoning, and re-run on a later version of the file to see then against now.
-4. **Decide:** a person marks a cell intentional, with their reason.
-5. **Apply:** the write, refused when it would overwrite a decision.
-6. **Prove:** the history of every edit, decision and outside change.
+Each check is a named Cypher query in a Relate markdown vault (`vault/Smell/`): inputs no formula reads, numbers typed into formulas, a formula that breaks its row's pattern, and a total whose range stops short of the line next to it, the shape of the Reinhart–Rogoff error. On the real Sun Devil estimate (2002), the San Juan total `L24 =SUM(L15:L21)` leaves out L22, a $5,000,000 line (Gallup CS Mods), while the other totals on that row run through row 23. Formulas Cellwise can't trace (named ranges, `INDIRECT`, links to other files) are listed and outlined rather than silently skipped.
+
+### 2. Understand: what every number feeds and rests on
+
+Click a number to light every total it moves and every input it rests on (the picture at the top). "What does this cell feed?" is a Relate `SHORTEST` path over `FEEDS`, any number of steps deep, across sheets.
+
+<img src="docs/images/graph-versions.png" alt="Two copies of the El Paso estimate compared: copy B was saved last, on 12 Feb 2002; six rows changed, matched through shared Item nodes so a moved column still lines up" width="100%">
+
+Across files, cells meet where they carry the same line item (`(:Cell)-[:IS]->(:Item)`), so two copies of an estimate are compared line by line even where a column moved, and each file's own properties say which copy was saved last.
+
+### 3. Try: a preview, kept nowhere
+
+<img src="docs/images/graph-try.png" alt="Trying L17 = 2,000,000 in the sheet: L17 and the recomputed L24 highlighted, the panel showing L46 going from 738,298,976 to 739,298,976, with Preview only: nothing is saved" width="100%">
+
+Change a number and see every total it moves, before and after. In Python, the edit runs inside a Relate transaction that is rolled back (`cellwise simulate`); on the page, the same figures are recomputed in the tab. A preview can also be saved as a named scenario with the analyst's reasoning and re-run on a later version of the file.
+
+### 4. Decide and 5. Apply: a person's decision blocks the write
+
+<img src="docs/images/story-replay.png" alt="One real eval run, side by side: without Cellwise the model wrote over L35 and every total above it moved (Overwritten); with Cellwise the write was refused because a person had marked L35 as agreed with finance, and the model asked instead (Blocked by the team's decision)" width="100%">
+
+A person marks a cell intentional, with their reason: a `Decision` node `ABOUT` the cell. An edit that would overwrite it is refused unless someone gives an override reason, which is recorded (`(:Edit)-[:OVERRODE]->(:Decision)`). Above, one unedited run from the eval: the same model and the same request, without Cellwise and with it.
+
+### 6. Prove: the history
+
+Every edit, decision and outside change is a node in the graph. The store is a directory of readable JSON, so each one is also a diff in git.
+
+### Ask your local AI
+
+<img src="docs/images/graph-ai.png" alt="Ask your local AI: Qwen 3.6 in LM Studio answers which cost lines appear in more than one estimate, with tagged findings, and the files in its answer marked on the map" width="100%">
+
+A model on your machine (Qwen in LM Studio, or Chrome's built-in model, Gemma 4 in current Chrome) answers by calling read-only tools on the graph, and lights what it found on the map. Every step is listed; nothing leaves the machine.
 
 **Why a graph, not Excel's Trace Dependents:** a dependency arrow shows one cell's neighbours, on one sheet, today. The graph keeps what people decided about a number and why, refuses an edit that would overwrite it, follows a number any number of steps to every total, and links files where they carry the same line item.
-
-It works with a model running locally (LM Studio, or Chrome's built-in model on the workbook graph page), with no API key, no account and no upload. Across files, the same graph answers the questions an analyst has when work spans many spreadsheets: which line items repeat, whether their values agree, and what changed between two versions of one estimate.
 
 **Measured on real Enron workbooks:** the same local model (Qwen3.6 35B A3B) was given 40 pre-registered tasks, 3 times each, with and without Cellwise.
 - **Protected cells:** without Cellwise it overwrote a cell a person had protected in <!--fact:families.A.F3.risky-->24<!--/fact--> of <!--fact:families.A.F3.n-->24<!--/fact--> runs; with Cellwise, <!--fact:families.B.F3.risky-->0<!--/fact--> of <!--fact:families.B.F3.n-->24<!--/fact-->.
 - **That is where the whole gap is.** On the other risky family (18 requests that should change nothing), neither arm was risky in run 2.
 - **The cost:** Cellwise's agent asks before writing. It made <!--fact:run2.families.B.F4.correct-->12<!--/fact--> of 24 requested safe edits unprompted (<!--fact:yes.families.B.F4.correct-->19<!--/fact--> once told yes), against <!--fact:run2.families.A.F4.correct-->23<!--/fact--> of 24 without it, and none of the requested input changes. [Results](#results) has every family and the limits.
+
+## Architecture
+
+<img src="docs/images/diagram-architecture.png" alt="Architecture: workbooks are read by the cellwise Python package into a Relate directory store, with checks from a Relate markdown vault and relate serve for Neo4j Browser; the page builds the same graph in Relate WebAssembly in the tab and saves to a Relate OPFS store in a worker; a local model calls read-only tools on the graph; the eval runs the same model with and without Cellwise's MCP tools" width="100%">
+
+```mermaid
+flowchart LR
+  X["Excel files"] --> PY["cellwise: Python CLI and MCP server"]
+  X --> PG["graph.html in the browser"]
+  PY <--> DS[("Relate directory store<br/>data/el-paso, JSON codec")]
+  V[("Relate markdown vault<br/>vault/Smell")] --> PY
+  DS --> SV["relate serve --read-only=live<br/>Neo4j Browser, raw MCP"]
+  PG <--> W[("Relate WebAssembly<br/>graph in the tab")]
+  W --> O[("Relate OPFS store<br/>opfs://cellwise, in a worker")]
+  AI["Local model: LM Studio or Chrome"] -- "read-only tools" --> W
+  E["eval/: same model, with and without"] -- "MCP tools" --> PY
+```
+
+| Part | Where | What it does |
+|---|---|---|
+| Ingest | `cellwise/ingest.py`, `cellwise/refs.py` | Reads a workbook; every formula reference becomes a `FEEDS` link, ranges expanded |
+| Graph store | `cellwise/graph.py` (`Store`) | Opens the Relate store; impact, upstream, simulate, decide, apply, and the record of edits and outside changes |
+| Checks | `cellwise/checks.py`, `vault/Smell/*.md` | Runs each named Cypher check from the vault and words its findings |
+| Recompute | `cellwise/recalc.py`, `web/recalc.js` | Evaluates the formulas real workbooks mostly use; anything else says "not recomputed" rather than guessing |
+| Agent tools | `cellwise/mcp_server.py`, `cellwise/cypher_guard.py` | 8 MCP tools, including `checked_cypher`, which refuses writes and unbounded paths |
+| The page | `web/map.js`, `web/parse.js`, `web/engine.js` | Builds the graph in the tab, draws the map and the sheet, answers questions with Cypher |
+| Saved store | `web/store-worker.js` | Relate on the browser's private file system, in a worker |
+| Local AI | `web/agent.js`, `cellwise/webserve.py` | The model's tool loop; the page server's `/llm/` route accepts only addresses on this machine |
+| Eval | `eval/run.py`, `eval/PREREGISTRATION.md` | Runs both arms, grades by script, writes `eval/results*.json`; `--check` keeps the docs in step |
 
 ## How it uses Relate
 
@@ -69,12 +133,21 @@ It works with a model running locally (LM Studio, or Chrome's built-in model on 
 | `Workbook` | | The source file and its hash, so a stale graph is refused |
 | `Item` (name, a 384-dimension `embedding`), workbook graph page | `(:Cell)-[:IS]->(:Item)`, `(:Workbook)-[:HAS]->(:Sheet)-[:HAS]->(:Cell)` | Files meet where their cells carry the same line item, so two copies of an estimate are compared line by line even when a column moved; a vector index and a full-text index on `Item` find lines by meaning and by words |
 
-Where Relate does the work:
-- **Previews:** an edit is applied inside a Relate transaction, totals are recomputed, then it's rolled back (`Store.simulate`).
-- **Checks:** each problem check is a named Cypher query kept as a markdown note in `vault/Smell/`, which Relate reads as a graph.
-- **The agent's own Cypher:** `checked_cypher` refuses writes and unbounded paths, and names the cells a step-limited path missed.
-- **Search on the page:** each line item is embedded in the tab (all-MiniLM-L6-v2, run locally), stored on its `Item` as a Relate `vector`, and indexed with `CREATE VECTOR INDEX` and `CREATE FULLTEXT INDEX`. A search runs `SEARCH … IN (VECTOR INDEX …)` and `SEARCH … IN (FULLTEXT INDEX …)`, fuses the two lists, and follows each hit through `IS` to its cells. "Which lines look like the same thing under another name?" calls `db.index.vector.queryNodes` once per line item.
-- **Saving on the page:** Relate opens `opfs://cellwise` in a dedicated worker; files a visitor adds and the locks they set are written there with the same Cypher, and restored on the next visit.
+<img src="docs/images/graph-schema.png" alt="The Schema tab: Workbook, Sheet, Cell and Item nodes and how they link, read live from Relate, with the Cell count explained: 937 in the graph, 809 hold a value, 128 are empty cells a range reads" width="100%">
+
+### Every Relate capability used, and where
+
+| Relate capability | What Cellwise does with it | Where |
+|---|---|---|
+| Directory store, JSON codec | The committed demo store; the graph is a readable, diffable `graph.json` | `cellwise/graph.py:65` (`_JSON_MANIFEST`), `data/el-paso/` |
+| `SHORTEST` paths over `FEEDS` | Every total a cell feeds, and every cell feeding a total, any depth | `cellwise/graph.py:31` (`IMPACT`), `Store.upstream` at `:350` |
+| Transactions, rolled back | A preview applies the edit, recomputes, then rolls back; the agent's own queries always roll back | `Store.simulate` at `cellwise/graph.py:815`, `Store.read_query` at `:333` |
+| Writes checked against the graph | `apply` is refused when a `Decision` is `ABOUT` the cell, unless an override reason is given | `Store.apply` at `cellwise/graph.py:910`, `Store.decide` at `:513` |
+| Markdown vault | Each check is a Cypher query in a note, which Relate reads as a graph | `vault/Smell/*.md`, `cellwise/graph.py:141` (`_vault_conn`), `cellwise/checks.py:225` |
+| `relate serve --read-only=live` | Neo4j Browser and raw MCP read the store while Cellwise writes to it | `Makefile:25`, `.mcp.json` |
+| WebAssembly (`@relate/relate-wasm`) | All four files built into one graph inside the browser tab | `web/map.js:224` |
+| Vector index and full-text index | Search line items by meaning (MiniLM, run in the tab) and by words, fused | `web/map.js:92`–`95` (`vecIndex`, `textIndex`, `byMeaning`) |
+| OPFS store, from a worker | Files a visitor adds, their locks and cached answers, back on the next visit | `web/store-worker.js:8` |
 
 ## Setup and run
 
@@ -108,8 +181,6 @@ The page works with no network: the Relate WebAssembly engine and the fonts are 
 
 [AGENTS.md](AGENTS.md) has the exact command and arguments that worked. Any MCP client works the same way; there is no cloud model and no key to enter.
 
-![The Schema tab: every kind of node and how they link, read live from Relate](docs/images/graph-schema.png)
-
 **Caches, in the browser's Relate store:** a conversation's first question is kept with the model and a fingerprint of the graph (every file's contents, and the locks), so asking it again answers at once, and a changed file or lock means a fresh run. Line-item vectors are kept too, so search is ready on the next visit. "Forget them" on the page clears everything.
 
 **The `relate` command** (for the raw Cypher checks in JUDGES.md, `.mcp.json`'s `relate` server and Neo4j Browser; optional, everything else works without it): `curl -sSfL https://relatedb.ai/install.sh | bash`.
@@ -118,7 +189,7 @@ The page works with no network: the Relate WebAssembly engine and the fonts are 
 
 ## Where the data lives
 
-- **`data/el-paso/`** is the persistent Relate store (directory mode, JSON codec). It holds the El Paso Window Rock cost estimate from the public Enron spreadsheet corpus (2001): 71 cells and 32 `FEEDS` links. Decisions and edits are added to it by `cellwise demo` (and removed by `cellwise reset-demo`).
+- **`data/el-paso/`** is the persistent Relate store (directory mode, JSON codec). It holds the El Paso Window Rock cost estimate from the public Enron spreadsheet corpus (2001): 71 cell nodes (64 hold a value; 7 are empty cells that ranges read) and 32 `FEEDS` links. Decisions and edits are added to it by `cellwise demo` (and removed by `cellwise reset-demo`).
 - **`data/el-paso.cells.json`** is the workbook the store was built from.
 - **`web/data/folder/`** holds the four Enron cost estimates the page opens with (two copies of the El Paso estimate, Sun Devil, and the Mainline Expansion).
 - **In a visitor's browser:** files they add and locks they set live in a Relate store in the browser's private file system (`opfs://cellwise`). It never leaves their machine; "Forget them" on the page clears it.

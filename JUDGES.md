@@ -18,8 +18,9 @@ make install && .venv/bin/cellwise demo
 | 1 | `.venv/bin/cellwise demo` | Nine steps; at step 6 the agent's edit to L29 is refused, "a person marked L29 as intentional" (exit 4) | A `Decision` node `ABOUT` the cell, checked before the write |
 | 2 | `.venv/bin/cellwise impact L14 --store data/el-paso` | L14 feeds 2 totals: L32 through L20 → L23 → L27 → L30, and N32 through L20 → L23 → L27 → L29 | A `SHORTEST` path over `FEEDS` |
 | 3 | `.venv/bin/cellwise web`, open the "workbook graph" address, click **Sun Devil**, then the total **L46** | The chain into the $738,298,976 total lit in green, 44 inputs listed | Relate in the browser (WebAssembly): `FEEDS*1..30` both ways |
-| 4 | **Ask** › "What changed between the two copies of the El Paso estimate?" | Six changes: five lines moved from column P to R, and the pressure range changed from 800–900 to 775–875 psig | `Item` nodes shared by both files: matched by line item, not by address |
-| 5 | Lock any number with a reason, reload the page | The lock is still there; on the Status tab, "Saved store: On" | A second Relate store in the browser's private file system (OPFS) |
+| 4 | Click **L24**, switch to **Sheet**, double-click **L22**, type `9000000`, press Enter | Problems › "Range that stops short": `=SUM(L15:L21)` leaves out L22 ($5,000,000); the preview says "No total moves" | A vault check (`vault/Smell/range-stops-short.md`) over `FEEDS`; the preview recomputes downstream in the tab and keeps nothing |
+| 5 | **All 4 files** › **Ask** › "What changed between the two copies of the El Paso estimate?" | Copy B was saved last (12 Feb 2002); six changes: five lines moved from column P to R, and the pressure range changed from 800–900 to 775–875 psig | `Item` nodes shared by both files: matched by line item, not by address |
+| 6 | Lock any number with a reason, reload the page | The lock is still there; on the Status tab, "Saved store: On" | A second Relate store in the browser's private file system (OPFS) |
 
 Then `.venv/bin/cellwise reset-demo` puts the demo store back; `git status` is clean afterwards.
 

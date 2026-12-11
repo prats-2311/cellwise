@@ -1950,6 +1950,12 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
     }
     ui.schemaCanvas.replaceChildren(svg('svg', { viewBox: '0 0 960 500', class: 'schema-svg', role: 'img', 'aria-label': 'The kinds of node in the graph and how they link' }, g));
     const label = focus || 'Cell';
+    // Cell nodes include the empty cells that ranges read; the page's other counts cover only filled cells.
+    const cellCountNote = (l, n) => {
+      if (l !== 'Cell') return `${n.toLocaleString('en-US')} in the graph`;
+      const filled = run(`MATCH (c:Cell) WHERE ${FILLED} RETURN count(c) AS n`)[0].n;
+      return `${n.toLocaleString('en-US')} in the graph: ${filled.toLocaleString('en-US')} hold a value; ${(n - filled).toLocaleString('en-US')} are empty cells a range reads`;
+    };
     const count = nodes.find((r) => r.label === label)?.n || 0;
     const keys = (run(`MATCH (n:${label}) RETURN keys(n) AS k LIMIT 1`)[0]?.k || []).filter((k) => k !== 'embedding');
     const hasVec = run(`MATCH (n:${label}) WHERE n.embedding IS NOT NULL RETURN count(n) AS n`)[0]?.n;
@@ -1957,7 +1963,7 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
     const runIt = el('button', { type: 'button', className: 'btn', text: 'Run it' });
     runIt.addEventListener('click', () => runCypher(STARTERS[label] || `MATCH (n:${label}) RETURN n LIMIT 10`));
     ui.schemaDetail.replaceChildren(
-      el('h3', { text: label }), el('p', { className: 'pane-small', text: `${count.toLocaleString('en-US')} in the graph` }),
+      el('h3', { text: label }), el('p', { className: 'pane-small', text: cellCountNote(label, count) }),
       el('h4', { text: 'Properties' }), el('p', { className: 'props' }, keys.map((k) => el('code', { text: k })).concat(hasVec ? [el('code', { text: `embedding (vector, ${DIMS})` })] : [])),
       el('h4', { text: 'Links' }), el('ul', { className: 'links-list' }, mine.map((r) => el('li', {}, [el('code', { text: `(:${r.from})-[:${r.rel}]->(:${r.to})` }), ` ${r.n.toLocaleString('en-US')}`]))),
       el('h4', { text: 'A query to start from' }), el('pre', {}, el('code', { text: STARTERS[label] || `MATCH (n:${label}) RETURN n LIMIT 10` })), runIt,
