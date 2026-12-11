@@ -245,6 +245,7 @@ All numbers below are read from `eval/results*.json`; `python eval/run.py --chec
 These are directions, not features of this submission.
 - **Many workbooks in one store, in the CLI and the agent's tools too.** The page already puts several files in one graph. The Python store, which the agent's tools use, still holds one workbook; one store for all of an analyst's files would answer "which of my files use the $28,000-per-mile assumption?" and "every decision I made on pipeline costs this month".
 - **Writing from the page.** The page previews a value (recomputed in the tab, kept nowhere) and locks a number, but writing a change back into the .xlsx (`apply`) exists only in Python, and the page's local AI can read and query the graph but not preview, lock or write.
+- **Starting from a blank sheet.** Today Cellwise reads a spreadsheet that already exists; an empty one gives an empty map. Next, the local AI would draft a model's structure into the graph (line items, totals, what feeds what) before any spreadsheet exists, with the same checks and locks applying from the first cell.
 
 ## Built with
 
