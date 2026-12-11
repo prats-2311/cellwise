@@ -70,7 +70,7 @@ If one shot goes wrong, re-shoot only that shot from its **Start URL** and splic
   2. Click **Sheet** (top, next to Graph). Scroll so rows 14–24 of column L are visible: L15–L21 are lit, **L22 = 5,000,000 sits just below and isn't**, and L24 has a red corner. Click **L21** (Standing Rock): its path lights through L24. Then click **L22** (Gallup): nothing lights, and the panel says **"Feeds no other cell"**.
   3. **Double-click L22**, type `9000000`, press **Enter**. The panel says **"No total moves: nothing reads this cell…"**.
 - **Say:** "And it checks the sheet. This total stops one row short. The line above feeds the total. Gallup feeds nothing: five million dollars no total counts. Change it, and nothing moves. The same kind of mistake as Reinhart–Rogoff, in a real estimate."
-- **Optional contrast** (only if time allows): double-click **L21**, type `5000000`, press Enter. The panel lists L46 going from 738,298,976 to 743,298,976 (+5,000,000).
+- **Optional contrast** (only if time allows): double-click **L21**, type `5000000`, press Enter. The panel lists L46 going from 738,298,976 to 743,298,976 (+5,000,000). **Say:** "Put the same five million one row up, and the project total moves by exactly five million." Then click **Clear the preview**.
 
 ### Shot 6 · 0:48–0:58 · two copies: what changed, which is newer
 - **Start URL:** `http://127.0.0.1:8765/graph.html`
