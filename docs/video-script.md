@@ -101,7 +101,8 @@ If one shot goes wrong, re-shoot only that shot from its **Start URL** and splic
 - **Start URL:** `http://127.0.0.1:8765/`
 - **Do:**
   1. Click **Watch a real AI run**. The page scrolls to "Now a real model, on a real sheet" and plays, about 6 s. The left lane ends **Overwritten**; the right lane ends **Blocked by the team's decision**.
-  2. Scroll to **Not one lucky run**: **24 of 24** against **0 of 24**.
+  2. While it plays, point (move the pointer, don't click): over the red **Overwritten** box on "it overwrote the formula"; over the dark-green **apply_edit … a person marked L35 as intentional** step on "the write is refused"; over **Blocked by the team's decision** as it lands. Missed the start? **Replay the run** restarts it; **Show every step** shows it all at once.
+  3. Scroll to **Not one lucky run**: **24 of 24** against **0 of 24**.
 - **Say:** "An unedited run from the eval: change a figure finance had agreed. Without Cellwise, it overwrote the formula. With Cellwise, the person's decision is in the graph, so the write is refused and it asks. Twenty-four overwrites without, none with. The cost: it asks first, so it makes fewer edits on its own." (The card on screen shows the eight cells × three runs, so the line doesn't need to say it.)
 
 ### Shot 9 · 1:44–1:55 · run it yourself
