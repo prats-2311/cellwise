@@ -1115,6 +1115,10 @@ def main(argv: list[str] | None = None) -> int:
     p.set_defaults(fn=cmd_audit)
 
     args = ap.parse_args(argv)
+    # A console that can't print a character (a cp1252 Windows console and "→") shows "?" instead of failing.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(errors="replace")
     try:
         return args.fn(args)
     except ApiError as e:

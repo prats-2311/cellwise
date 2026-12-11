@@ -298,7 +298,7 @@ def test_any_cypher_runs_against_the_graph(server, tmp_path):
 # Chrome over the DevTools protocol with tests/cdp.mjs instead of --dump-dom.
 def poll(server, script, expr, profile, secs=150, offline=False, page="graph.html"):
     from urllib.parse import quote
-    env = {**os.environ, **({"EXTRA_CHROME_ARGS": json.dumps(["--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"])} if offline else {})}
+    env = {**os.environ, "CHROME": chrome(), **({"EXTRA_CHROME_ARGS": json.dumps(["--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"])} if offline else {})}
     p = subprocess.run(["node", str(ROOT / "tests" / "cdp.mjs"), f"{server}/{page}?map={quote(script)}", expr, str(secs), str(profile)],
                        capture_output=True, text=True, timeout=secs + 60, env=env)
     return p.stdout.strip()

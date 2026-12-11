@@ -26,7 +26,7 @@ make install
 Or install as a standalone CLI tool:
 
 ```bash
-pipx install git+<repo-url>
+pipx install git+https://github.com/prats-2311/cellwise
 ```
 
 Run the built-in El Paso demo, check environment health, run the test suite + end-to-end demo script, launch the browser explorer (then open the printed URL), inspect the committed demo store (`data/el-paso`), and restore it:

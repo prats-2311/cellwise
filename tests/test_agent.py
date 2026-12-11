@@ -12,7 +12,7 @@ pytestmark = pytest.mark.skipif(shutil.which("node") is None, reason="needs node
 
 
 def parse(text):
-    js = (f"import {{ parseReply }} from '{ROOT / 'web' / 'agent.js'}';"
+    js = (f"import {{ parseReply }} from '{(ROOT / 'web' / 'agent.js').as_uri()}';"
           f"console.log(JSON.stringify(parseReply({json.dumps(text)})));")
     p = subprocess.run(["node", "--input-type=module", "-e", js], capture_output=True, text=True, cwd=ROOT)
     assert p.returncode == 0, p.stderr

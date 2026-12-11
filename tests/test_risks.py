@@ -1,4 +1,5 @@
 """Checks: find what's wrong in a workbook before anyone edits it."""
+import os
 import json
 import shutil
 import subprocess
@@ -146,7 +147,8 @@ def test_risks_stays_fast_on_a_60x60_workbook(tmp_path):
         rs = risks(s)
         elapsed = time.perf_counter() - t0
     assert len(rs) == n * (n - 1)
-    assert elapsed < 5.0, f"risks took {elapsed:.2f}s"
+    # Shared CI runners are two to three times slower than a laptop, so they get a wider bound.
+    assert elapsed < (15.0 if os.environ.get("CI") else 5.0), f"risks took {elapsed:.2f}s"
 
 
 def test_input_that_feeds_is_never_ignored_even_if_its_number_is_typed_nearby(tmp_path):

@@ -16,7 +16,7 @@ Cellwise turns workbooks into a [Relate by Neo4j](https://relatedb.ai) graph of 
 Python 3.10+, no key, no account. Once installed, the page works offline.
 
 ```bash
-git clone <repo-url> cellwise && cd cellwise
+git clone https://github.com/prats-2311/cellwise cellwise && cd cellwise
 make install && .venv/bin/cellwise web     # then open the "workbook graph" address it prints
 ```
 
@@ -154,7 +154,7 @@ flowchart LR
 Needs Python 3.10+. No API key or account.
 
 ```bash
-git clone <repo-url> cellwise && cd cellwise
+git clone https://github.com/prats-2311/cellwise cellwise && cd cellwise
 make install                      # .venv with relate-db, openpyxl, mcp
 .venv/bin/cellwise demo           # the whole journey on the committed El Paso store, in about a second
 ```

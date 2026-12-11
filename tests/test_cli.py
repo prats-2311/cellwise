@@ -136,3 +136,14 @@ def test_reset_demo_rebuilds_the_committed_store_byte_for_byte(tmp_path):
         rebuilt = tmp_path / "el-paso" / name
         assert rebuilt.exists(), name
         assert rebuilt.read_bytes() == (ROOT / rel).read_bytes(), name
+
+
+def test_human_output_survives_a_console_that_cannot_print_arrows(tmp_path):
+    # A Windows console is often cp1252, which has no "→"; the command must still succeed.
+    import os
+    store = tmp_path / "store"
+    cw("load", str(CELLS), "--store", str(store))
+    p = subprocess.run([sys.executable, "-m", "cellwise", "impact", "L14", "--store", str(store)],
+                       capture_output=True, cwd=ROOT, env={**os.environ, "PYTHONIOENCODING": "cp1252"})
+    assert p.returncode == 0, p.stderr.decode("utf-8", "replace")
+    assert b"Cost Range" in p.stdout

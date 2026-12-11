@@ -3,7 +3,7 @@ import { spawn } from 'child_process';
 const [url, expr, secs = '90', profile = `/tmp/cdp-${process.pid}`] = process.argv.slice(2);
 const port = 9300 + (process.pid % 500);
 const chrome = spawn(process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-  ['--headless=new', '--disable-gpu', `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, ...(process.env.EXTRA_CHROME_ARGS ? JSON.parse(process.env.EXTRA_CHROME_ARGS) : []), 'about:blank'], { stdio: 'ignore' });
+  ['--headless=new', '--disable-gpu', `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, ...(process.env.CI ? ['--no-sandbox'] : []), ...(process.env.EXTRA_CHROME_ARGS ? JSON.parse(process.env.EXTRA_CHROME_ARGS) : []), 'about:blank'], { stdio: 'ignore' });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let targets;
 for (let i = 0; i < 50; i++) { try { targets = await (await fetch(`http://127.0.0.1:${port}/json`)).json(); break; } catch { await sleep(200); } }
