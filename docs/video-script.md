@@ -24,7 +24,8 @@ version: 4
    - window about 1440×900.
 5. **Do Not Disturb on** (macOS Focus).
 6. **Warm the AI once:** graph page → **Ask your local AI** → pick **Qwen 3.6** → ask anything → press **New**.
-7. **Recorder:** Cmd+Shift+5 → Record Selected Portion, with the microphone on in Options. OBS also works.
+7. **Recorder:** Cmd+Shift+5 → Record Selected Portion, with the microphone on in Options. OBS also works. For Shot 7, the recorded area must include the right end of the macOS menu bar (or use Record Entire Screen for that shot), so the Wi-Fi menu is in frame.
+8. **Wi-Fi off** for Shots 1–8, after step 6. Then check once, offline: hard-reload the graph page, run the El Paso comparison from the Ask tab, ask Qwen anything, and pick Gemma once to see it's ready (no download starting). Turn Wi-Fi back on only for Shot 9.
 
 **Check before take 1:** the status line under the file cards says **809 cells** (if it says 937, the page is stale: hard-reload).
 **Then:** `http://127.0.0.1:8765/graph.html?map=book:sun-devil,select:L24`. The panel should show **Problems › Range that stops short**, and the left rail shouldn't say "storage locked". If the check is missing, hard-reload (Cmd+Shift+R).
@@ -80,11 +81,12 @@ If one shot goes wrong, re-shoot only that shot from its **Start URL** and splic
 ### Shot 7 · 0:58–1:18 · a local AI
 - **Start URL:** `http://127.0.0.1:8765/graph.html`
 - **Do:**
-  1. Click **Ask your local AI** (top right). The panel docks on the right.
-  2. Click the model button at the bottom and pick **Qwen 3.6** under "LM Studio on this machine". Optionally pause on "In this browser" to show Gemma.
-  3. Click the card **"Which cost lines appear in more than one estimate, and do their values agree?"**.
-  4. Steps appear, then the answer: a headline, tagged findings, the **Exact figures from the graph** table, and files lit on the map.
-- **Say:** "Or ask a model on this laptop: Qwen in LM Studio, or Gemma built into Chrome. It answers only by querying the graph, read-only. You see every step and the exact figures. Nothing leaves the machine."
+  1. Click the **Wi-Fi icon** in the macOS menu bar (top right): it shows **Wi-Fi: Off**. Hold about 1 s, then Esc. (If Chrome is full screen, exit it with Cmd+Ctrl+F first, or move the pointer to the top edge so the menu bar slides down.)
+  2. Click **Ask your local AI** (top right). The panel docks on the right.
+  3. Click the model button at the bottom and pick **Qwen 3.6** under "LM Studio on this machine". Optionally pause on "In this browser" to show Gemma.
+  4. Click the card **"Which cost lines appear in more than one estimate, and do their values agree?"**.
+  5. Steps appear, then the answer: a headline, tagged findings, the **Exact figures from the graph** table, and files lit on the map.
+- **Say:** "Wi-Fi is off. Ask a model on this laptop: Qwen in LM Studio, or Gemma built into Chrome. It answers only by querying the graph, read-only. You see every step and the exact figures. Nothing leaves the machine."
 - **Edit:** the model takes 10–40 s. Cut or speed up the wait, but keep the real steps and the real answer.
 
 ### Shot 8 · 1:18–1:44 · the proof
@@ -95,7 +97,7 @@ If one shot goes wrong, re-shoot only that shot from its **Start URL** and splic
 - **Say:** "This is an unedited run from the eval. Same model, same request: change a figure finance had agreed. Without Cellwise, it overwrote the formula. With Cellwise, the person's decision is in the graph, so the write is refused and it asks. Eight protected cells, three runs each: twenty-four overwrites without, none with. The cost is that it asks first, so it makes fewer edits on its own."
 
 ### Shot 9 · 1:44–1:55 · run it yourself
-- **Do:** Terminal 2:
+- **Do:** turn **Wi-Fi back on** (clone and install need it). Terminal 2:
   `git clone https://github.com/prats-2311/cellwise && cd cellwise`
   `make install && .venv/bin/cellwise web`
   Then the repo URL as text, on an end card you make yourself or the GitHub page.
