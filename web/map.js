@@ -135,7 +135,7 @@ RETURN DISTINCT t.key AS total, t.row_label AS line, t.num AS value` },
     why: 'Counts the distinct inputs behind every total in every file.',
     cypher: `MATCH (i:Cell)-[:FEEDS*1..30]->(t:Cell)
 WHERE NOT ()-[:FEEDS]->(i) AND NOT (t)-[:FEEDS]->()
-RETURN t.key AS total, t.file AS file, t.row_label AS line, count(DISTINCT i) AS inputs
+RETURN t.key AS total, t.file AS file, t.sheet_name AS sheet, t.row_label AS line, count(DISTINCT i) AS inputs
 ORDER BY inputs DESC LIMIT 12` },
   { id: 'typed', text: 'Where are numbers typed into formulas?',
     why: 'The vault check behind this lives in vault/Smell/hardcoded-on-path.md.', smell: 'hardcoded_on_path' },

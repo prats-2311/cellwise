@@ -435,6 +435,12 @@ def test_answers_name_files_briefly_and_put_the_question_on_top(server, tmp_path
 
 
 @needs_browser
+def test_the_widest_totals_name_their_sheet_so_one_address_on_two_cases_reads_as_two(server, tmp_path):
+    t = answer(map_dom(server, tmp_path, "ask:widest"))
+    assert "250 MM Exp West without SJ Lat" in t and "300 MM Exp West without SJ Lat" in t  # the two Mainline L38 totals
+
+
+@needs_browser
 def test_cryptic_labels_are_explained_in_plain_words(server, tmp_path):
     dom = map_dom(server, tmp_path, "book:el-paso-a,select:L14")
     assert "Sta. = station" in dom and "estimated cost" in dom  # hover text on the map, and the cell pane
