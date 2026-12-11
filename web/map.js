@@ -1551,6 +1551,9 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
     select(key);
     paintTrial();
   }
+  function clearTrial(key) {  // back to the file's own numbers, and out of the URL so a refresh keeps it that way
+    state.trial = null; paintTrial(); state.selected = null; select(key); syncUrl(true);
+  }
   function paintTrial() {  // the preview's numbers, on the grid and on the map
     ui.canvas.querySelectorAll('[data-preview]').forEach((n) => {
       n.removeAttribute('data-preview');
@@ -1577,8 +1580,9 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
     td.replaceChildren(input);
     input.focus(); input.select();
     const done = (commit) => {
-      const v = Number(input.value.replace(/[,\s$]/g, ''));
-      if (commit && Number.isFinite(v)) { tryValue(key, v); syncUrl(true); } else renderCanvas();
+      const raw = input.value.replace(/[,\s$]/g, ''), v = Number(raw);
+      if (commit && !raw) clearTrial(key);  // emptied: not a try of 0
+      else if (commit && Number.isFinite(v)) { tryValue(key, v); syncUrl(true); } else renderCanvas();
     };
     input.addEventListener('keydown', (e) => { if (e.key === 'Enter') done(true); if (e.key === 'Escape') done(false); });
     input.addEventListener('blur', () => done(false), { once: true });
@@ -1591,8 +1595,9 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
     ]);
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const v = Number(form.querySelector('input').value.replace(/[,\s$]/g, ''));
-      if (Number.isFinite(v) && form.querySelector('input').value.trim()) { tryValue(key, v); syncUrl(true); }
+      const raw = form.querySelector('input').value.replace(/[,\s$]/g, ''), v = Number(raw);
+      if (!raw) clearTrial(key);  // an empty box means "no preview"
+      else if (Number.isFinite(v)) { tryValue(key, v); syncUrl(true); }
     });
     const box = el('div', { className: 'rel-block trial-block' }, [form]);
     const t = state.trial?.key === key ? state.trial : null;
@@ -1613,7 +1618,7 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
       ...(coverageWarning(key) ? [el('p', { className: 'pane-small', text: coverageWarning(key) })] : []),
     );
     const clear = el('button', { type: 'button', className: 'link-btn', text: 'Clear the preview' });
-    clear.addEventListener('click', () => { state.trial = null; paintTrial(); state.selected = null; select(key); });
+    clear.addEventListener('click', () => clearTrial(key));
     box.append(clear);
     return box;
   }

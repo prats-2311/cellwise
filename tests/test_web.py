@@ -667,3 +667,23 @@ def test_line_item_vectors_are_kept_for_the_next_visit(server, tmp_path):
     ready = "(m => m.dataset.search === 'ready' && (m.dataset.vectorsRestored || '0'))(document.querySelector('#map'))"
     assert poll(server, "", ready, profile) == "0"
     assert poll(server, "", ready, profile) == "181"
+
+
+@needs_node
+def test_emptying_the_value_and_pressing_enter_puts_the_sheet_back(server, tmp_path):
+    # Empty the "Try a different value" box and press Enter: the preview goes, the sheet shows the real
+    # numbers again, and the URL drops the try so a refresh doesn't bring it back.
+    act = f"""(() => {{
+      if (!({READY})) return '';
+      if (!window.__emptied) {{
+        const f = document.querySelector('.trial-form');
+        if (!f || !document.querySelector('.sheet-cell[data-preview]')) return '';
+        window.__emptied = Date.now(); f.querySelector('input').value = ''; f.requestSubmit(); return '';
+      }}
+      if (Date.now() - window.__emptied < 1500) return '';
+      return [document.querySelectorAll('.sheet-cell[data-preview]').length,
+              document.querySelector('.sheet-cell[data-addr="G20"]').textContent.trim(),
+              decodeURIComponent(location.search).includes('try:') ? 'try in url' : 'url clean'].join('|');
+    }})()"""
+    out = poll(server, "book:el-paso-a,view:sheet,select:G14,try:G14=20", act, tmp_path / "p", secs=60)
+    assert out == "0|15.7|url clean"
