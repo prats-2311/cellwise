@@ -696,15 +696,16 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
   function structuredAnswer(sa, refs, allowed = null) {
     const parts = [el('p', { className: 'ans-headline' }, richInline(sa.headline, refs))];
     if (sa.findings?.length) {
-      parts.push(el('ul', { className: 'ans-findings' }, sa.findings.slice(0, 8).map((f) => el('li', { className: `finding kind-${f.kind}` }, [
-        el('div', { className: 'finding-top' }, [el('span', { className: `tag tag-${f.kind}`, text: KIND_LABEL[f.kind] || 'Note' }), el('b', {}, richInline(f.title || '', refs))]),
-        ...(f.detail ? [el('p', {}, richInline(f.detail, refs))] : []),
-        ...((() => {  // a finding shows only cells the answer or the tools really named
-          const keep = [...new Set(asList(f.cells).map((c) => resolveAllowed(c, allowed)).filter(Boolean))].slice(0, 8);
-          keep.forEach((k) => refs.push(k));
-          return keep.length ? [el('div', { className: 'finding-cells' }, keep.map((k) => cellChip(k)))] : [];
-        })()),
-      ]))));
+      parts.push(el('ul', { className: 'ans-findings' }, sa.findings.slice(0, 8).map((f) => {
+        const start = refs.length;
+        const top = el('div', { className: 'finding-top' }, [el('span', { className: `tag tag-${f.kind}`, text: KIND_LABEL[f.kind] || 'Note' }), el('b', {}, richInline(f.title || '', refs))]);
+        const detail = f.detail ? [el('p', {}, richInline(f.detail, refs))] : [];
+        const inText = new Set(refs.slice(start));  // already chips in its own sentence: not again below it
+        // a finding shows only cells the answer or the tools really named
+        const keep = [...new Set(asList(f.cells).map((c) => resolveAllowed(c, allowed)).filter((k) => k && !inText.has(k)))].slice(0, 8);
+        keep.forEach((k) => refs.push(k));
+        return el('li', { className: `finding kind-${f.kind}` }, [top, ...detail, ...(keep.length ? [el('div', { className: 'finding-cells' }, keep.map((k) => cellChip(k)))] : [])]);
+      })));
     }
     if (sa.conclusion) parts.push(el('div', { className: 'ans-conclusion' }, [el('b', { text: 'Conclusion' }), el('p', {}, richInline(sa.conclusion, refs))]));
     if (sa.caveats?.length) parts.push(el('ul', { className: 'ans-caveats' }, sa.caveats.slice(0, 4).map((c) => el('li', {}, richInline(c, refs)))));

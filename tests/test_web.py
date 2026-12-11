@@ -461,6 +461,12 @@ class ScriptedModel(http.server.BaseHTTPRequestHandler):
             text = body["messages"][-1]["content"]
             ans = text.split("Answer: ", 1)[1]
             refs = [r for r in ("El Paso A L32", "El Paso B N32", "El Paso A L322", "Sun Devil L46") if r in ans]
+            if "twice" in ans:  # a finding whose sentence names its cells, and that lists them again
+                self._send({"choices": [{"message": {"role": "assistant", "content": json.dumps({
+                    "headline": "Two totals.", "conclusion": "Done.",
+                    "findings": [{"kind": "moved", "title": "Moved", "detail": "It feeds El Paso A L32 and El Paso B N32.",
+                                  "cells": ["El Paso A L32", "El Paso B N32", "El Paso A N32"]}]})}}]})
+                return
             if "bare" in ans:  # what a small model really sends: bare addresses, a line name, a quoted reference
                 self._send({"choices": [{"message": {"role": "assistant", "content": json.dumps({
                     "headline": "It moved 'El Paso A L32' along.", "conclusion": "Moved.",
@@ -477,7 +483,9 @@ class ScriptedModel(http.server.BaseHTTPRequestHandler):
             {"id": f"c{done}", "type": "function", "function": {"name": name, "arguments": json.dumps(args)}}]}
         asked = [m["content"] for m in body["messages"] if m["role"] == "user"
                  and not m["content"].startswith(("Stop calling tools", "You have not looked"))][-1]
-        if "bare" in asked:
+        if "twice" in asked:
+            msg = call("compare_files", {"file_a": "el-paso-a", "file_b": "el-paso-b"}) if done == 0 else {"role": "assistant", "content": "twice: it feeds El Paso A L32, El Paso A N32 and El Paso B N32."}
+        elif "bare" in asked:
             msg = call("compare_files", {"file_a": "el-paso-a", "file_b": "el-paso-b"}) if done == 0 else {"role": "assistant", "content": "bare: moved P17 to R17, which feeds 'El Paso A L32'."}
         elif "loop" in asked:  # mangled file names, the same call twice, then an answer
             if done < 2:
@@ -636,6 +644,15 @@ def test_the_exact_figures_come_from_the_call_that_answers_the_question_not_the_
     expr = ("(m => m.dataset.aiTurns === '1' && document.querySelector('.ans-evidence summary')?.innerText)(document.querySelector('#map'))")
     out = poll(ai_server, "ai:Compare the two El Paso copies, then wander off", expr, tmp_path / "p")
     assert "changes between" in out and "by how many inputs" not in out  # the comparison, not the biggest totals it called after
+
+
+@needs_node
+def test_a_finding_does_not_repeat_the_cells_its_sentence_already_names(ai_server, tmp_path):
+    expr = ("(m => m.dataset.aiTurns === '1' && JSON.stringify({inline: [...document.querySelectorAll('.finding p .cell-chip')].map(c => c.textContent),"
+            " row: [...document.querySelectorAll('.finding-cells .cell-chip')].map(c => c.textContent)}))(document.querySelector('#map'))")
+    out = json.loads(poll(ai_server, "ai:Name them twice", expr, tmp_path / "p"))
+    assert out["inline"] == ["El Paso AL32", "El Paso BN32"]
+    assert out["row"] == ["El Paso AN32"]  # only the cell the sentence didn't name
 
 
 @needs_node
