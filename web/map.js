@@ -44,6 +44,8 @@ const SYNTAX = [
   ['MATCH (n) RETURN labels(n)[0] AS kind, count(*) AS n', 'What the graph holds.'],
 ];
 
+// A cell with something in it. A range like SUM(G14:G19) also makes nodes for the empty cells it covers; they aren't counted.
+const FILLED = "(coalesce(c.formula, '') <> '' OR c.num IS NOT NULL OR coalesce(c.text, '') <> '')";
 const Q = {
   book: 'CREATE (:Workbook {id: $id, title: $title, file: $file, saved: $saved, added: $added})',
   edgesInto: 'MATCH (a:Cell)-[:FEEDS]->(b:Cell) WHERE b.key IN $keys RETURN a.key AS a, b.key AS b',
@@ -295,7 +297,7 @@ async function main() {
     }
     let fp = 2166136261;  // FNV-1a over every cell's address, formula and value: the file's content fingerprint
     for (const c of cells) for (const ch of `${c.key}|${c.formula ?? ''}|${c.num ?? ''}|${c.text ?? ''};`) { fp ^= ch.charCodeAt(0); fp = Math.imul(fp, 16777619) >>> 0; }
-    state.books.push({ id: bid, fp, title, short: short || clip(title.replace(/\.(xlsx|xlsm|xls|json)$/i, '').replace(/\.cells$/, ''), 14), cells: cells.length, edges: edges.length, sheets, original, lastSaved: saved, added, blind, saved: persist || !!id?.startsWith('f') });
+    state.books.push({ id: bid, fp, title, short: short || clip(title.replace(/\.(xlsx|xlsm|xls|json)$/i, '').replace(/\.cells$/, ''), 14), cells: cells.filter((c) => (c.formula ?? '') !== '' || (c.num !== null && c.num !== undefined) || String(c.text ?? '').trim() !== '').length, edges: edges.length, sheets, original, lastSaved: saved, added, blind, saved: persist || !!id?.startsWith('f') });
     nextId = Math.max(nextId, Number(/^f(\d+)$/.exec(bid)?.[1] || 0));
   }
 
@@ -1898,14 +1900,14 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
     if (!ui.summary) return;
     const n = (q) => run(q)[0].n;
     const rows = [
-      ['Inputs', n('MATCH (c:Cell) WHERE (c)-[:FEEDS]->() AND NOT ()-[:FEEDS]->(c) RETURN count(c) AS n'), 'input'],
+      ['Inputs', n(`MATCH (c:Cell) WHERE (c)-[:FEEDS]->() AND NOT ()-[:FEEDS]->(c) AND ${FILLED} RETURN count(c) AS n`), 'input'],
       ['Formulas', n('MATCH (c:Cell) WHERE (c)-[:FEEDS]->() AND ()-[:FEEDS]->(c) RETURN count(c) AS n'), 'formula'],
       ['Totals', n('MATCH (c:Cell) WHERE ()-[:FEEDS]->(c) AND NOT (c)-[:FEEDS]->() RETURN count(c) AS n'), 'total'],
       ['Line items', n('MATCH (i:Item) RETURN count(i) AS n'), 'item'],
       ['Problems', [...state.problems.keys()].length, 'problem'],
       ['Locked', n('MATCH (d:Decision) RETURN count(d) AS n'), 'lock'],
     ];
-    const cells = n('MATCH (c:Cell) RETURN count(c) AS n');
+    const cells = n(`MATCH (c:Cell) WHERE ${FILLED} RETURN count(c) AS n`);
     ui.summary.replaceChildren(el('p', { className: 'sum-title', text: 'On your map' }),
       el('p', { className: 'sum-big' }, [el('b', { text: cells.toLocaleString('en-US') }), ' cells']),
       el('p', { className: 'pane-small', text: `in ${state.books.length} file${state.books.length > 1 ? 's' : ''}, ${state.books.reduce((s, b) => s + b.sheets.length, 0)} sheets` }),
@@ -2034,7 +2036,7 @@ WHERE files > 1 RETURN i.name AS line_item, files, uses ORDER BY files DESC, lin
   buildAsk();
   showFolder();
   tab('ask');
-  ui.status.textContent = `${state.books.length} files, ${run('MATCH (c:Cell) RETURN count(c) AS n')[0].n.toLocaleString('en-US')} cells, built into Relate in this tab. Nothing uploaded.`;
+  ui.status.textContent = `${state.books.length} files, ${run(`MATCH (c:Cell) WHERE ${FILLED} RETURN count(c) AS n`)[0].n.toLocaleString('en-US')} cells, built into Relate in this tab. Nothing uploaded.`;
   renderSaved();
   const searchReady = enableSearch();
 

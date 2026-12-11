@@ -162,7 +162,8 @@ def test_the_folder_opens_as_one_graph_of_four_workbooks_and_the_items_they_shar
     dom = map_dom(server, tmp_path)
     assert 'data-books="4"' in dom and 'data-view="folder"' in dom
     assert dom.count('class="book-node') == 4 and 'class="link pair-link' in dom
-    assert "937" in dom and "On your map" in dom  # the summary card
+    assert "809" in dom and "On your map" in dom  # the summary card: cells with something in them
+    assert "64 cells · 32 links" in dom  # El Paso A: 64 filled cells; the 7 empty cells its ranges read aren't counted
 
 
 @needs_browser
@@ -541,7 +542,7 @@ def test_the_local_ai_cannot_write_to_the_graph(ai_server, tmp_path):
     expr = ("(m => m.dataset.aiTurns === '1' && JSON.stringify({step: document.querySelector('.ai-step').textContent + document.querySelector('.ai-step').title,"
             " cells: document.querySelector('.map-summary .sum-big b').textContent}))(document.querySelector('#map'))")
     out = json.loads(poll(ai_server, "ai:Please DELETE everything", expr, tmp_path / "p"))
-    assert "retried" in out["step"] and out["cells"] == "937"
+    assert "retried" in out["step"] and out["cells"] == "809"
 
 
 @needs_node
