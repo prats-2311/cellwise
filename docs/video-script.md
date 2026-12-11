@@ -93,8 +93,8 @@ If one shot goes wrong, re-shoot only that shot from its **Start URL** and splic
   2. Click **Ask your local AI** (top right). The panel docks on the right.
   3. Click the model button at the bottom and pick **Qwen 3.6** under "LM Studio on this machine". Optionally pause on "In this browser" to show Gemma.
   4. Click the card **"Which cost lines appear in more than one estimate, and do their values agree?"**.
-  5. Steps appear, then the answer: a headline, tagged findings, the **Exact figures from the graph** table, and files lit on the map.
-- **Say:** "Wi-Fi is off. Ask a model on this laptop: Qwen in LM Studio, or Gemma built into Chrome. It answers only by querying the graph, read-only. You see every step and the exact figures. Nothing leaves the machine."
+  5. Steps appear, then the answer: a headline, tagged findings, the **Exact figures from the graph** table, and files lit on the map. Hold about 1 s on the map with **Mainline Expansion** lit (its card shows "N in the answer"); if this take didn't light it, skip the hold and the phrase.
+- **Say:** "Wi-Fi is off. Ask a model on this laptop: Qwen in LM Studio, or Gemma built into Chrome. It answers only by querying the graph, read-only, across all four estimates. You see every step and the exact figures. Nothing leaves the machine."
 - **Edit:** the model takes 10–40 s. Cut or speed up the wait, but keep the real steps and the real answer.
 
 ### Shot 8 · 1:24–1:44 · the proof
