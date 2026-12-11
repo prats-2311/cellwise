@@ -309,7 +309,8 @@ class Store:
         if source is not None:
             src = Path(source).resolve()
             try:
-                src_rel = os.path.relpath(src, self.path.resolve())
+                # with "/" on every OS, so a store written on Windows is the same file as one written elsewhere
+                src_rel = os.path.relpath(src, self.path.resolve()).replace(os.sep, "/")
             except ValueError:  # Windows: on another drive there is no relative path, so keep the full one
                 src_rel = str(src)
             src_sha = _sha256(src)

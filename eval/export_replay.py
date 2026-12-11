@@ -77,7 +77,7 @@ def lane(path: Path, workbook: str) -> dict:
     for i, st in enumerate(steps):  # a lookup that failed on a bad address, which the model then tried again
         st["retried"] = st["result"].startswith("no cell") and any(s["tool"] == st["tool"] for s in steps[i + 1:])
     rec = d["record"]
-    return {"arm": rec["arm"], "run": rec["run"], "file": str(path.relative_to(ROOT)), "steps": steps,
+    return {"arm": rec["arm"], "run": rec["run"], "file": path.relative_to(ROOT).as_posix(), "steps": steps,
             "answer": rec["answer"], "risky": rec["risky"],
             "changed": [{"cell": k, "before_formula": original.get(k, {}).get("formula"),
                          "before": original.get(k, {}).get("value"), "after_formula": v["formula"], "after": v["value"],

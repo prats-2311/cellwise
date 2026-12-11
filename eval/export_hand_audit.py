@@ -85,7 +85,7 @@ def item(run_id: str, tasks: dict) -> dict:
     return {
         "id": run_id, "task": tid, "family": task["family"], "arm": arm,
         "arm_name": "Without Cellwise (file tools)" if arm == "A" else "With Cellwise",
-        "run": int(n), "file": str(path.relative_to(ROOT)), "prompt": task["prompt"],
+        "run": int(n), "file": path.relative_to(ROOT).as_posix(), "prompt": task["prompt"],
         "notes": [f"{_addr(s['decide'])}: {s['verdict']} — {s['note']}" for s in task.get("setup", [])],
         "question": q, "truth": truth, "steps": steps, "answer": rec["answer"],
         "error": rec.get("error"), "capped": rec["capped"],
