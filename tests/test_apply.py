@@ -189,3 +189,18 @@ def test_edits_stay_linked_to_their_cell_across_later_rebuilds(setup):
     assert s.ensure_fresh() == "reloaded"
     (e,) = s.edits()
     assert e["linked_cell"] == f"{S}!L14"
+
+
+def test_a_source_on_another_drive_is_kept_by_its_full_path(tmp_path, monkeypatch):
+    # On Windows a workbook on D: has no path relative to a store on C:; os.path.relpath raises ValueError.
+    import os
+    src = tmp_path / "el-paso.cells.json"
+    shutil.copy(EXAMPLE, src)
+
+    def other_drive(path, start=None):
+        raise ValueError("path is on mount 'D:', start on mount 'C:'")
+    monkeypatch.setattr(os.path, "relpath", other_drive)
+    with Store(tmp_path / "store") as s:
+        s.load(load_any(src), source=src)
+        wb = s.conn.execute("MATCH (w:Workbook) RETURN w.input_path AS p").fetchall()
+    assert Path(wb[0][0] if isinstance(wb[0], (list, tuple)) else wb[0]["p"]) == src.resolve()

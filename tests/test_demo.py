@@ -97,6 +97,7 @@ def test_reset_demo_refuses_a_store_that_is_not_the_demo(tmp_path):
     assert tree_hash(store) == before
 
 
+@pytest.mark.skipif(os.name == "nt", reason="the demo script is bash; on Windows `bash` may be WSL, without this Python")
 def test_run_demo_script_is_the_end_to_end_test():
     before = tree_hash(ROOT / "cellwise" / "examples", ROOT / "data")
     p = subprocess.run(["bash", str(ROOT / "demo" / "run_demo.sh")], capture_output=True, text=True, cwd=ROOT,

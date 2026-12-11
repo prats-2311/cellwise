@@ -308,7 +308,11 @@ class Store:
         src_rel, src_sha = None, None
         if source is not None:
             src = Path(source).resolve()
-            src_rel, src_sha = os.path.relpath(src, self.path.resolve()), _sha256(src)
+            try:
+                src_rel = os.path.relpath(src, self.path.resolve())
+            except ValueError:  # Windows: on another drive there is no relative path, so keep the full one
+                src_rel = str(src)
+            src_sha = _sha256(src)
         self.conn.execute(
             "CREATE (:Workbook {name: $name, source_sha256: $sha, sheets: $sheets, built_at: $at, "
             "input_path: $ipath, input_sha256: $isha})",
