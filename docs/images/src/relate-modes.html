@@ -1,0 +1,95 @@
+<!doctype html>
+<!-- Source of docs/images/diagram-relate-modes.png: each way Cellwise opens Relate, with the line that opens it.
+     Render: node tools/shoot.mjs file://$PWD/docs/images/src/relate-modes.html docs/images/diagram-relate-modes.png "document.fonts.status==='loaded'" "" 1600 800 -->
+<html lang="en"><head><meta charset="utf-8"><title>Relate in Cellwise</title>
+<style>
+@font-face { font-family: "Schibsted Grotesk"; src: url("../../../web/vendor/fonts/schibsted-grotesk-latin-var.woff2") format("woff2"); font-weight: 400 800; }
+@font-face { font-family: "IBM Plex Mono"; src: url("../../../web/vendor/fonts/ibm-plex-mono-latin-400.woff2") format("woff2"); font-weight: 400; }
+:root { --paper:#f1f3ee; --ink:#15211b; --soft:#46554d; --held:#1d5a3b; --line:#8fa396; --surface:#f8f9f6; --pale:#dbe8de; }
+* { box-sizing: border-box; margin: 0; }
+body { width: 1600px; height: 800px; background: var(--paper); color: var(--ink); font: 17px/1.4 "Schibsted Grotesk", sans-serif; padding: 40px 48px; }
+h1 { font-size: 34px; font-weight: 800; letter-spacing: -0.02em; }
+.sub { color: var(--soft); margin-top: 4px; font-size: 18px; }
+code, .mono { font-family: "IBM Plex Mono", monospace; font-size: 14px; }
+.zones { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 26px; }
+.zone { border: 2px dashed var(--line); padding: 26px 20px 20px; position: relative; }
+.zone > .tag { position: absolute; top: -13px; left: 16px; background: var(--paper); padding: 0 10px; font-weight: 800; color: var(--held); letter-spacing: .06em; text-transform: uppercase; font-size: 15px; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.card { background: var(--surface); border: 1.5px solid var(--line); padding: 16px; display: flex; flex-direction: column; min-height: 430px; }
+.card.main { background: var(--held); border-color: var(--held); color: #fff; }
+.mode { font: 13px "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: .04em; color: var(--held); }
+.main .mode { color: var(--pale); }
+.card h2 { font-size: 22px; font-weight: 800; margin: 4px 0 8px; line-height: 1.15; }
+.open { background: rgba(21,33,27,.06); padding: 6px 8px; margin-bottom: 10px; font: 13px/1.35 "IBM Plex Mono", monospace; word-break: break-word; }
+.main .open { background: rgba(255,255,255,.12); }
+.card ul { padding-left: 18px; font-size: 15.5px; color: var(--soft); }
+.main ul { color: var(--pale); }
+.card li { margin-bottom: 5px; }
+.why { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); font-size: 15px; }
+.main .why { border-color: rgba(255,255,255,.3); }
+.why b { font-weight: 800; }
+.serve { margin-top: 16px; background: var(--surface); border: 1.5px solid var(--line); padding: 12px 16px; font-size: 15.5px; display: flex; gap: 14px; align-items: center; }
+.serve .arrow { font-size: 22px; color: var(--held); }
+.foot { margin-top: 18px; font-size: 15px; color: var(--soft); }
+</style></head><body>
+<h1>Relate in Cellwise: four ways it's opened, and why each</h1>
+<p class="sub">One graph model (cells, FEEDS links, decisions) in every store. All on your machine; nothing is uploaded.</p>
+
+<div class="zones">
+  <div class="zone"><span class="tag">Command line · agent tools · eval</span>
+    <div class="cards">
+      <div class="card main">
+        <span class="mode">Directory mode · JSON codec</span>
+        <h2>The workbook store</h2>
+        <div class="open">data/el-paso/<br>relate.connect(path)<br>cellwise/graph.py:265</div>
+        <ul>
+          <li>Cells, FEEDS links, locks with their reasons, every edit</li>
+          <li>Previews run in a transaction, then roll back</li>
+          <li>The store the eval's agent wrote through</li>
+        </ul>
+        <p class="why"><b>Why:</b> graph.json is readable, so every edit and lock is a diff in git; it survives a restart, so a lock holds next session.</p>
+      </div>
+      <div class="card">
+        <span class="mode">Markdown vault</span>
+        <h2>The checks</h2>
+        <div class="open">vault/Smell/*.md<br>cellwise/graph.py:159</div>
+        <ul>
+          <li>Each check is a note holding a named Cypher query</li>
+          <li>Adding a check is adding a markdown file</li>
+          <li>Opened from a temporary copy, so it never writes into the repo</li>
+        </ul>
+        <p class="why"><b>Why:</b> the checks are documents a person can read and edit, and Relate runs them.</p>
+      </div>
+    </div>
+    <div class="serve"><span class="arrow">↳</span><div><code>relate serve --read-only=live</code> (Makefile:25): Neo4j Browser over Bolt and raw MCP read the same directory store while Cellwise writes to it. A single <code>.rl</code> file refuses those read-only opens.</div></div>
+  </div>
+
+  <div class="zone"><span class="tag">The page · Relate WebAssembly</span>
+    <div class="cards">
+      <div class="card">
+        <span class="mode">In memory</span>
+        <h2>The demo files</h2>
+        <div class="open">new relate.RelateDb()<br>web/map.js:224</div>
+        <ul>
+          <li>Four real Enron estimates in one graph</li>
+          <li>Rebuilt from the files on every load</li>
+          <li>Vector and full-text indexes on line items</li>
+        </ul>
+        <p class="why"><b>Why:</b> the files are the source, so there is nothing to keep; a fresh graph each visit.</p>
+      </div>
+      <div class="card">
+        <span class="mode">Persistent · browser file system</span>
+        <h2>What you add</h2>
+        <div class="open">RelateDb.open('opfs://cellwise')<br>in a worker<br>web/store-worker.js:8</div>
+        <ul>
+          <li>Files you drop in, numbers you lock, cached answers</li>
+          <li>Back on your next visit</li>
+          <li>One tab holds it at a time</li>
+        </ul>
+        <p class="why"><b>Why:</b> your files and decisions stay on this machine, and still last between visits.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<p class="foot">Relate 1.4.0: <code>relate-db</code> (Python) and <code>@relate/relate-wasm</code> (browser). The page's Status tab shows which of these stores is open.</p>
+</body></html>
