@@ -1,5 +1,7 @@
 # Cellwise
 
+[![CI](https://github.com/prats-2311/cellwise/actions/workflows/ci.yml/badge.svg)](https://github.com/prats-2311/cellwise/actions/workflows/ci.yml)
+
 **An AI can edit your spreadsheet. Cellwise shows it every total the edit moves, and stops it overwriting a figure your team agreed.**
 
 <img src="docs/images/graph-flow.png" alt="The workbook graph: four real Enron cost estimates in one Relate graph; the Sun Devil total L46 selected, its 44 inputs lit from left to right" width="100%">
